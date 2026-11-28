@@ -14266,8 +14266,6 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (12 + 1 > length) length = 12 + 1;
                 if (obj.getConData() != null) {
                     Saver.save(buffer, start + 9, start + 12, obj.getConData());
-
-                    if (12 + 1 > length) length = 12 + 1;
                 }
 
                 return length;
