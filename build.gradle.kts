@@ -1,0 +1,104 @@
+import org.gradle.api.JavaVersion
+import org.gradle.api.plugins.JavaPluginExtension
+import org.gradle.api.publish.PublishingExtension
+import org.gradle.api.publish.maven.MavenPublication
+import org.gradle.api.tasks.compile.JavaCompile
+import org.gradle.api.tasks.javadoc.Javadoc
+import org.gradle.external.javadoc.StandardJavadocDocletOptions
+import org.gradle.plugins.signing.SigningExtension
+
+allprojects {
+	group = "org.afplib"
+	repositories {
+		mavenCentral()
+	}
+}
+
+version = "0.0.7-SNAPSHOT"
+
+subprojects {
+	apply(plugin = "java-library")
+
+	extensions.configure<JavaPluginExtension> {
+		sourceCompatibility = JavaVersion.VERSION_21
+		targetCompatibility = JavaVersion.VERSION_21
+		withSourcesJar()
+		withJavadocJar()
+	}
+
+	tasks.withType<JavaCompile>().configureEach {
+		options.release = 21
+		options.encoding = "UTF-8"
+	}
+
+	tasks.withType<Javadoc>().configureEach {
+		(options as StandardJavadocDocletOptions).addBooleanOption("Xdoclint:none", true)
+	}
+}
+
+configure(listOf(project(":org.afplib"), project(":org.afplib.samples"))) {
+	val publicationProject = this
+	apply(plugin = "maven-publish")
+	apply(plugin = "signing")
+
+	val publishingExtension = extensions.getByType(PublishingExtension::class.java)
+	publishingExtension.publications {
+		create<MavenPublication>("mavenJava") {
+			from(publicationProject.components["java"])
+			artifactId = if (publicationProject.name == "org.afplib") "afplib" else "samples"
+
+			pom {
+				name.set(if (publicationProject.name == "org.afplib") "AFP Library" else "AFP Library Samples")
+				description.set(publicationProject.description)
+				url.set("https://github.com/yan74/afplib")
+				licenses {
+					license {
+						name.set("The Apache Software License, Version 2.0")
+						url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
+					}
+				}
+				developers {
+					developer {
+						id.set("yan74")
+						name.set("Yan Hackl-Feldbusch")
+						email.set("yan@hcsystems.de")
+					}
+				}
+				scm {
+					connection.set("scm:git:git@github.com:yan74/afplib.git")
+					developerConnection.set("scm:git:git@github.com:yan74/afplib.git")
+					url.set("git@github.com:yan74/afplib.git")
+				}
+			}
+		}
+	}
+
+	publishingExtension.repositories {
+		maven {
+			name = "sonatype"
+			url = if (publicationProject.version.toString().endsWith("SNAPSHOT")) {
+				publicationProject.uri("https://oss.sonatype.org/content/repositories/snapshots")
+			} else {
+				publicationProject.uri("https://oss.sonatype.org/service/local/staging/deploy/maven2/")
+			}
+			credentials {
+				username = publicationProject.providers.gradleProperty("ossrhUsername")
+					.orElse(publicationProject.providers.environmentVariable("OSSRH_USERNAME")).orNull
+				password = publicationProject.providers.gradleProperty("ossrhPassword")
+					.orElse(publicationProject.providers.environmentVariable("OSSRH_PASSWORD")).orNull
+			}
+		}
+	}
+
+	val signingExtension = extensions.getByType(SigningExtension::class.java)
+	signingExtension.useGpgCmd()
+	signingExtension.setRequired(false)
+	signingExtension.sign(publishingExtension.publications["mavenJava"])
+	gradle.taskGraph.whenReady {
+		signingExtension.setRequired(
+			allTasks.any { task ->
+				task.name.startsWith("publish") && !task.name.contains("ToMavenLocal")
+			}
+		)
+	}
+}
