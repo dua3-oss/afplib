@@ -8,7 +8,9 @@ import org.afplib.base.AfpObject;
 import org.afplib.base.SF;
 import org.afplib.io.AfpInputStream;
 
-public class DumpAFP {
+public final class DumpAFP {
+
+    private DumpAFP() {}
 
     public static void main(String[] args) {
         try (AfpInputStream in = new AfpInputStream(

@@ -15,9 +15,11 @@ import org.afplib.base.AfpObject;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-public class Histogram {
+public final class Histogram {
 
     private static final Logger LOG = LogManager.getLogger(Histogram.class);
+
+    private Histogram() {}
 
     public static void main(String[] args) {
 

@@ -18,13 +18,15 @@ import org.afplib.io.AfpInputStream;
 import org.afplib.io.AfpOutputStream;
 import org.afplib.io.Filter;
 
-public class Anonymizer {
+public final class Anonymizer {
 
     private static final String VOWELS = "aeiou";
     private static final String CONSONANTS = "bcdfghklmnpst";
     private static final String DIGITS = "0123456789";
 
     private static Random random = new Random();
+
+    private Anonymizer() {}
 
     private static char getRandom(String characters) {
         int index = random.nextInt(characters.length());

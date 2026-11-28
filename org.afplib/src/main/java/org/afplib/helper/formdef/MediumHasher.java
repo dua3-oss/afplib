@@ -10,9 +10,11 @@ import org.afplib.io.AfpOutputStream;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-public class MediumHasher {
+public final class MediumHasher {
 
     private static final Logger LOG = LogManager.getLogger(MediumHasher.class);
+
+    private MediumHasher() {}
 
     /**
      * creates a hash code based on provided structured fields.

@@ -14,7 +14,9 @@ import org.afplib.afplib.TLE;
 import org.afplib.base.SF;
 import org.afplib.io.AfpInputStream;
 
-public class DumpTLE {
+public final class DumpTLE {
+
+    private DumpTLE() {}
 
     public static void main(String[] args) {
         try (AfpInputStream in = new AfpInputStream(

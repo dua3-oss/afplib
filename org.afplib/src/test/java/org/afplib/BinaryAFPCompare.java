@@ -5,7 +5,9 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
 
-public class BinaryAFPCompare {
+public final class BinaryAFPCompare {
+
+    private BinaryAFPCompare() {}
 
     public static boolean equals(File f1, File f2, PrintWriter out) throws IOException {
         return equals(f1, f2, out, false);

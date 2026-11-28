@@ -12,11 +12,13 @@ import org.apache.logging.log4j.Logger;
  * @author Yan Hackl-Feldbusch <yan@hcsystems.de>
  *
  */
-public class CodepageHelper {
+public final class CodepageHelper {
 
     private static final Logger LOG = LogManager.getLogger(CodepageHelper.class);
 
     public static final Charset CHARSET_IBM500 = Charset.forName("ibm500");
+
+    private CodepageHelper() {}
 
     public static Charset getCharset(int cpgid, int gcsgid) {
         Charset result;

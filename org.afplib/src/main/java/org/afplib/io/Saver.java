@@ -4,9 +4,11 @@ import java.nio.charset.Charset;
 
 import org.afplib.Data;
 
-class Saver {
+final class Saver {
 
     private static final Charset DEFAULT_CHARSET = Charset.forName("ibm500");
+
+    private Saver() {}
 
     static void save(byte[] buffer, int start, int stop, String string, Charset charset) {
         byte[] bString = string.getBytes(charset == null ? DEFAULT_CHARSET : charset);

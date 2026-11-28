@@ -9,12 +9,14 @@ import java.nio.charset.Charset;
  * @author Yan Hackl-Feldbusch <yan@hcsystems.de>
  *
  */
-public class Data {
+public final class Data {
     public static final char[] HEX_LOOKUP = new char[]{'0', '1', '2', '3',
             '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
 
     public static final String LEFT = "  <!-- ";
     public static final String RIGHT = " -->";
+
+    private Data() {}
 
     public static byte[] toSignedShort(int value) {
         byte[] bytes = new byte[2];

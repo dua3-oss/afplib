@@ -19,9 +19,11 @@ import org.apache.logging.log4j.Logger;
  * Reads the formdef and finds all medium maps
  *
  */
-public class FormdefScanner {
+public final class FormdefScanner {
 
     private static final Logger LOG = LogManager.getLogger(FormdefScanner.class);
+
+    private FormdefScanner() {}
 
     /**
      * Scans the input for medium maps and adds to the

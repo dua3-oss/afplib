@@ -13,9 +13,11 @@ import org.afplib.io.AfpInputStream;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-public class CountPagesAndResources {
+public final class CountPagesAndResources {
 
     private static final Logger LOG = LogManager.getLogger(CountPagesAndResources.class);
+
+    private CountPagesAndResources() {}
 
     public static void main(String[] args) {
 

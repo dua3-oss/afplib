@@ -10,7 +10,9 @@ import org.afplib.io.AfpInputStream;
 import org.afplib.io.AfpOutputStream;
 
 
-public class HelloWorld {
+public final class HelloWorld {
+
+    private HelloWorld() {}
 
     public static void main(String[] args) {
         try (AfpOutputStream aout = new AfpOutputStream(new FileOutputStream("hello.afp"))) {

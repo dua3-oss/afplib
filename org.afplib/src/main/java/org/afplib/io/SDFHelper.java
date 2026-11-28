@@ -10,7 +10,9 @@ import org.afplib.afplib.AfplibFactory;
 import org.afplib.afplib.IPD;
 import org.afplib.base.Triplet;
 
-public class SDFHelper {
+public final class SDFHelper {
+
+    private SDFHelper() {}
 
     public static IPD[] sdf2ipds(List<Triplet> triplets) {
 
