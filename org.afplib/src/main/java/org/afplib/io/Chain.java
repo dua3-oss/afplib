@@ -9,6 +9,7 @@ import org.afplib.base.SF;
  * modified, unmodified or even new structured fields to the next
  * filter. The last filter will store the output in a file.
  */
+@FunctionalInterface
 public interface Chain {
 
     /**

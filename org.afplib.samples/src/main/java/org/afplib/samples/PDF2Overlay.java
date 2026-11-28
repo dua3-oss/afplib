@@ -53,8 +53,6 @@ import org.afplib.io.AfpOutputStream;
 
 public class PDF2Overlay {
 
-    private static final int MAX_OCD_SIZE = 30000;
-
     private String ins;
     private String outs;
 
@@ -171,6 +169,7 @@ public class PDF2Overlay {
                     .build());
 
 
+            int MAX_OCD_SIZE = 30000;
             byte[] buffer = new byte[MAX_OCD_SIZE];
             int l;
             while ((l = fin.read(buffer)) > 0) {

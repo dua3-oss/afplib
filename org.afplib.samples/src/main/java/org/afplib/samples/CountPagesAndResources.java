@@ -17,8 +17,6 @@ public class CountPagesAndResources {
 
     private static final Logger LOG = LogManager.getLogger(CountPagesAndResources.class);
 
-    private static boolean progress = false;
-
     public static void main(String[] args) {
 
         LOG.info("starting...");
@@ -45,6 +43,7 @@ public class CountPagesAndResources {
         System.out.println("pages  res file");
 
         for (String s : files) {
+            boolean progress = false;
             if (progress)
                 System.out.print(String.format("            %s", s));
             try (AfpInputStream in = new AfpInputStream(

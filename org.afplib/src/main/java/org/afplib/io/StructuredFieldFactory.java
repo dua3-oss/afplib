@@ -1,17 +1,17 @@
 package org.afplib.io;
 
+import org.afplib.CodepageHelper;
+import org.afplib.Data;
+import org.afplib.afplib.*;
+import org.afplib.base.BaseFactory;
+import org.afplib.base.SF;
+import org.afplib.base.Triplet;
+import org.afplib.base.UNKNSF;
+
 import java.nio.charset.Charset;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Stack;
-
-import org.afplib.CodepageHelper;
-import org.afplib.Data;
-import org.afplib.base.BaseFactory;
-import org.afplib.base.SF;
-import org.afplib.base.UNKNSF;
-import org.afplib.base.Triplet;
-import org.afplib.afplib.*;
 
 class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
@@ -2353,7 +2353,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case 13870985: {
                 FNC obj = AfplibFactory.INSTANCE.createFNC();
 
-                this.fnc = (FNC) obj;
+                this.fnc = obj;
 
                 {
                     int sstop = pos + 32768;
@@ -4928,7 +4928,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 sf = BaseFactory.INSTANCE.createUNKNSF();
                 byte[] data = new byte[stop - pos + 1 + 2];
                 System.arraycopy(buffer, pos, data, 0, stop - pos + 1 + 2);
-                ((UNKNSF) sf).setRawData(data);
+                sf.setRawData(data);
                 break;
         }
         sf.setId(id);
@@ -9949,6 +9949,356 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         }
     }
 
+    void GFLTRG(List<GFLTRG> objs, byte[] buffer, int start, int bufstop, int length) {
+        if (length == 0)
+            return;
+        int pos = start;
+        while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1;
+            objs.add(_GFLTRG(buffer, pos, stop));
+            pos += length;
+        }
+    }
+
+    void GCFLTRG(List<GCFLTRG> objs, byte[] buffer, int start, int bufstop, int length) {
+        if (length == 0)
+            return;
+        int pos = start;
+        while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1;
+            objs.add(_GCFLTRG(buffer, pos, stop));
+            pos += length;
+        }
+    }
+
+    void GLINERG(List<GLINERG> objs, byte[] buffer, int start, int bufstop, int length) {
+        if (length == 0)
+            return;
+        int pos = start;
+        while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1;
+            objs.add(_GLINERG(buffer, pos, stop));
+            pos += length;
+        }
+    }
+
+    void GCLINERG(List<GCLINERG> objs, byte[] buffer, int start, int bufstop, int length) {
+        if (length == 0)
+            return;
+        int pos = start;
+        while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1;
+            objs.add(_GCLINERG(buffer, pos, stop));
+            pos += length;
+        }
+    }
+
+    void GMRKRG(List<GMRKRG> objs, byte[] buffer, int start, int bufstop, int length) {
+        if (length == 0)
+            return;
+        int pos = start;
+        while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1;
+            objs.add(_GMRKRG(buffer, pos, stop));
+            pos += length;
+        }
+    }
+
+    void GCMRKRG(List<GCMRKRG> objs, byte[] buffer, int start, int bufstop, int length) {
+        if (length == 0)
+            return;
+        int pos = start;
+        while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1;
+            objs.add(_GCMRKRG(buffer, pos, stop));
+            pos += length;
+        }
+    }
+
+    void GRLINERG(List<GRLINERG> objs, byte[] buffer, int start, int bufstop, int length) {
+        if (length == 0)
+            return;
+        int pos = start;
+        while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1;
+            objs.add(_GRLINERG(buffer, pos, stop));
+            pos += length;
+        }
+    }
+
+    void GCRLINERG(List<GCRLINERG> objs, byte[] buffer, int start, int bufstop, int length) {
+        if (length == 0)
+            return;
+        int pos = start;
+        while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1;
+            objs.add(_GCRLINERG(buffer, pos, stop));
+            pos += length;
+        }
+    }
+
+    void GCBEZRG(List<GCBEZRG> objs, byte[] buffer, int start, int bufstop, int length) {
+        if (length == 0)
+            return;
+        int pos = start;
+        while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1;
+            objs.add(_GCBEZRG(buffer, pos, stop));
+            pos += length;
+        }
+    }
+
+    void GCCBEZRG(List<GCCBEZRG> objs, byte[] buffer, int start, int bufstop, int length) {
+        if (length == 0)
+            return;
+        int pos = start;
+        while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1;
+            objs.add(_GCCBEZRG(buffer, pos, stop));
+            pos += length;
+        }
+    }
+
+    GFLTRG _GFLTRG(byte[] buffer, int pos, int stop) {
+        GFLTRG obj = AfplibFactory.INSTANCE.createGFLTRG();
+
+        {
+            int sstop = pos + 1;
+
+            if (sstop <= stop)
+
+                obj.setXPOS(Data.toSigned(buffer, pos, sstop));
+
+        }
+
+        {
+            int sstop = pos + 3;
+
+            if (sstop <= stop)
+
+                obj.setYPOS(Data.toSigned(buffer, pos + 2, sstop));
+
+        }
+
+        return obj;
+    }
+
+    GCFLTRG _GCFLTRG(byte[] buffer, int pos, int stop) {
+        GCFLTRG obj = AfplibFactory.INSTANCE.createGCFLTRG();
+
+        {
+            int sstop = pos + 1;
+
+            if (sstop <= stop)
+
+                obj.setXPOS(Data.toSigned(buffer, pos, sstop));
+
+        }
+
+        {
+            int sstop = pos + 3;
+
+            if (sstop <= stop)
+
+                obj.setYPOS(Data.toSigned(buffer, pos + 2, sstop));
+
+        }
+
+        return obj;
+    }
+
+    GLINERG _GLINERG(byte[] buffer, int pos, int stop) {
+        GLINERG obj = AfplibFactory.INSTANCE.createGLINERG();
+
+        {
+            int sstop = pos + 1;
+
+            if (sstop <= stop)
+
+                obj.setXPOS(Data.toSigned(buffer, pos, sstop));
+
+        }
+
+        {
+            int sstop = pos + 3;
+
+            if (sstop <= stop)
+
+                obj.setYPOS(Data.toSigned(buffer, pos + 2, sstop));
+
+        }
+
+        return obj;
+    }
+
+    GCLINERG _GCLINERG(byte[] buffer, int pos, int stop) {
+        GCLINERG obj = AfplibFactory.INSTANCE.createGCLINERG();
+
+        {
+            int sstop = pos + 1;
+
+            if (sstop <= stop)
+
+                obj.setXPOS(Data.toSigned(buffer, pos, sstop));
+
+        }
+
+        {
+            int sstop = pos + 3;
+
+            if (sstop <= stop)
+
+                obj.setYPOS(Data.toSigned(buffer, pos + 2, sstop));
+
+        }
+
+        return obj;
+    }
+
+    GMRKRG _GMRKRG(byte[] buffer, int pos, int stop) {
+        GMRKRG obj = AfplibFactory.INSTANCE.createGMRKRG();
+
+        {
+            int sstop = pos + 1;
+
+            if (sstop <= stop)
+
+                obj.setXPOS(Data.toSigned(buffer, pos, sstop));
+
+        }
+
+        {
+            int sstop = pos + 3;
+
+            if (sstop <= stop)
+
+                obj.setYPOS(Data.toSigned(buffer, pos + 2, sstop));
+
+        }
+
+        return obj;
+    }
+
+    GCMRKRG _GCMRKRG(byte[] buffer, int pos, int stop) {
+        GCMRKRG obj = AfplibFactory.INSTANCE.createGCMRKRG();
+
+        {
+            int sstop = pos + 1;
+
+            if (sstop <= stop)
+
+                obj.setXPOS(Data.toSigned(buffer, pos, sstop));
+
+        }
+
+        {
+            int sstop = pos + 3;
+
+            if (sstop <= stop)
+
+                obj.setYPOS(Data.toSigned(buffer, pos + 2, sstop));
+
+        }
+
+        return obj;
+    }
+
+    GRLINERG _GRLINERG(byte[] buffer, int pos, int stop) {
+        GRLINERG obj = AfplibFactory.INSTANCE.createGRLINERG();
+
+        {
+            int sstop = pos;
+
+            if (sstop <= stop)
+
+                obj.setXOSSF(Data.toSigned(buffer, pos, sstop));
+
+        }
+
+        {
+            int sstop = pos + 1;
+
+            if (sstop <= stop)
+
+                obj.setYOFFS(Data.toSigned(buffer, pos + 1, sstop));
+
+        }
+
+        return obj;
+    }
+
+    GCRLINERG _GCRLINERG(byte[] buffer, int pos, int stop) {
+        GCRLINERG obj = AfplibFactory.INSTANCE.createGCRLINERG();
+
+        {
+            int sstop = pos;
+
+            if (sstop <= stop)
+
+                obj.setXOSSF(Data.toSigned(buffer, pos, sstop));
+
+        }
+
+        {
+            int sstop = pos + 1;
+
+            if (sstop <= stop)
+
+                obj.setYOFFS(Data.toSigned(buffer, pos + 1, sstop));
+
+        }
+
+        return obj;
+    }
+
+    GCBEZRG _GCBEZRG(byte[] buffer, int pos, int stop) {
+        GCBEZRG obj = AfplibFactory.INSTANCE.createGCBEZRG();
+
+        {
+            int sstop = pos + 1;
+
+            if (sstop <= stop)
+
+                obj.setXPOS(Data.toSigned(buffer, pos, sstop));
+
+        }
+
+        {
+            int sstop = pos + 3;
+
+            if (sstop <= stop)
+
+                obj.setYPOS(Data.toSigned(buffer, pos + 2, sstop));
+
+        }
+
+        return obj;
+    }
+
+    GCCBEZRG _GCCBEZRG(byte[] buffer, int pos, int stop) {
+        GCCBEZRG obj = AfplibFactory.INSTANCE.createGCCBEZRG();
+
+        {
+            int sstop = pos + 1;
+
+            if (sstop <= stop)
+
+                obj.setXPOS(Data.toSigned(buffer, pos, sstop));
+
+        }
+
+        {
+            int sstop = pos + 3;
+
+            if (sstop <= stop)
+
+                obj.setYPOS(Data.toSigned(buffer, pos + 2, sstop));
+
+        }
+
+        return obj;
+    }
+
     Triplet cs(byte[] buffer, int pos, int stop, int id) {
         switch (id) {
 
@@ -11173,226 +11523,6 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         return start - bstart;
     }
 
-    void GFLTRG(List<GFLTRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GFLTRG(buffer, pos, stop));
-            pos += length;
-        }
-    }
-
-    int binary_GFLTRG(byte[] buffer, int bstart, List<GFLTRG> triplets) {
-        int start = bstart;
-
-        for (GFLTRG obj : triplets) {
-            int length = _GFLTRG(obj, buffer, start);
-            start += length;
-        }
-
-        return start - bstart;
-    }
-
-    void GCFLTRG(List<GCFLTRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GCFLTRG(buffer, pos, stop));
-            pos += length;
-        }
-    }
-
-    int binary_GCFLTRG(byte[] buffer, int bstart, List<GCFLTRG> triplets) {
-        int start = bstart;
-
-        for (GCFLTRG obj : triplets) {
-            int length = _GCFLTRG(obj, buffer, start);
-            start += length;
-        }
-
-        return start - bstart;
-    }
-
-    void GLINERG(List<GLINERG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GLINERG(buffer, pos, stop));
-            pos += length;
-        }
-    }
-
-    int binary_GLINERG(byte[] buffer, int bstart, List<GLINERG> triplets) {
-        int start = bstart;
-
-        for (GLINERG obj : triplets) {
-            int length = _GLINERG(obj, buffer, start);
-            start += length;
-        }
-
-        return start - bstart;
-    }
-
-    void GCLINERG(List<GCLINERG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GCLINERG(buffer, pos, stop));
-            pos += length;
-        }
-    }
-
-    int binary_GCLINERG(byte[] buffer, int bstart, List<GCLINERG> triplets) {
-        int start = bstart;
-
-        for (GCLINERG obj : triplets) {
-            int length = _GCLINERG(obj, buffer, start);
-            start += length;
-        }
-
-        return start - bstart;
-    }
-
-    void GMRKRG(List<GMRKRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GMRKRG(buffer, pos, stop));
-            pos += length;
-        }
-    }
-
-    int binary_GMRKRG(byte[] buffer, int bstart, List<GMRKRG> triplets) {
-        int start = bstart;
-
-        for (GMRKRG obj : triplets) {
-            int length = _GMRKRG(obj, buffer, start);
-            start += length;
-        }
-
-        return start - bstart;
-    }
-
-    void GCMRKRG(List<GCMRKRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GCMRKRG(buffer, pos, stop));
-            pos += length;
-        }
-    }
-
-    int binary_GCMRKRG(byte[] buffer, int bstart, List<GCMRKRG> triplets) {
-        int start = bstart;
-
-        for (GCMRKRG obj : triplets) {
-            int length = _GCMRKRG(obj, buffer, start);
-            start += length;
-        }
-
-        return start - bstart;
-    }
-
-    void GRLINERG(List<GRLINERG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GRLINERG(buffer, pos, stop));
-            pos += length;
-        }
-    }
-
-    int binary_GRLINERG(byte[] buffer, int bstart, List<GRLINERG> triplets) {
-        int start = bstart;
-
-        for (GRLINERG obj : triplets) {
-            int length = _GRLINERG(obj, buffer, start);
-            start += length;
-        }
-
-        return start - bstart;
-    }
-
-    void GCRLINERG(List<GCRLINERG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GCRLINERG(buffer, pos, stop));
-            pos += length;
-        }
-    }
-
-    int binary_GCRLINERG(byte[] buffer, int bstart, List<GCRLINERG> triplets) {
-        int start = bstart;
-
-        for (GCRLINERG obj : triplets) {
-            int length = _GCRLINERG(obj, buffer, start);
-            start += length;
-        }
-
-        return start - bstart;
-    }
-
-    void GCBEZRG(List<GCBEZRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GCBEZRG(buffer, pos, stop));
-            pos += length;
-        }
-    }
-
-    int binary_GCBEZRG(byte[] buffer, int bstart, List<GCBEZRG> triplets) {
-        int start = bstart;
-
-        for (GCBEZRG obj : triplets) {
-            int length = _GCBEZRG(obj, buffer, start);
-            start += length;
-        }
-
-        return start - bstart;
-    }
-
-    void GCCBEZRG(List<GCCBEZRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GCCBEZRG(buffer, pos, stop));
-            pos += length;
-        }
-    }
-
-    int binary_GCCBEZRG(byte[] buffer, int bstart, List<GCCBEZRG> triplets) {
-        int start = bstart;
-
-        for (GCCBEZRG obj : triplets) {
-            int length = _GCCBEZRG(obj, buffer, start);
-            start += length;
-        }
-
-        return start - bstart;
-    }
-
     CPIRG _CPIRG(byte[] buffer, int pos, int stop) {
         CPIRG obj = AfplibFactory.INSTANCE.createCPIRG();
 
@@ -11401,7 +11531,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setGCGID(new String(buffer, pos + 0, sstop - pos - 0 + 1, charset));
+                obj.setGCGID(new String(buffer, pos, sstop - pos + 1, charset));
 
         }
 
@@ -11459,7 +11589,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         if (obj.getGCGID() != null) {
 
             if (obj.getGCGID() != null) {
-                Saver.save(buffer, start + 0, start + 7, obj.getGCGID(), charset);
+                Saver.save(buffer, start, start + 7, obj.getGCGID(), charset);
             }
 
             if (7 + 1 > length)
@@ -11505,7 +11635,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setFCSName(new String(buffer, pos + 0, sstop - pos - 0 + 1, charset));
+                obj.setFCSName(new String(buffer, pos, sstop - pos + 1, charset));
 
         }
 
@@ -11579,7 +11709,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         if (obj.getFCSName() != null) {
 
             if (obj.getFCSName() != null) {
-                Saver.save(buffer, start + 0, start + 7, obj.getFCSName(), charset);
+                Saver.save(buffer, start, start + 7, obj.getFCSName(), charset);
             }
 
             if (7 + 1 > length)
@@ -11646,7 +11776,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setGCGID(new String(buffer, pos + 0, sstop - pos - 0 + 1, charset));
+                obj.setGCGID(new String(buffer, pos, sstop - pos + 1, charset));
 
         }
 
@@ -11836,7 +11966,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         if (obj.getGCGID() != null) {
 
             if (obj.getGCGID() != null) {
-                Saver.save(buffer, start + 0, start + 7, obj.getGCGID(), charset);
+                Saver.save(buffer, start, start + 7, obj.getGCGID(), charset);
             }
 
             if (7 + 1 > length)
@@ -11955,7 +12085,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setCharBoxWd(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setCharBoxWd(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -11994,7 +12124,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getCharBoxWd() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getCharBoxWd());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getCharBoxWd());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -12042,7 +12172,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setRGLength(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setRGLength(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -12079,7 +12209,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getRGLength() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getRGLength());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -12110,7 +12240,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setReserved(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setReserved(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -12137,7 +12267,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getReserved() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 3, obj.getReserved());
+            Saver.saveUnsigned(buffer, start, start + 3, obj.getReserved());
 
             if (3 + 1 > length)
                 length = 3 + 1;
@@ -12178,7 +12308,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setRGLength(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setRGLength(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -12203,7 +12333,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getRGLength() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getRGLength());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -12236,7 +12366,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setRGLength(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setRGLength(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -12261,7 +12391,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getRGLength() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getRGLength());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -12295,7 +12425,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setRGLength(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setRGLength(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -12320,7 +12450,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getRGLength() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getRGLength());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -12353,7 +12483,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setRGLength(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setRGLength(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -12378,7 +12508,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getRGLength() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getRGLength());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -12412,7 +12542,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setRGLength(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setRGLength(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -12437,7 +12567,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getRGLength() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getRGLength());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -12471,7 +12601,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setRGLength(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setRGLength(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -12496,7 +12626,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getRGLength() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getRGLength());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -12530,7 +12660,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setRGLength(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setRGLength(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -12555,7 +12685,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getRGLength() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getRGLength());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -12589,7 +12719,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setRGLength(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setRGLength(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -12614,7 +12744,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getRGLength() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getRGLength());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -12648,7 +12778,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setRGLength(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setRGLength(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -12673,7 +12803,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getRGLength() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getRGLength());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -12707,7 +12837,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setRGLength(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setRGLength(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -12732,7 +12862,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getRGLength() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getRGLength());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -12766,7 +12896,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setRGLength(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setRGLength(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -12791,7 +12921,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getRGLength() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getRGLength());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -12825,7 +12955,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setRGLength(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setRGLength(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -12898,7 +13028,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getRGLength() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getRGLength());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -12956,11 +13086,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         PGPRG obj = AfplibFactory.INSTANCE.createPGPRG();
 
         {
-            int sstop = pos + 0;
+            int sstop = pos;
 
             if (sstop <= stop)
 
-                obj.setRGLength(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setRGLength(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -13028,8 +13158,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _PGPRG(PGPRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (0 + 1 > length)
-            length = 0 + 1;
+        if (1 > length)
+            length = 1;
 
         if (3 + 1 > length)
             length = 3 + 1;
@@ -13061,10 +13191,10 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getRGLength() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 0, obj.getRGLength());
+            Saver.saveUnsigned(buffer, start, start, obj.getRGLength());
 
-            if (0 + 1 > length)
-                length = 0 + 1;
+            if (1 > length)
+                length = 1;
 
         }
 
@@ -13137,7 +13267,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setStartnum(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setStartnum(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -13176,7 +13306,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getStartnum() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getStartnum());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getStartnum());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -13208,11 +13338,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         MMORG obj = AfplibFactory.INSTANCE.createMMORG();
 
         {
-            int sstop = pos + 0;
+            int sstop = pos;
 
             if (sstop <= stop)
 
-                obj.setOVLid(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setOVLid(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -13240,8 +13370,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MMORG(MMORG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (0 + 1 > length)
-            length = 0 + 1;
+        if (1 > length)
+            length = 1;
 
         if (1 + 1 > length)
             length = 1 + 1;
@@ -13251,10 +13381,10 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getOVLid() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 0, obj.getOVLid());
+            Saver.saveUnsigned(buffer, start, start, obj.getOVLid());
 
-            if (0 + 1 > length)
-                length = 0 + 1;
+            if (1 > length)
+                length = 1;
 
         }
 
@@ -13285,11 +13415,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         BandImageRG obj = AfplibFactory.INSTANCE.createBandImageRG();
 
         {
-            int sstop = pos + 0;
+            int sstop = pos;
 
             if (sstop <= stop)
 
-                obj.setBITCNT(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setBITCNT(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -13299,15 +13429,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _BandImageRG(BandImageRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (0 + 1 > length)
-            length = 0 + 1;
+        if (1 > length)
+            length = 1;
 
         if (obj.getBITCNT() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 0, obj.getBITCNT());
+            Saver.saveUnsigned(buffer, start, start, obj.getBITCNT());
 
-            if (0 + 1 > length)
-                length = 0 + 1;
+            if (1 > length)
+                length = 1;
 
         }
 
@@ -13318,11 +13448,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         MCF1RG obj = AfplibFactory.INSTANCE.createMCF1RG();
 
         {
-            int sstop = pos + 0;
+            int sstop = pos;
 
             if (sstop <= stop)
 
-                obj.setCFLid(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setCFLid(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -13379,8 +13509,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MCF1RG(MCF1RG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (0 + 1 > length)
-            length = 0 + 1;
+        if (1 > length)
+            length = 1;
 
         if (2 + 1 > length)
             length = 2 + 1;
@@ -13403,10 +13533,10 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getCFLid() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 0, obj.getCFLid());
+            Saver.saveUnsigned(buffer, start, start, obj.getCFLid());
 
-            if (0 + 1 > length)
-                length = 0 + 1;
+            if (1 > length)
+                length = 1;
 
         }
 
@@ -13468,11 +13598,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         MMCRG obj = AfplibFactory.INSTANCE.createMMCRG();
 
         {
-            int sstop = pos + 0;
+            int sstop = pos;
 
             if (sstop <= stop)
 
-                obj.setKey(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setKey(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -13491,18 +13621,18 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MMCRG(MMCRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (0 + 1 > length)
-            length = 0 + 1;
+        if (1 > length)
+            length = 1;
 
         if (1 + 1 > length)
             length = 1 + 1;
 
         if (obj.getKey() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 0, obj.getKey());
+            Saver.saveUnsigned(buffer, start, start, obj.getKey());
 
-            if (0 + 1 > length)
-                length = 0 + 1;
+            if (1 > length)
+                length = 1;
 
         }
 
@@ -13526,7 +13656,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setReserved(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setReserved(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -13697,7 +13827,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getReserved() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getReserved());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getReserved());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -13834,7 +13964,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setReserved(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setReserved(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -13969,7 +14099,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getReserved() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 1, obj.getReserved());
+            Saver.saveUnsigned(buffer, start, start + 1, obj.getReserved());
 
             if (1 + 1 > length)
                 length = 1 + 1;
@@ -14089,7 +14219,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setXOFFSET(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setXOFFSET(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -14176,7 +14306,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getXOFFSET() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 3, obj.getXOFFSET());
+            Saver.saveUnsigned(buffer, start, start + 3, obj.getXOFFSET());
 
             if (3 + 1 > length)
                 length = 3 + 1;
@@ -14244,11 +14374,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         SamplingRatiosRG obj = AfplibFactory.INSTANCE.createSamplingRatiosRG();
 
         {
-            int sstop = pos + 0;
+            int sstop = pos;
 
             if (sstop <= stop)
 
-                obj.setHSAMPLE(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setHSAMPLE(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -14267,18 +14397,18 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _SamplingRatiosRG(SamplingRatiosRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (0 + 1 > length)
-            length = 0 + 1;
+        if (1 > length)
+            length = 1;
 
         if (1 + 1 > length)
             length = 1 + 1;
 
         if (obj.getHSAMPLE() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 0, obj.getHSAMPLE());
+            Saver.saveUnsigned(buffer, start, start, obj.getHSAMPLE());
 
-            if (0 + 1 > length)
-                length = 0 + 1;
+            if (1 > length)
+                length = 1;
 
         }
 
@@ -14298,11 +14428,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         ExternalAlgorithmRG obj = AfplibFactory.INSTANCE.createExternalAlgorithmRG();
 
         {
-            int sstop = pos + 0;
+            int sstop = pos;
 
             if (sstop <= stop)
 
-                obj.setDIRCTN(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setDIRCTN(Data.toUnsigned(buffer, pos, sstop));
 
         }
 
@@ -14330,8 +14460,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _ExternalAlgorithmRG(ExternalAlgorithmRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (0 + 1 > length)
-            length = 0 + 1;
+        if (1 > length)
+            length = 1;
 
         if (1 + 1 > length)
             length = 1 + 1;
@@ -14341,10 +14471,10 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getDIRCTN() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 0, obj.getDIRCTN());
+            Saver.saveUnsigned(buffer, start, start, obj.getDIRCTN());
 
-            if (0 + 1 > length)
-                length = 0 + 1;
+            if (1 > length)
+                length = 1;
 
         }
 
@@ -14377,7 +14507,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setGCGID(new String(buffer, pos + 0, sstop - pos - 0 + 1, charset));
+                obj.setGCGID(new String(buffer, pos, sstop - pos + 1, charset));
 
         }
 
@@ -14405,7 +14535,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         if (obj.getGCGID() != null) {
 
             if (obj.getGCGID() != null) {
-                Saver.save(buffer, start + 0, start + 7, obj.getGCGID(), charset);
+                Saver.save(buffer, start, start + 7, obj.getGCGID(), charset);
             }
 
             if (7 + 1 > length)
@@ -14429,11 +14559,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         FNNRG2 obj = AfplibFactory.INSTANCE.createFNNRG2();
 
         {
-            int sstop = pos + 0;
+            int sstop = pos;
 
-            if (stop >= pos + 0) {
+            if (stop >= pos) {
 
-                obj.setTSIDLen(Data.toUnsigned(buffer, pos + 0, sstop));
+                obj.setTSIDLen(Data.toUnsigned(buffer, pos, sstop));
 
             }
 
@@ -14459,8 +14589,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getTSIDLen() != null) {
 
-            if (0 + 1 > length)
-                length = 0 + 1;
+            if (1 > length)
+                length = 1;
 
         }
 
@@ -14470,10 +14600,10 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getTSIDLen() != null) {
 
-            Saver.saveUnsigned(buffer, start + 0, start + 0, obj.getTSIDLen());
+            Saver.saveUnsigned(buffer, start, start, obj.getTSIDLen());
 
-            if (0 + 1 > length)
-                length = 0 + 1;
+            if (1 > length)
+                length = 1;
 
         }
 
@@ -14490,586 +14620,6 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         return length;
     }
 
-    GCBEZRG _GCBEZRG(byte[] buffer, int pos, int stop) {
-        GCBEZRG obj = AfplibFactory.INSTANCE.createGCBEZRG();
-
-        {
-            int sstop = pos + 1;
-
-            if (sstop <= stop)
-
-                obj.setXPOS(Data.toSigned(buffer, pos + 0, sstop));
-
-        }
-
-        {
-            int sstop = pos + 3;
-
-            if (sstop <= stop)
-
-                obj.setYPOS(Data.toSigned(buffer, pos + 2, sstop));
-
-        }
-
-        return obj;
-    }
-
-    int _GCBEZRG(GCBEZRG obj, byte[] buffer, int start) {
-        int length = 0;
-
-        if (1 + 1 > length)
-            length = 1 + 1;
-
-        if (3 + 1 > length)
-            length = 3 + 1;
-
-        if (obj.getXPOS() != null) {
-
-            if (obj.getXPOS() != null) {
-                Saver.saveSigned(buffer, start + 0, start + 1, obj.getXPOS());
-            }
-
-            if (1 + 1 > length)
-                length = 1 + 1;
-
-        }
-
-        if (obj.getYPOS() != null) {
-
-            if (obj.getYPOS() != null) {
-                Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
-            }
-
-            if (3 + 1 > length)
-                length = 3 + 1;
-
-        }
-
-        return length;
-    }
-
-    GCCBEZRG _GCCBEZRG(byte[] buffer, int pos, int stop) {
-        GCCBEZRG obj = AfplibFactory.INSTANCE.createGCCBEZRG();
-
-        {
-            int sstop = pos + 1;
-
-            if (sstop <= stop)
-
-                obj.setXPOS(Data.toSigned(buffer, pos + 0, sstop));
-
-        }
-
-        {
-            int sstop = pos + 3;
-
-            if (sstop <= stop)
-
-                obj.setYPOS(Data.toSigned(buffer, pos + 2, sstop));
-
-        }
-
-        return obj;
-    }
-
-    int _GCCBEZRG(GCCBEZRG obj, byte[] buffer, int start) {
-        int length = 0;
-
-        if (1 + 1 > length)
-            length = 1 + 1;
-
-        if (3 + 1 > length)
-            length = 3 + 1;
-
-        if (obj.getXPOS() != null) {
-
-            if (obj.getXPOS() != null) {
-                Saver.saveSigned(buffer, start + 0, start + 1, obj.getXPOS());
-            }
-
-            if (1 + 1 > length)
-                length = 1 + 1;
-
-        }
-
-        if (obj.getYPOS() != null) {
-
-            if (obj.getYPOS() != null) {
-                Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
-            }
-
-            if (3 + 1 > length)
-                length = 3 + 1;
-
-        }
-
-        return length;
-    }
-
-    GFLTRG _GFLTRG(byte[] buffer, int pos, int stop) {
-        GFLTRG obj = AfplibFactory.INSTANCE.createGFLTRG();
-
-        {
-            int sstop = pos + 1;
-
-            if (sstop <= stop)
-
-                obj.setXPOS(Data.toSigned(buffer, pos + 0, sstop));
-
-        }
-
-        {
-            int sstop = pos + 3;
-
-            if (sstop <= stop)
-
-                obj.setYPOS(Data.toSigned(buffer, pos + 2, sstop));
-
-        }
-
-        return obj;
-    }
-
-    int _GFLTRG(GFLTRG obj, byte[] buffer, int start) {
-        int length = 0;
-
-        if (1 + 1 > length)
-            length = 1 + 1;
-
-        if (3 + 1 > length)
-            length = 3 + 1;
-
-        if (obj.getXPOS() != null) {
-
-            if (obj.getXPOS() != null) {
-                Saver.saveSigned(buffer, start + 0, start + 1, obj.getXPOS());
-            }
-
-            if (1 + 1 > length)
-                length = 1 + 1;
-
-        }
-
-        if (obj.getYPOS() != null) {
-
-            if (obj.getYPOS() != null) {
-                Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
-            }
-
-            if (3 + 1 > length)
-                length = 3 + 1;
-
-        }
-
-        return length;
-    }
-
-    GCFLTRG _GCFLTRG(byte[] buffer, int pos, int stop) {
-        GCFLTRG obj = AfplibFactory.INSTANCE.createGCFLTRG();
-
-        {
-            int sstop = pos + 1;
-
-            if (sstop <= stop)
-
-                obj.setXPOS(Data.toSigned(buffer, pos + 0, sstop));
-
-        }
-
-        {
-            int sstop = pos + 3;
-
-            if (sstop <= stop)
-
-                obj.setYPOS(Data.toSigned(buffer, pos + 2, sstop));
-
-        }
-
-        return obj;
-    }
-
-    int _GCFLTRG(GCFLTRG obj, byte[] buffer, int start) {
-        int length = 0;
-
-        if (1 + 1 > length)
-            length = 1 + 1;
-
-        if (3 + 1 > length)
-            length = 3 + 1;
-
-        if (obj.getXPOS() != null) {
-
-            if (obj.getXPOS() != null) {
-                Saver.saveSigned(buffer, start + 0, start + 1, obj.getXPOS());
-            }
-
-            if (1 + 1 > length)
-                length = 1 + 1;
-
-        }
-
-        if (obj.getYPOS() != null) {
-
-            if (obj.getYPOS() != null) {
-                Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
-            }
-
-            if (3 + 1 > length)
-                length = 3 + 1;
-
-        }
-
-        return length;
-    }
-
-    GLINERG _GLINERG(byte[] buffer, int pos, int stop) {
-        GLINERG obj = AfplibFactory.INSTANCE.createGLINERG();
-
-        {
-            int sstop = pos + 1;
-
-            if (sstop <= stop)
-
-                obj.setXPOS(Data.toSigned(buffer, pos + 0, sstop));
-
-        }
-
-        {
-            int sstop = pos + 3;
-
-            if (sstop <= stop)
-
-                obj.setYPOS(Data.toSigned(buffer, pos + 2, sstop));
-
-        }
-
-        return obj;
-    }
-
-    int _GLINERG(GLINERG obj, byte[] buffer, int start) {
-        int length = 0;
-
-        if (1 + 1 > length)
-            length = 1 + 1;
-
-        if (3 + 1 > length)
-            length = 3 + 1;
-
-        if (obj.getXPOS() != null) {
-
-            if (obj.getXPOS() != null) {
-                Saver.saveSigned(buffer, start + 0, start + 1, obj.getXPOS());
-            }
-
-            if (1 + 1 > length)
-                length = 1 + 1;
-
-        }
-
-        if (obj.getYPOS() != null) {
-
-            if (obj.getYPOS() != null) {
-                Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
-            }
-
-            if (3 + 1 > length)
-                length = 3 + 1;
-
-        }
-
-        return length;
-    }
-
-    GCLINERG _GCLINERG(byte[] buffer, int pos, int stop) {
-        GCLINERG obj = AfplibFactory.INSTANCE.createGCLINERG();
-
-        {
-            int sstop = pos + 1;
-
-            if (sstop <= stop)
-
-                obj.setXPOS(Data.toSigned(buffer, pos + 0, sstop));
-
-        }
-
-        {
-            int sstop = pos + 3;
-
-            if (sstop <= stop)
-
-                obj.setYPOS(Data.toSigned(buffer, pos + 2, sstop));
-
-        }
-
-        return obj;
-    }
-
-    int _GCLINERG(GCLINERG obj, byte[] buffer, int start) {
-        int length = 0;
-
-        if (1 + 1 > length)
-            length = 1 + 1;
-
-        if (3 + 1 > length)
-            length = 3 + 1;
-
-        if (obj.getXPOS() != null) {
-
-            if (obj.getXPOS() != null) {
-                Saver.saveSigned(buffer, start + 0, start + 1, obj.getXPOS());
-            }
-
-            if (1 + 1 > length)
-                length = 1 + 1;
-
-        }
-
-        if (obj.getYPOS() != null) {
-
-            if (obj.getYPOS() != null) {
-                Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
-            }
-
-            if (3 + 1 > length)
-                length = 3 + 1;
-
-        }
-
-        return length;
-    }
-
-    GMRKRG _GMRKRG(byte[] buffer, int pos, int stop) {
-        GMRKRG obj = AfplibFactory.INSTANCE.createGMRKRG();
-
-        {
-            int sstop = pos + 1;
-
-            if (sstop <= stop)
-
-                obj.setXPOS(Data.toSigned(buffer, pos + 0, sstop));
-
-        }
-
-        {
-            int sstop = pos + 3;
-
-            if (sstop <= stop)
-
-                obj.setYPOS(Data.toSigned(buffer, pos + 2, sstop));
-
-        }
-
-        return obj;
-    }
-
-    int _GMRKRG(GMRKRG obj, byte[] buffer, int start) {
-        int length = 0;
-
-        if (1 + 1 > length)
-            length = 1 + 1;
-
-        if (3 + 1 > length)
-            length = 3 + 1;
-
-        if (obj.getXPOS() != null) {
-
-            if (obj.getXPOS() != null) {
-                Saver.saveSigned(buffer, start + 0, start + 1, obj.getXPOS());
-            }
-
-            if (1 + 1 > length)
-                length = 1 + 1;
-
-        }
-
-        if (obj.getYPOS() != null) {
-
-            if (obj.getYPOS() != null) {
-                Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
-            }
-
-            if (3 + 1 > length)
-                length = 3 + 1;
-
-        }
-
-        return length;
-    }
-
-    GCMRKRG _GCMRKRG(byte[] buffer, int pos, int stop) {
-        GCMRKRG obj = AfplibFactory.INSTANCE.createGCMRKRG();
-
-        {
-            int sstop = pos + 1;
-
-            if (sstop <= stop)
-
-                obj.setXPOS(Data.toSigned(buffer, pos + 0, sstop));
-
-        }
-
-        {
-            int sstop = pos + 3;
-
-            if (sstop <= stop)
-
-                obj.setYPOS(Data.toSigned(buffer, pos + 2, sstop));
-
-        }
-
-        return obj;
-    }
-
-    int _GCMRKRG(GCMRKRG obj, byte[] buffer, int start) {
-        int length = 0;
-
-        if (1 + 1 > length)
-            length = 1 + 1;
-
-        if (3 + 1 > length)
-            length = 3 + 1;
-
-        if (obj.getXPOS() != null) {
-
-            if (obj.getXPOS() != null) {
-                Saver.saveSigned(buffer, start + 0, start + 1, obj.getXPOS());
-            }
-
-            if (1 + 1 > length)
-                length = 1 + 1;
-
-        }
-
-        if (obj.getYPOS() != null) {
-
-            if (obj.getYPOS() != null) {
-                Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
-            }
-
-            if (3 + 1 > length)
-                length = 3 + 1;
-
-        }
-
-        return length;
-    }
-
-    GRLINERG _GRLINERG(byte[] buffer, int pos, int stop) {
-        GRLINERG obj = AfplibFactory.INSTANCE.createGRLINERG();
-
-        {
-            int sstop = pos + 0;
-
-            if (sstop <= stop)
-
-                obj.setXOSSF(Data.toSigned(buffer, pos + 0, sstop));
-
-        }
-
-        {
-            int sstop = pos + 1;
-
-            if (sstop <= stop)
-
-                obj.setYOFFS(Data.toSigned(buffer, pos + 1, sstop));
-
-        }
-
-        return obj;
-    }
-
-    int _GRLINERG(GRLINERG obj, byte[] buffer, int start) {
-        int length = 0;
-
-        if (0 + 1 > length)
-            length = 0 + 1;
-
-        if (1 + 1 > length)
-            length = 1 + 1;
-
-        if (obj.getXOSSF() != null) {
-
-            if (obj.getXOSSF() != null) {
-                Saver.saveSigned(buffer, start + 0, start + 0, obj.getXOSSF());
-            }
-
-            if (0 + 1 > length)
-                length = 0 + 1;
-
-        }
-
-        if (obj.getYOFFS() != null) {
-
-            if (obj.getYOFFS() != null) {
-                Saver.saveSigned(buffer, start + 1, start + 1, obj.getYOFFS());
-            }
-
-            if (1 + 1 > length)
-                length = 1 + 1;
-
-        }
-
-        return length;
-    }
-
-    GCRLINERG _GCRLINERG(byte[] buffer, int pos, int stop) {
-        GCRLINERG obj = AfplibFactory.INSTANCE.createGCRLINERG();
-
-        {
-            int sstop = pos + 0;
-
-            if (sstop <= stop)
-
-                obj.setXOSSF(Data.toSigned(buffer, pos + 0, sstop));
-
-        }
-
-        {
-            int sstop = pos + 1;
-
-            if (sstop <= stop)
-
-                obj.setYOFFS(Data.toSigned(buffer, pos + 1, sstop));
-
-        }
-
-        return obj;
-    }
-
-    int _GCRLINERG(GCRLINERG obj, byte[] buffer, int start) {
-        int length = 0;
-
-        if (0 + 1 > length)
-            length = 0 + 1;
-
-        if (1 + 1 > length)
-            length = 1 + 1;
-
-        if (obj.getXOSSF() != null) {
-
-            if (obj.getXOSSF() != null) {
-                Saver.saveSigned(buffer, start + 0, start + 0, obj.getXOSSF());
-            }
-
-            if (0 + 1 > length)
-                length = 0 + 1;
-
-        }
-
-        if (obj.getYOFFS() != null) {
-
-            if (obj.getYOFFS() != null) {
-                Saver.saveSigned(buffer, start + 1, start + 1, obj.getYOFFS());
-            }
-
-            if (1 + 1 > length)
-                length = 1 + 1;
-
-        }
-
-        return length;
-    }
-
     MSURG _MSURG(byte[] buffer, int pos, int stop) {
         MSURG obj = AfplibFactory.INSTANCE.createMSURG();
 
@@ -15078,7 +14628,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             if (sstop <= stop)
 
-                obj.setSUPname(new String(buffer, pos + 0, sstop - pos - 0 + 1, charset));
+                obj.setSUPname(new String(buffer, pos, sstop - pos + 1, charset));
 
         }
 
@@ -15118,7 +14668,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         if (obj.getSUPname() != null) {
 
             if (obj.getSUPname() != null) {
-                Saver.save(buffer, start + 0, start + 7, obj.getSUPname(), charset);
+                Saver.save(buffer, start, start + 7, obj.getSUPname(), charset);
             }
 
             if (7 + 1 > length)
@@ -19319,13 +18869,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((112 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 112;
+                        buffer[start] = 112;
                     } else if (112 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 112;
+                        buffer[start] = 112;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19336,13 +18886,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     m.setTripletId(113);
 
                     if ((113 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 113;
+                        buffer[start] = 113;
                     } else if (113 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 113;
+                        buffer[start] = 113;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19365,13 +18915,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((104 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 104;
+                        buffer[start] = 104;
                     } else if (104 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 104;
+                        buffer[start] = 104;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19842,13 +19392,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((1 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 1;
+                        buffer[start] = 1;
                     } else if (1 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 1;
+                        buffer[start] = 1;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19873,13 +19423,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((96 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 96;
+                        buffer[start] = 96;
                     } else if (96 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 96;
+                        buffer[start] = 96;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19933,13 +19483,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((62 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 62;
+                        buffer[start] = 62;
                     } else if (62 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 62;
+                        buffer[start] = 62;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -20577,13 +20127,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     m.setTripletId(4);
 
                     if ((4 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 4;
+                        buffer[start] = 4;
                     } else if (4 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 4;
+                        buffer[start] = 4;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -20650,13 +20200,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((34 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 34;
+                        buffer[start] = 34;
                     } else if (34 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 34;
+                        buffer[start] = 34;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -20679,13 +20229,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((13 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 13;
+                        buffer[start] = 13;
                     } else if (13 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 13;
+                        buffer[start] = 13;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -20724,13 +20274,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((52 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 52;
+                        buffer[start] = 52;
                     } else if (52 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 52;
+                        buffer[start] = 52;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -20801,13 +20351,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((51 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 51;
+                        buffer[start] = 51;
                     } else if (51 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 51;
+                        buffer[start] = 51;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -20830,13 +20380,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((58 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 58;
+                        buffer[start] = 58;
                     } else if (58 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 58;
+                        buffer[start] = 58;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -20859,13 +20409,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((57 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 57;
+                        buffer[start] = 57;
                     } else if (57 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 57;
+                        buffer[start] = 57;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -20888,13 +20438,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((56 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 56;
+                        buffer[start] = 56;
                     } else if (56 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 56;
+                        buffer[start] = 56;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -20933,13 +20483,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((53 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 53;
+                        buffer[start] = 53;
                     } else if (53 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 53;
+                        buffer[start] = 53;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -20962,13 +20512,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((10 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 10;
+                        buffer[start] = 10;
                     } else if (10 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 10;
+                        buffer[start] = 10;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21007,13 +20557,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((33 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 33;
+                        buffer[start] = 33;
                     } else if (33 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 33;
+                        buffer[start] = 33;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21036,13 +20586,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((38 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 38;
+                        buffer[start] = 38;
                     } else if (38 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 38;
+                        buffer[start] = 38;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21077,13 +20627,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((17 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 17;
+                        buffer[start] = 17;
                     } else if (17 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 17;
+                        buffer[start] = 17;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21106,13 +20656,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((24 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 24;
+                        buffer[start] = 24;
                     } else if (24 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 24;
+                        buffer[start] = 24;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21135,13 +20685,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((25 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 25;
+                        buffer[start] = 25;
                     } else if (25 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 25;
+                        buffer[start] = 25;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21180,13 +20730,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((55 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 55;
+                        buffer[start] = 55;
                     } else if (55 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 55;
+                        buffer[start] = 55;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21209,13 +20759,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((59 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 59;
+                        buffer[start] = 59;
                     } else if (59 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 59;
+                        buffer[start] = 59;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21238,13 +20788,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((60 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 60;
+                        buffer[start] = 60;
                     } else if (60 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 60;
+                        buffer[start] = 60;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21267,13 +20817,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((41 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 41;
+                        buffer[start] = 41;
                     } else if (41 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 41;
+                        buffer[start] = 41;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21296,13 +20846,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((12 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 12;
+                        buffer[start] = 12;
                     } else if (12 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 12;
+                        buffer[start] = 12;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21325,13 +20875,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((8 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 8;
+                        buffer[start] = 8;
                     } else if (8 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 8;
+                        buffer[start] = 8;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21354,13 +20904,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((40 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 40;
+                        buffer[start] = 40;
                     } else if (40 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 40;
+                        buffer[start] = 40;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21494,13 +21044,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((26 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 26;
+                        buffer[start] = 26;
                     } else if (26 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 26;
+                        buffer[start] = 26;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21523,13 +21073,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((27 & 0x88) == 0x08) {
-                        buffer[start] = (byte) 27;
+                        buffer[start] = 27;
                     } else if (27 == 0xfe) {
                         // extended - unsupported
                     } else {
                         if (length == 0)
                             length = 2;
-                        buffer[start] = (byte) 27;
+                        buffer[start] = 27;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21777,6 +21327,456 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         return start - bstart;
     }
 
+    int binary_GFLTRG(byte[] buffer, int bstart, List<GFLTRG> triplets) {
+        int start = bstart;
+
+        for (GFLTRG obj : triplets) {
+            int length = _GFLTRG(obj, buffer, start);
+            start += length;
+        }
+
+        return start - bstart;
+    }
+
+    int binary_GCFLTRG(byte[] buffer, int bstart, List<GCFLTRG> triplets) {
+        int start = bstart;
+
+        for (GCFLTRG obj : triplets) {
+            int length = _GCFLTRG(obj, buffer, start);
+            start += length;
+        }
+
+        return start - bstart;
+    }
+
+    int binary_GLINERG(byte[] buffer, int bstart, List<GLINERG> triplets) {
+        int start = bstart;
+
+        for (GLINERG obj : triplets) {
+            int length = _GLINERG(obj, buffer, start);
+            start += length;
+        }
+
+        return start - bstart;
+    }
+
+    int binary_GCLINERG(byte[] buffer, int bstart, List<GCLINERG> triplets) {
+        int start = bstart;
+
+        for (GCLINERG obj : triplets) {
+            int length = _GCLINERG(obj, buffer, start);
+            start += length;
+        }
+
+        return start - bstart;
+    }
+
+    int binary_GMRKRG(byte[] buffer, int bstart, List<GMRKRG> triplets) {
+        int start = bstart;
+
+        for (GMRKRG obj : triplets) {
+            int length = _GMRKRG(obj, buffer, start);
+            start += length;
+        }
+
+        return start - bstart;
+    }
+
+    int binary_GCMRKRG(byte[] buffer, int bstart, List<GCMRKRG> triplets) {
+        int start = bstart;
+
+        for (GCMRKRG obj : triplets) {
+            int length = _GCMRKRG(obj, buffer, start);
+            start += length;
+        }
+
+        return start - bstart;
+    }
+
+    int binary_GRLINERG(byte[] buffer, int bstart, List<GRLINERG> triplets) {
+        int start = bstart;
+
+        for (GRLINERG obj : triplets) {
+            int length = _GRLINERG(obj, buffer, start);
+            start += length;
+        }
+
+        return start - bstart;
+    }
+
+    int binary_GCRLINERG(byte[] buffer, int bstart, List<GCRLINERG> triplets) {
+        int start = bstart;
+
+        for (GCRLINERG obj : triplets) {
+            int length = _GCRLINERG(obj, buffer, start);
+            start += length;
+        }
+
+        return start - bstart;
+    }
+
+    int binary_GCBEZRG(byte[] buffer, int bstart, List<GCBEZRG> triplets) {
+        int start = bstart;
+
+        for (GCBEZRG obj : triplets) {
+            int length = _GCBEZRG(obj, buffer, start);
+            start += length;
+        }
+
+        return start - bstart;
+    }
+
+    int binary_GCCBEZRG(byte[] buffer, int bstart, List<GCCBEZRG> triplets) {
+        int start = bstart;
+
+        for (GCCBEZRG obj : triplets) {
+            int length = _GCCBEZRG(obj, buffer, start);
+            start += length;
+        }
+
+        return start - bstart;
+    }
+
+    int _GFLTRG(GFLTRG obj, byte[] buffer, int start) {
+        int length = 0;
+
+        if (1 + 1 > length)
+            length = 1 + 1;
+
+        if (3 + 1 > length)
+            length = 3 + 1;
+
+        if (obj.getXPOS() != null) {
+
+            if (obj.getXPOS() != null) {
+                Saver.saveSigned(buffer, start, start + 1, obj.getXPOS());
+            }
+
+            if (1 + 1 > length)
+                length = 1 + 1;
+
+        }
+
+        if (obj.getYPOS() != null) {
+
+            if (obj.getYPOS() != null) {
+                Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
+            }
+
+            if (3 + 1 > length)
+                length = 3 + 1;
+
+        }
+
+        return length;
+    }
+
+    int _GCFLTRG(GCFLTRG obj, byte[] buffer, int start) {
+        int length = 0;
+
+        if (1 + 1 > length)
+            length = 1 + 1;
+
+        if (3 + 1 > length)
+            length = 3 + 1;
+
+        if (obj.getXPOS() != null) {
+
+            if (obj.getXPOS() != null) {
+                Saver.saveSigned(buffer, start, start + 1, obj.getXPOS());
+            }
+
+            if (1 + 1 > length)
+                length = 1 + 1;
+
+        }
+
+        if (obj.getYPOS() != null) {
+
+            if (obj.getYPOS() != null) {
+                Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
+            }
+
+            if (3 + 1 > length)
+                length = 3 + 1;
+
+        }
+
+        return length;
+    }
+
+    int _GLINERG(GLINERG obj, byte[] buffer, int start) {
+        int length = 0;
+
+        if (1 + 1 > length)
+            length = 1 + 1;
+
+        if (3 + 1 > length)
+            length = 3 + 1;
+
+        if (obj.getXPOS() != null) {
+
+            if (obj.getXPOS() != null) {
+                Saver.saveSigned(buffer, start, start + 1, obj.getXPOS());
+            }
+
+            if (1 + 1 > length)
+                length = 1 + 1;
+
+        }
+
+        if (obj.getYPOS() != null) {
+
+            if (obj.getYPOS() != null) {
+                Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
+            }
+
+            if (3 + 1 > length)
+                length = 3 + 1;
+
+        }
+
+        return length;
+    }
+
+    int _GCLINERG(GCLINERG obj, byte[] buffer, int start) {
+        int length = 0;
+
+        if (1 + 1 > length)
+            length = 1 + 1;
+
+        if (3 + 1 > length)
+            length = 3 + 1;
+
+        if (obj.getXPOS() != null) {
+
+            if (obj.getXPOS() != null) {
+                Saver.saveSigned(buffer, start, start + 1, obj.getXPOS());
+            }
+
+            if (1 + 1 > length)
+                length = 1 + 1;
+
+        }
+
+        if (obj.getYPOS() != null) {
+
+            if (obj.getYPOS() != null) {
+                Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
+            }
+
+            if (3 + 1 > length)
+                length = 3 + 1;
+
+        }
+
+        return length;
+    }
+
+    int _GMRKRG(GMRKRG obj, byte[] buffer, int start) {
+        int length = 0;
+
+        if (1 + 1 > length)
+            length = 1 + 1;
+
+        if (3 + 1 > length)
+            length = 3 + 1;
+
+        if (obj.getXPOS() != null) {
+
+            if (obj.getXPOS() != null) {
+                Saver.saveSigned(buffer, start, start + 1, obj.getXPOS());
+            }
+
+            if (1 + 1 > length)
+                length = 1 + 1;
+
+        }
+
+        if (obj.getYPOS() != null) {
+
+            if (obj.getYPOS() != null) {
+                Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
+            }
+
+            if (3 + 1 > length)
+                length = 3 + 1;
+
+        }
+
+        return length;
+    }
+
+    int _GCMRKRG(GCMRKRG obj, byte[] buffer, int start) {
+        int length = 0;
+
+        if (1 + 1 > length)
+            length = 1 + 1;
+
+        if (3 + 1 > length)
+            length = 3 + 1;
+
+        if (obj.getXPOS() != null) {
+
+            if (obj.getXPOS() != null) {
+                Saver.saveSigned(buffer, start, start + 1, obj.getXPOS());
+            }
+
+            if (1 + 1 > length)
+                length = 1 + 1;
+
+        }
+
+        if (obj.getYPOS() != null) {
+
+            if (obj.getYPOS() != null) {
+                Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
+            }
+
+            if (3 + 1 > length)
+                length = 3 + 1;
+
+        }
+
+        return length;
+    }
+
+    int _GRLINERG(GRLINERG obj, byte[] buffer, int start) {
+        int length = 0;
+
+        if (1 > length)
+            length = 1;
+
+        if (1 + 1 > length)
+            length = 1 + 1;
+
+        if (obj.getXOSSF() != null) {
+
+            if (obj.getXOSSF() != null) {
+                Saver.saveSigned(buffer, start, start, obj.getXOSSF());
+            }
+
+            if (1 > length)
+                length = 1;
+
+        }
+
+        if (obj.getYOFFS() != null) {
+
+            if (obj.getYOFFS() != null) {
+                Saver.saveSigned(buffer, start + 1, start + 1, obj.getYOFFS());
+            }
+
+            if (1 + 1 > length)
+                length = 1 + 1;
+
+        }
+
+        return length;
+    }
+
+    int _GCRLINERG(GCRLINERG obj, byte[] buffer, int start) {
+        int length = 0;
+
+        if (1 > length)
+            length = 1;
+
+        if (1 + 1 > length)
+            length = 1 + 1;
+
+        if (obj.getXOSSF() != null) {
+
+            if (obj.getXOSSF() != null) {
+                Saver.saveSigned(buffer, start, start, obj.getXOSSF());
+            }
+
+            if (1 > length)
+                length = 1;
+
+        }
+
+        if (obj.getYOFFS() != null) {
+
+            if (obj.getYOFFS() != null) {
+                Saver.saveSigned(buffer, start + 1, start + 1, obj.getYOFFS());
+            }
+
+            if (1 + 1 > length)
+                length = 1 + 1;
+
+        }
+
+        return length;
+    }
+
+    int _GCBEZRG(GCBEZRG obj, byte[] buffer, int start) {
+        int length = 0;
+
+        if (1 + 1 > length)
+            length = 1 + 1;
+
+        if (3 + 1 > length)
+            length = 3 + 1;
+
+        if (obj.getXPOS() != null) {
+
+            if (obj.getXPOS() != null) {
+                Saver.saveSigned(buffer, start, start + 1, obj.getXPOS());
+            }
+
+            if (1 + 1 > length)
+                length = 1 + 1;
+
+        }
+
+        if (obj.getYPOS() != null) {
+
+            if (obj.getYPOS() != null) {
+                Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
+            }
+
+            if (3 + 1 > length)
+                length = 3 + 1;
+
+        }
+
+        return length;
+    }
+
+    int _GCCBEZRG(GCCBEZRG obj, byte[] buffer, int start) {
+        int length = 0;
+
+        if (1 + 1 > length)
+            length = 1 + 1;
+
+        if (3 + 1 > length)
+            length = 3 + 1;
+
+        if (obj.getXPOS() != null) {
+
+            if (obj.getXPOS() != null) {
+                Saver.saveSigned(buffer, start, start + 1, obj.getXPOS());
+            }
+
+            if (1 + 1 > length)
+                length = 1 + 1;
+
+        }
+
+        if (obj.getYPOS() != null) {
+
+            if (obj.getYPOS() != null) {
+                Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
+            }
+
+            if (3 + 1 > length)
+                length = 3 + 1;
+
+        }
+
+        return length;
+    }
+
     int binary_cs(byte[] buffer, int bstart, List<Triplet> triplets) {
         int start = bstart;
 
@@ -21787,7 +21787,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             int length = 0;
 
             if (nextCSisUnChained) {
-                buffer[start] = (byte) 0x2b;
+                buffer[start] = 0x2b;
                 buffer[start + 1] = (byte) 0xd3;
                 start += 2;
                 nextCSisUnChained = false;

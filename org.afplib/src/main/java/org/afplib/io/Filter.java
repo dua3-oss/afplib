@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import org.afplib.base.SF;
 
+@FunctionalInterface
 public interface Filter {
 
     enum STATE {DROP, MODIFIED, UNTOUCHED, STOP}

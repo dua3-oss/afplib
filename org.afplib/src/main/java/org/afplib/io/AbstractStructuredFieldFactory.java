@@ -13,11 +13,11 @@ public abstract class AbstractStructuredFieldFactory {
 
     ;
 
-    private final boolean isChained(int functionType) {
+    private boolean isChained(int functionType) {
         return (functionType & 0x01) == 1;
     }
 
-    private final int unchain(int functionType) {
+    private int unchain(int functionType) {
         return functionType &= 0xfe;
     }
 

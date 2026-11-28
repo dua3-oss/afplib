@@ -79,8 +79,6 @@ import org.afplib.io.AfpOutputStream;
  */
 public class CreatePageWithPDFObject {
 
-    private static final int MAX_OCD_SIZE = 30000;
-
     public void createAFPwithPage(AfpOutputStream out) throws IOException {
 
         BDT bdt = AfpBuilder.of(BDT::new)                                            // Begin Document
@@ -264,6 +262,7 @@ public class CreatePageWithPDFObject {
                 .build());
 
 
+        int MAX_OCD_SIZE = 30000;
         byte[] buffer = new byte[MAX_OCD_SIZE];
         int l;
         while ((l = fin.read(buffer)) > 0) {
