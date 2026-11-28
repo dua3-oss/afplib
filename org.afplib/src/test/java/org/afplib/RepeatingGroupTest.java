@@ -9,7 +9,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 
 import org.afplib.afplib.AfplibFactory;
-import org.afplib.afplib.AfplibPackage;
 import org.afplib.afplib.BAG;
 import org.afplib.afplib.BMO;
 import org.afplib.afplib.BRG;
@@ -194,15 +193,13 @@ public class RepeatingGroupTest {
 
 	@Test
 	public void testMCDRGSaveWithKindaFixedLength() throws IOException {
-		System.out.println(AfplibPackage.MCD);
-		MCD mcd = new AfpBuilder()
-			.withMember(new AfpBuilder()
-				.withMember(new AfpBuilder()
-					.with(AfplibPackage.MAPPING_OPTION__MAP_VALUE, MappingOptionMapValue.CONST_POSITIONANDTRIM_VALUE)
-				.create(MappingOption.class))
-			.create(MCDRG.class))
-		.create(MCD.class);
-		System.out.println(mcd.eClass().getClassifierID());
+		MCD mcd = AfpBuilder.of(MCD::new)
+			.withMember(MCD::getRG, AfpBuilder.of(MCDRG::new)
+				.withMember(MCDRG::getTriplets, AfpBuilder.of(MappingOption::new)
+					.with(MappingOption::setMapValue, MappingOptionMapValue.CONST_POSITIONANDTRIM_VALUE)
+				.build())
+			.build())
+		.build();
 
 		File ftmp = File.createTempFile("tmp", ".afp");
 		ftmp.deleteOnExit();
@@ -219,36 +216,36 @@ public class RepeatingGroupTest {
 
 	@Test
 	public void testMDRSave() throws IOException {
-		MDR mdr = new AfpBuilder()
-			.withMember(new AfpBuilder()
-				.withMember(new AfpBuilder()
-					.with(AfplibPackage.FULLY_QUALIFIED_NAME__FQN_TYPE, FullyQualifiedNameFQNType.CONST_DATA_OBJECT_EXTERNAL_RESOURCE_REFERENCE_VALUE)
-					.with(AfplibPackage.FULLY_QUALIFIED_NAME__FQN_FORMAT, FullyQualifiedNameFQNFormat.CONST_CHARACTERSTRING_VALUE)
-					.with(AfplibPackage.FULLY_QUALIFIED_NAME__FQ_NAME, "Arial")
-					.create(FullyQualifiedName.class)) // size = 9
-				.withMember(new AfpBuilder()
-					.with(AfplibPackage.FULLY_QUALIFIED_NAME__FQN_TYPE, FullyQualifiedNameFQNType.CONST_DATA_OBJECT_INTERNAL_RESOURCE_REFERENCE_VALUE)
-					.with(AfplibPackage.FULLY_QUALIFIED_NAME__FQN_FORMAT, FullyQualifiedNameFQNFormat.CONST_CHARACTERSTRING_VALUE)
-					.with(AfplibPackage.FULLY_QUALIFIED_NAME__FQ_NAME, "1")
-					.create(FullyQualifiedName.class)) // size = 5
-				.create(MDRRG.class))
-			.withMember(new AfpBuilder()
-				.withMember(new AfpBuilder()
-					.with(AfplibPackage.CGCSGID__GCSGID, 0)
-					.with(AfplibPackage.CGCSGID__CPGID, 500)
-					.create(CGCSGID.class)) // size = 6
-				.withMember(new AfpBuilder()
-					.with(AfplibPackage.FULLY_QUALIFIED_NAME__FQN_TYPE, FullyQualifiedNameFQNType.CONST_DATA_OBJECT_EXTERNAL_RESOURCE_REFERENCE_VALUE)
-					.with(AfplibPackage.FULLY_QUALIFIED_NAME__FQN_FORMAT, FullyQualifiedNameFQNFormat.CONST_CHARACTERSTRING_VALUE)
-					.with(AfplibPackage.FULLY_QUALIFIED_NAME__FQ_NAME, "Arial Narrow")
-					.create(FullyQualifiedName.class)) // size = 16
-				.withMember(new AfpBuilder()
-					.with(AfplibPackage.FULLY_QUALIFIED_NAME__FQN_TYPE, FullyQualifiedNameFQNType.CONST_DATA_OBJECT_INTERNAL_RESOURCE_REFERENCE_VALUE)
-					.with(AfplibPackage.FULLY_QUALIFIED_NAME__FQN_FORMAT, FullyQualifiedNameFQNFormat.CONST_CHARACTERSTRING_VALUE)
-					.with(AfplibPackage.FULLY_QUALIFIED_NAME__FQ_NAME, "2")
-					.create(FullyQualifiedName.class)) // size = 5
-				.create(MDRRG.class))
-			.create(MDR.class);
+		MDR mdr = AfpBuilder.of(MDR::new)
+			.withMember(MDR::getRG, AfpBuilder.of(MDRRG::new)
+				.withMember(MDRRG::getTriplets, AfpBuilder.of(FullyQualifiedName::new)
+					.with(FullyQualifiedName::setFQNType, FullyQualifiedNameFQNType.CONST_DATA_OBJECT_EXTERNAL_RESOURCE_REFERENCE_VALUE)
+					.with(FullyQualifiedName::setFQNFormat, FullyQualifiedNameFQNFormat.CONST_CHARACTERSTRING_VALUE)
+					.with(FullyQualifiedName::setFQName, "Arial")
+					.build()) // size = 9
+				.withMember(MDRRG::getTriplets, AfpBuilder.of(FullyQualifiedName::new)
+					.with(FullyQualifiedName::setFQNType, FullyQualifiedNameFQNType.CONST_DATA_OBJECT_INTERNAL_RESOURCE_REFERENCE_VALUE)
+					.with(FullyQualifiedName::setFQNFormat, FullyQualifiedNameFQNFormat.CONST_CHARACTERSTRING_VALUE)
+					.with(FullyQualifiedName::setFQName, "1")
+					.build()) // size = 5
+				.build())
+			.withMember(MDR::getRG, AfpBuilder.of(MDRRG::new)
+				.withMember(MDRRG::getTriplets, AfpBuilder.of(CGCSGID::new)
+					.with(CGCSGID::setGCSGID, 0)
+					.with(CGCSGID::setCPGID, 500)
+					.build()) // size = 6
+				.withMember(MDRRG::getTriplets, AfpBuilder.of(FullyQualifiedName::new)
+					.with(FullyQualifiedName::setFQNType, FullyQualifiedNameFQNType.CONST_DATA_OBJECT_EXTERNAL_RESOURCE_REFERENCE_VALUE)
+					.with(FullyQualifiedName::setFQNFormat, FullyQualifiedNameFQNFormat.CONST_CHARACTERSTRING_VALUE)
+					.with(FullyQualifiedName::setFQName, "Arial Narrow")
+					.build()) // size = 16
+				.withMember(MDRRG::getTriplets, AfpBuilder.of(FullyQualifiedName::new)
+					.with(FullyQualifiedName::setFQNType, FullyQualifiedNameFQNType.CONST_DATA_OBJECT_INTERNAL_RESOURCE_REFERENCE_VALUE)
+					.with(FullyQualifiedName::setFQNFormat, FullyQualifiedNameFQNFormat.CONST_CHARACTERSTRING_VALUE)
+					.with(FullyQualifiedName::setFQName, "2")
+					.build()) // size = 5
+				.build())
+			.build();
 
 		File ftmp = File.createTempFile("tmp", ".afp");
 		ftmp.deleteOnExit();
@@ -266,14 +263,14 @@ public class RepeatingGroupTest {
 
 	@Test
 	public void testMIORGLength() throws IOException {
-		MIO mio = new AfpBuilder()
-        .withMember(new AfpBuilder()
-//	        .with(AfplibPackage.MIORG__RG_LENGTH, (int) 5)
-	        .withMember(new AfpBuilder()
-	        	.with(AfplibPackage.MAPPING_OPTION__MAP_VALUE, MappingOptionMapValue.CONST_POSITIONANDTRIM_VALUE)
-	            .create(MappingOption.class))
-	        .create(MIORG.class))
-        .create(MIO.class);
+		MIO mio = AfpBuilder.of(MIO::new)
+        .withMember(MIO::getRG, AfpBuilder.of(MIORG::new)
+//	        .with(MIORG::setRGLength, (int) 5)
+	        .withMember(MIORG::getTriplets, AfpBuilder.of(MappingOption::new)
+		.with(MappingOption::setMapValue, MappingOptionMapValue.CONST_POSITIONANDTRIM_VALUE)
+	            .build())
+	        .build())
+        .build();
 
 		File ftmp = File.createTempFile("tmp", ".afp");
 		ftmp.deleteOnExit();

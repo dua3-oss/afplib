@@ -6,6 +6,7 @@ import static org.junit.Assert.assertTrue;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.List;
 
 import org.afplib.afplib.BFN;
 import org.afplib.afplib.BRG;
@@ -18,7 +19,6 @@ import org.afplib.afplib.FNO;
 import org.afplib.afplib.FNP;
 import org.afplib.base.SF;
 import org.afplib.io.AfpInputStream;
-import org.eclipse.emf.common.util.EList;
 import org.junit.Test;
 
 public class FNIRGTest {
@@ -46,7 +46,7 @@ public class FNIRGTest {
 			sf = afpin.readStructuredField();
 			assertTrue(sf instanceof FNI);
 			
-			EList<FNIRG> rg = ((FNI)sf).getRg();
+			List<FNIRG> rg = ((FNI)sf).getRg();
 			FNIRG fnirg = rg.get(0);
 //			assertEquals(10, fnirg.getTripletLength());
 			assertEquals("U00000AA", fnirg.getGCGID());

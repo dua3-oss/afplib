@@ -3,7 +3,13 @@ package org.afplib.helper.formdef;
 import java.io.IOException;
 import java.util.LinkedList;
 
-import org.afplib.afplib.AfplibPackage;
+import org.afplib.afplib.BDG;
+import org.afplib.afplib.BDT;
+import org.afplib.afplib.BMM;
+import org.afplib.afplib.EDG;
+import org.afplib.afplib.EFM;
+import org.afplib.afplib.EMM;
+import org.afplib.afplib.ERG;
 import org.afplib.base.SF;
 import org.afplib.io.AfpInputStream;
 import org.slf4j.Logger;
@@ -37,28 +43,23 @@ public class FormdefScanner {
 		while((sf = in.readStructuredField()) != null) {
 			log.trace("{}", sf);
 
-			switch(sf.eClass().getClassifierID()) {
-			case AfplibPackage.ERG:
-			case AfplibPackage.BDT:
-				return null;
-			case AfplibPackage.EFM:
-				return formdef;
-			case AfplibPackage.BDG:
-				sfbuffer = new LinkedList<SF>();
-				break;
-			case AfplibPackage.EDG:
-				sfbuffer.add(sf);
-				formdef.setBDG((SF[]) sfbuffer.toArray(new SF[sfbuffer.size()]));
-				sfbuffer = null;
-				break;
-			case AfplibPackage.BMM:
-				sfbuffer = new LinkedList<SF>();
-				break;
-			case AfplibPackage.EMM:
-				sfbuffer.add(sf);
-				formdef.add((SF[]) sfbuffer.toArray(new SF[sfbuffer.size()]));
-				sfbuffer = null;
-				break;
+			switch (sf) {
+				case ERG ignored -> { return null; }
+				case BDT ignored -> { return null; }
+				case EFM ignored -> { return formdef; }
+				case BDG ignored -> sfbuffer = new LinkedList<>();
+				case EDG ignored -> {
+					sfbuffer.add(sf);
+					formdef.setBDG(sfbuffer.toArray(SF[]::new));
+					sfbuffer = null;
+				}
+				case BMM ignored -> sfbuffer = new LinkedList<>();
+				case EMM ignored -> {
+					sfbuffer.add(sf);
+					formdef.add(sfbuffer.toArray(SF[]::new));
+					sfbuffer = null;
+				}
+				default -> { }
 			}
 			
 			if(sfbuffer != null) sfbuffer.add(sf);

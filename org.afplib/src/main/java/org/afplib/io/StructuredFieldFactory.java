@@ -13,8 +13,6 @@ import org.afplib.base.SF;
 import org.afplib.base.UNKNSF;
 import org.afplib.base.Triplet;
 import org.afplib.afplib.*;
-import org.eclipse.emf.ecore.EClass;
-import org.eclipse.emf.ecore.EObject;
 
 class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
@@ -15275,11 +15273,10 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
 		for (Triplet m : triplets) {
 			int length = 0;
-			switch (m.eClass().getClassifierID()) {
+			switch (m) {
 
-				case AfplibPackage.ATTRIBUTE_QUALIFIER : {
+				case AttributeQualifier obj: {
 					m.setTripletId(128);
-					AttributeQualifier obj = (AttributeQualifier) m;
 
 					if (5 + 1 > length)
 						length = 5 + 1;
@@ -15313,9 +15310,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.ATTRIBUTE_VALUE : {
+				case AttributeValue obj: {
 					m.setTripletId(54);
-					AttributeValue obj = (AttributeValue) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -15347,9 +15343,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.CGCSGID : {
+				case CGCSGID obj: {
 					m.setTripletId(1);
-					CGCSGID obj = (CGCSGID) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -15385,9 +15380,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.CRC_RESOURCE_MANAGEMENT : {
+				case CRCResourceManagement obj: {
 					m.setTripletId(99);
-					CRCResourceManagement obj = (CRCResourceManagement) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -15433,9 +15427,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.CHARACTER_ROTATION : {
+				case CharacterRotation obj: {
 					m.setTripletId(38);
-					CharacterRotation obj = (CharacterRotation) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -15457,9 +15450,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.COLOR_SPECIFICATION : {
+				case ColorSpecification obj: {
 					m.setTripletId(78);
-					ColorSpecification obj = (ColorSpecification) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -15539,9 +15531,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.COMMENT : {
+				case Comment obj: {
 					m.setTripletId(101);
-					Comment obj = (Comment) m;
 
 					if (obj.getComment() != null) {
 
@@ -15561,9 +15552,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.DATA_OBJECT_FONT_DESCRIPTOR : {
+				case DataObjectFontDescriptor obj: {
 					m.setTripletId(139);
-					DataObjectFontDescriptor obj = (DataObjectFontDescriptor) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -15671,9 +15661,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.DESCRIPTOR_POSITION : {
+				case DescriptorPosition obj: {
 					m.setTripletId(67);
-					DescriptorPosition obj = (DescriptorPosition) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -15695,9 +15684,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.ENCODING_SCHEME_ID : {
+				case EncodingSchemeID obj: {
 					m.setTripletId(80);
-					EncodingSchemeID obj = (EncodingSchemeID) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -15735,9 +15723,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.FONT_RESOLUTION : {
+				case FontResolution obj: {
 					m.setTripletId(132);
-					FontResolution obj = (FontResolution) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -15783,9 +15770,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.FULLY_QUALIFIED_NAME : {
+				case FullyQualifiedName obj: {
 					m.setTripletId(2);
-					FullyQualifiedName obj = (FullyQualifiedName) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -15833,9 +15819,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.LOCAL_DATE_AND_TIME_STAMP : {
+				case LocalDateAndTimeStamp obj: {
 					m.setTripletId(98);
-					LocalDateAndTimeStamp obj = (LocalDateAndTimeStamp) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -15941,9 +15926,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.UNIVERSAL_DATE_AND_TIME_STAMP : {
+				case UniversalDateAndTimeStamp obj: {
 					m.setTripletId(114);
-					UniversalDateAndTimeStamp obj = (UniversalDateAndTimeStamp) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16073,9 +16057,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.MAPPING_OPTION : {
+				case MappingOption obj: {
 					m.setTripletId(4);
-					MappingOption obj = (MappingOption) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16097,9 +16080,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.MEDIA_EJECT_CONTROL : {
+				case MediaEjectControl obj: {
 					m.setTripletId(69);
-					MediaEjectControl obj = (MediaEjectControl) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16133,9 +16115,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.MEDIUM_MAP_PAGE_NUMBER : {
+				case MediumMapPageNumber obj: {
 					m.setTripletId(86);
-					MediumMapPageNumber obj = (MediumMapPageNumber) m;
 
 					if (5 + 1 > length)
 						length = 5 + 1;
@@ -16157,9 +16138,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.MEDIUM_ORIENTATION : {
+				case MediumOrientation obj: {
 					m.setTripletId(104);
-					MediumOrientation obj = (MediumOrientation) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16181,9 +16161,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.MEASUREMENT_UNITS : {
+				case MeasurementUnits obj: {
 					m.setTripletId(75);
-					MeasurementUnits obj = (MeasurementUnits) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16241,9 +16220,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.MODCA_INTERCHANGE_SET : {
+				case MODCAInterchangeSet obj: {
 					m.setTripletId(24);
-					MODCAInterchangeSet obj = (MODCAInterchangeSet) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16277,9 +16255,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.OBJECT_AREA_SIZE : {
+				case ObjectAreaSize obj: {
 					m.setTripletId(76);
-					ObjectAreaSize obj = (ObjectAreaSize) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16325,9 +16302,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.OBJECT_CLASSIFICATION : {
+				case ObjectClassification obj: {
 					m.setTripletId(16);
-					ObjectClassification obj = (ObjectClassification) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -16429,9 +16405,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.OBJECT_FUNCTION_SET_SPECIFICATION : {
+				case ObjectFunctionSetSpecification obj: {
 					m.setTripletId(-33);
-					ObjectFunctionSetSpecification obj = (ObjectFunctionSetSpecification) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16489,9 +16464,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.OBJECT_OFFSET : {
+				case ObjectOffset obj: {
 					m.setTripletId(90);
-					ObjectOffset obj = (ObjectOffset) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16541,9 +16515,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.RESOURCE_OBJECT_TYPE : {
+				case ResourceObjectType obj: {
 					m.setTripletId(33);
-					ResourceObjectType obj = (ResourceObjectType) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16579,9 +16552,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.PAGE_POSITION_INFORMATION : {
+				case PagePositionInformation obj: {
 					m.setTripletId(129);
-					PagePositionInformation obj = (PagePositionInformation) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16603,9 +16575,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.PRESENTATION_CONTROL : {
+				case PresentationControl obj: {
 					m.setTripletId(131);
-					PresentationControl obj = (PresentationControl) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16627,9 +16598,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.PRESENTATION_SPACE_RESET_MIXING : {
+				case PresentationSpaceResetMixing obj: {
 					m.setTripletId(112);
-					PresentationSpaceResetMixing obj = (PresentationSpaceResetMixing) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16651,9 +16621,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.PRESENTATION_SPACE_MIXING_RULES : {
+				case PresentationSpaceMixingRules obj: {
 					m.setTripletId(113);
-					PresentationSpaceMixingRules obj = (PresentationSpaceMixingRules) m;
 
 					if (length == 0)
 						length = 2;
@@ -16663,9 +16632,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.RESOURCE_LOCAL_IDENTIFIER : {
+				case ResourceLocalIdentifier obj: {
 					m.setTripletId(36);
-					ResourceLocalIdentifier obj = (ResourceLocalIdentifier) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16699,9 +16667,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.RESOURCE_SECTION_NUMBER : {
+				case ResourceSectionNumber obj: {
 					m.setTripletId(37);
-					ResourceSectionNumber obj = (ResourceSectionNumber) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16723,9 +16690,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.TEXT_ORIENTATION : {
+				case TextOrientation obj: {
 					m.setTripletId(29);
-					TextOrientation obj = (TextOrientation) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -16759,9 +16725,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.FONT_HORIZONTAL_SCALE_FACTOR : {
+				case FontHorizontalScaleFactor obj: {
 					m.setTripletId(93);
-					FontHorizontalScaleFactor obj = (FontHorizontalScaleFactor) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -16783,9 +16748,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.FONT_DESCRIPTOR_SPECIFICATION : {
+				case FontDescriptorSpecification obj: {
 					m.setTripletId(31);
-					FontDescriptorSpecification obj = (FontDescriptorSpecification) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16871,9 +16835,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.TONER_SAVER : {
+				case TonerSaver obj: {
 					m.setTripletId(116);
-					TonerSaver obj = (TonerSaver) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -16895,9 +16858,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.COLOR_FIDELITY : {
+				case ColorFidelity obj: {
 					m.setTripletId(117);
-					ColorFidelity obj = (ColorFidelity) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16943,9 +16905,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.FONT_FIDELITY : {
+				case FontFidelity obj: {
 					m.setTripletId(120);
-					FontFidelity obj = (FontFidelity) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -16967,9 +16928,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.TEXT_FIDELITY : {
+				case TextFidelity obj: {
 					m.setTripletId(134);
-					TextFidelity obj = (TextFidelity) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -17003,9 +16963,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.MEDIA_FIDELITY : {
+				case MediaFidelity obj: {
 					m.setTripletId(135);
-					MediaFidelity obj = (MediaFidelity) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -17041,9 +17000,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.FINISHING_FIDELITY : {
+				case FinishingFidelity obj: {
 					m.setTripletId(136);
-					FinishingFidelity obj = (FinishingFidelity) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -17077,9 +17035,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.CMR_FIDELITY : {
+				case CMRFidelity obj: {
 					m.setTripletId(150);
-					CMRFidelity obj = (CMRFidelity) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -17113,9 +17070,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.OBJECT_BYTE_EXTENT : {
+				case ObjectByteExtent obj: {
 					m.setTripletId(87);
-					ObjectByteExtent obj = (ObjectByteExtent) m;
 
 					if (5 + 1 > length)
 						length = 5 + 1;
@@ -17153,9 +17109,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.OBJECT_BYTE_OFFSET : {
+				case ObjectByteOffset obj: {
 					m.setTripletId(45);
-					ObjectByteOffset obj = (ObjectByteOffset) m;
 
 					if (5 + 1 > length)
 						length = 5 + 1;
@@ -17193,9 +17148,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.OBJECT_STRUCTURED_FIELD_EXTENT : {
+				case ObjectStructuredFieldExtent obj: {
 					m.setTripletId(89);
-					ObjectStructuredFieldExtent obj = (ObjectStructuredFieldExtent) m;
 
 					if (5 + 1 > length)
 						length = 5 + 1;
@@ -17233,9 +17187,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.OBJECT_STRUCTURED_FIELD_OFFSET : {
+				case ObjectStructuredFieldOffset obj: {
 					m.setTripletId(88);
-					ObjectStructuredFieldOffset obj = (ObjectStructuredFieldOffset) m;
 
 					if (5 + 1 > length)
 						length = 5 + 1;
@@ -17273,9 +17226,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.OBJECT_COUNT : {
+				case ObjectCount obj: {
 					m.setTripletId(94);
-					ObjectCount obj = (ObjectCount) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -17325,9 +17277,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.OBJECT_ORIGIN_IDENTIFIER : {
+				case ObjectOriginIdentifier obj: {
 					m.setTripletId(100);
-					ObjectOriginIdentifier obj = (ObjectOriginIdentifier) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -17391,9 +17342,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.LINE_DATA_OBJECT_POSITION_MIGRATION : {
+				case LineDataObjectPositionMigration obj: {
 					m.setTripletId(39);
-					LineDataObjectPositionMigration obj = (LineDataObjectPositionMigration) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -17415,9 +17365,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.COLOR_MANAGEMENT_RESOURCE_DESCRIPTOR : {
+				case ColorManagementResourceDescriptor obj: {
 					m.setTripletId(145);
-					ColorManagementResourceDescriptor obj = (ColorManagementResourceDescriptor) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -17451,9 +17400,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.IMAGE_RESOLUTION : {
+				case ImageResolution obj: {
 					m.setTripletId(154);
-					ImageResolution obj = (ImageResolution) m;
 
 					if (4 + 1 > length)
 						length = 4 + 1;
@@ -17511,9 +17459,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.OBJECT_CONTAINER_PRESENTATION_SPACE_SIZE : {
+				case ObjectContainerPresentationSpaceSize obj: {
 					m.setTripletId(156);
-					ObjectContainerPresentationSpaceSize obj = (ObjectContainerPresentationSpaceSize) m;
 
 					if (4 + 1 > length)
 						length = 4 + 1;
@@ -17535,9 +17482,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.EXTENDED_RESOURCE_LOCAL_IDENTIFIER : {
+				case ExtendedResourceLocalIdentifier obj: {
 					m.setTripletId(34);
-					ExtendedResourceLocalIdentifier obj = (ExtendedResourceLocalIdentifier) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -17571,9 +17517,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.METRIC_ADJUSTMENT : {
+				case MetricAdjustment obj: {
 					m.setTripletId(121);
-					MetricAdjustment obj = (MetricAdjustment) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -17675,9 +17620,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.EXTENSION_FONT : {
+				case ExtensionFont obj: {
 					m.setTripletId(109);
-					ExtensionFont obj = (ExtensionFont) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -17699,9 +17643,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.RENDERING_INTENT : {
+				case RenderingIntent obj: {
 					m.setTripletId(149);
-					RenderingIntent obj = (RenderingIntent) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -17783,9 +17726,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.FONT_CODED_GRAPHIC_CHARACTER_SET_GLOBAL_IDENTIFIER : {
+				case FontCodedGraphicCharacterSetGlobalIdentifier obj: {
 					m.setTripletId(32);
-					FontCodedGraphicCharacterSetGlobalIdentifier obj = (FontCodedGraphicCharacterSetGlobalIdentifier) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -17819,9 +17761,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.LOCALE_SELECTOR : {
+				case LocaleSelector obj: {
 					m.setTripletId(140);
-					LocaleSelector obj = (LocaleSelector) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -17913,9 +17854,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.FINISHING_OPERATION : {
+				case FinishingOperation obj: {
 					m.setTripletId(133);
-					FinishingOperation obj = (FinishingOperation) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -17987,9 +17927,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.UP_3I_FINISHING_OPERATION : {
+				case UP3iFinishingOperation obj: {
 					m.setTripletId(142);
-					UP3iFinishingOperation obj = (UP3iFinishingOperation) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -18021,9 +17960,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.DEVICE_APPEARANCE : {
+				case DeviceAppearance obj: {
 					m.setTripletId(151);
-					DeviceAppearance obj = (DeviceAppearance) m;
 
 					if (4 + 1 > length)
 						length = 4 + 1;
@@ -18059,9 +17997,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.RESOURCE_OBJECT_INCLUDE : {
+				case ResourceObjectInclude obj: {
 					m.setTripletId(108);
-					ResourceObjectInclude obj = (ResourceObjectInclude) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -18141,9 +18078,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.PAGE_OVERLAY_CONDITIONAL_PROCESSING : {
+				case PageOverlayConditionalProcessing obj: {
 					m.setTripletId(70);
-					PageOverlayConditionalProcessing obj = (PageOverlayConditionalProcessing) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -18181,9 +18117,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.RESOURCE_USAGE_ATTRIBUTE : {
+				case ResourceUsageAttribute obj: {
 					m.setTripletId(71);
-					ResourceUsageAttribute obj = (ResourceUsageAttribute) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -18219,11 +18154,10 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
 		for (Triplet m : triplets) {
 			int length = 0;
-			switch (m.eClass().getClassifierID()) {
+			switch (m) {
 
-				case AfplibPackage.BEGIN_SEGMENT : {
+				case BeginSegment obj: {
 					m.setTripletId(112);
-					BeginSegment obj = (BeginSegment) m;
 
 					if (obj.getSEGNAME() != null) {
 
@@ -18259,9 +18193,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.END_SEGMENT : {
+				case EndSegment obj: {
 					m.setTripletId(113);
-					EndSegment obj = (EndSegment) m;
 
 					if ((113 & 0xff00) == 0xfe00) {
 						if (length == 0)
@@ -18281,9 +18214,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.BEGIN_TILE : {
+				case BeginTile obj: {
 					m.setTripletId(140);
-					BeginTile obj = (BeginTile) m;
 
 					if ((140 & 0xff00) == 0xfe00) {
 						if (length == 0)
@@ -18303,9 +18235,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.END_TILE : {
+				case EndTile obj: {
 					m.setTripletId(141);
-					EndTile obj = (EndTile) m;
 
 					if ((141 & 0xff00) == 0xfe00) {
 						if (length == 0)
@@ -18325,9 +18256,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.BEGIN_TRANSPARENCY_MASK : {
+				case BeginTransparencyMask obj: {
 					m.setTripletId(142);
-					BeginTransparencyMask obj = (BeginTransparencyMask) m;
 
 					if ((142 & 0xff00) == 0xfe00) {
 						if (length == 0)
@@ -18347,9 +18277,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.END_TRANSPARENCY_MASK : {
+				case EndTransparencyMask obj: {
 					m.setTripletId(143);
-					EndTransparencyMask obj = (EndTransparencyMask) m;
 
 					if ((143 & 0xff00) == 0xfe00) {
 						if (length == 0)
@@ -18369,9 +18298,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.BEGIN_IMAGE : {
+				case BeginImage obj: {
 					m.setTripletId(145);
-					BeginImage obj = (BeginImage) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -18403,9 +18331,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.END_IMAGE : {
+				case EndImage obj: {
 					m.setTripletId(147);
-					EndImage obj = (EndImage) m;
 
 					if ((147 & 0xff00) == 0xfe00) {
 						if (length == 0)
@@ -18425,9 +18352,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.IMAGE_SIZE : {
+				case ImageSize obj: {
 					m.setTripletId(148);
-					ImageSize obj = (ImageSize) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -18507,9 +18433,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.IMAGE_ENCODING : {
+				case ImageEncoding obj: {
 					m.setTripletId(149);
-					ImageEncoding obj = (ImageEncoding) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -18569,9 +18494,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.IDE_SIZE : {
+				case IDESize obj: {
 					m.setTripletId(150);
-					IDESize obj = (IDESize) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -18603,9 +18527,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.IMAGE_LUTID : {
+				case ImageLUTID obj: {
 					m.setTripletId(151);
-					ImageLUTID obj = (ImageLUTID) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -18637,9 +18560,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.BAND_IMAGE : {
+				case BandImage obj: {
 					m.setTripletId(152);
-					BandImage obj = (BandImage) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -18683,9 +18605,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.IDE_STRUCTURE : {
+				case IDEStructure obj: {
 					m.setTripletId(155);
-					IDEStructure obj = (IDEStructure) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -18789,9 +18710,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.EXTERNAL_ALGORITHM : {
+				case ExternalAlgorithm obj: {
 					m.setTripletId(159);
-					ExternalAlgorithm obj = (ExternalAlgorithm) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -18835,9 +18755,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.TILE_POSITION : {
+				case TilePosition obj: {
 					m.setTripletId(181);
-					TilePosition obj = (TilePosition) m;
 
 					if (5 + 1 > length)
 						length = 5 + 1;
@@ -18881,9 +18800,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.TILE_SIZE : {
+				case TileSize obj: {
 					m.setTripletId(182);
-					TileSize obj = (TileSize) m;
 
 					if (5 + 1 > length)
 						length = 5 + 1;
@@ -18943,9 +18861,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.TILE_SET_COLOR : {
+				case TileSetColor obj: {
 					m.setTripletId(183);
-					TileSetColor obj = (TileSetColor) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -19085,9 +19002,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.SET_BI_LEVEL_IMAGE_COLOR : {
+				case SetBiLevelImageColor obj: {
 					m.setTripletId(246);
-					SetBiLevelImageColor obj = (SetBiLevelImageColor) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -19141,9 +19057,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.IOCA_FUNCTION_SET_IDENTIFICATION : {
+				case IOCAFunctionSetIdentification obj: {
 					m.setTripletId(247);
-					IOCAFunctionSetIdentification obj = (IOCAFunctionSetIdentification) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -19187,9 +19102,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.IMAGE_DATA : {
+				case ImageData obj: {
 					m.setTripletId(65170);
-					ImageData obj = (ImageData) m;
 
 					if (obj.getDATA() != null) {
 
@@ -19219,9 +19133,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.BAND_IMAGE_DATA : {
+				case BandImageData obj: {
 					m.setTripletId(65180);
-					BandImageData obj = (BandImageData) m;
 
 					if (4 + 1 > length)
 						length = 4 + 1;
@@ -19279,9 +19192,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.INCLUDE_TILE : {
+				case IncludeTile obj: {
 					m.setTripletId(65208);
-					IncludeTile obj = (IncludeTile) m;
 
 					if (7 + 1 > length)
 						length = 7 + 1;
@@ -19313,9 +19225,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.IMAGE_SUBSAMPLING : {
+				case ImageSubsampling obj: {
 					m.setTripletId(65230);
-					ImageSubsampling obj = (ImageSubsampling) m;
 
 					if (obj.getSdfs() != null && obj.getSdfs().size() > 0) {
 
@@ -19351,9 +19262,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.SAMPLING_RATIOS : {
+				case SamplingRatios obj: {
 					m.setTripletId(1);
-					SamplingRatios obj = (SamplingRatios) m;
 
 					{
 
@@ -19385,9 +19295,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.TILE_TOC : {
+				case TileTOC obj: {
 					m.setTripletId(65211);
-					TileTOC obj = (TileTOC) m;
 
 					if (5 + 1 > length)
 						length = 5 + 1;
@@ -19449,11 +19358,10 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
 		for (Triplet m : triplets) {
 			int length = 0;
-			switch (m.eClass().getClassifierID()) {
+			switch (m) {
 
-				case AfplibPackage.BEGIN_SEGMENT_COMMAND : {
+				case BeginSegmentCommand obj: {
 					m.setTripletId(112);
-					BeginSegmentCommand obj = (BeginSegmentCommand) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -19543,9 +19451,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.END_SEGMENT_COMMAND : {
+				case EndSegmentCommand obj: {
 					m.setTripletId(113);
-					EndSegmentCommand obj = (EndSegmentCommand) m;
 
 					if ((113 & 0x88) == 0x08) {
 						buffer[start] = (byte) 113;
@@ -19561,9 +19468,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GBAR : {
+				case GBAR obj: {
 					m.setTripletId(104);
-					GBAR obj = (GBAR) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -19591,9 +19497,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GBIMG : {
+				case GBIMG obj: {
 					m.setTripletId(209);
-					GBIMG obj = (GBIMG) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -19685,9 +19590,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GCBIMG : {
+				case GCBIMG obj: {
 					m.setTripletId(145);
-					GCBIMG obj = (GCBIMG) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -19751,9 +19655,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GBOX : {
+				case GBOX obj: {
 					m.setTripletId(192);
-					GBOX obj = (GBOX) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -19869,9 +19772,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GCBOX : {
+				case GCBOX obj: {
 					m.setTripletId(128);
-					GCBOX obj = (GCBOX) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -19959,9 +19861,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GCHST : {
+				case GCHST obj: {
 					m.setTripletId(195);
-					GCHST obj = (GCHST) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -20015,9 +19916,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GCCHST : {
+				case GCCHST obj: {
 					m.setTripletId(131);
-					GCCHST obj = (GCCHST) m;
 
 					if (obj.getCP() != null) {
 
@@ -20043,9 +19943,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GCOMT : {
+				case GCOMT obj: {
 					m.setTripletId(1);
-					GCOMT obj = (GCOMT) m;
 
 					if (obj.getDATA() != null) {
 
@@ -20075,9 +19974,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GEAR : {
+				case GEAR obj: {
 					m.setTripletId(96);
-					GEAR obj = (GEAR) m;
 
 					if (obj.getDATA() != null) {
 
@@ -20107,9 +20005,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GEIMG : {
+				case GEIMG obj: {
 					m.setTripletId(147);
-					GEIMG obj = (GEIMG) m;
 
 					if (obj.getDATA() != null) {
 
@@ -20139,9 +20036,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GEPROL : {
+				case GEPROL obj: {
 					m.setTripletId(62);
-					GEPROL obj = (GEPROL) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -20169,9 +20065,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GFLT : {
+				case GFLT obj: {
 					m.setTripletId(197);
-					GFLT obj = (GFLT) m;
 
 					{
 
@@ -20199,9 +20094,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GCFLT : {
+				case GCFLT obj: {
 					m.setTripletId(133);
-					GCFLT obj = (GCFLT) m;
 
 					{
 
@@ -20229,9 +20123,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GFARC : {
+				case GFARC obj: {
 					m.setTripletId(199);
-					GFARC obj = (GFARC) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -20299,9 +20192,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GCFARC : {
+				case GCFARC obj: {
 					m.setTripletId(135);
-					GCFARC obj = (GCFARC) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -20341,9 +20233,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GIMD : {
+				case GIMD obj: {
 					m.setTripletId(146);
-					GIMD obj = (GIMD) m;
 
 					if (obj.getDATA() != null) {
 
@@ -20369,9 +20260,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GLINE : {
+				case GLINE obj: {
 					m.setTripletId(193);
-					GLINE obj = (GLINE) m;
 
 					{
 
@@ -20399,9 +20289,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GCLINE : {
+				case GCLINE obj: {
 					m.setTripletId(129);
-					GCLINE obj = (GCLINE) m;
 
 					{
 
@@ -20429,9 +20318,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GMRK : {
+				case GMRK obj: {
 					m.setTripletId(194);
-					GMRK obj = (GMRK) m;
 
 					{
 
@@ -20459,9 +20347,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GCMRK : {
+				case GCMRK obj: {
 					m.setTripletId(130);
-					GCMRK obj = (GCMRK) m;
 
 					{
 
@@ -20489,18 +20376,16 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GNOP1 : {
+				case GNOP1 obj: {
 					m.setTripletId(0);
-					GNOP1 obj = (GNOP1) m;
 
 					buffer[start] = 0;
 
 					break;
 				}
 
-				case AfplibPackage.GPARC : {
+				case GPARC obj: {
 					m.setTripletId(227);
-					GPARC obj = (GPARC) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -20624,9 +20509,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GCPARC : {
+				case GCPARC obj: {
 					m.setTripletId(163);
-					GCPARC obj = (GCPARC) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -20722,9 +20606,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GRLINE : {
+				case GRLINE obj: {
 					m.setTripletId(225);
-					GRLINE obj = (GRLINE) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -20780,9 +20663,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GCRLINE : {
+				case GCRLINE obj: {
 					m.setTripletId(161);
-					GCRLINE obj = (GCRLINE) m;
 
 					{
 
@@ -20810,9 +20692,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSGCH : {
+				case GSGCH obj: {
 					m.setTripletId(4);
-					GSGCH obj = (GSGCH) m;
 
 					if ((4 & 0x88) == 0x08) {
 						buffer[start] = (byte) 4;
@@ -20828,9 +20709,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSAP : {
+				case GSAP obj: {
 					m.setTripletId(34);
-					GSAP obj = (GSAP) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -20902,9 +20782,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSBMX : {
+				case GSBMX obj: {
 					m.setTripletId(13);
-					GSBMX obj = (GSBMX) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -20932,9 +20811,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSCA : {
+				case GSCA obj: {
 					m.setTripletId(52);
-					GSCA obj = (GSCA) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -20978,9 +20856,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSCC : {
+				case GSCC obj: {
 					m.setTripletId(51);
-					GSCC obj = (GSCC) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -21056,9 +20933,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSCD : {
+				case GSCD obj: {
 					m.setTripletId(58);
-					GSCD obj = (GSCD) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -21086,9 +20962,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSCR : {
+				case GSCR obj: {
 					m.setTripletId(57);
-					GSCR obj = (GSCR) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -21116,9 +20991,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSCS : {
+				case GSCS obj: {
 					m.setTripletId(56);
-					GSCS obj = (GSCS) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -21146,9 +21020,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSCH : {
+				case GSCH obj: {
 					m.setTripletId(53);
-					GSCH obj = (GSCH) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -21192,9 +21065,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSCOL : {
+				case GSCOL obj: {
 					m.setTripletId(10);
-					GSCOL obj = (GSCOL) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -21222,9 +21094,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSCP : {
+				case GSCP obj: {
 					m.setTripletId(33);
-					GSCP obj = (GSCP) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -21268,9 +21139,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSECOL : {
+				case GSECOL obj: {
 					m.setTripletId(38);
-					GSECOL obj = (GSECOL) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -21298,9 +21168,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSFLW : {
+				case GSFLW obj: {
 					m.setTripletId(17);
-					GSFLW obj = (GSFLW) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -21340,9 +21209,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSLT : {
+				case GSLT obj: {
 					m.setTripletId(24);
-					GSLT obj = (GSLT) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -21370,9 +21238,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSLW : {
+				case GSLW obj: {
 					m.setTripletId(25);
-					GSLW obj = (GSLW) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -21400,9 +21267,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSMC : {
+				case GSMC obj: {
 					m.setTripletId(55);
-					GSMC obj = (GSMC) m;
 
 					if (3 + 1 > length)
 						length = 3 + 1;
@@ -21446,9 +21312,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSMP : {
+				case GSMP obj: {
 					m.setTripletId(59);
-					GSMP obj = (GSMP) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -21476,9 +21341,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSMS : {
+				case GSMS obj: {
 					m.setTripletId(60);
-					GSMS obj = (GSMS) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -21506,9 +21370,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSMT : {
+				case GSMT obj: {
 					m.setTripletId(41);
-					GSMT obj = (GSMT) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -21536,9 +21399,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSMX : {
+				case GSMX obj: {
 					m.setTripletId(12);
-					GSMX obj = (GSMX) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -21566,9 +21428,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSPS : {
+				case GSPS obj: {
 					m.setTripletId(8);
-					GSPS obj = (GSPS) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -21596,9 +21457,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSPT : {
+				case GSPT obj: {
 					m.setTripletId(40);
-					GSPT obj = (GSPT) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -21626,9 +21486,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSPCOL : {
+				case GSPCOL obj: {
 					m.setTripletId(178);
-					GSPCOL obj = (GSPCOL) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -21738,9 +21597,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSLE : {
+				case GSLE obj: {
 					m.setTripletId(26);
-					GSLE obj = (GSLE) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -21768,9 +21626,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GSLJ : {
+				case GSLJ obj: {
 					m.setTripletId(27);
-					GSLJ obj = (GSLJ) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -21798,9 +21655,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GCBEZ : {
+				case GCBEZ obj: {
 					m.setTripletId(229);
-					GCBEZ obj = (GCBEZ) m;
 
 					{
 
@@ -21828,9 +21684,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.GCCBEZ : {
+				case GCCBEZ obj: {
 					m.setTripletId(165);
-					GCCBEZ obj = (GCCBEZ) m;
 
 					{
 
@@ -21858,9 +21713,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.WINDOW_SPECIFICATION : {
+				case WindowSpecification obj: {
 					m.setTripletId(246);
-					WindowSpecification obj = (WindowSpecification) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -22016,9 +21870,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.DRAWING_ORDER_SUBSET : {
+				case DrawingOrderSubset obj: {
 					m.setTripletId(247);
-					DrawingOrderSubset obj = (DrawingOrderSubset) m;
 
 					if ((247 & 0x88) == 0x08) {
 						buffer[start] = (byte) 247;
@@ -22061,11 +21914,10 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
 			start++; // length is not considered to be part of cs -> model error
 
-			switch (m.eClass().getClassifierID()) {
+			switch (m) {
 
-				case AfplibPackage.AMB : {
+				case AMB obj: {
 					m.setTripletId(210);
-					AMB obj = (AMB) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -22093,9 +21945,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.AMI : {
+				case AMI obj: {
 					m.setTripletId(198);
-					AMI obj = (AMI) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -22123,9 +21974,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.BLN : {
+				case BLN obj: {
 					m.setTripletId(216);
-					BLN obj = (BLN) m;
 
 					if (length == 0)
 						length = 1;
@@ -22139,9 +21989,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.BSU : {
+				case BSU obj: {
 					m.setTripletId(242);
-					BSU obj = (BSU) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -22167,9 +22016,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.DBR : {
+				case DBR obj: {
 					m.setTripletId(230);
-					DBR obj = (DBR) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -22233,9 +22081,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.DIR : {
+				case DIR obj: {
 					m.setTripletId(228);
-					DIR obj = (DIR) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -22299,9 +22146,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.ESU : {
+				case ESU obj: {
 					m.setTripletId(244);
-					ESU obj = (ESU) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -22327,9 +22173,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.NOPCS : {
+				case NOPCS obj: {
 					m.setTripletId(248);
-					NOPCS obj = (NOPCS) m;
 
 					if (obj.getIGNDATA() != null) {
 
@@ -22357,9 +22202,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.OVS : {
+				case OVS obj: {
 					m.setTripletId(114);
-					OVS obj = (OVS) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -22397,9 +22241,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.RMB : {
+				case RMB obj: {
 					m.setTripletId(212);
-					RMB obj = (RMB) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -22427,9 +22270,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.RMI : {
+				case RMI obj: {
 					m.setTripletId(200);
-					RMI obj = (RMI) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -22457,9 +22299,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.RPS : {
+				case RPS obj: {
 					m.setTripletId(238);
-					RPS obj = (RPS) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -22499,9 +22340,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.SBI : {
+				case SBI obj: {
 					m.setTripletId(208);
-					SBI obj = (SBI) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -22529,9 +22369,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.SCFL : {
+				case SCFL obj: {
 					m.setTripletId(240);
-					SCFL obj = (SCFL) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -22557,9 +22396,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.SEC : {
+				case SEC obj: {
 					m.setTripletId(128);
-					SEC obj = (SEC) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -22659,9 +22497,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.SIA : {
+				case SIA obj: {
 					m.setTripletId(194);
-					SIA obj = (SIA) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -22705,9 +22542,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.SIM : {
+				case SIM obj: {
 					m.setTripletId(192);
-					SIM obj = (SIM) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -22735,9 +22571,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.STC : {
+				case STC obj: {
 					m.setTripletId(116);
-					STC obj = (STC) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -22779,9 +22614,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.STO : {
+				case STO obj: {
 					m.setTripletId(246);
-					STO obj = (STO) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -22819,9 +22653,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.SVI : {
+				case SVI obj: {
 					m.setTripletId(196);
-					SVI obj = (SVI) m;
 
 					if (2 + 1 > length)
 						length = 2 + 1;
@@ -22849,9 +22682,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.TBM : {
+				case TBM obj: {
 					m.setTripletId(120);
-					TBM obj = (TBM) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -22911,9 +22743,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.TRN : {
+				case TRN obj: {
 					m.setTripletId(218);
-					TRN obj = (TRN) m;
 
 					if (obj.getTRNDATA() != null) {
 
@@ -22937,9 +22768,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 					break;
 				}
 
-				case AfplibPackage.USC : {
+				case USC obj: {
 					m.setTripletId(118);
-					USC obj = (USC) m;
 
 					if (1 + 1 > length)
 						length = 1 + 1;
@@ -22981,11 +22811,10 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 			length = sf.getRawData().length - 2;
 			return length;
 		}
-		switch (sf.eClass().getClassifierID()) {
+		switch (sf) {
 
-			case AfplibPackage.BAG : {
+			case BAG obj: {
 				sf.setId(13871305);
-				BAG obj = (BAG) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23027,9 +22856,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BBC : {
+			case BBC obj: {
 				sf.setId(13871339);
-				BBC obj = (BBC) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23071,9 +22899,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BCA : {
+			case BCA obj: {
 				sf.setId(13871223);
-				BCA obj = (BCA) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23111,9 +22938,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BCF : {
+			case BCF obj: {
 				sf.setId(13871242);
-				BCF obj = (BCF) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23139,9 +22965,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BCP : {
+			case BCP obj: {
 				sf.setId(13871239);
-				BCP obj = (BCP) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23183,9 +23008,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BDA : {
+			case BDA obj: {
 				sf.setId(13889259);
-				BDA obj = (BDA) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -23236,9 +23060,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BDD : {
+			case BDD obj: {
 				sf.setId(13870827);
-				BDD obj = (BDD) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -23439,9 +23262,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BDG : {
+			case BDG obj: {
 				sf.setId(13871300);
-				BDG obj = (BDG) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23483,9 +23305,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BDI : {
+			case BDI obj: {
 				sf.setId(13871271);
-				BDI obj = (BDI) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23527,9 +23348,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BDM : {
+			case BDM obj: {
 				sf.setId(13871306);
-				BDM obj = (BDM) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23579,9 +23399,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BDT : {
+			case BDT obj: {
 				sf.setId(13871272);
-				BDT obj = (BDT) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23631,9 +23450,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BDX : {
+			case BDX obj: {
 				sf.setId(13871331);
-				BDX obj = (BDX) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23655,9 +23473,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BFG : {
+			case BFG obj: {
 				sf.setId(13871301);
-				BFG obj = (BFG) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23683,9 +23500,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BFM : {
+			case BFM obj: {
 				sf.setId(13871309);
-				BFM obj = (BFM) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23727,9 +23543,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BFN : {
+			case BFN obj: {
 				sf.setId(13871241);
-				BFN obj = (BFN) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23771,9 +23586,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BGR : {
+			case BGR obj: {
 				sf.setId(13871291);
-				BGR obj = (BGR) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23815,9 +23629,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BII : {
+			case BII obj: {
 				sf.setId(13871227);
-				BII obj = (BII) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23843,9 +23656,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BIM : {
+			case BIM obj: {
 				sf.setId(13871355);
-				BIM obj = (BIM) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23887,9 +23699,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BMM : {
+			case BMM obj: {
 				sf.setId(13871308);
-				BMM obj = (BMM) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23927,9 +23738,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BMO : {
+			case BMO obj: {
 				sf.setId(13871327);
-				BMO obj = (BMO) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -23967,9 +23777,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BNG : {
+			case BNG obj: {
 				sf.setId(13871277);
-				BNG obj = (BNG) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -24007,9 +23816,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BOC : {
+			case BOC obj: {
 				sf.setId(13871250);
-				BOC obj = (BOC) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -24043,9 +23851,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BOG : {
+			case BOG obj: {
 				sf.setId(13871303);
-				BOG obj = (BOG) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -24087,9 +23894,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BPF : {
+			case BPF obj: {
 				sf.setId(13871269);
-				BPF obj = (BPF) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -24131,9 +23937,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BPG : {
+			case BPG obj: {
 				sf.setId(13871279);
-				BPG obj = (BPG) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -24175,9 +23980,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BPM : {
+			case BPM obj: {
 				sf.setId(13871307);
-				BPM obj = (BPM) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -24199,9 +24003,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BPS : {
+			case BPS obj: {
 				sf.setId(13871199);
-				BPS obj = (BPS) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -24239,9 +24042,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BPT : {
+			case BPT obj: {
 				sf.setId(13871259);
-				BPT obj = (BPT) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -24283,9 +24085,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BRG : {
+			case BRG obj: {
 				sf.setId(13871302);
-				BRG obj = (BRG) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -24327,9 +24128,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BRS : {
+			case BRS obj: {
 				sf.setId(13871310);
-				BRS obj = (BRS) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -24363,9 +24163,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.BSG : {
+			case BSG obj: {
 				sf.setId(13871321);
-				BSG obj = (BSG) sf;
 
 				charsets.push(charset);
 				charset = CodepageHelper.CHARSET_IBM500;
@@ -24407,9 +24206,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.CAT : {
+			case CAT obj: {
 				sf.setId(13873271);
-				CAT obj = (CAT) sf;
 
 				if (obj.getCATData() != null) {
 
@@ -24428,9 +24226,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.CDD : {
+			case CDD obj: {
 				sf.setId(13870738);
-				CDD obj = (CDD) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -24523,9 +24320,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.CFC : {
+			case CFC obj: {
 				sf.setId(13870986);
-				CFC obj = (CFC) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -24570,9 +24366,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.CFI : {
+			case CFI obj: {
 				sf.setId(13864074);
-				CFI obj = (CFI) sf;
 
 				{
 
@@ -24589,9 +24384,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.CPC : {
+			case CPC obj: {
 				sf.setId(13870983);
-				CPC obj = (CPC) sf;
 
 				if (16 + 1 > length)
 					length = 16 + 1;
@@ -24670,9 +24464,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.CPD : {
+			case CPD obj: {
 				sf.setId(13870727);
-				CPD obj = (CPD) sf;
 
 				if (40 + 1 > length)
 					length = 40 + 1;
@@ -24755,9 +24548,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.CPI : {
+			case CPI obj: {
 				sf.setId(13864071);
-				CPI obj = (CPI) sf;
 
 				{
 
@@ -24774,9 +24566,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.CTC : {
+			case CTC obj: {
 				sf.setId(13871003);
-				CTC obj = (CTC) sf;
 
 				if (18 + 1 > length)
 					length = 18 + 1;
@@ -24795,16 +24586,14 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.DXD : {
+			case DXD obj: {
 				sf.setId(13870819);
-				DXD obj = (DXD) sf;
 
 				return length;
 			}
 
-			case AfplibPackage.EAG : {
+			case EAG obj: {
 				sf.setId(13871561);
-				EAG obj = (EAG) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -24832,9 +24621,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EBC : {
+			case EBC obj: {
 				sf.setId(13871595);
-				EBC obj = (EBC) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -24878,9 +24666,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.ECA : {
+			case ECA obj: {
 				sf.setId(13871479);
-				ECA obj = (ECA) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -24924,9 +24711,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.ECF : {
+			case ECF obj: {
 				sf.setId(13871498);
-				ECF obj = (ECF) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -24954,9 +24740,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.ECP : {
+			case ECP obj: {
 				sf.setId(13871495);
-				ECP obj = (ECP) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -24984,9 +24769,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EDG : {
+			case EDG obj: {
 				sf.setId(13871556);
-				EDG obj = (EDG) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25014,9 +24798,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EDI : {
+			case EDI obj: {
 				sf.setId(13871527);
-				EDI obj = (EDI) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25060,9 +24843,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EDM : {
+			case EDM obj: {
 				sf.setId(13871562);
-				EDM obj = (EDM) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25086,9 +24868,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EDT : {
+			case EDT obj: {
 				sf.setId(13871528);
-				EDT obj = (EDT) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25132,9 +24913,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EDX : {
+			case EDX obj: {
 				sf.setId(13871587);
-				EDX obj = (EDX) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25158,9 +24938,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EFG : {
+			case EFG obj: {
 				sf.setId(13871557);
-				EFG obj = (EFG) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25188,9 +24967,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EFM : {
+			case EFM obj: {
 				sf.setId(13871565);
-				EFM obj = (EFM) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25218,9 +24996,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EFN : {
+			case EFN obj: {
 				sf.setId(13871497);
-				EFN obj = (EFN) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25248,9 +25025,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EGR : {
+			case EGR obj: {
 				sf.setId(13871547);
-				EGR obj = (EGR) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25294,9 +25070,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EII : {
+			case EII obj: {
 				sf.setId(13871483);
-				EII obj = (EII) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25324,9 +25099,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EIM : {
+			case EIM obj: {
 				sf.setId(13871611);
-				EIM obj = (EIM) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25370,9 +25144,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EMM : {
+			case EMM obj: {
 				sf.setId(13871564);
-				EMM obj = (EMM) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25400,9 +25173,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EMO : {
+			case EMO obj: {
 				sf.setId(13871583);
-				EMO obj = (EMO) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25446,9 +25218,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.ENG : {
+			case ENG obj: {
 				sf.setId(13871533);
-				ENG obj = (ENG) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25492,9 +25263,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EOC : {
+			case EOC obj: {
 				sf.setId(13871506);
-				EOC obj = (EOC) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25538,9 +25308,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EOG : {
+			case EOG obj: {
 				sf.setId(13871559);
-				EOG obj = (EOG) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25568,9 +25337,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EPF : {
+			case EPF obj: {
 				sf.setId(13871525);
-				EPF obj = (EPF) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25614,9 +25382,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EPG : {
+			case EPG obj: {
 				sf.setId(13871535);
-				EPG obj = (EPG) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25660,9 +25427,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EPM : {
+			case EPM obj: {
 				sf.setId(13871563);
-				EPM obj = (EPM) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25686,9 +25452,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EPS : {
+			case EPS obj: {
 				sf.setId(13871455);
-				EPS obj = (EPS) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25716,9 +25481,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.EPT : {
+			case EPT obj: {
 				sf.setId(13871515);
-				EPT obj = (EPT) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25762,9 +25526,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.ERG : {
+			case ERG obj: {
 				sf.setId(13871558);
-				ERG obj = (ERG) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25808,9 +25571,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.ERS : {
+			case ERS obj: {
 				sf.setId(13871566);
-				ERS obj = (ERS) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25838,9 +25600,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.ESG : {
+			case ESG obj: {
 				sf.setId(13871577);
-				ESG obj = (ESG) sf;
 
 				if (!charsets.isEmpty())
 					charset = charsets.pop();
@@ -25868,9 +25629,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.FNC : {
+			case FNC obj: {
 				sf.setId(13870985);
-				FNC obj = (FNC) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -26231,9 +25991,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.FND : {
+			case FND obj: {
 				sf.setId(13870729);
-				FND obj = (FND) sf;
 
 				if (40 + 1 > length)
 					length = 40 + 1;
@@ -26464,9 +26223,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.FNG : {
+			case FNG obj: {
 				sf.setId(13889161);
-				FNG obj = (FNG) sf;
 
 				if (obj.getPatData() != null) {
 
@@ -26485,9 +26243,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.FNI : {
+			case FNI obj: {
 				sf.setId(13864073);
-				FNI obj = (FNI) sf;
 
 				{
 
@@ -26504,9 +26261,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.FNN : {
+			case FNN obj: {
 				sf.setId(13872009);
-				FNN obj = (FNN) sf;
 
 				if (obj.getFNNData() != null) {
 
@@ -26525,9 +26281,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.FNM : {
+			case FNM obj: {
 				sf.setId(13869705);
-				FNM obj = (FNM) sf;
 
 				{
 
@@ -26544,9 +26299,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.FNO : {
+			case FNO obj: {
 				sf.setId(13872777);
-				FNO obj = (FNO) sf;
 
 				{
 
@@ -26563,9 +26317,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.FNP : {
+			case FNP obj: {
 				sf.setId(13872265);
-				FNP obj = (FNP) sf;
 
 				{
 
@@ -26582,9 +26335,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.GAD : {
+			case GAD obj: {
 				sf.setId(13889211);
-				GAD obj = (GAD) sf;
 
 				if (obj.getGOCAdat() != null) {
 
@@ -26603,9 +26355,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.GDD : {
+			case GDD obj: {
 				sf.setId(13870779);
-				GDD obj = (GDD) sf;
 
 				if (obj.getGOCAdes() != null) {
 
@@ -26636,9 +26387,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.ICP : {
+			case ICP obj: {
 				sf.setId(13872251);
-				ICP obj = (ICP) sf;
 
 				if (10 + 1 > length)
 					length = 10 + 1;
@@ -26715,9 +26465,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.IDD : {
+			case IDD obj: {
 				sf.setId(13870843);
-				IDD obj = (IDD) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -26798,9 +26547,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.IEL : {
+			case IEL obj: {
 				sf.setId(13873831);
-				IEL obj = (IEL) sf;
 
 				{
 
@@ -26817,9 +26565,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.IID : {
+			case IID obj: {
 				sf.setId(13870715);
-				IID obj = (IID) sf;
 
 				if (20 + 1 > length)
 					length = 20 + 1;
@@ -26974,9 +26721,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.IMM : {
+			case IMM obj: {
 				sf.setId(13872076);
-				IMM obj = (IMM) sf;
 
 				if (16 + 1 > length)
 					length = 16 + 1;
@@ -27011,9 +26757,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.IOB : {
+			case IOB obj: {
 				sf.setId(13873091);
-				IOB obj = (IOB) sf;
 
 				if (16 + 1 > length)
 					length = 16 + 1;
@@ -27148,9 +26893,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.IOC : {
+			case IOC obj: {
 				sf.setId(13870971);
-				IOC obj = (IOC) sf;
 
 				if (11 + 1 > length)
 					length = 11 + 1;
@@ -27255,9 +26999,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.IPD : {
+			case IPD obj: {
 				sf.setId(13889275);
-				IPD obj = (IPD) sf;
 
 				if (obj.getIOCAdat() != null) {
 
@@ -27276,9 +27019,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.IPG : {
+			case IPG obj: {
 				sf.setId(13873071);
-				IPG obj = (IPG) sf;
 
 				if (16 + 1 > length)
 					length = 16 + 1;
@@ -27321,9 +27063,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.IPO : {
+			case IPO obj: {
 				sf.setId(13873112);
-				IPO obj = (IPO) sf;
 
 				if (16 + 1 > length)
 					length = 16 + 1;
@@ -27402,9 +27143,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.IPS : {
+			case IPS obj: {
 				sf.setId(13872991);
-				IPS obj = (IPS) sf;
 
 				if (16 + 1 > length)
 					length = 16 + 1;
@@ -27467,9 +27207,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.IRD : {
+			case IRD obj: {
 				sf.setId(13889147);
-				IRD obj = (IRD) sf;
 
 				if (obj.getIMdata() != null) {
 
@@ -27484,9 +27223,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.LLE : {
+			case LLE obj: {
 				sf.setId(13874320);
-				LLE obj = (LLE) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -27515,9 +27253,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.LNC : {
+			case LNC obj: {
 				sf.setId(13871847);
-				LNC obj = (LNC) sf;
 
 				if (10 + 1 > length)
 					length = 10 + 1;
@@ -27534,9 +27271,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.LND : {
+			case LND obj: {
 				sf.setId(13870823);
-				LND obj = (LND) sf;
 
 				if (10 + 1 > length)
 					length = 10 + 1;
@@ -27763,9 +27499,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MBC : {
+			case MBC obj: {
 				sf.setId(13872107);
-				MBC obj = (MBC) sf;
 
 				{
 
@@ -27782,9 +27517,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MCA : {
+			case MCA obj: {
 				sf.setId(13871991);
-				MCA obj = (MCA) sf;
 
 				{
 
@@ -27801,9 +27535,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MCC : {
+			case MCC obj: {
 				sf.setId(13869704);
-				MCC obj = (MCC) sf;
 
 				{
 
@@ -27820,9 +27553,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MCD : {
+			case MCD obj: {
 				sf.setId(13872018);
-				MCD obj = (MCD) sf;
 
 				{
 
@@ -27839,9 +27571,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MCF : {
+			case MCF obj: {
 				sf.setId(13872010);
-				MCF obj = (MCF) sf;
 
 				{
 
@@ -27858,9 +27589,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MCF1 : {
+			case MCF1 obj: {
 				sf.setId(13873546);
-				MCF1 obj = (MCF1) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -27894,9 +27624,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MDD : {
+			case MDD obj: {
 				sf.setId(13870728);
-				MDD obj = (MDD) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -28001,9 +27730,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MDR : {
+			case MDR obj: {
 				sf.setId(13872067);
-				MDR obj = (MDR) sf;
 
 				{
 
@@ -28020,9 +27748,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MFC : {
+			case MFC obj: {
 				sf.setId(13869192);
-				MFC obj = (MFC) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -28079,9 +27806,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MGO : {
+			case MGO obj: {
 				sf.setId(13872059);
-				MGO obj = (MGO) sf;
 
 				{
 
@@ -28098,9 +27824,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MIO : {
+			case MIO obj: {
 				sf.setId(13872123);
-				MIO obj = (MIO) sf;
 
 				{
 
@@ -28117,9 +27842,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MMC : {
+			case MMC obj: {
 				sf.setId(13870984);
-				MMC obj = (MMC) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -28164,9 +27888,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MMD : {
+			case MMD obj: {
 				sf.setId(13872077);
-				MMD obj = (MMD) sf;
 
 				{
 
@@ -28183,9 +27906,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MMO : {
+			case MMO obj: {
 				sf.setId(13873631);
-				MMO obj = (MMO) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -28214,9 +27936,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MMT : {
+			case MMT obj: {
 				sf.setId(13872008);
-				MMT obj = (MMT) sf;
 
 				{
 
@@ -28233,9 +27954,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MPG : {
+			case MPG obj: {
 				sf.setId(13872047);
-				MPG obj = (MPG) sf;
 
 				{
 
@@ -28252,9 +27972,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MPO : {
+			case MPO obj: {
 				sf.setId(13872088);
-				MPO obj = (MPO) sf;
 
 				{
 
@@ -28271,9 +27990,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MPS : {
+			case MPS obj: {
 				sf.setId(13873503);
-				MPS obj = (MPS) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -28322,9 +28040,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.MSU : {
+			case MSU obj: {
 				sf.setId(13872106);
-				MSU obj = (MSU) sf;
 
 				{
 
@@ -28341,9 +28058,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.NOP : {
+			case NOP obj: {
 				sf.setId(13889262);
-				NOP obj = (NOP) sf;
 
 				if (obj.getUndfData() != null) {
 
@@ -28362,9 +28078,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.OBD : {
+			case OBD obj: {
 				sf.setId(13870699);
-				OBD obj = (OBD) sf;
 
 				{
 
@@ -28381,9 +28096,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.OBP : {
+			case OBP obj: {
 				sf.setId(13872235);
-				OBP obj = (OBP) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -28528,9 +28242,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.OCD : {
+			case OCD obj: {
 				sf.setId(13889170);
-				OCD obj = (OCD) sf;
 
 				if (obj.getObjCdat() != null) {
 
@@ -28549,9 +28262,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.PEC : {
+			case PEC obj: {
 				sf.setId(13871016);
-				PEC obj = (PEC) sf;
 
 				if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
 
@@ -28572,9 +28284,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.PFC : {
+			case PFC obj: {
 				sf.setId(13873800);
-				PFC obj = (PFC) sf;
 
 				if (10 + 1 > length)
 					length = 10 + 1;
@@ -28607,9 +28318,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.PGD : {
+			case PGD obj: {
 				sf.setId(13870767);
-				PGD obj = (PGD) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -28714,9 +28424,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.PGP : {
+			case PGP obj: {
 				sf.setId(13873583);
-				PGP obj = (PGP) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -28745,9 +28454,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.PGP1 : {
+			case PGP1 obj: {
 				sf.setId(13872303);
-				PGP1 obj = (PGP1) sf;
 
 				if (11 + 1 > length)
 					length = 11 + 1;
@@ -28776,9 +28484,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.PMC : {
+			case PMC obj: {
 				sf.setId(13871023);
-				PMC obj = (PMC) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -28811,9 +28518,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.PPO : {
+			case PPO obj: {
 				sf.setId(13872579);
-				PPO obj = (PPO) sf;
 
 				{
 
@@ -28830,9 +28536,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.PTD : {
+			case PTD obj: {
 				sf.setId(13873563);
-				PTD obj = (PTD) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -28941,9 +28646,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.PTD1 : {
+			case PTD1 obj: {
 				sf.setId(13870747);
-				PTD1 obj = (PTD1) sf;
 
 				if (9 + 1 > length)
 					length = 9 + 1;
@@ -29036,9 +28740,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.PTX : {
+			case PTX obj: {
 				sf.setId(13889179);
-				PTX obj = (PTX) sf;
 
 				{
 
@@ -29055,9 +28758,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.TLE : {
+			case TLE obj: {
 				sf.setId(13869200);
-				TLE obj = (TLE) sf;
 
 				{
 
@@ -29074,9 +28776,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 				return length;
 			}
 
-			case AfplibPackage.FGD : {
+			case FGD obj: {
 				sf.setId(13870789);
-				FGD obj = (FGD) sf;
 
 				if (12 + 1 > length)
 					length = 12 + 1;

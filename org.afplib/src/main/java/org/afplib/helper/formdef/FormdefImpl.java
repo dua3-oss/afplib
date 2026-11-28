@@ -5,7 +5,6 @@ import java.util.LinkedList;
 
 import org.afplib.AfpBuilder;
 import org.afplib.afplib.AfplibFactory;
-import org.afplib.afplib.AfplibPackage;
 import org.afplib.afplib.BMM;
 import org.afplib.afplib.BRS;
 import org.afplib.afplib.EMM;
@@ -14,7 +13,6 @@ import org.afplib.afplib.ResourceObjectType;
 import org.afplib.afplib.ResourceObjectTypeObjType;
 import org.afplib.base.SF;
 import org.afplib.io.AfpOutputStream;
-import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -114,7 +112,7 @@ class FormdefImpl implements Formdef {
 			for(int i=0; i<sfs2.length; i++) {
 				if(sfs1[i] instanceof BMM && sfs2[i] instanceof BMM) continue;
 				if(sfs1[i] instanceof EMM && sfs2[i] instanceof EMM) continue;
-				if(!EcoreUtil.equals(sfs2[i], sfs1[i])) {
+				if(!sfs2[i].sameContent(sfs1[i])) {
 					equals = false;
 					break;
 				}
@@ -145,11 +143,11 @@ class FormdefImpl implements Formdef {
 		int i = 0;
 		for(SF sf : mediumMap) {
 			if(sf instanceof BMM) {
-				BMM bmm = (BMM) EcoreUtil.copy(sf);
+				BMM bmm = (BMM) sf.deepCopy();
 				bmm.setMMName(newMMName);
 				sfs[i++] = bmm;
 			} else if(sf instanceof EMM) {
-				EMM emm = (EMM) EcoreUtil.copy(sf);
+				EMM emm = (EMM) sf.deepCopy();
 				emm.setMMName(newMMName);
 				sfs[i++] = emm;
 			} else {
@@ -167,13 +165,13 @@ class FormdefImpl implements Formdef {
 	@Override
 	public void save(AfpOutputStream out, boolean asResource) throws IOException {
 		if(asResource) {
-			BRS brs = new AfpBuilder()
-				.with(AfplibPackage.BRS__RS_NAME, "F1INLINE")
-				.withMember(new AfpBuilder()
-					.with(AfplibPackage.RESOURCE_OBJECT_TYPE__OBJ_TYPE, ResourceObjectTypeObjType.CONST_FORM_MAP_VALUE)
-					.with(AfplibPackage.RESOURCE_OBJECT_TYPE__CON_DATA, new byte[] {0,0,0,0,0,0,0})
-					.create(ResourceObjectType.class))
-				.create(BRS.class);
+			BRS brs = AfpBuilder.of(BRS::new)
+				.with(BRS::setRSName, "F1INLINE")
+				.withMember(BRS::getTriplets, AfpBuilder.of(ResourceObjectType::new)
+					.with(ResourceObjectType::setObjType, ResourceObjectTypeObjType.CONST_FORM_MAP_VALUE)
+					.with(ResourceObjectType::setConData, new byte[] {0,0,0,0,0,0,0})
+					.build())
+				.build();
 			
 			out.writeStructuredField(brs);
 		}
@@ -193,9 +191,9 @@ class FormdefImpl implements Formdef {
 		out.writeStructuredField(AfplibFactory.eINSTANCE.createEFM());
 
 		if(asResource) {
-			ERS ers = new AfpBuilder()
-				.with(AfplibPackage.ERS__RS_NAME, "F1INLINE")
-				.create(ERS.class);
+			ERS ers = AfpBuilder.of(ERS::new)
+				.with(ERS::setRSName, "F1INLINE")
+				.build();
 		
 			out.writeStructuredField(ers);
 		}

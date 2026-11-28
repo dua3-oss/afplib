@@ -10,7 +10,6 @@ import java.io.InputStream;
 
 import org.afplib.AfpBuilder;
 import org.afplib.afplib.AfplibFactory;
-import org.afplib.afplib.AfplibPackage;
 import org.afplib.afplib.BAG;
 import org.afplib.afplib.BMO;
 import org.afplib.afplib.BOC;
@@ -80,96 +79,96 @@ public class PDF2Overlay {
 			
 			String ovlName = String.format("%8s", new File(outs).getName()).substring(0, 8);
 			
-			out.writeStructuredField(new AfpBuilder()
-				.with(AfplibPackage.BRS__RS_NAME, ovlName)
-				.withMember(new AfpBuilder()
-					.with(AfplibPackage.RESOURCE_OBJECT_TYPE__OBJ_TYPE, ResourceObjectTypeObjType.CONST_OVERLAY_VALUE)
-					.with(AfplibPackage.RESOURCE_OBJECT_TYPE__CON_DATA, new byte[] {0,0,0,0,0,0,0})
-					.create(ResourceObjectType.class))
-				.create(BRS.class));
+			out.writeStructuredField(AfpBuilder.of(BRS::new)
+				.with(BRS::setRSName, ovlName)
+				.withMember(BRS::getTriplets, AfpBuilder.of(ResourceObjectType::new)
+					.with(ResourceObjectType::setObjType, ResourceObjectTypeObjType.CONST_OVERLAY_VALUE)
+					.with(ResourceObjectType::setConData, new byte[] {0,0,0,0,0,0,0})
+					.build())
+				.build());
 			
-			out.writeStructuredField(new AfpBuilder()
-				.with(AfplibPackage.BMO__OVLY_NAME, ovlName)
-				.create(BMO.class));
+			out.writeStructuredField(AfpBuilder.of(BMO::new)
+				.with(BMO::setOvlyName, ovlName)
+				.build());
 
-			out.writeStructuredField(new AfpBuilder()
-				.create(BAG.class));
+			out.writeStructuredField(AfpBuilder.of(BAG::new)
+				.build());
 
-			out.writeStructuredField(new AfpBuilder()
-				.with(AfplibPackage.PGD__XPG_BASE, PGDXpgBase.CONST10INCHES_VALUE)
-				.with(AfplibPackage.PGD__YPG_BASE, PGDYpgBase.CONST10INCHES_VALUE)
-				.with(AfplibPackage.PGD__XPG_UNITS, dpi*10)
-				.with(AfplibPackage.PGD__YPG_UNITS, dpi*10)
-				.with(AfplibPackage.PGD__XPG_SIZE, xsize)
-				.with(AfplibPackage.PGD__YPG_SIZE, ysize)
-				.with(AfplibPackage.PGD__RESERVED, 0)
-				.create(PGD.class));
+			out.writeStructuredField(AfpBuilder.of(PGD::new)
+				.with(PGD::setXpgBase, PGDXpgBase.CONST10INCHES_VALUE)
+				.with(PGD::setYpgBase, PGDYpgBase.CONST10INCHES_VALUE)
+				.with(PGD::setXpgUnits, dpi*10)
+				.with(PGD::setYpgUnits, dpi*10)
+				.with(PGD::setXpgSize, xsize)
+				.with(PGD::setYpgSize, ysize)
+				.with(PGD::setReserved, 0)
+				.build());
 
-			out.writeStructuredField(new AfpBuilder()
-				.create(EAG.class));
+			out.writeStructuredField(AfpBuilder.of(EAG::new)
+				.build());
 			
-			out.writeStructuredField(new AfpBuilder()
-				.withMember(new AfpBuilder()
-						.with(AfplibPackage.OBJECT_CLASSIFICATION__OBJ_CLASS, ObjectClassificationObjClass.CONST_TIMEINVARIANT_VALUE)
-						.with(AfplibPackage.OBJECT_CLASSIFICATION__STRUC_FLGS, 64512)
-						.with(AfplibPackage.OBJECT_CLASSIFICATION__REG_OBJ_ID, new byte[] {0x06, 0x07, 0x2b, 0x12, 0x00, 0x04, 0x01, 0x01, 0x3f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00})
-						.create(ObjectClassification.class))
-				.with(AfplibPackage.BOC__OBJ_CNAME, ovlName)
-				.create(BOC.class));
+			out.writeStructuredField(AfpBuilder.of(BOC::new)
+				.withMember(BOC::getTriplets, AfpBuilder.of(ObjectClassification::new)
+						.with(ObjectClassification::setObjClass, ObjectClassificationObjClass.CONST_TIMEINVARIANT_VALUE)
+						.with(ObjectClassification::setStrucFlgs, 64512)
+						.with(ObjectClassification::setRegObjId, new byte[] {0x06, 0x07, 0x2b, 0x12, 0x00, 0x04, 0x01, 0x01, 0x3f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00})
+						.build())
+				.with(BOC::setObjCName, ovlName)
+				.build());
 			
-			out.writeStructuredField(new AfpBuilder()
-				.create(BOG.class));
+			out.writeStructuredField(AfpBuilder.of(BOG::new)
+				.build());
 			
-			out.writeStructuredField(new AfpBuilder()
-				.withMember(new AfpBuilder()
-					.with(AfplibPackage.DESCRIPTOR_POSITION__DES_POS_ID, 1)
-					.create(DescriptorPosition.class))
-				.withMember(new AfpBuilder()
-					.with(AfplibPackage.MEASUREMENT_UNITS__XOA_BASE, MeasurementUnitsXoaBase.CONST10INCHES_VALUE)
-					.with(AfplibPackage.MEASUREMENT_UNITS__YOA_BASE, MeasurementUnitsYoaBase.CONST10INCHES_VALUE)
-					.with(AfplibPackage.MEASUREMENT_UNITS__XOA_UNITS, dpi*10)
-					.with(AfplibPackage.MEASUREMENT_UNITS__YOA_UNITS, dpi*10)
-					.create(MeasurementUnits.class))
-				.withMember(new AfpBuilder()
-					.with(AfplibPackage.OBJECT_AREA_SIZE__SIZE_TYPE, ObjectAreaSizeSizeType.CONST_OBJECT_AREA_SIZE_VALUE)
-					.with(AfplibPackage.OBJECT_AREA_SIZE__XOA_SIZE, xsize)
-					.with(AfplibPackage.OBJECT_AREA_SIZE__YOA_SIZE, ysize)
-					.create(ObjectAreaSize.class))
-				.create(OBD.class));
+			out.writeStructuredField(AfpBuilder.of(OBD::new)
+				.withMember(OBD::getTriplets, AfpBuilder.of(DescriptorPosition::new)
+					.with(DescriptorPosition::setDesPosID, 1)
+					.build())
+				.withMember(OBD::getTriplets, AfpBuilder.of(MeasurementUnits::new)
+					.with(MeasurementUnits::setXoaBase, MeasurementUnitsXoaBase.CONST10INCHES_VALUE)
+					.with(MeasurementUnits::setYoaBase, MeasurementUnitsYoaBase.CONST10INCHES_VALUE)
+					.with(MeasurementUnits::setXoaUnits, dpi*10)
+					.with(MeasurementUnits::setYoaUnits, dpi*10)
+					.build())
+				.withMember(OBD::getTriplets, AfpBuilder.of(ObjectAreaSize::new)
+					.with(ObjectAreaSize::setSizeType, ObjectAreaSizeSizeType.CONST_OBJECT_AREA_SIZE_VALUE)
+					.with(ObjectAreaSize::setXoaSize, xsize)
+					.with(ObjectAreaSize::setYoaSize, ysize)
+					.build())
+				.build());
 			
-			out.writeStructuredField(new AfpBuilder()
-				.with(AfplibPackage.OBP__OA_POS_ID, 1)
-				.with(AfplibPackage.OBP__RG_LENGTH, OBPRGLength.CONST_LENGTH23_VALUE)
-				.with(AfplibPackage.OBP__XOA_OSET, 0)
-				.with(AfplibPackage.OBP__YOA_OSET, 0)
-				.with(AfplibPackage.OBP__XOA_ORENT, OBPXoaOrent.CONST0DEGREES_VALUE)
-				.with(AfplibPackage.OBP__YOA_ORENT, OBPYoaOrent.CONST90DEGREES_VALUE)
-				.with(AfplibPackage.OBP__XOCA_OSET, 0)
-				.with(AfplibPackage.OBP__YOCA_OSET, 0)
-				.with(AfplibPackage.OBP__XOCA_ORENT, OBPXocaOrent.CONST0DEGREES_VALUE)
-				.with(AfplibPackage.OBP__YOCA_ORENT, OBPYocaOrent.CONST90DEGREES_VALUE)
-				.with(AfplibPackage.OBP__REF_CSYS, OBPRefCSys.CONST_PAGE_OR_OVERLAY_VALUE)
-				.create(OBP.class));
+			out.writeStructuredField(AfpBuilder.of(OBP::new)
+				.with(OBP::setOAPosID, 1)
+				.with(OBP::setRGLength, OBPRGLength.CONST_LENGTH23_VALUE)
+				.with(OBP::setXoaOset, 0)
+				.with(OBP::setYoaOset, 0)
+				.with(OBP::setXoaOrent, OBPXoaOrent.CONST0DEGREES_VALUE)
+				.with(OBP::setYoaOrent, OBPYoaOrent.CONST90DEGREES_VALUE)
+				.with(OBP::setXocaOset, 0)
+				.with(OBP::setYocaOset, 0)
+				.with(OBP::setXocaOrent, OBPXocaOrent.CONST0DEGREES_VALUE)
+				.with(OBP::setYocaOrent, OBPYocaOrent.CONST90DEGREES_VALUE)
+				.with(OBP::setRefCSys, OBPRefCSys.CONST_PAGE_OR_OVERLAY_VALUE)
+				.build());
 
-			out.writeStructuredField(new AfpBuilder()
-				.withMember(new AfpBuilder()
-					.withMember(new AfpBuilder()
-						.with(AfplibPackage.MAPPING_OPTION__MAP_VALUE, MappingOptionMapValue.CONST_POSITIONANDTRIM_VALUE)
-						.create(MappingOption.class))
-					.create(MCDRG.class))
-				.create(MCD.class));
+			out.writeStructuredField(AfpBuilder.of(MCD::new)
+				.withMember(MCD::getRG, AfpBuilder.of(MCDRG::new)
+					.withMember(MCDRG::getTriplets, AfpBuilder.of(MappingOption::new)
+						.with(MappingOption::setMapValue, MappingOptionMapValue.CONST_POSITIONANDTRIM_VALUE)
+						.build())
+					.build())
+				.build());
 
-			out.writeStructuredField(new AfpBuilder()
-				.with(AfplibPackage.CDD__XOC_BASE, CDDXocBase.CONST10IN_VALUE)
-				.with(AfplibPackage.CDD__YOC_BASE, CDDYocBase.CONST10IN_VALUE)
-				.with(AfplibPackage.CDD__XOC_UNITS, dpi * 10)
-				.with(AfplibPackage.CDD__YOC_UNITS, dpi * 10)
-				.with(AfplibPackage.CDD__XOC_SIZE, xsize)
-				.with(AfplibPackage.CDD__XOC_SIZE, ysize)
-				.create(CDD.class));
+			out.writeStructuredField(AfpBuilder.of(CDD::new)
+				.with(CDD::setXocBase, CDDXocBase.CONST10IN_VALUE)
+				.with(CDD::setYocBase, CDDYocBase.CONST10IN_VALUE)
+				.with(CDD::setXocUnits, dpi * 10)
+				.with(CDD::setYocUnits, dpi * 10)
+				.with(CDD::setXocSize, xsize)
+				.with(CDD::setXocSize, ysize)
+				.build());
 
-			out.writeStructuredField(new AfpBuilder()
-				.create(EOG.class));
+			out.writeStructuredField(AfpBuilder.of(EOG::new)
+				.build());
 			
 			
 			byte[] buffer = new byte[MAX_OCD_SIZE];
@@ -182,17 +181,17 @@ public class PDF2Overlay {
 				out.writeStructuredField(ocd);
 			}
 			
-			out.writeStructuredField(new AfpBuilder()
-				.with(AfplibPackage.EOC__OBJ_CNAME, ovlName)
-				.create(EOC.class));
+			out.writeStructuredField(AfpBuilder.of(EOC::new)
+				.with(EOC::setObjCName, ovlName)
+				.build());
 
-			out.writeStructuredField(new AfpBuilder()
-				.with(AfplibPackage.EMO__OVLY_NAME, ovlName)
-				.create(EMO.class));
+			out.writeStructuredField(AfpBuilder.of(EMO::new)
+				.with(EMO::setOvlyName, ovlName)
+				.build());
 
-			out.writeStructuredField(new AfpBuilder()
-				.with(AfplibPackage.ERS__RS_NAME, ovlName)
-				.create(ERS.class));
+			out.writeStructuredField(AfpBuilder.of(ERS::new)
+				.with(ERS::setRSName, ovlName)
+				.build());
 			
 		} catch (IOException e) {
 			e.printStackTrace();

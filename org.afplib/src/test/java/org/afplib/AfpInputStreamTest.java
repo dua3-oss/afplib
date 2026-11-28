@@ -4,6 +4,7 @@ import static org.junit.Assert.*;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.util.List;
 
 import org.afplib.afplib.BRS;
 import org.afplib.afplib.ResourceObjectType;
@@ -11,7 +12,6 @@ import org.afplib.base.SF;
 import org.afplib.base.Triplet;
 import org.afplib.io.AfpFormatException;
 import org.afplib.io.AfpInputStream;
-import org.eclipse.emf.common.util.EList;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -36,7 +36,7 @@ public class AfpInputStreamTest {
 		assertTrue(s instanceof BRS);
 		assertEquals(8, ((BRS)s).getRSName().toString().length());
 		assertEquals("F1A10111", ((BRS)s).getRSName().toString());
-		EList<Triplet> g = ((BRS)s).getTriplets();
+		List<Triplet> g = ((BRS)s).getTriplets();
 
 		assertTrue(g.get(0) instanceof ResourceObjectType);
 		Object e = g.get(0);

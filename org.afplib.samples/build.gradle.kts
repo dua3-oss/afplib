@@ -15,9 +15,6 @@ dependencies {
 	add("implementation", "org.slf4j:slf4j-api:1.7.7")
 	add("implementation", "org.slf4j:slf4j-log4j12:1.7.7")
 	add("implementation", "org.apache.commons:commons-lang3:3.3.2")
-	add("implementation", "org.eclipse.emf:org.eclipse.emf.ecore:2.10.1")
-	add("implementation", "org.eclipse.emf:org.eclipse.emf.common:2.10.1")
-	add("implementation", "org.eclipse.emf:org.eclipse.emf.ecore.xmi:2.10.1")
 	add("testImplementation", "junit:junit:4.13.1")
 }
 

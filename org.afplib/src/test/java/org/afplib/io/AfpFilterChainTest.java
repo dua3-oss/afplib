@@ -7,7 +7,6 @@ import java.io.FileInputStream;
 import java.io.IOException;
 
 import org.afplib.base.SF;
-import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.junit.Test;
 
 public class AfpFilterChainTest {
@@ -41,7 +40,7 @@ public class AfpFilterChainTest {
 			SF sf1, sf2;
 			while((sf1 = a1.readStructuredField()) != null) {
 				sf2 = a2.readStructuredField();
-				assertTrue(EcoreUtil.equals(sf1, sf2));
+				assertTrue(sf1.sameContent(sf2));
 			}
 
 		} finally {

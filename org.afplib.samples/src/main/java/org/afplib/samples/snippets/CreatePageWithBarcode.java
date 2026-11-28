@@ -8,7 +8,6 @@ import java.util.Arrays;
 import org.afplib.AfpBuilder;
 import org.afplib.afplib.AMB;
 import org.afplib.afplib.AMI;
-import org.afplib.afplib.AfplibPackage;
 import org.afplib.afplib.BAG;
 import org.afplib.afplib.BBC;
 import org.afplib.afplib.BDA;
@@ -88,112 +87,112 @@ public class CreatePageWithBarcode {
 				0x35, 0x31, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30,
 				0x30, 0x30, 0x30, 0x30, 0x30, 0x30 };
 
-		BDT bdt = new AfpBuilder()											// Begin Document
-				.with(AfplibPackage.BDT__DOC_NAME, "MYFIRST")
-				.withMember(new AfpBuilder()
-						.with(AfplibPackage.CGCSGID__GCSGID, 65535)
-						.with(AfplibPackage.CGCSGID__CPGID, 500)            // Encode all CHARs in EBCDIC
-						.create(CGCSGID.class))
-				.create(BDT.class);
+		BDT bdt = AfpBuilder.of(BDT::new)											// Begin Document
+				.with(BDT::setDocName, "MYFIRST")
+				.withMember(BDT::getTriplets, AfpBuilder.of(CGCSGID::new)
+						.with(CGCSGID::setGCSGID, 65535)
+						.with(CGCSGID::setCPGID, 500)            // Encode all CHARs in EBCDIC
+						.build())
+				.build();
 
-		BPG bpg = new AfpBuilder()											// Begin Page
-				.with(AfplibPackage.BPG__PAGE_NAME, "00000001")
-				.create(BPG.class);
+		BPG bpg = AfpBuilder.of(BPG::new)											// Begin Page
+				.with(BPG::setPageName, "00000001")
+				.build();
 
-		BAG bag = new AfpBuilder()											// Active Environment Group
-				.create(BAG.class);
+		BAG bag = AfpBuilder.of(BAG::new)											// Active Environment Group
+				.build();
 
-		PGD pgd = new AfpBuilder()											// Page descriptor
-				.with(AfplibPackage.PGD__XPG_BASE, PGDXpgBase.CONST10INCHES_VALUE)
-				.with(AfplibPackage.PGD__YPG_BASE, PGDYpgBase.CONST10INCHES_VALUE)
-				.with(AfplibPackage.PGD__XPG_UNITS, 14400)					// 1440 dpi resolution
-				.with(AfplibPackage.PGD__YPG_UNITS, 14400)					// 1440 dpi resolution
-				.with(AfplibPackage.PGD__XPG_SIZE, 12240)					// 8.5 inch
-				.with(AfplibPackage.PGD__YPG_SIZE, 15840)					// 11 inch
-				.with(AfplibPackage.PGD__RESERVED, 0)
-				.create(PGD.class);
+		PGD pgd = AfpBuilder.of(PGD::new)											// Page descriptor
+				.with(PGD::setXpgBase, PGDXpgBase.CONST10INCHES_VALUE)
+				.with(PGD::setYpgBase, PGDYpgBase.CONST10INCHES_VALUE)
+				.with(PGD::setXpgUnits, 14400)					// 1440 dpi resolution
+				.with(PGD::setYpgUnits, 14400)					// 1440 dpi resolution
+				.with(PGD::setXpgSize, 12240)					// 8.5 inch
+				.with(PGD::setYpgSize, 15840)					// 11 inch
+				.with(PGD::setReserved, 0)
+				.build();
 
-		EAG eag = new AfpBuilder()
-				.create(EAG.class);
+		EAG eag = AfpBuilder.of(EAG::new)
+				.build();
 
-		BBC bbc = new AfpBuilder().create(BBC.class);
+		BBC bbc = AfpBuilder.of(BBC::new).build();
 
-        BOG bog = new AfpBuilder()
-                .create(BOG.class);
+        BOG bog = AfpBuilder.of(BOG::new)
+                .build();
 
-        OBD obd = new AfpBuilder()
-                .withMember(new AfpBuilder()
-                        .with(AfplibPackage.DESCRIPTOR_POSITION__DES_POS_ID, 1)
-                        .create(DescriptorPosition.class))
-                .withMember(new AfpBuilder()
-                        .with(AfplibPackage.MEASUREMENT_UNITS__XOA_BASE, MeasurementUnitsXoaBase.CONST10INCHES_VALUE)
-                        .with(AfplibPackage.MEASUREMENT_UNITS__YOA_BASE, MeasurementUnitsYoaBase.CONST10INCHES_VALUE)
-                        .with(AfplibPackage.MEASUREMENT_UNITS__XOA_UNITS, 240 * 10) // 240 dpi
-                        .with(AfplibPackage.MEASUREMENT_UNITS__YOA_UNITS, 240 * 10)
-                        .create(MeasurementUnits.class))
-                .withMember(new AfpBuilder()
-                        .with(AfplibPackage.OBJECT_AREA_SIZE__SIZE_TYPE, ObjectAreaSizeSizeType.CONST_OBJECT_AREA_SIZE_VALUE)
-                        .with(AfplibPackage.OBJECT_AREA_SIZE__XOA_SIZE, 120) // 1/2 inch
-                        .with(AfplibPackage.OBJECT_AREA_SIZE__YOA_SIZE, 120)
-                        .create(ObjectAreaSize.class))
-                .create(OBD.class);
+        OBD obd = AfpBuilder.of(OBD::new)
+                .withMember(OBD::getTriplets, AfpBuilder.of(DescriptorPosition::new)
+                        .with(DescriptorPosition::setDesPosID, 1)
+                        .build())
+                .withMember(OBD::getTriplets, AfpBuilder.of(MeasurementUnits::new)
+                        .with(MeasurementUnits::setXoaBase, MeasurementUnitsXoaBase.CONST10INCHES_VALUE)
+                        .with(MeasurementUnits::setYoaBase, MeasurementUnitsYoaBase.CONST10INCHES_VALUE)
+                        .with(MeasurementUnits::setXoaUnits, 240 * 10) // 240 dpi
+                        .with(MeasurementUnits::setYoaUnits, 240 * 10)
+                        .build())
+                .withMember(OBD::getTriplets, AfpBuilder.of(ObjectAreaSize::new)
+                        .with(ObjectAreaSize::setSizeType, ObjectAreaSizeSizeType.CONST_OBJECT_AREA_SIZE_VALUE)
+                        .with(ObjectAreaSize::setXoaSize, 120) // 1/2 inch
+                        .with(ObjectAreaSize::setYoaSize, 120)
+                        .build())
+                .build();
 
-        OBP obp = new AfpBuilder()
-                .with(AfplibPackage.OBP__OA_POS_ID, 1)
-                .with(AfplibPackage.OBP__RG_LENGTH, OBPRGLength.CONST_LENGTH23_VALUE)
-                .with(AfplibPackage.OBP__XOA_OSET, xpos)
-                .with(AfplibPackage.OBP__YOA_OSET, ypos)
-                .with(AfplibPackage.OBP__XOA_ORENT, OBPXoaOrent.CONST0DEGREES_VALUE)
-                .with(AfplibPackage.OBP__YOA_ORENT, OBPYoaOrent.CONST90DEGREES_VALUE)
-                .with(AfplibPackage.OBP__XOCA_OSET, 0)
-                .with(AfplibPackage.OBP__YOCA_OSET, 0)
-                .with(AfplibPackage.OBP__XOCA_ORENT, OBPXocaOrent.CONST0DEGREES_VALUE)
-                .with(AfplibPackage.OBP__YOCA_ORENT, OBPYocaOrent.CONST90DEGREES_VALUE)
-                .with(AfplibPackage.OBP__REF_CSYS, OBPRefCSys.CONST_PAGE_OR_OVERLAY_VALUE)
-                .create(OBP.class);
+        OBP obp = AfpBuilder.of(OBP::new)
+                .with(OBP::setOAPosID, 1)
+                .with(OBP::setRGLength, OBPRGLength.CONST_LENGTH23_VALUE)
+                .with(OBP::setXoaOset, xpos)
+                .with(OBP::setYoaOset, ypos)
+                .with(OBP::setXoaOrent, OBPXoaOrent.CONST0DEGREES_VALUE)
+                .with(OBP::setYoaOrent, OBPYoaOrent.CONST90DEGREES_VALUE)
+                .with(OBP::setXocaOset, 0)
+                .with(OBP::setYocaOset, 0)
+                .with(OBP::setXocaOrent, OBPXocaOrent.CONST0DEGREES_VALUE)
+                .with(OBP::setYocaOrent, OBPYocaOrent.CONST90DEGREES_VALUE)
+                .with(OBP::setRefCSys, OBPRefCSys.CONST_PAGE_OR_OVERLAY_VALUE)
+                .build();
 
-        MBC mbc = new AfpBuilder()
-                .withMember(new AfpBuilder()
-                        .withMember(new AfpBuilder()
-                                .with(AfplibPackage.MAPPING_OPTION__MAP_VALUE, MappingOptionMapValue.CONST_POSITION_VALUE)
-                                .create(MappingOption.class))
-                        .create(MBCRG.class))
-                .create(MBC.class);
+        MBC mbc = AfpBuilder.of(MBC::new)
+                .withMember(MBC::getRG, AfpBuilder.of(MBCRG::new)
+                        .withMember(MBCRG::getTriplets, AfpBuilder.of(MappingOption::new)
+                                .with(MappingOption::setMapValue, MappingOptionMapValue.CONST_POSITION_VALUE)
+                                .build())
+                        .build())
+                .build();
 
-        BDD bdd = new AfpBuilder()
-        		.with(AfplibPackage.BDD__UBASE, BDDUBASE.CONST10IN_VALUE)
-        		.with(AfplibPackage.BDD__RESERVED, 0)
-        		.with(AfplibPackage.BDD__XUPUB, 3000) // 300 dpi
-        		.with(AfplibPackage.BDD__YUPUB, 300)
-        		.with(AfplibPackage.BDD__XEXTENT, 65535)
-        		.with(AfplibPackage.BDD__YEXTENT, 65535)
-        		.with(AfplibPackage.BDD__RESERVED2, 0)
-        		.with(AfplibPackage.BDD__TYPE, BDDTYPE.CONST_DATA_MATRIX_VALUE)
-        		.with(AfplibPackage.BDD__MOD, 0)
-        		.with(AfplibPackage.BDD__LID, 255)
-        		.with(AfplibPackage.BDD__COLOR, BDDCOLOR.CONST_DEVICEDEFAULT_VALUE)
-        		.with(AfplibPackage.BDD__MODULEWIDTH, 16)
-        		.with(AfplibPackage.BDD__ELEMENTHEIGHT, 65535)
-        		.create(BDD.class);
+        BDD bdd = AfpBuilder.of(BDD::new)
+		.with(BDD::setUBASE, BDDUBASE.CONST10IN_VALUE)
+		.with(BDD::setReserved, 0)
+		.with(BDD::setXUPUB, 3000) // 300 dpi
+		.with(BDD::setYUPUB, 300)
+		.with(BDD::setXEXTENT, 65535)
+		.with(BDD::setYEXTENT, 65535)
+		.with(BDD::setReserved2, 0)
+		.with(BDD::setTYPE, BDDTYPE.CONST_DATA_MATRIX_VALUE)
+		.with(BDD::setMOD, 0)
+		.with(BDD::setLID, 255)
+		.with(BDD::setCOLOR, BDDCOLOR.CONST_DEVICEDEFAULT_VALUE)
+		.with(BDD::setMODULEWIDTH, 16)
+		.with(BDD::setELEMENTHEIGHT, 65535)
+		.build();
 
-        EOG eog = new AfpBuilder()
-                .create(EOG.class);
+        EOG eog = AfpBuilder.of(EOG::new)
+                .build();
 
-        BDA bda = new AfpBuilder()
-        		.with(AfplibPackage.BDA__FLAGS, 128) // No HRI, no Asterisk
-        		.with(AfplibPackage.BDA__XOFFSET, 1)
-        		.with(AfplibPackage.BDA__YOFFSET, 1)
-        		.with(AfplibPackage.BDA__DATA, data)
-        		.create(BDA.class);
+        BDA bda = AfpBuilder.of(BDA::new)
+		.with(BDA::setFlags, 128) // No HRI, no Asterisk
+		.with(BDA::setXoffset, 1)
+		.with(BDA::setYoffset, 1)
+		.with(BDA::setData, data)
+		.build();
 
-		EBC ebc = new AfpBuilder()											// End Page
-				.create(EBC.class);
+		EBC ebc = AfpBuilder.of(EBC::new)											// End Page
+				.build();
 
-		EPG epg = new AfpBuilder()											// End Page
-				.create(EPG.class);
+		EPG epg = AfpBuilder.of(EPG::new)											// End Page
+				.build();
 
-		EDT edt = new AfpBuilder()											// End Document
-				.create(EDT.class);
+		EDT edt = AfpBuilder.of(EDT::new)											// End Document
+				.build();
 
 
 		for(SF sf : Arrays.asList(bdt, bpg, bag, pgd, eag, bbc, bog, obd, obp, mbc, bdd, eog, bda, ebc, epg, edt)) {

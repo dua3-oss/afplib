@@ -12,10 +12,7 @@ import org.afplib.afplib.IPS;
 import org.afplib.afplib.ObjectClassification;
 import org.afplib.afplib.ResourceObjectType;
 import org.afplib.afplib.ResourceObjectTypeObjType;
-import org.afplib.base.BasePackage;
 import org.afplib.base.Triplet;
-import org.eclipse.emf.ecore.EObject;
-import org.eclipse.emf.ecore.EReference;
 
 /**
  * Identifies an AFP resource.
@@ -195,13 +192,13 @@ public class ResourceKey {
 
 	public static ResourceKey toResourceKey(IPO ipo) {
 		String objName = ipo.getOvlyName();
-		objName = overrideGID(ipo, objName);
+		objName = overrideGID(ipo.getTriplets(), objName);
 		return new ResourceKey(ResourceObjectTypeObjType.CONST_OVERLAY, objName);
 	}
 
 	public static ResourceKey toResourceKey(IPS ips) {
 		String objName = ips.getPsegName();
-		objName = overrideGID(ips, objName);
+		objName = overrideGID(ips.getTriplets(), objName);
 		return new ResourceKey(ResourceObjectTypeObjType.CONST_PAGE_SEGMENT, objName);
 	}
 
@@ -212,7 +209,7 @@ public class ResourceKey {
 		ResourceKey key = null;
 		String objName = iob.getObjName();
 
-		objName = overrideGID(iob, objName);
+		objName = overrideGID(iob.getTriplets(), objName);
 
 		switch(type) {
 		case CONST_BAR_CODE_BCOCA:
@@ -241,20 +238,14 @@ public class ResourceKey {
 		return key;
 	}
 
-	private static String overrideGID(EObject eobj, String objName) {
-		for(EReference ref : eobj.eClass().getEAllContainments()) {
-			if (ref.equals(BasePackage.Literals.SF__CHILDREN)) continue;
-			for(Object t : (List<?>) eobj.eGet(ref)) {
-				if(t instanceof FullyQualifiedName) {
-					FullyQualifiedName fqn = (FullyQualifiedName) t;
-					if(fqn.getFQNType() == null) continue;
-					if(FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE != fqn.getFQNType().intValue()) continue;
-					objName = fqn.getFQName();
-					break;
-				}
+	private static String overrideGID(List<Triplet> triplets, String objName) {
+		for (Triplet triplet : triplets) {
+			if (triplet instanceof FullyQualifiedName fqn
+					&& fqn.getFQNType() != null
+					&& fqn.getFQNType() == FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE) {
+				return fqn.getFQName();
 			}
 		}
 		return objName;
 	}
-
 }

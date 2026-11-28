@@ -1,0 +1,65 @@
+package org.afplib.helper.formdef;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import org.afplib.afplib.BMM;
+import org.afplib.afplib.Comment;
+import org.afplib.afplib.EMM;
+import org.afplib.base.SF;
+import org.junit.Test;
+
+public class FormdefCopyTest {
+    @Test
+    public void renamingKeepsIndependentCopiesOfTheMediumMapEnvelope() {
+        var begin = new BMM();
+        begin.setMMName("ORIGINAL");
+        begin.setRawData(new byte[] { 1, 2, 3 });
+        var comment = new Comment();
+        comment.setComment("Original comment");
+        begin.getTriplets().add(comment);
+
+        var end = new EMM();
+        end.setMMName("ORIGINAL");
+
+        Formdef formdef = new FormdefImpl();
+        formdef.add("NEW-NAME", new SF[] { begin, end });
+
+        SF[] copy = formdef.findByName("NEW-NAME").getSfs();
+        var copiedBegin = (BMM) copy[0];
+        var copiedComment = (Comment) copiedBegin.getTriplets().getFirst();
+
+        assertEquals("ORIGINAL", begin.getMMName());
+        assertEquals("NEW-NAME", copiedBegin.getMMName());
+        assertEquals("NEW-NAME", ((EMM) copy[1]).getMMName());
+        assertNotSame(comment, copiedComment);
+        assertSame(begin, comment.parent());
+        assertSame(copiedBegin, copiedComment.parent());
+
+        copiedBegin.setMMName("ORIGINAL");
+        assertTrue(begin.sameContent(copiedBegin));
+        copiedBegin.getRawData()[0] = 9;
+        assertFalse(begin.sameContent(copiedBegin));
+        assertEquals(1, begin.getRawData()[0]);
+    }
+
+    @Test
+    public void movingATripletRemovesItFromItsPreviousField() {
+        var first = new BMM();
+        var second = new BMM();
+        var triplet = new Comment();
+
+        first.getTriplets().add(triplet);
+        second.getTriplets().addAll(first.getTriplets());
+
+        assertTrue(first.getTriplets().isEmpty());
+        assertSame(triplet, second.getTriplets().getFirst());
+        assertSame(second, triplet.parent());
+        second.getTriplets().clear();
+        assertNull(triplet.parent());
+    }
+}

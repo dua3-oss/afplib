@@ -4,10 +4,9 @@ import java.io.BufferedInputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
 
+import org.afplib.base.AfpObject;
 import org.afplib.base.SF;
 import org.afplib.io.AfpInputStream;
-import org.eclipse.emf.ecore.EAttribute;
-import org.eclipse.emf.ecore.EObject;
 
 public class DumpAFP {
 
@@ -17,7 +16,7 @@ public class DumpAFP {
 			
 			SF sf;
 			while((sf = in.readStructuredField()) != null) {
-				System.out.print(sf.eClass().getName()+"  ");
+				System.out.print(sf.getClass().getSimpleName()+"  ");
 				printAttributes(sf);
 				System.out.println();
 				printContents(sf, 2);
@@ -27,19 +26,17 @@ public class DumpAFP {
 		}
 	}
 	
-	private static void printAttributes(EObject eobj) {
-		for(EAttribute atr : eobj.eClass().getEAllAttributes()) {
-			System.out.print(atr.getName()+":"+eobj.eGet(atr)+",");
-		}
+	private static void printAttributes(AfpObject object) {
+		object.attributes().forEach((name, value) -> System.out.print(name + ":" + value + ","));
 	}
 	
-	private static void printContents(EObject eobj, int indent) {
-		for(EObject eo : eobj.eContents()) {
+	private static void printContents(AfpObject object, int indent) {
+		for(AfpObject child : object.contents()) {
 			for(int i=0; i<indent; i++) System.out.print(" ");
-			System.out.print(eo.eClass().getName()+"  ");
-			printAttributes(eo);
+			System.out.print(child.getClass().getSimpleName()+"  ");
+			printAttributes(child);
 			System.out.println();
-			printContents(eo, indent + 2);
+			printContents(child, indent + 2);
 		}
 	}
 	

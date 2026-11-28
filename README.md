@@ -3,7 +3,7 @@ afplib
 
 JAVA Library for reading &amp; writing AFP (Advanced Function Presentation) Files. See https://en.wikipedia.org/wiki/Advanced_Function_Presentation
 
-afplib provides a low level API to transform AFP files, i.e. structured fields, triplets, ... into JAVA objects and vice versa. To make use of it you need to know MO:DCA (see http://afpcinc.org/wp-content/uploads/2016/08/MODCA-Reference-Mixed-Object-Document-Content-Architecture-Reference.pdf). afplib is build on top of EMF (Eclipse Modeling Framework) - http://www.eclipse.org/modeling/emf/
+afplib provides a low level API to transform AFP files, i.e. structured fields, triplets, ... into JAVA objects and vice versa. To make use of it you need to know MO:DCA (see http://afpcinc.org/wp-content/uploads/2016/08/MODCA-Reference-Mixed-Object-Document-Content-Architecture-Reference.pdf). The AFP object model uses plain Java classes and collections.
 
 Home: http://afplib.org
 
@@ -76,15 +76,11 @@ and afplib's representation of it:
 
 ```java
 ...
-public interface BDT extends SF {
-	String getDocName();
-	void setDocName(String value);
-
-	Integer getReserved();
-	void setReserved(Integer value);
-
-	EList<Triplet> getTriplets();
-} // BDT
+BDT bdt = new BDT();
+bdt.setDocName("HELLOWLD");
+String name = bdt.getDocName();
+Integer reserved = bdt.getReserved();
+List<Triplet> triplets = bdt.getTriplets();
 ```
 
 afplib frees you from creating the structured field introducer (ID, calculating structured field length), and knowing which attributes at what position and length a structured field has.
@@ -134,3 +130,22 @@ HELLOWLD                # System.out.println(edt.getDocName());
 ```
 
 
+## Working on the model
+
+Edit [the Java model schema](org.afplib.generator/src/model/afp-java-model.xml)
+to change the generated classes, enums, or factory methods. Gradle generates
+the sources as part of the library build. You can run just the generator with
+`./gradlew :org.afplib:generateAfpModel`. It uses the JDK XML parser and writes to
+`org.afplib/build/generated/sources/afpModel/java`.
+
+AFP byte layouts live in [StructuredFieldFactory.java](org.afplib/src/main/java/org/afplib/io/StructuredFieldFactory.java).
+Update the reader and writer there when changing the format of a field. The
+original format catalog and Swift sources in `org.afplib.generator/src` are
+available for reference.
+
+To construct model objects, use a constructor, a factory method, or
+`AfpBuilder.of(BDT::new).with(BDT::setDocName, "HELLOWLD").build()`.
+Collection getters return mutable Java lists. Adding an object to a new
+parent moves it out of the old parent's list. Use `contents()`, `attributes()`,
+`deepCopy()`, and `sameContent()` for traversal, inspection, copying, and
+structural comparison.

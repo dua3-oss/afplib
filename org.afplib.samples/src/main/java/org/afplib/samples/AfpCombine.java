@@ -73,8 +73,6 @@ import org.afplib.io.AfpOutputStream;
 import org.afplib.io.Filter;
 import org.afplib.io.Filter.STATE;
 import org.apache.commons.lang3.StringUtils;
-import org.eclipse.emf.common.util.EList;
-import org.eclipse.emf.ecore.EObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -514,7 +512,7 @@ public class AfpCombine {
 	private void renameBRSERS(SF sf, String newName) {	
 		if(sf instanceof BRS) {
 			((BRS)sf).setRSName(newName);
-			EList<Triplet> triplets = ((BRS)sf).getTriplets();
+			List<Triplet> triplets = ((BRS)sf).getTriplets();
 			for(Object t : triplets) {
 				if(t instanceof FullyQualifiedName) {
 					FullyQualifiedName fqn = (FullyQualifiedName) t;
@@ -567,7 +565,7 @@ public class AfpCombine {
 		}
 	}
 
-	private void overrideGid(EList<Triplet> triplets, String newName) {
+	private void overrideGid(List<Triplet> triplets, String newName) {
 		for(Object t : triplets) {
 			if(t instanceof FullyQualifiedName) {
 				FullyQualifiedName fqn = (FullyQualifiedName) t;
@@ -717,8 +715,8 @@ public class AfpCombine {
 		STATE result = Filter.STATE.UNTOUCHED;
 		
 		for(MDRRG rg : sf.getRG()) {
-			EList<Triplet> mcfGroup = rg.getTriplets();
-			for(EObject triplet : mcfGroup) {
+			List<Triplet> mcfGroup = rg.getTriplets();
+			for(Triplet triplet : mcfGroup) {
 				if(triplet instanceof FullyQualifiedName) {
 					log.trace("{}", triplet);
 					int fqnType = ((FullyQualifiedName) triplet).getFQNType();

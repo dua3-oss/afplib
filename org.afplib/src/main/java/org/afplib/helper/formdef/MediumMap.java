@@ -2,7 +2,6 @@ package org.afplib.helper.formdef;
 
 import java.util.HashMap;
 
-import org.afplib.afplib.AfplibPackage;
 import org.afplib.afplib.BMM;
 import org.afplib.afplib.ExtendedResourceLocalIdentifier;
 import org.afplib.afplib.FullyQualifiedName;
@@ -15,7 +14,6 @@ import org.afplib.afplib.MMT;
 import org.afplib.afplib.MMTRG;
 import org.afplib.base.SF;
 import org.afplib.base.Triplet;
-import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -48,16 +46,16 @@ public class MediumMap {
 		HashMap<Integer, String> lid2MediumName = new HashMap<Integer, String>();
 		
 		for(SF sf : mediumMap) {
-			switch(sf.eClass().getClassifierID()) {
-			case AfplibPackage.MMT:
-				mapMediumType(lid2MediumName, (MMT) sf);
+			switch(sf) {
+			case MMT mmt:
+				mapMediumType(lid2MediumName, mmt);
 				break;
-			case AfplibPackage.MFC:
-				mfc = (MFC) sf;
+			case MFC field:
+				mfc = field;
 				break;
-			case AfplibPackage.MMC:
+			case MMC mmc:
 				int mediaHigh = 0;
-				for(MMCRG rg : ((MMC)sf).getRg()) {
+				for(MMCRG rg : mmc.getRg()) {
 					switch(MMCRGkey.get(rg.getKey())) {
 					case CONST_DUPLEXCONTROL:
 						if(rg.getValue() == 1) plex = Plex.SIMPLEX;
@@ -80,6 +78,8 @@ public class MediumMap {
 					}
 				}
 				break;
+			default:
+				break;
 			}
 		}
 		
@@ -90,14 +90,15 @@ public class MediumMap {
 			Integer lid = null;
 			String name = null;
 			for(Triplet t : rg.getTriplets()) {
-				switch(t.eClass().getClassifierID()) {
-				case AfplibPackage.FULLY_QUALIFIED_NAME:
-					FullyQualifiedName fqn = (FullyQualifiedName)t;
+				switch(t) {
+				case FullyQualifiedName fqn:
 					if(fqn.getFQNFormat() == FullyQualifiedNameFQNFormat.CONST_CHARACTERSTRING_VALUE)
 						name = fqn.getFQName();
 					break;
-				case AfplibPackage.EXTENDED_RESOURCE_LOCAL_IDENTIFIER:
-					lid = ((ExtendedResourceLocalIdentifier)t).getResLID();
+				case ExtendedResourceLocalIdentifier resourceId:
+					lid = resourceId.getResLID();
+					break;
+				default:
 					break;
 				}
 			}
@@ -151,7 +152,7 @@ public class MediumMap {
 		MediumMap other = (MediumMap) obj;
 		if(sfs.length != other.sfs.length) return false;
 		for(int i=0; i<sfs.length; i++) {
-			if(!EcoreUtil.equals(sfs[i], other.sfs[i])) return false;
+			if(!sfs[i].sameContent(other.sfs[i])) return false;
 		}
 		return true;
 	}

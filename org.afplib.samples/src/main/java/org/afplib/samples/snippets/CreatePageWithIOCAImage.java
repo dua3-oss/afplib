@@ -10,7 +10,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 import org.afplib.AfpBuilder;
-import org.afplib.afplib.AfplibPackage;
 import org.afplib.afplib.BAG;
 import org.afplib.afplib.BDT;
 import org.afplib.afplib.BIM;
@@ -82,156 +81,156 @@ public class CreatePageWithIOCAImage {
 		int xsize = 800;
 		int ysize = 480;
 
-		BDT bdt = new AfpBuilder()											// Begin Document
-				.with(AfplibPackage.BDT__DOC_NAME, "MYFIRST")
-				.withMember(new AfpBuilder()
-						.with(AfplibPackage.CGCSGID__GCSGID, 65535)
-						.with(AfplibPackage.CGCSGID__CPGID, 500)            // Encode all CHARs in EBCDIC
-						.create(CGCSGID.class))
-				.create(BDT.class);
+		BDT bdt = AfpBuilder.of(BDT::new)											// Begin Document
+				.with(BDT::setDocName, "MYFIRST")
+				.withMember(BDT::getTriplets, AfpBuilder.of(CGCSGID::new)
+						.with(CGCSGID::setGCSGID, 65535)
+						.with(CGCSGID::setCPGID, 500)            // Encode all CHARs in EBCDIC
+						.build())
+				.build();
 
-		BPG bpg = new AfpBuilder()											// Begin Page
-				.with(AfplibPackage.BPG__PAGE_NAME, "00000001")
-				.create(BPG.class);
+		BPG bpg = AfpBuilder.of(BPG::new)											// Begin Page
+				.with(BPG::setPageName, "00000001")
+				.build();
 
-		BAG bag = new AfpBuilder()											// Active Environment Group
-				.create(BAG.class);
+		BAG bag = AfpBuilder.of(BAG::new)											// Active Environment Group
+				.build();
 
-		PGD pgd = new AfpBuilder()											// Page descriptor
-				.with(AfplibPackage.PGD__XPG_BASE, PGDXpgBase.CONST10INCHES_VALUE)
-				.with(AfplibPackage.PGD__YPG_BASE, PGDYpgBase.CONST10INCHES_VALUE)
-				.with(AfplibPackage.PGD__XPG_UNITS, 14400)					// 1440 dpi resolution
-				.with(AfplibPackage.PGD__YPG_UNITS, 14400)					// 1440 dpi resolution
-				.with(AfplibPackage.PGD__XPG_SIZE, 12240)					// 8.5 inch
-				.with(AfplibPackage.PGD__YPG_SIZE, 15840)					// 11 inch
-				.with(AfplibPackage.PGD__RESERVED, 0)
-				.create(PGD.class);
+		PGD pgd = AfpBuilder.of(PGD::new)											// Page descriptor
+				.with(PGD::setXpgBase, PGDXpgBase.CONST10INCHES_VALUE)
+				.with(PGD::setYpgBase, PGDYpgBase.CONST10INCHES_VALUE)
+				.with(PGD::setXpgUnits, 14400)					// 1440 dpi resolution
+				.with(PGD::setYpgUnits, 14400)					// 1440 dpi resolution
+				.with(PGD::setXpgSize, 12240)					// 8.5 inch
+				.with(PGD::setYpgSize, 15840)					// 11 inch
+				.with(PGD::setReserved, 0)
+				.build();
 
-		EAG eag = new AfpBuilder()
-				.create(EAG.class);
+		EAG eag = AfpBuilder.of(EAG::new)
+				.build();
 
-		BIM bim = new AfpBuilder()
-				.create(BIM.class);
+		BIM bim = AfpBuilder.of(BIM::new)
+				.build();
 
-		BOG bog = new AfpBuilder()
-				.create(BOG.class);
+		BOG bog = AfpBuilder.of(BOG::new)
+				.build();
 
-		OBD obd = new AfpBuilder()
-				.withMember(new AfpBuilder()
-						.with(AfplibPackage.DESCRIPTOR_POSITION__DES_POS_ID, 1)
-						.create(DescriptorPosition.class))
-					.withMember(new AfpBuilder()
-						.with(AfplibPackage.MEASUREMENT_UNITS__XOA_BASE, MeasurementUnitsXoaBase.CONST10INCHES_VALUE)
-						.with(AfplibPackage.MEASUREMENT_UNITS__YOA_BASE, MeasurementUnitsYoaBase.CONST10INCHES_VALUE)
-						.with(AfplibPackage.MEASUREMENT_UNITS__XOA_UNITS, dpi*10)
-						.with(AfplibPackage.MEASUREMENT_UNITS__YOA_UNITS, dpi*10)
-						.create(MeasurementUnits.class))
-					.withMember(new AfpBuilder()
-						.with(AfplibPackage.OBJECT_AREA_SIZE__SIZE_TYPE, ObjectAreaSizeSizeType.CONST_OBJECT_AREA_SIZE_VALUE)
-						.with(AfplibPackage.OBJECT_AREA_SIZE__XOA_SIZE, xsize)
-						.with(AfplibPackage.OBJECT_AREA_SIZE__YOA_SIZE, ysize)
-						.create(ObjectAreaSize.class))
-					.create(OBD.class);
+		OBD obd = AfpBuilder.of(OBD::new)
+				.withMember(OBD::getTriplets, AfpBuilder.of(DescriptorPosition::new)
+						.with(DescriptorPosition::setDesPosID, 1)
+						.build())
+					.withMember(OBD::getTriplets, AfpBuilder.of(MeasurementUnits::new)
+						.with(MeasurementUnits::setXoaBase, MeasurementUnitsXoaBase.CONST10INCHES_VALUE)
+						.with(MeasurementUnits::setYoaBase, MeasurementUnitsYoaBase.CONST10INCHES_VALUE)
+						.with(MeasurementUnits::setXoaUnits, dpi*10)
+						.with(MeasurementUnits::setYoaUnits, dpi*10)
+						.build())
+					.withMember(OBD::getTriplets, AfpBuilder.of(ObjectAreaSize::new)
+						.with(ObjectAreaSize::setSizeType, ObjectAreaSizeSizeType.CONST_OBJECT_AREA_SIZE_VALUE)
+						.with(ObjectAreaSize::setXoaSize, xsize)
+						.with(ObjectAreaSize::setYoaSize, ysize)
+						.build())
+					.build();
 
-		OBP obp = new AfpBuilder()
-				.with(AfplibPackage.OBP__OA_POS_ID, 1)
-				.with(AfplibPackage.OBP__RG_LENGTH, OBPRGLength.CONST_LENGTH23_VALUE)
-				.with(AfplibPackage.OBP__XOA_OSET, 0)
-				.with(AfplibPackage.OBP__YOA_OSET, 0)
-				.with(AfplibPackage.OBP__XOA_ORENT, OBPXoaOrent.CONST0DEGREES_VALUE)
-				.with(AfplibPackage.OBP__YOA_ORENT, OBPYoaOrent.CONST90DEGREES_VALUE)
-				.with(AfplibPackage.OBP__XOCA_OSET, 0)
-				.with(AfplibPackage.OBP__YOCA_OSET, 0)
-				.with(AfplibPackage.OBP__XOCA_ORENT, OBPXocaOrent.CONST0DEGREES_VALUE)
-				.with(AfplibPackage.OBP__YOCA_ORENT, OBPYocaOrent.CONST90DEGREES_VALUE)
-				.with(AfplibPackage.OBP__REF_CSYS, OBPRefCSys.CONST_PAGE_OR_OVERLAY_VALUE)
-				.create(OBP.class);
+		OBP obp = AfpBuilder.of(OBP::new)
+				.with(OBP::setOAPosID, 1)
+				.with(OBP::setRGLength, OBPRGLength.CONST_LENGTH23_VALUE)
+				.with(OBP::setXoaOset, 0)
+				.with(OBP::setYoaOset, 0)
+				.with(OBP::setXoaOrent, OBPXoaOrent.CONST0DEGREES_VALUE)
+				.with(OBP::setYoaOrent, OBPYoaOrent.CONST90DEGREES_VALUE)
+				.with(OBP::setXocaOset, 0)
+				.with(OBP::setYocaOset, 0)
+				.with(OBP::setXocaOrent, OBPXocaOrent.CONST0DEGREES_VALUE)
+				.with(OBP::setYocaOrent, OBPYocaOrent.CONST90DEGREES_VALUE)
+				.with(OBP::setRefCSys, OBPRefCSys.CONST_PAGE_OR_OVERLAY_VALUE)
+				.build();
 
-		MIO mio = new AfpBuilder()
-				.withMember(new AfpBuilder()
-						.withMember(new AfpBuilder()
-							.with(AfplibPackage.MAPPING_OPTION__MAP_VALUE, MappingOptionMapValue.CONST_POSITIONANDTRIM_VALUE)
-							.create(MappingOption.class))
-						.create(MIORG.class))
-					.create(MIO.class);
+		MIO mio = AfpBuilder.of(MIO::new)
+				.withMember(MIO::getRG, AfpBuilder.of(MIORG::new)
+						.withMember(MIORG::getTriplets, AfpBuilder.of(MappingOption::new)
+							.with(MappingOption::setMapValue, MappingOptionMapValue.CONST_POSITIONANDTRIM_VALUE)
+							.build())
+						.build())
+					.build();
 
-		IDD idd = new AfpBuilder()
-				.with(AfplibPackage.IDD__UNITBASE, IDDUNITBASE.CONST10INCHES_VALUE)
-				.with(AfplibPackage.IDD__XRESOL, dpi * 10)
-				.with(AfplibPackage.IDD__YRESOL, dpi * 10)
-				.with(AfplibPackage.IDD__XSIZE, xsize)
-				.with(AfplibPackage.IDD__YSIZE, ysize)
-				.withMember(new AfpBuilder()
-						.with(AfplibPackage.IOCA_FUNCTION_SET_IDENTIFICATION__CATEGORY, 1)
-						.with(AfplibPackage.IOCA_FUNCTION_SET_IDENTIFICATION__FCNSET, 45)
-						.create(IOCAFunctionSetIdentification.class))
-				.create(IDD.class);
+		IDD idd = AfpBuilder.of(IDD::new)
+				.with(IDD::setUNITBASE, IDDUNITBASE.CONST10INCHES_VALUE)
+				.with(IDD::setXRESOL, dpi * 10)
+				.with(IDD::setYRESOL, dpi * 10)
+				.with(IDD::setXSIZE, xsize)
+				.with(IDD::setYSIZE, ysize)
+				.withMember(IDD::getSDFS, AfpBuilder.of(IOCAFunctionSetIdentification::new)
+						.with(IOCAFunctionSetIdentification::setCATEGORY, 1)
+						.with(IOCAFunctionSetIdentification::setFCNSET, 45)
+						.build())
+				.build();
 
-		EOG eog = new AfpBuilder()
-				.create(EOG.class);
+		EOG eog = AfpBuilder.of(EOG::new)
+				.build();
 
-		BeginSegment beginSegment = new AfpBuilder().create(BeginSegment.class);
-		BeginImage beginImage = new AfpBuilder()
-				.with(AfplibPackage.BEGIN_IMAGE__OBJTYPE, 255)
-				.create(BeginImage.class);
+		BeginSegment beginSegment = AfpBuilder.of(BeginSegment::new).build();
+		BeginImage beginImage = AfpBuilder.of(BeginImage::new)
+				.with(BeginImage::setOBJTYPE, 255)
+				.build();
 
-		TileTOC toc = new AfpBuilder()
-				.with(AfplibPackage.TILE_TOC__RESERVED, 0)
-				.create(TileTOC.class);
+		TileTOC toc = AfpBuilder.of(TileTOC::new)
+				.with(TileTOC::setReserved, 0)
+				.build();
 
-		BeginTile beginTile = new AfpBuilder()
-				.create(BeginTile.class);
+		BeginTile beginTile = AfpBuilder.of(BeginTile::new)
+				.build();
 
-		TilePosition tilePosition = new AfpBuilder()
-				.with(AfplibPackage.TILE_POSITION__XOFFSET, 0)
-				.with(AfplibPackage.TILE_POSITION__YOFFSET, 0)
-				.create(TilePosition.class);
+		TilePosition tilePosition = AfpBuilder.of(TilePosition::new)
+				.with(TilePosition::setXOFFSET, 0)
+				.with(TilePosition::setYOFFSET, 0)
+				.build();
 
-		TileSize tileSize = new AfpBuilder()
-				.with(AfplibPackage.TILE_SIZE__THSIZE, xsize)
-				.with(AfplibPackage.TILE_SIZE__TVSIZE, ysize)
-				.create(TileSize.class);
+		TileSize tileSize = AfpBuilder.of(TileSize::new)
+				.with(TileSize::setTHSIZE, xsize)
+				.with(TileSize::setTVSIZE, ysize)
+				.build();
 
-		ImageEncoding imageEncoding = new AfpBuilder()
-				.with(AfplibPackage.IMAGE_ENCODING__COMPRID, ImageEncodingCOMPRID.CONST_NO_COMPRESSION_VALUE)
-				.with(AfplibPackage.IMAGE_ENCODING__RECID, ImageEncodingRECID.CONST_RIDIC_VALUE)
-				.with(AfplibPackage.IMAGE_ENCODING__BITORDR, ImageEncodingBITORDR.CONST_LEFTTORIGHT_VALUE)
-				.create(ImageEncoding.class);
+		ImageEncoding imageEncoding = AfpBuilder.of(ImageEncoding::new)
+				.with(ImageEncoding::setCOMPRID, ImageEncodingCOMPRID.CONST_NO_COMPRESSION_VALUE)
+				.with(ImageEncoding::setRECID, ImageEncodingRECID.CONST_RIDIC_VALUE)
+				.with(ImageEncoding::setBITORDR, ImageEncodingBITORDR.CONST_LEFTTORIGHT_VALUE)
+				.build();
 
-		IDESize ideSize = new AfpBuilder()
-				.with(AfplibPackage.IDE_SIZE__IDESZ, 32)   // 4 planes each 8 bit
-				.create(IDESize.class);
+		IDESize ideSize = AfpBuilder.of(IDESize::new)
+				.with(IDESize::setIDESZ, 32)   // 4 planes each 8 bit
+				.build();
 
-		BandImage bandImage = new AfpBuilder()
-				.with(AfplibPackage.BAND_IMAGE__BCOUNT, 4)
-				.withMember(new AfpBuilder()
-						.with(AfplibPackage.BAND_IMAGE_RG__BITCNT, 8)
-						.create(BandImageRG.class))
-				.withMember(new AfpBuilder()
-						.with(AfplibPackage.BAND_IMAGE_RG__BITCNT, 8)
-						.create(BandImageRG.class))
-				.withMember(new AfpBuilder()
-						.with(AfplibPackage.BAND_IMAGE_RG__BITCNT, 8)
-						.create(BandImageRG.class))
-				.withMember(new AfpBuilder()
-						.with(AfplibPackage.BAND_IMAGE_RG__BITCNT, 8)
-						.create(BandImageRG.class))
-				.create(BandImage.class);
+		BandImage bandImage = AfpBuilder.of(BandImage::new)
+				.with(BandImage::setBCOUNT, 4)
+				.withMember(BandImage::getRg, AfpBuilder.of(BandImageRG::new)
+						.with(BandImageRG::setBITCNT, 8)
+						.build())
+				.withMember(BandImage::getRg, AfpBuilder.of(BandImageRG::new)
+						.with(BandImageRG::setBITCNT, 8)
+						.build())
+				.withMember(BandImage::getRg, AfpBuilder.of(BandImageRG::new)
+						.with(BandImageRG::setBITCNT, 8)
+						.build())
+				.withMember(BandImage::getRg, AfpBuilder.of(BandImageRG::new)
+						.with(BandImageRG::setBITCNT, 8)
+						.build())
+				.build();
 
-		IDEStructure ideStructure = new AfpBuilder()
-				.with(AfplibPackage.IDE_STRUCTURE__FLAGS, 0)
-				.with(AfplibPackage.IDE_STRUCTURE__FORMAT, 4)
-				.with(AfplibPackage.IDE_STRUCTURE__SIZE1, 8)
-				.with(AfplibPackage.IDE_STRUCTURE__SIZE2, 8)
-				.with(AfplibPackage.IDE_STRUCTURE__SIZE3, 8)
-				.with(AfplibPackage.IDE_STRUCTURE__SIZE4, 8)
-				.create(IDEStructure.class);
+		IDEStructure ideStructure = AfpBuilder.of(IDEStructure::new)
+				.with(IDEStructure::setFLAGS, 0)
+				.with(IDEStructure::setFORMAT, 4)
+				.with(IDEStructure::setSIZE1, 8)
+				.with(IDEStructure::setSIZE2, 8)
+				.with(IDEStructure::setSIZE3, 8)
+				.with(IDEStructure::setSIZE4, 8)
+				.build();
 
-		EndTile endTile = new AfpBuilder()
-				.create(EndTile.class);
+		EndTile endTile = AfpBuilder.of(EndTile::new)
+				.build();
 
-		EndImage endImage = new AfpBuilder().create(EndImage.class);
-		EndSegment endSegment = new AfpBuilder().create(EndSegment.class);
+		EndImage endImage = AfpBuilder.of(EndImage::new).build();
+		EndSegment endSegment = AfpBuilder.of(EndSegment::new).build();
 
 		List<Triplet> triplets = new LinkedList<>();
 		triplets.addAll(Arrays.asList(beginSegment, beginImage,
@@ -244,11 +243,11 @@ public class CreatePageWithIOCAImage {
 		for(int i=0; i<imageData.length; i++) {
 			byte[][] chunks = divideArray(imageData[i], 30000);
 			for(byte[] chunk : chunks) {
-				triplets.add(new AfpBuilder()
-						.with(AfplibPackage.BAND_IMAGE_DATA__BANDNUM, i + 1)
-						.with(AfplibPackage.BAND_IMAGE_DATA__RESERVED, 0)
-						.with(AfplibPackage.BAND_IMAGE_DATA__DATA, chunk)
-						.create(BandImageData.class));
+				triplets.add(AfpBuilder.of(BandImageData::new)
+						.with(BandImageData::setBANDNUM, i + 1)
+						.with(BandImageData::setRESERVED, 0)
+						.with(BandImageData::setDATA, chunk)
+						.build());
 			}
 		}
 
@@ -256,14 +255,14 @@ public class CreatePageWithIOCAImage {
 
 		IPD[] ipds = SDFHelper.sdf2ipds(triplets);
 
-		EIM eim = new AfpBuilder()
-				.create(EIM.class);
+		EIM eim = AfpBuilder.of(EIM::new)
+				.build();
 
-		EPG epg = new AfpBuilder()											// End Page
-				.create(EPG.class);
+		EPG epg = AfpBuilder.of(EPG::new)											// End Page
+				.build();
 
-		EDT edt = new AfpBuilder()											// End Document
-				.create(EDT.class);
+		EDT edt = AfpBuilder.of(EDT::new)											// End Document
+				.build();
 
 		for(SF sf : Arrays.asList(bdt, bpg, bag, pgd, eag, bim, bog, obd, obp, mio, idd, eog)) {
 			out.writeStructuredField(sf);

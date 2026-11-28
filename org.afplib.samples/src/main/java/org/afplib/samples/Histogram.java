@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 import org.afplib.base.SF;
 import org.afplib.base.Triplet;
 import org.afplib.io.AfpInputStream;
-import org.eclipse.emf.ecore.EObject;
+import org.afplib.base.AfpObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -30,29 +30,17 @@ public class Histogram {
 			SF sf;
 			while((sf = in.readStructuredField()) != null) {
 
-				Integer count, size;
-				int tripletSize = 0;
-				
-				for(EObject eo : sf.eContents()) {
-					count = histogram.get(eo.eClass().getName());
-					count = count == null ? 1 : count+1;
-					histogram.put(eo.eClass().getName(), count);
-					
-					size = sizeHistogram.get(eo.eClass().getName());
-					size = size == null ? ((Triplet)eo).getTripletLength() : size + ((Triplet)eo).getTripletLength();
-					sizeHistogram.put(eo.eClass().getName(), size);
-					
-					tripletSize += ((Triplet)eo).getTripletLength();
+				for (AfpObject child : sf.contents()) {
+					if (child instanceof Triplet triplet) {
+						String type = triplet.getClass().getSimpleName();
+						histogram.merge(type, 1, Integer::sum);
+						sizeHistogram.merge(type, triplet.getTripletLength(), Integer::sum);
+					}
 				}
 
-				count = histogram.get(sf.eClass().getName());
-				count = count == null ? 1 : count+1;
-				histogram.put(sf.eClass().getName(), count);
-				
-				size = sizeHistogram.get(sf.eClass().getName());
-				size = size == null ? sf.getLength() : size + sf.getLength();
-				sizeHistogram.put(sf.eClass().getName(), size);
-
+				String type = sf.getClass().getSimpleName();
+				histogram.merge(type, 1, Integer::sum);
+				sizeHistogram.merge(type, sf.getLength(), Integer::sum);
 			}
 			
 			List<String> top = histogram.entrySet()
