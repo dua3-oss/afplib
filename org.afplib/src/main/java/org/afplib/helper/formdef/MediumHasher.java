@@ -3,10 +3,10 @@ package org.afplib.helper.formdef;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.Arrays;
 
 import org.afplib.base.SF;
 import org.afplib.io.AfpOutputStream;
-import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -26,19 +26,15 @@ public class MediumHasher {
 
         ByteArrayOutputStream bout = new ByteArrayOutputStream();
 
-        AfpOutputStream out = null;
-        try {
-            out = new AfpOutputStream(bout);
+        try (AfpOutputStream out = new AfpOutputStream(bout)) {
             for (SF sf : sfs)
                 out.writeStructuredField(sf);
         } catch (IOException e) {
             LOG.error("hashcode error", e);
             return 0;
-        } finally {
-            if (out != null) try {out.close();} catch (IOException e) {}
         }
 
-        return new HashCodeBuilder().append(bout.toByteArray()).toHashCode();
+        return Arrays.hashCode(bout.toByteArray());
     }
 
 }
