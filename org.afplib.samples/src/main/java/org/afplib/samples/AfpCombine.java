@@ -843,7 +843,7 @@ public class AfpCombine {
     private String getHash(byte[] bytes) {
         algorithm.reset();
         algorithm.update(bytes);
-        byte messageDigest[] = algorithm.digest();
+        byte[] messageDigest = algorithm.digest();
 
         StringBuilder hexString = new StringBuilder();
         for (byte b : messageDigest) {

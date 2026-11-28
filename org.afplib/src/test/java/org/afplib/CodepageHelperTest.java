@@ -4,6 +4,7 @@ import static org.afplib.CodepageHelper.getCharset;
 import static org.junit.Assert.assertEquals;
 
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 
 import org.junit.Test;
 
@@ -16,7 +17,7 @@ public class CodepageHelperTest {
         assertEquals(Charset.forName("IBM500"), getCharset(500, UNUSED));
         assertEquals(Charset.forName("IBM850"), getCharset(850, UNUSED));
 
-        assertEquals(Charset.forName("UTF-16"), getCharset(1200, UNUSED));
+        assertEquals(StandardCharsets.UTF_16, getCharset(1200, UNUSED));
         assertEquals(Charset.forName("windows-1252"), getCharset(1252, UNUSED));
         assertEquals(Charset.forName("IBM01141"), getCharset(1141, UNUSED));
 

@@ -12,27 +12,27 @@ import org.afplib.io.AfpOutputStream;
  */
 public interface Formdef {
 
-    public MediumMap findByName(String mmname);
+    MediumMap findByName(String mmname);
 
-    public MediumMap findFirstByBin(int bin);
+    MediumMap findFirstByBin(int bin);
 
-    public MediumMap findFirstByBin(int bin, Plex plex);
+    MediumMap findFirstByBin(int bin, Plex plex);
 
-    public MediumMap findFirstByMediaName(String media);
+    MediumMap findFirstByMediaName(String media);
 
-    public MediumMap findFirstByMediaName(String media, Plex plex);
+    MediumMap findFirstByMediaName(String media, Plex plex);
 
-    public MediumMap findByHash(int hash);
+    MediumMap findByHash(int hash);
 
-    public MediumMap findEqual(MediumMap map);
+    MediumMap findEqual(MediumMap map);
 
-    public MediumMap[] mediumMaps();
+    MediumMap[] mediumMaps();
 
-    public void add(SF[] mediumMap);
+    void add(SF[] mediumMap);
 
-    public void add(String newMMName, SF[] mediumMap);
+    void add(String newMMName, SF[] mediumMap);
 
-    public void setBDG(SF[] bdg);
+    void setBDG(SF[] bdg);
 
     /**
      * writes the formdef to the output stream, possibly encapsulating
@@ -43,6 +43,6 @@ public interface Formdef {
      * @param asResource weather to wrap it into BRS/ERS
      * @throws IOException
      */
-    public void save(AfpOutputStream out, boolean asResource) throws IOException;
+    void save(AfpOutputStream out, boolean asResource) throws IOException;
 
 }

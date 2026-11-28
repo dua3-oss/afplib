@@ -113,7 +113,7 @@ public class AfpFilterChain {
         if (LOG.isDebugEnabled()) {
             String s = "";
             for (ChainLink l : chainLinks) {
-                if (s.length() > 0) s += ", ";
+                if (!s.isEmpty()) s += ", ";
                 s += l.getClass().getSimpleName();
             }
             LOG.debug("filtering {}", s);

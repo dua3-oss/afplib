@@ -1,6 +1,7 @@
 package org.afplib;
 
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.nio.charset.UnsupportedCharsetException;
 
 import org.apache.logging.log4j.LogManager;
@@ -25,7 +26,7 @@ public final class CodepageHelper {
 
 
         if (cpgid == 1200) {
-            result = Charset.forName("UTF-16");
+            result = StandardCharsets.UTF_16;
         } else if (cpgid == 1252) {
             result = Charset.forName("windows-1252");
         } else {

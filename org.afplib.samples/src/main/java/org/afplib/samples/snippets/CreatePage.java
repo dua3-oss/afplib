@@ -34,8 +34,6 @@ import org.afplib.afplib.ResourceLocalIdentifierResType;
 import org.afplib.afplib.SCFL;
 import org.afplib.afplib.SEC;
 import org.afplib.afplib.SECCOLSPCE;
-import org.afplib.afplib.STC;
-import org.afplib.afplib.STCFRGCOLOR;
 import org.afplib.afplib.STO;
 import org.afplib.afplib.STOBORNTION;
 import org.afplib.afplib.STOIORNTION;

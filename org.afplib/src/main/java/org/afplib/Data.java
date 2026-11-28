@@ -52,8 +52,8 @@ public final class Data {
     }
 
     public static int toUnsignedShort(byte[] buffer, int offset) {
-        return (Data.toUnsignedByte(buffer[offset]) << 8)
-                | Data.toUnsignedByte(buffer[offset + 1]);
+        return (toUnsignedByte(buffer[offset]) << 8)
+                | toUnsignedByte(buffer[offset + 1]);
     }
 
     public static byte[] toUnsignedShort(int value) {
@@ -90,7 +90,7 @@ public final class Data {
 
         for (int i = start; i <= end; i++) {
             value <<= 8;
-            value |= Data.toUnsignedByte(buffer[i]);
+            value |= toUnsignedByte(buffer[i]);
         }
 
         return value;
@@ -101,7 +101,7 @@ public final class Data {
 
         for (int i = start + 1; i <= end; i++) {
             value <<= 8;
-            value |= Data.toUnsignedByte(buffer[i]);
+            value |= toUnsignedByte(buffer[i]);
         }
 
         return value;
@@ -146,7 +146,7 @@ public final class Data {
     }
 
     public static String toHex(byte[] buffer, int start, int length) {
-        return Data.formatHex(buffer, start, length, -1, 0, "", "", "", false);
+        return formatHex(buffer, start, length, -1, 0, "", "", "", false);
     }
 
     public static String formatHex(byte[] buffer, int indentAmount) {

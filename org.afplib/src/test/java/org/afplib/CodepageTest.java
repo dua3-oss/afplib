@@ -7,6 +7,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 
 import org.afplib.afplib.AfplibFactory;
 import org.afplib.afplib.AttributeValue;
@@ -134,7 +135,7 @@ public class CodepageTest {
 
         byte[] data = bout.toByteArray();
         // last 4 bytes of the TLE is the attribute value
-        String testString = new String(data, data.length - 4, 4, Charset.forName("ASCII"));
+        String testString = new String(data, data.length - 4, 4, StandardCharsets.US_ASCII);
         assertEquals(" abc", testString);
 
 

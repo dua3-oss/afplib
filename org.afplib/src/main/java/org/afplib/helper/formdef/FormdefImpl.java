@@ -85,7 +85,7 @@ class FormdefImpl implements Formdef {
             if (hash == map.hashCode())
                 result.add(map);
         }
-        if (result.size() == 0) return null;
+        if (result.isEmpty()) return null;
         if (result.size() == 1) return result.getFirst();
         LOG.error("at least {} and {} share the same hash value - cannot continue.", result.getFirst(), result.get(1));
         System.exit(1);
@@ -101,7 +101,7 @@ class FormdefImpl implements Formdef {
             if (hash == m.hashCode())
                 result.add(m);
         }
-        if (result.size() == 0) return null;
+        if (result.isEmpty()) return null;
 
         SF[] sfs1 = map.getSfs();
 

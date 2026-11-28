@@ -36,8 +36,6 @@ import org.afplib.afplib.MCD;
 import org.afplib.afplib.MCDRG;
 import org.afplib.afplib.MDR;
 import org.afplib.afplib.MDRRG;
-import org.afplib.afplib.MPO;
-import org.afplib.afplib.MPORG;
 import org.afplib.afplib.MappingOption;
 import org.afplib.afplib.MappingOptionMapValue;
 import org.afplib.afplib.MeasurementUnits;
@@ -71,7 +69,7 @@ public class IncludeImage {
         int width = 712;
         int height = 498;
 
-        byte[] imageType = new byte[]{0x06, 0x07, 0x2B, 0x12, 0x00, 0x04, 0x01, 0x01, 0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+        byte[] imageType = {0x06, 0x07, 0x2B, 0x12, 0x00, 0x04, 0x01, 0x01, 0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
         String ext = image.getName().substring(image.getName().indexOf('.'));
 
         // TODO if image is not a tiff change imageType

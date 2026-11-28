@@ -11,8 +11,6 @@ public abstract class AbstractStructuredFieldFactory {
         READ_PREFIX_AND_CLASS, READ_LENGTH, READ_TYPE, READ_CHAINED, READ_UNCHAINED, TERMINATE
     }
 
-    ;
-
     private boolean isChained(int functionType) {
         return (functionType & 0x01) == 1;
     }

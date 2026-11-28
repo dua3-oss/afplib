@@ -11,7 +11,6 @@ import java.util.Random;
 import org.afplib.afplib.PTX;
 import org.afplib.afplib.SFName;
 import org.afplib.afplib.TRN;
-import org.afplib.base.SF;
 import org.afplib.base.Triplet;
 import org.afplib.io.AfpFilter;
 import org.afplib.io.AfpInputStream;

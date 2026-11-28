@@ -278,7 +278,7 @@ public class CreatePageWithIOCAImage {
 
     private byte[][] getImageData() throws IOException {
 
-        String[] files = new String[]{
+        String[] files = {
                 "testdata/img_800x480_3x8bit_RGB_color_bars_CMYKWRGB_0.dat",
                 "testdata/img_800x480_3x8bit_RGB_color_bars_CMYKWRGB_1.dat",
                 "testdata/img_800x480_3x8bit_RGB_color_bars_CMYKWRGB_2.dat",

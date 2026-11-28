@@ -1,6 +1,5 @@
 package org.afplib;
 
-import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -11,28 +10,13 @@ import java.io.IOException;
 
 import org.afplib.afplib.BIM;
 import org.afplib.afplib.BOG;
-import org.afplib.afplib.BandImage;
-import org.afplib.afplib.BeginImage;
-import org.afplib.afplib.BeginSegment;
-import org.afplib.afplib.BeginTile;
 import org.afplib.afplib.EIM;
 import org.afplib.afplib.EOG;
-import org.afplib.afplib.EndImage;
-import org.afplib.afplib.EndSegment;
 import org.afplib.afplib.IDD;
-import org.afplib.afplib.IDESize;
-import org.afplib.afplib.IDEStructure;
 import org.afplib.afplib.IPD;
-import org.afplib.afplib.ImageData;
-import org.afplib.afplib.ImageEncoding;
-import org.afplib.afplib.ImageLUTID;
-import org.afplib.afplib.ImageSize;
 import org.afplib.afplib.MIO;
 import org.afplib.afplib.OBD;
 import org.afplib.afplib.OBP;
-import org.afplib.afplib.TilePosition;
-import org.afplib.afplib.TileSize;
-import org.afplib.afplib.TileTOC;
 import org.afplib.base.SF;
 import org.afplib.io.AfpInputStream;
 import org.afplib.io.AfpOutputStream;

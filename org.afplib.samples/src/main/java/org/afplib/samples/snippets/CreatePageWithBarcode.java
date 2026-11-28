@@ -2,12 +2,9 @@ package org.afplib.samples.snippets;
 
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.nio.charset.Charset;
 import java.util.Arrays;
 
 import org.afplib.AfpBuilder;
-import org.afplib.afplib.AMB;
-import org.afplib.afplib.AMI;
 import org.afplib.afplib.BAG;
 import org.afplib.afplib.BBC;
 import org.afplib.afplib.BDA;
@@ -18,7 +15,6 @@ import org.afplib.afplib.BDDUBASE;
 import org.afplib.afplib.BDT;
 import org.afplib.afplib.BOG;
 import org.afplib.afplib.BPG;
-import org.afplib.afplib.BPT;
 import org.afplib.afplib.CGCSGID;
 import org.afplib.afplib.DescriptorPosition;
 import org.afplib.afplib.EAG;
@@ -26,16 +22,8 @@ import org.afplib.afplib.EBC;
 import org.afplib.afplib.EDT;
 import org.afplib.afplib.EOG;
 import org.afplib.afplib.EPG;
-import org.afplib.afplib.EPT;
-import org.afplib.afplib.FullyQualifiedName;
-import org.afplib.afplib.FullyQualifiedNameFQNFormat;
-import org.afplib.afplib.FullyQualifiedNameFQNType;
 import org.afplib.afplib.MBC;
 import org.afplib.afplib.MBCRG;
-import org.afplib.afplib.MCD;
-import org.afplib.afplib.MCDRG;
-import org.afplib.afplib.MCF;
-import org.afplib.afplib.MCFRG;
 import org.afplib.afplib.MappingOption;
 import org.afplib.afplib.MappingOptionMapValue;
 import org.afplib.afplib.MeasurementUnits;
@@ -54,19 +42,6 @@ import org.afplib.afplib.ObjectAreaSizeSizeType;
 import org.afplib.afplib.PGD;
 import org.afplib.afplib.PGDXpgBase;
 import org.afplib.afplib.PGDYpgBase;
-import org.afplib.afplib.PTD;
-import org.afplib.afplib.PTDXPBASE;
-import org.afplib.afplib.PTDYPBASE;
-import org.afplib.afplib.PTX;
-import org.afplib.afplib.ResourceLocalIdentifier;
-import org.afplib.afplib.ResourceLocalIdentifierResType;
-import org.afplib.afplib.SCFL;
-import org.afplib.afplib.STC;
-import org.afplib.afplib.STCFRGCOLOR;
-import org.afplib.afplib.STO;
-import org.afplib.afplib.STOBORNTION;
-import org.afplib.afplib.STOIORNTION;
-import org.afplib.afplib.TRN;
 import org.afplib.base.SF;
 import org.afplib.io.AfpOutputStream;
 
@@ -81,7 +56,7 @@ public class CreatePageWithBarcode {
         int xpos = 100;
         int ypos = 100;
 
-        byte[] data = new byte[]{0x00, 0x00, 0x12, 0x00, 0x12, 0x00, 0x00, 0x00, 0x00, 0x00,  // some DMC specific introducer - see BCOCA spec
+        byte[] data = {0x00, 0x00, 0x12, 0x00, 0x12, 0x00, 0x00, 0x00, 0x00, 0x00,  // some DMC specific introducer - see BCOCA spec
                 0x30, 0x30, 0x31, 0x30, 0x30, 0x31, 0x30, 0x31,             // actual data encoded in EBCDIC starts this line
                 0x30, 0x30, 0x36, 0x34, 0x31, 0x30, 0x30, 0x30, 0x30, 0x35,
                 0x35, 0x31, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30,

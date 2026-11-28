@@ -20,15 +20,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     FNC fnc;
 
     SF sf(byte[] buffer, int pos, int stop) {
-        int id = Data.toUnsigned(buffer, pos + 3, pos + 5);
-        SF sf;
-        switch (id) {
+        int id = Data.toUnsigned(buffer, pos + 3, pos + 5); SF sf; switch (id) {
 
             case 13871305: {
                 BAG obj = AfplibFactory.INSTANCE.createBAG();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -57,14 +54,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871339: {
                 BBC obj = AfplibFactory.INSTANCE.createBBC();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -87,21 +82,18 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (stop >= pos + 16) {
 
-                        obj.setBCdoName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setBCdoName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                     }
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871223: {
                 BCA obj = AfplibFactory.INSTANCE.createBCA();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -128,14 +120,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871242: {
                 BCF obj = AfplibFactory.INSTANCE.createBCF();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -148,14 +138,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871239: {
                 BCP obj = AfplibFactory.INSTANCE.createBCP();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -184,8 +172,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13889259: {
                 BDA obj = AfplibFactory.INSTANCE.createBDA();
@@ -220,15 +207,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 14)
+                    sstop = stop; if (sstop >= pos + 14)
 
-                        obj.setData(Arrays.copyOfRange(buffer, pos + 14, sstop + 1));
+                    obj.setData(Arrays.copyOfRange(buffer, pos + 14, sstop + 1));
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13870827: {
                 BDD obj = AfplibFactory.INSTANCE.createBDD();
@@ -384,14 +369,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871300: {
                 BDG obj = AfplibFactory.INSTANCE.createBDG();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -420,14 +403,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871271: {
                 BDI obj = AfplibFactory.INSTANCE.createBDI();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -450,21 +431,18 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (stop >= pos + 16) {
 
-                        obj.setIndxName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setIndxName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                     }
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871306: {
                 BDM obj = AfplibFactory.INSTANCE.createBDM();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -500,14 +478,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871272: {
                 BDT obj = AfplibFactory.INSTANCE.createBDT();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -543,14 +519,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871331: {
                 BDX obj = AfplibFactory.INSTANCE.createBDX();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -561,14 +535,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871301: {
                 BFG obj = AfplibFactory.INSTANCE.createBFG();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -581,14 +553,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871309: {
                 BFM obj = AfplibFactory.INSTANCE.createBFM();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -617,14 +587,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871241: {
                 BFN obj = AfplibFactory.INSTANCE.createBFN();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -653,14 +621,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871291: {
                 BGR obj = AfplibFactory.INSTANCE.createBGR();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -689,14 +655,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871227: {
                 BII obj = AfplibFactory.INSTANCE.createBII();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -709,14 +673,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871355: {
                 BIM obj = AfplibFactory.INSTANCE.createBIM();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -745,14 +707,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871308: {
                 BMM obj = AfplibFactory.INSTANCE.createBMM();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -779,14 +739,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871327: {
                 BMO obj = AfplibFactory.INSTANCE.createBMO();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -809,19 +767,16 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (sstop <= stop)
 
-                        obj.setOvlyName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setOvlyName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871277: {
                 BNG obj = AfplibFactory.INSTANCE.createBNG();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -844,29 +799,25 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (sstop <= stop)
 
-                        obj.setPGrpName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setPGrpName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871250: {
                 BOC obj = AfplibFactory.INSTANCE.createBOC();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 17) {
+                    sstop = stop; if (sstop >= pos + 17) {
 
-                        triplet(obj.getTriplets(), buffer, pos + 17, sstop);
+                    triplet(obj.getTriplets(), buffer, pos + 17, sstop);
 
-                    }
+                }
 
                 }
 
@@ -875,19 +826,16 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (sstop <= stop)
 
-                        obj.setObjCName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setObjCName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871303: {
                 BOG obj = AfplibFactory.INSTANCE.createBOG();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -916,14 +864,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871269: {
                 BPF obj = AfplibFactory.INSTANCE.createBPF();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -952,14 +898,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871279: {
                 BPG obj = AfplibFactory.INSTANCE.createBPG();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -982,21 +926,18 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (stop >= pos + 16) {
 
-                        obj.setPageName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setPageName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                     }
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871307: {
                 BPM obj = AfplibFactory.INSTANCE.createBPM();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -1007,14 +948,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871199: {
                 BPS obj = AfplibFactory.INSTANCE.createBPS();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -1037,19 +976,16 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (sstop <= stop)
 
-                        obj.setPsegName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setPsegName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871259: {
                 BPT obj = AfplibFactory.INSTANCE.createBPT();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -1072,21 +1008,18 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (stop >= pos + 16) {
 
-                        obj.setPTdoName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setPTdoName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                     }
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871302: {
                 BRG obj = AfplibFactory.INSTANCE.createBRG();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -1109,31 +1042,27 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (stop >= pos + 16) {
 
-                        obj.setRGrpName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setRGrpName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                     }
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871310: {
                 BRS obj = AfplibFactory.INSTANCE.createBRS();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 19) {
+                    sstop = stop; if (sstop >= pos + 19) {
 
-                        triplet(obj.getTriplets(), buffer, pos + 19, sstop);
+                    triplet(obj.getTriplets(), buffer, pos + 19, sstop);
 
-                    }
+                }
 
                 }
 
@@ -1146,14 +1075,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871321: {
                 BSG obj = AfplibFactory.INSTANCE.createBSG();
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -1182,8 +1109,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13873271: {
                 CAT obj = AfplibFactory.INSTANCE.createCAT();
@@ -1200,8 +1126,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13870738: {
                 CDD obj = AfplibFactory.INSTANCE.createCDD();
@@ -1276,8 +1201,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13870986: {
                 CFC obj = AfplibFactory.INSTANCE.createCFC();
@@ -1316,8 +1240,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13864074: {
                 CFI obj = AfplibFactory.INSTANCE.createCFI();
@@ -1325,17 +1248,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        CFIRG(obj.getFixedLengthRG(), buffer, pos + 9, sstop, 25);
-
-                    }
+                    CFIRG(obj.getFixedLengthRG(), buffer, pos + 9, sstop, 25);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13870983: {
                 CPC obj = AfplibFactory.INSTANCE.createCPC();
@@ -1345,8 +1266,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (sstop <= stop)
 
-                        obj.setDefCharID(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setDefCharID(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                 }
 
@@ -1395,8 +1315,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13870727: {
                 CPD obj = AfplibFactory.INSTANCE.createCPD();
@@ -1457,8 +1376,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13864071: {
                 CPI obj = AfplibFactory.INSTANCE.createCPI();
@@ -1466,17 +1384,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        CPIRG(obj.getRg(), buffer, pos + 9, sstop, 10);
-
-                    }
+                    CPIRG(obj.getRg(), buffer, pos + 9, sstop, 10);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13871003: {
                 CTC obj = AfplibFactory.INSTANCE.createCTC();
@@ -1490,22 +1406,18 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13870819: {
                 DXD obj = AfplibFactory.INSTANCE.createDXD();
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871561: {
                 EAG obj = AfplibFactory.INSTANCE.createEAG();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -1518,16 +1430,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871595: {
                 EBC obj = AfplibFactory.INSTANCE.createEBC();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -1550,23 +1459,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (stop >= pos + 16) {
 
-                        obj.setBCdoName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setBCdoName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                     }
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871479: {
                 ECA obj = AfplibFactory.INSTANCE.createECA();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -1595,16 +1500,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871498: {
                 ECF obj = AfplibFactory.INSTANCE.createECF();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -1617,16 +1519,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871495: {
                 ECP obj = AfplibFactory.INSTANCE.createECP();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -1639,16 +1538,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871556: {
                 EDG obj = AfplibFactory.INSTANCE.createEDG();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -1661,16 +1557,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871527: {
                 EDI obj = AfplibFactory.INSTANCE.createEDI();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -1693,23 +1586,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (stop >= pos + 16) {
 
-                        obj.setIndxName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setIndxName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                     }
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871562: {
                 EDM obj = AfplibFactory.INSTANCE.createEDM();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -1720,16 +1609,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871528: {
                 EDT obj = AfplibFactory.INSTANCE.createEDT();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -1758,16 +1644,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871587: {
                 EDX obj = AfplibFactory.INSTANCE.createEDX();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -1778,16 +1661,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871557: {
                 EFG obj = AfplibFactory.INSTANCE.createEFG();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -1800,16 +1680,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871565: {
                 EFM obj = AfplibFactory.INSTANCE.createEFM();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -1822,16 +1699,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871497: {
                 EFN obj = AfplibFactory.INSTANCE.createEFN();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 this.fnc = null;
 
@@ -1846,16 +1720,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871547: {
                 EGR obj = AfplibFactory.INSTANCE.createEGR();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -1884,16 +1755,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871483: {
                 EII obj = AfplibFactory.INSTANCE.createEII();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -1906,16 +1774,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871611: {
                 EIM obj = AfplibFactory.INSTANCE.createEIM();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -1944,16 +1809,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871564: {
                 EMM obj = AfplibFactory.INSTANCE.createEMM();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -1966,16 +1828,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871583: {
                 EMO obj = AfplibFactory.INSTANCE.createEMO();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -1998,23 +1857,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (stop >= pos + 16) {
 
-                        obj.setOvlyName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setOvlyName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                     }
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871533: {
                 ENG obj = AfplibFactory.INSTANCE.createENG();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -2037,23 +1892,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (stop >= pos + 16) {
 
-                        obj.setPGrpName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setPGrpName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                     }
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871506: {
                 EOC obj = AfplibFactory.INSTANCE.createEOC();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -2076,23 +1927,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (stop >= pos + 16) {
 
-                        obj.setObjCName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setObjCName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                     }
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871559: {
                 EOG obj = AfplibFactory.INSTANCE.createEOG();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -2105,16 +1952,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871525: {
                 EPF obj = AfplibFactory.INSTANCE.createEPF();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -2143,16 +1987,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871535: {
                 EPG obj = AfplibFactory.INSTANCE.createEPG();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -2175,23 +2016,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (stop >= pos + 16) {
 
-                        obj.setPageName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setPageName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                     }
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871563: {
                 EPM obj = AfplibFactory.INSTANCE.createEPM();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -2202,39 +2039,32 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871455: {
                 EPS obj = AfplibFactory.INSTANCE.createEPS();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
 
                     if (stop >= pos + 16) {
 
-                        obj.setPsegName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setPsegName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                     }
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871515: {
                 EPT obj = AfplibFactory.INSTANCE.createEPT();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -2257,23 +2087,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (stop >= pos + 16) {
 
-                        obj.setPTdoName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setPTdoName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                     }
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871558: {
                 ERG obj = AfplibFactory.INSTANCE.createERG();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 32768;
@@ -2296,23 +2122,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (stop >= pos + 16) {
 
-                        obj.setRGrpName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setRGrpName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                     }
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871566: {
                 ERS obj = AfplibFactory.INSTANCE.createERS();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -2325,16 +2147,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871577: {
                 ESG obj = AfplibFactory.INSTANCE.createESG();
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 {
                     int sstop = pos + 16;
@@ -2347,8 +2166,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13870985: {
                 FNC obj = AfplibFactory.INSTANCE.createFNC();
@@ -2614,8 +2432,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13870729: {
                 FND obj = AfplibFactory.INSTANCE.createFND();
@@ -2641,8 +2458,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (sstop <= stop)
 
-                        obj.setTypeFcDesc(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setTypeFcDesc(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                 }
 
@@ -2790,8 +2606,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13889161: {
                 FNG obj = AfplibFactory.INSTANCE.createFNG();
@@ -2808,8 +2623,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13864073: {
                 FNI obj = AfplibFactory.INSTANCE.createFNI();
@@ -2817,18 +2631,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        FNIRG(obj.getRg(), buffer, pos + 9, sstop,
-                                fnc == null || fnc.getFNIRGLen() == null ? 28 : fnc.getFNIRGLen());
-
-                    }
+                    FNIRG(obj.getRg(), buffer, pos + 9, sstop, fnc == null || fnc.getFNIRGLen() == null ? 28 : fnc.getFNIRGLen());
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13872009: {
                 FNN obj = AfplibFactory.INSTANCE.createFNN();
@@ -2845,8 +2656,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13869705: {
                 FNM obj = AfplibFactory.INSTANCE.createFNM();
@@ -2854,17 +2664,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        FNMRG(obj.getRg(), buffer, pos + 9, sstop, 8);
-
-                    }
+                    FNMRG(obj.getRg(), buffer, pos + 9, sstop, 8);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13872777: {
                 FNO obj = AfplibFactory.INSTANCE.createFNO();
@@ -2872,17 +2680,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        FNORG(obj.getRg(), buffer, pos + 9, sstop, 26);
-
-                    }
+                    FNORG(obj.getRg(), buffer, pos + 9, sstop, 26);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13872265: {
                 FNP obj = AfplibFactory.INSTANCE.createFNP();
@@ -2890,17 +2696,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        FNPRG(obj.getRg(), buffer, pos + 9, sstop, 22);
-
-                    }
+                    FNPRG(obj.getRg(), buffer, pos + 9, sstop, 22);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13889211: {
                 GAD obj = AfplibFactory.INSTANCE.createGAD();
@@ -2917,8 +2721,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13870779: {
                 GDD obj = AfplibFactory.INSTANCE.createGDD();
@@ -2949,8 +2752,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13872251: {
                 ICP obj = AfplibFactory.INSTANCE.createICP();
@@ -3009,8 +2811,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13870843: {
                 IDD obj = AfplibFactory.INSTANCE.createIDD();
@@ -3076,8 +2877,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13873831: {
                 IEL obj = AfplibFactory.INSTANCE.createIEL();
@@ -3085,17 +2885,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        triplet(obj.getTriplets(), buffer, pos + 9, sstop);
-
-                    }
+                    triplet(obj.getTriplets(), buffer, pos + 9, sstop);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13870715: {
                 IID obj = AfplibFactory.INSTANCE.createIID();
@@ -3208,8 +3006,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13872076: {
                 IMM obj = AfplibFactory.INSTANCE.createIMM();
@@ -3239,8 +3036,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13873091: {
                 IOB obj = AfplibFactory.INSTANCE.createIOB();
@@ -3248,12 +3044,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 36) {
+                    sstop = stop; if (sstop >= pos + 36) {
 
-                        triplet(obj.getTriplets(), buffer, pos + 36, sstop);
+                    triplet(obj.getTriplets(), buffer, pos + 36, sstop);
 
-                    }
+                }
 
                 }
 
@@ -3338,8 +3133,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13870971: {
                 IOC obj = AfplibFactory.INSTANCE.createIOC();
@@ -3416,8 +3210,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13889275: {
                 IPD obj = AfplibFactory.INSTANCE.createIPD();
@@ -3434,8 +3227,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13873071: {
                 IPG obj = AfplibFactory.INSTANCE.createIPG();
@@ -3443,12 +3235,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 26) {
+                    sstop = stop; if (sstop >= pos + 26) {
 
-                        triplet(obj.getTriplets(), buffer, pos + 26, sstop);
+                    triplet(obj.getTriplets(), buffer, pos + 26, sstop);
 
-                    }
+                }
 
                 }
 
@@ -3470,8 +3261,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13873112: {
                 IPO obj = AfplibFactory.INSTANCE.createIPO();
@@ -3497,8 +3287,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (sstop <= stop)
 
-                        obj.setOvlyName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setOvlyName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                 }
 
@@ -3531,8 +3320,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13872991: {
                 IPS obj = AfplibFactory.INSTANCE.createIPS();
@@ -3558,8 +3346,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (sstop <= stop)
 
-                        obj.setPsegName(
-                                new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setPsegName(new String(buffer, pos + 9, sstop - pos - 9 + 1, CodepageHelper.CHARSET_IBM500));
 
                 }
 
@@ -3581,8 +3368,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13889147: {
                 IRD obj = AfplibFactory.INSTANCE.createIRD();
@@ -3590,15 +3376,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32759;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9)
+                    sstop = stop; if (sstop >= pos + 9)
 
-                        obj.setIMdata(Arrays.copyOfRange(buffer, pos + 9, sstop + 1));
+                    obj.setIMdata(Arrays.copyOfRange(buffer, pos + 9, sstop + 1));
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13874320: {
                 LLE obj = AfplibFactory.INSTANCE.createLLE();
@@ -3606,12 +3390,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 11) {
+                    sstop = stop; if (sstop >= pos + 11) {
 
-                        LLERG(obj.getRG(), buffer, pos + 11, sstop, 0, 2);
+                    LLERG(obj.getRG(), buffer, pos + 11, sstop, 0, 2);
 
-                    }
+                }
 
                 }
 
@@ -3624,8 +3407,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871847: {
                 LNC obj = AfplibFactory.INSTANCE.createLNC();
@@ -3639,8 +3421,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13870823: {
                 LND obj = AfplibFactory.INSTANCE.createLND();
@@ -3747,8 +3528,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     if (sstop <= stop)
 
-                        obj.setSupName(
-                                new String(buffer, pos + 27, sstop - pos - 27 + 1, CodepageHelper.CHARSET_IBM500));
+                        obj.setSupName(new String(buffer, pos + 27, sstop - pos - 27 + 1, CodepageHelper.CHARSET_IBM500));
 
                 }
 
@@ -3815,8 +3595,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13872107: {
                 MBC obj = AfplibFactory.INSTANCE.createMBC();
@@ -3824,17 +3603,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        MBCRG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
-
-                    }
+                    MBCRG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13871991: {
                 MCA obj = AfplibFactory.INSTANCE.createMCA();
@@ -3842,17 +3619,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        MCARG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
-
-                    }
+                    MCARG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13869704: {
                 MCC obj = AfplibFactory.INSTANCE.createMCC();
@@ -3860,17 +3635,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        MCCRG(obj.getRg(), buffer, pos + 9, sstop, 6);
-
-                    }
+                    MCCRG(obj.getRg(), buffer, pos + 9, sstop, 6);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13872018: {
                 MCD obj = AfplibFactory.INSTANCE.createMCD();
@@ -3878,17 +3651,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        MCDRG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
-
-                    }
+                    MCDRG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13872010: {
                 MCF obj = AfplibFactory.INSTANCE.createMCF();
@@ -3896,17 +3667,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        MCFRG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
-
-                    }
+                    MCFRG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13873546: {
                 MCF1 obj = AfplibFactory.INSTANCE.createMCF1();
@@ -3914,13 +3683,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 13) {
+                    sstop = stop; if (sstop >= pos + 13) {
 
-                        int length = Data.toUnsigned(buffer, pos + 13 + -4, pos + 13 + -4 - 1 + 1);
-                        MCF1RG(obj.getRG(), buffer, pos + 13, sstop, length);
+                    int length = Data.toUnsigned(buffer, pos + 13 + -4, pos + 13 + -4 - 1 + 1);
+                    MCF1RG(obj.getRG(), buffer, pos + 13, sstop, length);
 
-                    }
+                }
 
                 }
 
@@ -3933,8 +3701,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13870728: {
                 MDD obj = AfplibFactory.INSTANCE.createMDD();
@@ -4018,8 +3785,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13872067: {
                 MDR obj = AfplibFactory.INSTANCE.createMDR();
@@ -4027,17 +3793,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        MDRRG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
-
-                    }
+                    MDRRG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13869192: {
                 MFC obj = AfplibFactory.INSTANCE.createMFC();
@@ -4085,8 +3849,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13872059: {
                 MGO obj = AfplibFactory.INSTANCE.createMGO();
@@ -4094,17 +3857,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        MGORG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
-
-                    }
+                    MGORG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13872123: {
                 MIO obj = AfplibFactory.INSTANCE.createMIO();
@@ -4112,17 +3873,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        MIORG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
-
-                    }
+                    MIORG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13870984: {
                 MMC obj = AfplibFactory.INSTANCE.createMMC();
@@ -4161,8 +3920,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13872077: {
                 MMD obj = AfplibFactory.INSTANCE.createMMD();
@@ -4170,17 +3928,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        MMDRG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
-
-                    }
+                    MMDRG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13873631: {
                 MMO obj = AfplibFactory.INSTANCE.createMMO();
@@ -4188,12 +3944,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 13) {
+                    sstop = stop; if (sstop >= pos + 13) {
 
-                        MMORG(obj.getRg(), buffer, pos + 13, sstop, 12);
+                    MMORG(obj.getRg(), buffer, pos + 13, sstop, 12);
 
-                    }
+                }
 
                 }
 
@@ -4206,8 +3961,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13872008: {
                 MMT obj = AfplibFactory.INSTANCE.createMMT();
@@ -4215,17 +3969,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        MMTRG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
-
-                    }
+                    MMTRG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13872047: {
                 MPG obj = AfplibFactory.INSTANCE.createMPG();
@@ -4233,17 +3985,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        MPGRG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
-
-                    }
+                    MPGRG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13872088: {
                 MPO obj = AfplibFactory.INSTANCE.createMPO();
@@ -4251,17 +4001,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        MPORG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
-
-                    }
+                    MPORG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13873503: {
                 MPS obj = AfplibFactory.INSTANCE.createMPS();
@@ -4269,13 +4017,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 13) {
+                    sstop = stop; if (sstop >= pos + 13) {
 
-                        int length = Data.toUnsigned(buffer, pos + 13 + -4, pos + 13 + -4 - 1 + 1);
-                        MPSRG(obj.getFixedLengthRG(), buffer, pos + 13, sstop, length);
+                    int length = Data.toUnsigned(buffer, pos + 13 + -4, pos + 13 + -4 - 1 + 1);
+                    MPSRG(obj.getFixedLengthRG(), buffer, pos + 13, sstop, length);
 
-                    }
+                }
 
                 }
 
@@ -4297,8 +4044,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13872106: {
                 MSU obj = AfplibFactory.INSTANCE.createMSU();
@@ -4306,17 +4052,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        MSURG(obj.getRg(), buffer, pos + 9, sstop, 10);
-
-                    }
+                    MSURG(obj.getRg(), buffer, pos + 9, sstop, 10);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13889262: {
                 NOP obj = AfplibFactory.INSTANCE.createNOP();
@@ -4333,8 +4077,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13870699: {
                 OBD obj = AfplibFactory.INSTANCE.createOBD();
@@ -4342,17 +4085,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        triplet(obj.getTriplets(), buffer, pos + 9, sstop);
-
-                    }
+                    triplet(obj.getTriplets(), buffer, pos + 9, sstop);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13872235: {
                 OBP obj = AfplibFactory.INSTANCE.createOBP();
@@ -4456,8 +4197,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13889170: {
                 OCD obj = AfplibFactory.INSTANCE.createOCD();
@@ -4474,8 +4214,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871016: {
                 PEC obj = AfplibFactory.INSTANCE.createPEC();
@@ -4496,8 +4235,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13873800: {
                 PFC obj = AfplibFactory.INSTANCE.createPFC();
@@ -4527,8 +4265,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13870767: {
                 PGD obj = AfplibFactory.INSTANCE.createPGD();
@@ -4612,8 +4349,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13873583: {
                 PGP obj = AfplibFactory.INSTANCE.createPGP();
@@ -4621,12 +4357,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 10) {
+                    sstop = stop; if (sstop >= pos + 10) {
 
-                        PGPRG(obj.getRG(), buffer, pos + 10, sstop, 0, 1);
+                    PGPRG(obj.getRG(), buffer, pos + 10, sstop, 0, 1);
 
-                    }
+                }
 
                 }
 
@@ -4639,8 +4374,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13872303: {
                 PGP1 obj = AfplibFactory.INSTANCE.createPGP1();
@@ -4663,8 +4397,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13871023: {
                 PMC obj = AfplibFactory.INSTANCE.createPMC();
@@ -4694,8 +4427,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13872579: {
                 PPO obj = AfplibFactory.INSTANCE.createPPO();
@@ -4703,17 +4435,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        PPORG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
-
-                    }
+                    PPORG(obj.getRG(), buffer, pos + 9, sstop, 0, 2);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13873563: {
                 PTD obj = AfplibFactory.INSTANCE.createPTD();
@@ -4799,8 +4529,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13870747: {
                 PTD1 obj = AfplibFactory.INSTANCE.createPTD1();
@@ -4870,8 +4599,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             case 13889179: {
                 PTX obj = AfplibFactory.INSTANCE.createPTX();
@@ -4879,17 +4607,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        cs(obj.getCS(), buffer, pos + 9, sstop);
-
-                    }
+                    cs(obj.getCS(), buffer, pos + 9, sstop);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13869200: {
                 TLE obj = AfplibFactory.INSTANCE.createTLE();
@@ -4897,17 +4623,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 32768;
 
-                    sstop = stop;
-                    if (sstop >= pos + 9) {
+                    sstop = stop; if (sstop >= pos + 9) {
 
-                        triplet(obj.getTriplets(), buffer, pos + 9, sstop);
-
-                    }
+                    triplet(obj.getTriplets(), buffer, pos + 9, sstop);
 
                 }
 
-                sf = obj;
-                break;
+                }
+
+                sf = obj; break;
             }
             case 13870789: {
                 FGD obj = AfplibFactory.INSTANCE.createFGD();
@@ -4921,40 +4645,23 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                sf = obj;
-                break;
+                sf = obj; break;
             }
             default:
-                sf = BaseFactory.INSTANCE.createUNKNSF();
-                byte[] data = new byte[stop - pos + 1 + 2];
-                System.arraycopy(buffer, pos, data, 0, stop - pos + 1 + 2);
-                sf.setRawData(data);
-                break;
-        }
-        sf.setId(id);
-        return sf;
+                sf = BaseFactory.INSTANCE.createUNKNSF(); byte[] data = new byte[stop - pos + 1 + 2]; System.arraycopy(buffer, pos, data, 0, stop - pos + 1 + 2); sf.setRawData(data); break;
+        } sf.setId(id); return sf;
     }
 
     void triplet(List<Triplet> triplets, byte[] buffer, int start, int bufstop) {
-        int pos = start;
-        int number = 0;
-        while (pos + 1 <= bufstop) {
-            int length = buffer[pos] & 0xff;
-            if (length == 0)
-                break;
-            int id = buffer[pos + 1] & 0xff;
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
+        int pos = start; int number = 0; while (pos + 1 <= bufstop) {
+            int length = buffer[pos] & 0xff; if (length == 0) break; int id = buffer[pos + 1] & 0xff;
+            int stop = pos + length - 1; if (stop > bufstop) break;
 
             switch (id) {
 
                 case 128: {
-                    AttributeQualifier obj = AfplibFactory.INSTANCE.createAttributeQualifier();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    AttributeQualifier obj = AfplibFactory.INSTANCE.createAttributeQualifier(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 5;
@@ -4980,11 +4687,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 54: {
-                    AttributeValue obj = AfplibFactory.INSTANCE.createAttributeValue();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    AttributeValue obj = AfplibFactory.INSTANCE.createAttributeValue(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -4998,10 +4702,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 4)
+                        sstop = stop; if (sstop >= pos + 4)
 
-                            obj.setAttVal(new String(buffer, pos + 4, sstop - pos - 4 + 1, charset));
+                        obj.setAttVal(new String(buffer, pos + 4, sstop - pos - 4 + 1, charset));
 
                     }
 
@@ -5011,11 +4714,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 1: {
-                    CGCSGID obj = AfplibFactory.INSTANCE.createCGCSGID();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    CGCSGID obj = AfplibFactory.INSTANCE.createCGCSGID(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -5044,9 +4744,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 99: {
                     CRCResourceManagement obj = AfplibFactory.INSTANCE.createCRCResourceManagement();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -5082,11 +4780,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 38: {
-                    CharacterRotation obj = AfplibFactory.INSTANCE.createCharacterRotation();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    CharacterRotation obj = AfplibFactory.INSTANCE.createCharacterRotation(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -5103,11 +4798,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 78: {
-                    ColorSpecification obj = AfplibFactory.INSTANCE.createColorSpecification();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    ColorSpecification obj = AfplibFactory.INSTANCE.createColorSpecification(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -5157,10 +4849,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 12)
+                        sstop = stop; if (sstop >= pos + 12)
 
-                            obj.setColor(Arrays.copyOfRange(buffer, pos + 12, sstop + 1));
+                        obj.setColor(Arrays.copyOfRange(buffer, pos + 12, sstop + 1));
 
                     }
 
@@ -5170,19 +4861,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 101: {
-                    Comment obj = AfplibFactory.INSTANCE.createComment();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    Comment obj = AfplibFactory.INSTANCE.createComment(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 2)
+                        sstop = stop; if (sstop >= pos + 2)
 
-                            obj.setComment(new String(buffer, pos + 2, sstop - pos - 2 + 1, charset));
+                        obj.setComment(new String(buffer, pos + 2, sstop - pos - 2 + 1, charset));
 
                     }
 
@@ -5193,9 +4880,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 139: {
                     DataObjectFontDescriptor obj = AfplibFactory.INSTANCE.createDataObjectFontDescriptor();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -5276,11 +4961,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 67: {
-                    DescriptorPosition obj = AfplibFactory.INSTANCE.createDescriptorPosition();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    DescriptorPosition obj = AfplibFactory.INSTANCE.createDescriptorPosition(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -5297,11 +4979,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 80: {
-                    EncodingSchemeID obj = AfplibFactory.INSTANCE.createEncodingSchemeID();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    EncodingSchemeID obj = AfplibFactory.INSTANCE.createEncodingSchemeID(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -5329,11 +5008,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 132: {
-                    FontResolution obj = AfplibFactory.INSTANCE.createFontResolution();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    FontResolution obj = AfplibFactory.INSTANCE.createFontResolution(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -5368,11 +5044,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 2: {
-                    FullyQualifiedName obj = AfplibFactory.INSTANCE.createFullyQualifiedName();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    FullyQualifiedName obj = AfplibFactory.INSTANCE.createFullyQualifiedName(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -5395,10 +5068,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 4)
+                        sstop = stop; if (sstop >= pos + 4)
 
-                            obj.setFQName(new String(buffer, pos + 4, sstop - pos - 4 + 1, charset));
+                        obj.setFQName(new String(buffer, pos + 4, sstop - pos - 4 + 1, charset));
 
                     }
 
@@ -5407,8 +5079,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getFQNType() == FullyQualifiedNameFQNType.CONST_DATA_OBJECT_INTERNAL_RESOURCE_REFERENCE_VALUE) {
 
                         if (stop >= pos + 4) {
-                            Integer lid = Data.toUnsigned(buffer, pos + 4, pos + 4);
-                            obj.setFQName(lid.toString());
+                            Integer lid = Data.toUnsigned(buffer, pos + 4, pos + 4); obj.setFQName(lid.toString());
                         }
 
                     }
@@ -5418,9 +5089,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 98: {
                     LocalDateAndTimeStamp obj = AfplibFactory.INSTANCE.createLocalDateAndTimeStamp();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -5502,9 +5171,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 114: {
                     UniversalDateAndTimeStamp obj = AfplibFactory.INSTANCE.createUniversalDateAndTimeStamp();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -5603,11 +5270,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 4: {
-                    MappingOption obj = AfplibFactory.INSTANCE.createMappingOption();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    MappingOption obj = AfplibFactory.INSTANCE.createMappingOption(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -5624,11 +5288,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 69: {
-                    MediaEjectControl obj = AfplibFactory.INSTANCE.createMediaEjectControl();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    MediaEjectControl obj = AfplibFactory.INSTANCE.createMediaEjectControl(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -5654,11 +5315,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 86: {
-                    MediumMapPageNumber obj = AfplibFactory.INSTANCE.createMediumMapPageNumber();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    MediumMapPageNumber obj = AfplibFactory.INSTANCE.createMediumMapPageNumber(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 5;
@@ -5675,11 +5333,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 104: {
-                    MediumOrientation obj = AfplibFactory.INSTANCE.createMediumOrientation();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    MediumOrientation obj = AfplibFactory.INSTANCE.createMediumOrientation(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -5696,11 +5351,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 75: {
-                    MeasurementUnits obj = AfplibFactory.INSTANCE.createMeasurementUnits();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    MeasurementUnits obj = AfplibFactory.INSTANCE.createMeasurementUnits(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -5744,11 +5396,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 24: {
-                    MODCAInterchangeSet obj = AfplibFactory.INSTANCE.createMODCAInterchangeSet();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    MODCAInterchangeSet obj = AfplibFactory.INSTANCE.createMODCAInterchangeSet(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -5774,11 +5423,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 76: {
-                    ObjectAreaSize obj = AfplibFactory.INSTANCE.createObjectAreaSize();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    ObjectAreaSize obj = AfplibFactory.INSTANCE.createObjectAreaSize(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -5814,9 +5460,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 16: {
                     ObjectClassification obj = AfplibFactory.INSTANCE.createObjectClassification();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -5886,9 +5530,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case -33: {
                     ObjectFunctionSetSpecification obj = AfplibFactory.INSTANCE.createObjectFunctionSetSpecification();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -5933,11 +5575,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 90: {
-                    ObjectOffset obj = AfplibFactory.INSTANCE.createObjectOffset();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    ObjectOffset obj = AfplibFactory.INSTANCE.createObjectOffset(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -5974,11 +5613,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 33: {
-                    ResourceObjectType obj = AfplibFactory.INSTANCE.createResourceObjectType();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    ResourceObjectType obj = AfplibFactory.INSTANCE.createResourceObjectType(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -6005,9 +5641,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 129: {
                     PagePositionInformation obj = AfplibFactory.INSTANCE.createPagePositionInformation();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -6025,11 +5659,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 131: {
-                    PresentationControl obj = AfplibFactory.INSTANCE.createPresentationControl();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    PresentationControl obj = AfplibFactory.INSTANCE.createPresentationControl(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -6047,9 +5678,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 112: {
                     PresentationSpaceResetMixing obj = AfplibFactory.INSTANCE.createPresentationSpaceResetMixing();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -6068,9 +5697,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 113: {
                     PresentationSpaceMixingRules obj = AfplibFactory.INSTANCE.createPresentationSpaceMixingRules();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     triplets.add(obj);
@@ -6080,9 +5707,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 36: {
                     ResourceLocalIdentifier obj = AfplibFactory.INSTANCE.createResourceLocalIdentifier();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -6110,9 +5735,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 37: {
                     ResourceSectionNumber obj = AfplibFactory.INSTANCE.createResourceSectionNumber();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -6130,11 +5753,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 29: {
-                    TextOrientation obj = AfplibFactory.INSTANCE.createTextOrientation();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    TextOrientation obj = AfplibFactory.INSTANCE.createTextOrientation(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -6161,9 +5781,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 93: {
                     FontHorizontalScaleFactor obj = AfplibFactory.INSTANCE.createFontHorizontalScaleFactor();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -6182,9 +5800,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 31: {
                     FontDescriptorSpecification obj = AfplibFactory.INSTANCE.createFontDescriptorSpecification();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -6249,11 +5865,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 116: {
-                    TonerSaver obj = AfplibFactory.INSTANCE.createTonerSaver();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    TonerSaver obj = AfplibFactory.INSTANCE.createTonerSaver(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -6270,11 +5883,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 117: {
-                    ColorFidelity obj = AfplibFactory.INSTANCE.createColorFidelity();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    ColorFidelity obj = AfplibFactory.INSTANCE.createColorFidelity(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -6309,11 +5919,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 120: {
-                    FontFidelity obj = AfplibFactory.INSTANCE.createFontFidelity();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    FontFidelity obj = AfplibFactory.INSTANCE.createFontFidelity(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -6330,11 +5937,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 134: {
-                    TextFidelity obj = AfplibFactory.INSTANCE.createTextFidelity();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    TextFidelity obj = AfplibFactory.INSTANCE.createTextFidelity(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -6360,11 +5964,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 135: {
-                    MediaFidelity obj = AfplibFactory.INSTANCE.createMediaFidelity();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    MediaFidelity obj = AfplibFactory.INSTANCE.createMediaFidelity(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -6390,11 +5991,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 136: {
-                    FinishingFidelity obj = AfplibFactory.INSTANCE.createFinishingFidelity();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    FinishingFidelity obj = AfplibFactory.INSTANCE.createFinishingFidelity(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -6420,11 +6018,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 150: {
-                    CMRFidelity obj = AfplibFactory.INSTANCE.createCMRFidelity();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    CMRFidelity obj = AfplibFactory.INSTANCE.createCMRFidelity(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -6450,11 +6045,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 87: {
-                    ObjectByteExtent obj = AfplibFactory.INSTANCE.createObjectByteExtent();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    ObjectByteExtent obj = AfplibFactory.INSTANCE.createObjectByteExtent(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 5;
@@ -6482,11 +6074,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 45: {
-                    ObjectByteOffset obj = AfplibFactory.INSTANCE.createObjectByteOffset();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    ObjectByteOffset obj = AfplibFactory.INSTANCE.createObjectByteOffset(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 5;
@@ -6515,9 +6104,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 89: {
                     ObjectStructuredFieldExtent obj = AfplibFactory.INSTANCE.createObjectStructuredFieldExtent();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -6547,9 +6134,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 88: {
                     ObjectStructuredFieldOffset obj = AfplibFactory.INSTANCE.createObjectStructuredFieldOffset();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -6578,11 +6163,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 94: {
-                    ObjectCount obj = AfplibFactory.INSTANCE.createObjectCount();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    ObjectCount obj = AfplibFactory.INSTANCE.createObjectCount(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -6620,9 +6202,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 100: {
                     ObjectOriginIdentifier obj = AfplibFactory.INSTANCE.createObjectOriginIdentifier();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -6667,11 +6247,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 39: {
-                    LineDataObjectPositionMigration obj = AfplibFactory.INSTANCE
-                            .createLineDataObjectPositionMigration();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    LineDataObjectPositionMigration obj = AfplibFactory.INSTANCE.createLineDataObjectPositionMigration();
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -6689,11 +6266,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 145: {
-                    ColorManagementResourceDescriptor obj = AfplibFactory.INSTANCE
-                            .createColorManagementResourceDescriptor();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    ColorManagementResourceDescriptor obj = AfplibFactory.INSTANCE.createColorManagementResourceDescriptor();
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -6720,11 +6294,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 154: {
-                    ImageResolution obj = AfplibFactory.INSTANCE.createImageResolution();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    ImageResolution obj = AfplibFactory.INSTANCE.createImageResolution(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 4;
@@ -6768,11 +6339,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 156: {
-                    ObjectContainerPresentationSpaceSize obj = AfplibFactory.INSTANCE
-                            .createObjectContainerPresentationSpaceSize();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    ObjectContainerPresentationSpaceSize obj = AfplibFactory.INSTANCE.createObjectContainerPresentationSpaceSize();
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -6790,11 +6358,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 34: {
-                    ExtendedResourceLocalIdentifier obj = AfplibFactory.INSTANCE
-                            .createExtendedResourceLocalIdentifier();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    ExtendedResourceLocalIdentifier obj = AfplibFactory.INSTANCE.createExtendedResourceLocalIdentifier();
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -6821,11 +6386,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 121: {
-                    MetricAdjustment obj = AfplibFactory.INSTANCE.createMetricAdjustment();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    MetricAdjustment obj = AfplibFactory.INSTANCE.createMetricAdjustment(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -6896,11 +6458,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 109: {
-                    ExtensionFont obj = AfplibFactory.INSTANCE.createExtensionFont();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    ExtensionFont obj = AfplibFactory.INSTANCE.createExtensionFont(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -6917,11 +6476,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 149: {
-                    RenderingIntent obj = AfplibFactory.INSTANCE.createRenderingIntent();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    RenderingIntent obj = AfplibFactory.INSTANCE.createRenderingIntent(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -6983,11 +6539,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 32: {
-                    FontCodedGraphicCharacterSetGlobalIdentifier obj = AfplibFactory.INSTANCE
-                            .createFontCodedGraphicCharacterSetGlobalIdentifier();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    FontCodedGraphicCharacterSetGlobalIdentifier obj = AfplibFactory.INSTANCE.createFontCodedGraphicCharacterSetGlobalIdentifier();
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -7014,11 +6567,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 140: {
-                    LocaleSelector obj = AfplibFactory.INSTANCE.createLocaleSelector();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    LocaleSelector obj = AfplibFactory.INSTANCE.createLocaleSelector(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -7083,11 +6633,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 133: {
-                    FinishingOperation obj = AfplibFactory.INSTANCE.createFinishingOperation();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    FinishingOperation obj = AfplibFactory.INSTANCE.createFinishingOperation(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -7144,9 +6691,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 142: {
                     UP3iFinishingOperation obj = AfplibFactory.INSTANCE.createUP3iFinishingOperation();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -7161,10 +6706,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
                         int sstop = pos + 256;
 
-                        sstop = stop;
-                        if (sstop >= pos + 4)
+                        sstop = stop; if (sstop >= pos + 4)
 
-                            obj.setUP3iDat(Arrays.copyOfRange(buffer, pos + 4, sstop + 1));
+                        obj.setUP3iDat(Arrays.copyOfRange(buffer, pos + 4, sstop + 1));
 
                     }
 
@@ -7174,11 +6718,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 151: {
-                    DeviceAppearance obj = AfplibFactory.INSTANCE.createDeviceAppearance();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    DeviceAppearance obj = AfplibFactory.INSTANCE.createDeviceAppearance(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 4;
@@ -7205,9 +6746,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 108: {
                     ResourceObjectInclude obj = AfplibFactory.INSTANCE.createResourceObjectInclude();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -7263,11 +6802,8 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 }
 
                 case 70: {
-                    PageOverlayConditionalProcessing obj = AfplibFactory.INSTANCE
-                            .createPageOverlayConditionalProcessing();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    PageOverlayConditionalProcessing obj = AfplibFactory.INSTANCE.createPageOverlayConditionalProcessing();
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -7297,9 +6833,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 case 71: {
                     ResourceUsageAttribute obj = AfplibFactory.INSTANCE.createResourceUsageAttribute();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -7316,28 +6850,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     break;
                 }
 
-            }
-            pos += length;
+            } pos += length;
         }
     }
 
     void sdf(List<Triplet> triplets, byte[] buffer, int start, int bufstop) {
-        int pos = start;
-        int lengthSize, lengthOffset, idSize, lengthAddition;
-        int number = 0;
+        int pos = start; int lengthSize, lengthOffset, idSize, lengthAddition; int number = 0;
 
         while (pos + 1 <= bufstop) {
 
             if (0xfe == Integer.valueOf(Data.toHex(buffer, pos, 1), 16)) {
-                lengthSize = 2;
-                lengthOffset = 2;
-                idSize = 2;
-                lengthAddition = 4;
+                lengthSize = 2; lengthOffset = 2; idSize = 2; lengthAddition = 4;
             } else {
-                lengthSize = 1;
-                lengthOffset = 1;
-                idSize = 1;
-                lengthAddition = 2;
+                lengthSize = 1; lengthOffset = 1; idSize = 1; lengthAddition = 2;
             }
 
             int id = Integer.valueOf(Data.toHex(buffer, pos, idSize), 16);
@@ -7345,18 +6870,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             int length = Data.toUnsigned(buffer, pos + lengthOffset, pos + lengthOffset - 1 + lengthSize);
             length += lengthAddition;
 
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
+            int stop = pos + length - 1; if (stop > bufstop) break;
 
             switch (id) {
 
                 case 112: {
-                    BeginSegment obj = AfplibFactory.INSTANCE.createBeginSegment();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    BeginSegment obj = AfplibFactory.INSTANCE.createBeginSegment(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 5;
@@ -7369,71 +6889,48 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 113: {
-                    EndSegment obj = AfplibFactory.INSTANCE.createEndSegment();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    EndSegment obj = AfplibFactory.INSTANCE.createEndSegment(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 140: {
-                    BeginTile obj = AfplibFactory.INSTANCE.createBeginTile();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    BeginTile obj = AfplibFactory.INSTANCE.createBeginTile(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 141: {
-                    EndTile obj = AfplibFactory.INSTANCE.createEndTile();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    EndTile obj = AfplibFactory.INSTANCE.createEndTile(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 142: {
                     BeginTransparencyMask obj = AfplibFactory.INSTANCE.createBeginTransparencyMask();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 143: {
-                    EndTransparencyMask obj = AfplibFactory.INSTANCE.createEndTransparencyMask();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    EndTransparencyMask obj = AfplibFactory.INSTANCE.createEndTransparencyMask(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 145: {
-                    BeginImage obj = AfplibFactory.INSTANCE.createBeginImage();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    BeginImage obj = AfplibFactory.INSTANCE.createBeginImage(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -7444,27 +6941,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 147: {
-                    EndImage obj = AfplibFactory.INSTANCE.createEndImage();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    EndImage obj = AfplibFactory.INSTANCE.createEndImage(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 148: {
-                    ImageSize obj = AfplibFactory.INSTANCE.createImageSize();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    ImageSize obj = AfplibFactory.INSTANCE.createImageSize(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -7511,16 +7000,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 149: {
-                    ImageEncoding obj = AfplibFactory.INSTANCE.createImageEncoding();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    ImageEncoding obj = AfplibFactory.INSTANCE.createImageEncoding(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -7551,16 +7036,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 150: {
-                    IDESize obj = AfplibFactory.INSTANCE.createIDESize();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    IDESize obj = AfplibFactory.INSTANCE.createIDESize(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -7571,16 +7052,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 151: {
-                    ImageLUTID obj = AfplibFactory.INSTANCE.createImageLUTID();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    ImageLUTID obj = AfplibFactory.INSTANCE.createImageLUTID(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -7591,26 +7068,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 152: {
-                    BandImage obj = AfplibFactory.INSTANCE.createBandImage();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    BandImage obj = AfplibFactory.INSTANCE.createBandImage(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 3) {
+                        sstop = stop; if (sstop >= pos + 3) {
 
-                            BandImageRG(obj.getRg(), buffer, pos + 3, sstop, 1);
+                        BandImageRG(obj.getRg(), buffer, pos + 3, sstop, 1);
 
-                        }
+                    }
 
                     }
 
@@ -7623,16 +7095,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 155: {
-                    IDEStructure obj = AfplibFactory.INSTANCE.createIDEStructure();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    IDEStructure obj = AfplibFactory.INSTANCE.createIDEStructure(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -7694,26 +7162,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 159: {
-                    ExternalAlgorithm obj = AfplibFactory.INSTANCE.createExternalAlgorithm();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    ExternalAlgorithm obj = AfplibFactory.INSTANCE.createExternalAlgorithm(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 4) {
+                        sstop = stop; if (sstop >= pos + 4) {
 
-                            ExternalAlgorithmRG(obj.getRg(), buffer, pos + 4, sstop, 3);
+                        ExternalAlgorithmRG(obj.getRg(), buffer, pos + 4, sstop, 3);
 
-                        }
+                    }
 
                     }
 
@@ -7726,16 +7189,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 181: {
-                    TilePosition obj = AfplibFactory.INSTANCE.createTilePosition();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    TilePosition obj = AfplibFactory.INSTANCE.createTilePosition(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 5;
@@ -7755,16 +7214,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 182: {
-                    TileSize obj = AfplibFactory.INSTANCE.createTileSize();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    TileSize obj = AfplibFactory.INSTANCE.createTileSize(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 5;
@@ -7795,16 +7250,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 183: {
-                    TileSetColor obj = AfplibFactory.INSTANCE.createTileSetColor();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    TileSetColor obj = AfplibFactory.INSTANCE.createTileSetColor(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -7896,15 +7347,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 246: {
                     SetBiLevelImageColor obj = AfplibFactory.INSTANCE.createSetBiLevelImageColor();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -7919,10 +7367,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
                         int sstop = pos + 3;
 
-                        sstop = stop;
-                        if (sstop >= pos + 3)
+                        sstop = stop; if (sstop >= pos + 3)
 
-                            obj.setReserved(Arrays.copyOfRange(buffer, pos + 3, sstop + 1));
+                        obj.setReserved(Arrays.copyOfRange(buffer, pos + 3, sstop + 1));
 
                     }
 
@@ -7935,15 +7382,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 247: {
                     IOCAFunctionSetIdentification obj = AfplibFactory.INSTANCE.createIOCAFunctionSetIdentification();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
+                    obj.setTripletId(id); obj.setTripletNumber(number++); obj.setTripletLength(length);
                     obj.setFileOffset(pos);
 
                     {
@@ -7964,37 +7408,28 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 65170: {
-                    ImageData obj = AfplibFactory.INSTANCE.createImageData();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    ImageData obj = AfplibFactory.INSTANCE.createImageData(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 4)
+                        sstop = stop; if (sstop >= pos + 4)
 
-                            obj.setDATA(Arrays.copyOfRange(buffer, pos + 4, sstop + 1));
+                        obj.setDATA(Arrays.copyOfRange(buffer, pos + 4, sstop + 1));
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 65180: {
-                    BandImageData obj = AfplibFactory.INSTANCE.createBandImageData();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    BandImageData obj = AfplibFactory.INSTANCE.createBandImageData(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 4;
@@ -8026,16 +7461,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 65208: {
-                    IncludeTile obj = AfplibFactory.INSTANCE.createIncludeTile();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    IncludeTile obj = AfplibFactory.INSTANCE.createIncludeTile(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 7;
@@ -8046,16 +7477,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 65230: {
-                    ImageSubsampling obj = AfplibFactory.INSTANCE.createImageSubsampling();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    ImageSubsampling obj = AfplibFactory.INSTANCE.createImageSubsampling(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
@@ -8073,39 +7500,30 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 1: {
-                    SamplingRatios obj = AfplibFactory.INSTANCE.createSamplingRatios();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    SamplingRatios obj = AfplibFactory.INSTANCE.createSamplingRatios(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 2) {
+                        sstop = stop; if (sstop >= pos + 2) {
 
-                            SamplingRatiosRG(obj.getRg(), buffer, pos + 2, sstop, 2);
-
-                        }
+                        SamplingRatiosRG(obj.getRg(), buffer, pos + 2, sstop, 2);
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    }
+
+                    triplets.add(obj); break;
                 }
 
                 case 65211: {
-                    TileTOC obj = AfplibFactory.INSTANCE.createTileTOC();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    TileTOC obj = AfplibFactory.INSTANCE.createTileTOC(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
@@ -8132,23 +7550,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
-            }
-            pos += length;
+            } pos += length;
         }
     }
 
     void cmd(List<Triplet> triplets, byte[] buffer, int start, int bufstop) {
-        int pos = start;
-        int number = 0;
+        int pos = start; int number = 0;
 
         while (pos + 1 <= bufstop) {
 
-            int id = Data.toUnsigned(buffer, pos, pos);
-            int length = 0;
+            int id = Data.toUnsigned(buffer, pos, pos); int length = 0;
 
             if (0x0 == id) {
                 length = 1;
@@ -8160,18 +7574,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = Data.toUnsigned(buffer, pos + 1, pos + 1) + 2;
             }
 
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
+            int stop = pos + length - 1; if (stop > bufstop) break;
 
             switch (id) {
 
                 case 112: {
-                    BeginSegmentCommand obj = AfplibFactory.INSTANCE.createBeginSegmentCommand();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    BeginSegmentCommand obj = AfplibFactory.INSTANCE.createBeginSegmentCommand(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -8227,27 +7636,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 113: {
-                    EndSegmentCommand obj = AfplibFactory.INSTANCE.createEndSegmentCommand();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    EndSegmentCommand obj = AfplibFactory.INSTANCE.createEndSegmentCommand(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 104: {
-                    GBAR obj = AfplibFactory.INSTANCE.createGBAR();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GBAR obj = AfplibFactory.INSTANCE.createGBAR(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -8258,16 +7659,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 209: {
-                    GBIMG obj = AfplibFactory.INSTANCE.createGBIMG();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GBIMG obj = AfplibFactory.INSTANCE.createGBIMG(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -8323,16 +7720,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 145: {
-                    GCBIMG obj = AfplibFactory.INSTANCE.createGCBIMG();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GCBIMG obj = AfplibFactory.INSTANCE.createGCBIMG(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -8370,16 +7763,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 192: {
-                    GBOX obj = AfplibFactory.INSTANCE.createGBOX();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GBOX obj = AfplibFactory.INSTANCE.createGBOX(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -8448,16 +7837,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 128: {
-                    GCBOX obj = AfplibFactory.INSTANCE.createGCBOX();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GCBOX obj = AfplibFactory.INSTANCE.createGCBOX(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -8508,16 +7893,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 195: {
-                    GCHST obj = AfplibFactory.INSTANCE.createGCHST();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GCHST obj = AfplibFactory.INSTANCE.createGCHST(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -8540,44 +7921,34 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
                         int sstop = pos + 32767;
 
-                        sstop = stop;
-                        if (sstop >= pos + 6)
+                        sstop = stop; if (sstop >= pos + 6)
 
-                            obj.setCP(new String(buffer, pos + 6, sstop - pos - 6 + 1, charset));
+                        obj.setCP(new String(buffer, pos + 6, sstop - pos - 6 + 1, charset));
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 131: {
-                    GCCHST obj = AfplibFactory.INSTANCE.createGCCHST();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GCCHST obj = AfplibFactory.INSTANCE.createGCCHST(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32767;
 
-                        sstop = stop;
-                        if (sstop >= pos + 2)
+                        sstop = stop; if (sstop >= pos + 2)
 
-                            obj.setCP(new String(buffer, pos + 2, sstop - pos - 2 + 1, charset));
+                        obj.setCP(new String(buffer, pos + 2, sstop - pos - 2 + 1, charset));
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 1: {
-                    GCOMT obj = AfplibFactory.INSTANCE.createGCOMT();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GCOMT obj = AfplibFactory.INSTANCE.createGCOMT(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32767;
@@ -8591,16 +7962,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 96: {
-                    GEAR obj = AfplibFactory.INSTANCE.createGEAR();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GEAR obj = AfplibFactory.INSTANCE.createGEAR(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32767;
@@ -8614,16 +7981,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 147: {
-                    GEIMG obj = AfplibFactory.INSTANCE.createGEIMG();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GEIMG obj = AfplibFactory.INSTANCE.createGEIMG(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32767;
@@ -8637,16 +8000,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 62: {
-                    GEPROL obj = AfplibFactory.INSTANCE.createGEPROL();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GEPROL obj = AfplibFactory.INSTANCE.createGEPROL(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -8657,62 +8016,48 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 197: {
-                    GFLT obj = AfplibFactory.INSTANCE.createGFLT();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GFLT obj = AfplibFactory.INSTANCE.createGFLT(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 2) {
+                        sstop = stop; if (sstop >= pos + 2) {
 
-                            GFLTRG(obj.getRg(), buffer, pos + 2, sstop, 4);
-
-                        }
+                        GFLTRG(obj.getRg(), buffer, pos + 2, sstop, 4);
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    }
+
+                    triplets.add(obj); break;
                 }
 
                 case 133: {
-                    GCFLT obj = AfplibFactory.INSTANCE.createGCFLT();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GCFLT obj = AfplibFactory.INSTANCE.createGCFLT(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 2) {
+                        sstop = stop; if (sstop >= pos + 2) {
 
-                            GCFLTRG(obj.getRg(), buffer, pos + 2, sstop, 4);
-
-                        }
+                        GCFLTRG(obj.getRg(), buffer, pos + 2, sstop, 4);
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    }
+
+                    triplets.add(obj); break;
                 }
 
                 case 199: {
-                    GFARC obj = AfplibFactory.INSTANCE.createGFARC();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GFARC obj = AfplibFactory.INSTANCE.createGFARC(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -8750,16 +8095,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 135: {
-                    GCFARC obj = AfplibFactory.INSTANCE.createGCFARC();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GCFARC obj = AfplibFactory.INSTANCE.createGCFARC(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -8779,140 +8120,107 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 146: {
-                    GIMD obj = AfplibFactory.INSTANCE.createGIMD();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GIMD obj = AfplibFactory.INSTANCE.createGIMD(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 2)
+                        sstop = stop; if (sstop >= pos + 2)
 
-                            obj.setDATA(Arrays.copyOfRange(buffer, pos + 2, sstop + 1));
+                        obj.setDATA(Arrays.copyOfRange(buffer, pos + 2, sstop + 1));
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 193: {
-                    GLINE obj = AfplibFactory.INSTANCE.createGLINE();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GLINE obj = AfplibFactory.INSTANCE.createGLINE(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 2) {
+                        sstop = stop; if (sstop >= pos + 2) {
 
-                            GLINERG(obj.getRg(), buffer, pos + 2, sstop, 4);
-
-                        }
+                        GLINERG(obj.getRg(), buffer, pos + 2, sstop, 4);
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    }
+
+                    triplets.add(obj); break;
                 }
 
                 case 129: {
-                    GCLINE obj = AfplibFactory.INSTANCE.createGCLINE();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GCLINE obj = AfplibFactory.INSTANCE.createGCLINE(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 2) {
+                        sstop = stop; if (sstop >= pos + 2) {
 
-                            GCLINERG(obj.getRg(), buffer, pos + 2, sstop, 4);
-
-                        }
+                        GCLINERG(obj.getRg(), buffer, pos + 2, sstop, 4);
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    }
+
+                    triplets.add(obj); break;
                 }
 
                 case 194: {
-                    GMRK obj = AfplibFactory.INSTANCE.createGMRK();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GMRK obj = AfplibFactory.INSTANCE.createGMRK(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 2) {
+                        sstop = stop; if (sstop >= pos + 2) {
 
-                            GMRKRG(obj.getRg(), buffer, pos + 2, sstop, 4);
-
-                        }
+                        GMRKRG(obj.getRg(), buffer, pos + 2, sstop, 4);
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    }
+
+                    triplets.add(obj); break;
                 }
 
                 case 130: {
-                    GCMRK obj = AfplibFactory.INSTANCE.createGCMRK();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GCMRK obj = AfplibFactory.INSTANCE.createGCMRK(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 2) {
+                        sstop = stop; if (sstop >= pos + 2) {
 
-                            GCMRKRG(obj.getRg(), buffer, pos + 2, sstop, 4);
-
-                        }
+                        GCMRKRG(obj.getRg(), buffer, pos + 2, sstop, 4);
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    }
+
+                    triplets.add(obj); break;
                 }
 
                 case 0: {
-                    GNOP1 obj = AfplibFactory.INSTANCE.createGNOP1();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GNOP1 obj = AfplibFactory.INSTANCE.createGNOP1(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 227: {
-                    GPARC obj = AfplibFactory.INSTANCE.createGPARC();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GPARC obj = AfplibFactory.INSTANCE.createGPARC(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -8986,16 +8294,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 163: {
-                    GCPARC obj = AfplibFactory.INSTANCE.createGCPARC();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GCPARC obj = AfplibFactory.INSTANCE.createGCPARC(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -9051,26 +8355,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 225: {
-                    GRLINE obj = AfplibFactory.INSTANCE.createGRLINE();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GRLINE obj = AfplibFactory.INSTANCE.createGRLINE(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 6) {
+                        sstop = stop; if (sstop >= pos + 6) {
 
-                            GRLINERG(obj.getRg(), buffer, pos + 6, sstop, 2);
+                        GRLINERG(obj.getRg(), buffer, pos + 6, sstop, 2);
 
-                        }
+                    }
 
                     }
 
@@ -9092,50 +8391,37 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 161: {
-                    GCRLINE obj = AfplibFactory.INSTANCE.createGCRLINE();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GCRLINE obj = AfplibFactory.INSTANCE.createGCRLINE(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 2) {
+                        sstop = stop; if (sstop >= pos + 2) {
 
-                            GCRLINERG(obj.getRg(), buffer, pos + 2, sstop, 2);
-
-                        }
+                        GCRLINERG(obj.getRg(), buffer, pos + 2, sstop, 2);
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    }
+
+                    triplets.add(obj); break;
                 }
 
                 case 4: {
-                    GSGCH obj = AfplibFactory.INSTANCE.createGSGCH();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSGCH obj = AfplibFactory.INSTANCE.createGSGCH(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 34: {
-                    GSAP obj = AfplibFactory.INSTANCE.createGSAP();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSAP obj = AfplibFactory.INSTANCE.createGSAP(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -9173,16 +8459,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 13: {
-                    GSBMX obj = AfplibFactory.INSTANCE.createGSBMX();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSBMX obj = AfplibFactory.INSTANCE.createGSBMX(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -9193,16 +8475,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 52: {
-                    GSCA obj = AfplibFactory.INSTANCE.createGSCA();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSCA obj = AfplibFactory.INSTANCE.createGSCA(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -9222,16 +8500,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 51: {
-                    GSCC obj = AfplibFactory.INSTANCE.createGSCC();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSCC obj = AfplibFactory.INSTANCE.createGSCC(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -9273,16 +8547,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 58: {
-                    GSCD obj = AfplibFactory.INSTANCE.createGSCD();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSCD obj = AfplibFactory.INSTANCE.createGSCD(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -9293,16 +8563,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 57: {
-                    GSCR obj = AfplibFactory.INSTANCE.createGSCR();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSCR obj = AfplibFactory.INSTANCE.createGSCR(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -9313,16 +8579,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 56: {
-                    GSCS obj = AfplibFactory.INSTANCE.createGSCS();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSCS obj = AfplibFactory.INSTANCE.createGSCS(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -9333,16 +8595,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 53: {
-                    GSCH obj = AfplibFactory.INSTANCE.createGSCH();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSCH obj = AfplibFactory.INSTANCE.createGSCH(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -9362,16 +8620,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 10: {
-                    GSCOL obj = AfplibFactory.INSTANCE.createGSCOL();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSCOL obj = AfplibFactory.INSTANCE.createGSCOL(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -9382,16 +8636,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 33: {
-                    GSCP obj = AfplibFactory.INSTANCE.createGSCP();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSCP obj = AfplibFactory.INSTANCE.createGSCP(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -9411,16 +8661,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 38: {
-                    GSECOL obj = AfplibFactory.INSTANCE.createGSECOL();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSECOL obj = AfplibFactory.INSTANCE.createGSECOL(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -9431,16 +8677,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 17: {
-                    GSFLW obj = AfplibFactory.INSTANCE.createGSFLW();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSFLW obj = AfplibFactory.INSTANCE.createGSFLW(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -9460,16 +8702,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 24: {
-                    GSLT obj = AfplibFactory.INSTANCE.createGSLT();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSLT obj = AfplibFactory.INSTANCE.createGSLT(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -9480,16 +8718,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 25: {
-                    GSLW obj = AfplibFactory.INSTANCE.createGSLW();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSLW obj = AfplibFactory.INSTANCE.createGSLW(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -9500,16 +8734,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 55: {
-                    GSMC obj = AfplibFactory.INSTANCE.createGSMC();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSMC obj = AfplibFactory.INSTANCE.createGSMC(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 3;
@@ -9529,16 +8759,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 59: {
-                    GSMP obj = AfplibFactory.INSTANCE.createGSMP();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSMP obj = AfplibFactory.INSTANCE.createGSMP(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -9549,16 +8775,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 60: {
-                    GSMS obj = AfplibFactory.INSTANCE.createGSMS();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSMS obj = AfplibFactory.INSTANCE.createGSMS(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -9569,16 +8791,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 41: {
-                    GSMT obj = AfplibFactory.INSTANCE.createGSMT();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSMT obj = AfplibFactory.INSTANCE.createGSMT(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -9589,16 +8807,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 12: {
-                    GSMX obj = AfplibFactory.INSTANCE.createGSMX();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSMX obj = AfplibFactory.INSTANCE.createGSMX(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -9609,16 +8823,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 8: {
-                    GSPS obj = AfplibFactory.INSTANCE.createGSPS();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSPS obj = AfplibFactory.INSTANCE.createGSPS(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -9629,16 +8839,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 40: {
-                    GSPT obj = AfplibFactory.INSTANCE.createGSPT();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSPT obj = AfplibFactory.INSTANCE.createGSPT(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -9649,16 +8855,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 178: {
-                    GSPCOL obj = AfplibFactory.INSTANCE.createGSPCOL();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSPCOL obj = AfplibFactory.INSTANCE.createGSPCOL(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -9726,23 +8928,18 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 12)
+                        sstop = stop; if (sstop >= pos + 12)
 
-                            obj.setCOLVALUE(Arrays.copyOfRange(buffer, pos + 12, sstop + 1));
+                        obj.setCOLVALUE(Arrays.copyOfRange(buffer, pos + 12, sstop + 1));
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 26: {
-                    GSLE obj = AfplibFactory.INSTANCE.createGSLE();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSLE obj = AfplibFactory.INSTANCE.createGSLE(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -9753,16 +8950,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 27: {
-                    GSLJ obj = AfplibFactory.INSTANCE.createGSLJ();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GSLJ obj = AfplibFactory.INSTANCE.createGSLJ(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 1;
@@ -9773,62 +8966,48 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 229: {
-                    GCBEZ obj = AfplibFactory.INSTANCE.createGCBEZ();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GCBEZ obj = AfplibFactory.INSTANCE.createGCBEZ(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 2) {
+                        sstop = stop; if (sstop >= pos + 2) {
 
-                            GCBEZRG(obj.getRg(), buffer, pos + 2, sstop, 4);
-
-                        }
+                        GCBEZRG(obj.getRg(), buffer, pos + 2, sstop, 4);
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    }
+
+                    triplets.add(obj); break;
                 }
 
                 case 165: {
-                    GCCBEZ obj = AfplibFactory.INSTANCE.createGCCBEZ();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    GCCBEZ obj = AfplibFactory.INSTANCE.createGCCBEZ(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 32768;
 
-                        sstop = stop;
-                        if (sstop >= pos + 2) {
+                        sstop = stop; if (sstop >= pos + 2) {
 
-                            GCCBEZRG(obj.getRg(), buffer, pos + 2, sstop, 4);
-
-                        }
+                        GCCBEZRG(obj.getRg(), buffer, pos + 2, sstop, 4);
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    }
+
+                    triplets.add(obj); break;
                 }
 
                 case 246: {
-                    WindowSpecification obj = AfplibFactory.INSTANCE.createWindowSpecification();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    WindowSpecification obj = AfplibFactory.INSTANCE.createWindowSpecification(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
                     {
                         int sstop = pos + 2;
@@ -9929,133 +9108,77 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     }
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
                 case 247: {
-                    DrawingOrderSubset obj = AfplibFactory.INSTANCE.createDrawingOrderSubset();
-                    obj.setTripletId(id);
-                    obj.setTripletNumber(number++);
-                    obj.setTripletLength(length);
-                    obj.setFileOffset(pos);
+                    DrawingOrderSubset obj = AfplibFactory.INSTANCE.createDrawingOrderSubset(); obj.setTripletId(id);
+                    obj.setTripletNumber(number++); obj.setTripletLength(length); obj.setFileOffset(pos);
 
-                    triplets.add(obj);
-                    break;
+                    triplets.add(obj); break;
                 }
 
-            }
-            pos += length;
+            } pos += length;
         }
     }
 
     void GFLTRG(List<GFLTRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GFLTRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_GFLTRG(buffer, pos, stop)); pos += length;
         }
     }
 
     void GCFLTRG(List<GCFLTRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GCFLTRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_GCFLTRG(buffer, pos, stop)); pos += length;
         }
     }
 
     void GLINERG(List<GLINERG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GLINERG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_GLINERG(buffer, pos, stop)); pos += length;
         }
     }
 
     void GCLINERG(List<GCLINERG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GCLINERG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_GCLINERG(buffer, pos, stop)); pos += length;
         }
     }
 
     void GMRKRG(List<GMRKRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GMRKRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_GMRKRG(buffer, pos, stop)); pos += length;
         }
     }
 
     void GCMRKRG(List<GCMRKRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GCMRKRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_GCMRKRG(buffer, pos, stop)); pos += length;
         }
     }
 
     void GRLINERG(List<GRLINERG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GRLINERG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_GRLINERG(buffer, pos, stop)); pos += length;
         }
     }
 
     void GCRLINERG(List<GCRLINERG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GCRLINERG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_GCRLINERG(buffer, pos, stop)); pos += length;
         }
     }
 
     void GCBEZRG(List<GCBEZRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GCBEZRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_GCBEZRG(buffer, pos, stop)); pos += length;
         }
     }
 
     void GCCBEZRG(List<GCCBEZRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_GCCBEZRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_GCCBEZRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -10792,10 +9915,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
                     int sstop = pos + 253;
 
-                    sstop = stop;
-                    if (sstop >= pos + 1)
+                    sstop = stop; if (sstop >= pos + 1)
 
-                        obj.setTRNDATA(Arrays.copyOfRange(buffer, pos + 1, sstop + 1));
+                    obj.setTRNDATA(Arrays.copyOfRange(buffer, pos + 1, sstop + 1));
 
                 }
 
@@ -10817,18 +9939,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 return obj;
             }
 
-        }
-        return null;
+        } return null;
     }
 
     void CFIRG(List<CFIRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_CFIRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_CFIRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -10836,21 +9952,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (CFIRG obj : triplets) {
-            int length = _CFIRG(obj, buffer, start);
-            start += length;
+            int length = _CFIRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void CPIRG(List<CPIRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_CPIRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_CPIRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -10858,21 +9968,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (CPIRG obj : triplets) {
-            int length = _CPIRG(obj, buffer, start);
-            start += length;
+            int length = _CPIRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void FNIRG(List<FNIRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_FNIRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_FNIRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -10880,21 +9984,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (FNIRG obj : triplets) {
-            int length = _FNIRG(obj, buffer, start);
-            start += length;
+            int length = _FNIRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void FNMRG(List<FNMRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_FNMRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_FNMRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -10902,21 +10000,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (FNMRG obj : triplets) {
-            int length = _FNMRG(obj, buffer, start);
-            start += length;
+            int length = _FNMRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void FNORG(List<FNORG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_FNORG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_FNORG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -10924,21 +10016,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (FNORG obj : triplets) {
-            int length = _FNORG(obj, buffer, start);
-            start += length;
+            int length = _FNORG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void FNPRG(List<FNPRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_FNPRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_FNPRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -10946,24 +10032,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (FNPRG obj : triplets) {
-            int length = _FNPRG(obj, buffer, start);
-            start += length;
+            int length = _FNPRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void LLERG(List<LLERG> objs, byte[] buffer, int start, int bufstop, int lengthOffset, int lengthSize) {
-        int pos = start;
-        while (pos <= bufstop) {
+        int pos = start; while (pos <= bufstop) {
             int length = Data.toUnsigned(buffer, pos + lengthOffset, pos + lengthOffset - 1 + lengthSize);
-            if (length == 0)
-                break;
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
-            objs.add(_LLERG(buffer, pos, stop));
-            pos += length;
+            if (length == 0) break; int stop = pos + length - 1; if (stop > bufstop) break;
+            objs.add(_LLERG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -10971,24 +10050,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (LLERG obj : triplets) {
-            int length = _LLERG(obj, buffer, start);
-            start += length;
+            int length = _LLERG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MBCRG(List<MBCRG> objs, byte[] buffer, int start, int bufstop, int lengthOffset, int lengthSize) {
-        int pos = start;
-        while (pos <= bufstop) {
+        int pos = start; while (pos <= bufstop) {
             int length = Data.toUnsigned(buffer, pos + lengthOffset, pos + lengthOffset - 1 + lengthSize);
-            if (length == 0)
-                break;
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
-            objs.add(_MBCRG(buffer, pos, stop));
-            pos += length;
+            if (length == 0) break; int stop = pos + length - 1; if (stop > bufstop) break;
+            objs.add(_MBCRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -10996,24 +10068,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MBCRG obj : triplets) {
-            int length = _MBCRG(obj, buffer, start);
-            start += length;
+            int length = _MBCRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MCARG(List<MCARG> objs, byte[] buffer, int start, int bufstop, int lengthOffset, int lengthSize) {
-        int pos = start;
-        while (pos <= bufstop) {
+        int pos = start; while (pos <= bufstop) {
             int length = Data.toUnsigned(buffer, pos + lengthOffset, pos + lengthOffset - 1 + lengthSize);
-            if (length == 0)
-                break;
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
-            objs.add(_MCARG(buffer, pos, stop));
-            pos += length;
+            if (length == 0) break; int stop = pos + length - 1; if (stop > bufstop) break;
+            objs.add(_MCARG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11021,21 +10086,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MCARG obj : triplets) {
-            int length = _MCARG(obj, buffer, start);
-            start += length;
+            int length = _MCARG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MCCRG(List<MCCRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_MCCRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_MCCRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11043,24 +10102,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MCCRG obj : triplets) {
-            int length = _MCCRG(obj, buffer, start);
-            start += length;
+            int length = _MCCRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MCDRG(List<MCDRG> objs, byte[] buffer, int start, int bufstop, int lengthOffset, int lengthSize) {
-        int pos = start;
-        while (pos <= bufstop) {
+        int pos = start; while (pos <= bufstop) {
             int length = Data.toUnsigned(buffer, pos + lengthOffset, pos + lengthOffset - 1 + lengthSize);
-            if (length == 0)
-                break;
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
-            objs.add(_MCDRG(buffer, pos, stop));
-            pos += length;
+            if (length == 0) break; int stop = pos + length - 1; if (stop > bufstop) break;
+            objs.add(_MCDRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11068,24 +10120,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MCDRG obj : triplets) {
-            int length = _MCDRG(obj, buffer, start);
-            start += length;
+            int length = _MCDRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MCFRG(List<MCFRG> objs, byte[] buffer, int start, int bufstop, int lengthOffset, int lengthSize) {
-        int pos = start;
-        while (pos <= bufstop) {
+        int pos = start; while (pos <= bufstop) {
             int length = Data.toUnsigned(buffer, pos + lengthOffset, pos + lengthOffset - 1 + lengthSize);
-            if (length == 0)
-                break;
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
-            objs.add(_MCFRG(buffer, pos, stop));
-            pos += length;
+            if (length == 0) break; int stop = pos + length - 1; if (stop > bufstop) break;
+            objs.add(_MCFRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11093,21 +10138,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MCFRG obj : triplets) {
-            int length = _MCFRG(obj, buffer, start);
-            start += length;
+            int length = _MCFRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MCF1RG(List<MCF1RG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_MCF1RG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_MCF1RG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11115,24 +10154,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MCF1RG obj : triplets) {
-            int length = _MCF1RG(obj, buffer, start);
-            start += length;
+            int length = _MCF1RG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MDRRG(List<MDRRG> objs, byte[] buffer, int start, int bufstop, int lengthOffset, int lengthSize) {
-        int pos = start;
-        while (pos <= bufstop) {
+        int pos = start; while (pos <= bufstop) {
             int length = Data.toUnsigned(buffer, pos + lengthOffset, pos + lengthOffset - 1 + lengthSize);
-            if (length == 0)
-                break;
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
-            objs.add(_MDRRG(buffer, pos, stop));
-            pos += length;
+            if (length == 0) break; int stop = pos + length - 1; if (stop > bufstop) break;
+            objs.add(_MDRRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11140,24 +10172,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MDRRG obj : triplets) {
-            int length = _MDRRG(obj, buffer, start);
-            start += length;
+            int length = _MDRRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MGORG(List<MGORG> objs, byte[] buffer, int start, int bufstop, int lengthOffset, int lengthSize) {
-        int pos = start;
-        while (pos <= bufstop) {
+        int pos = start; while (pos <= bufstop) {
             int length = Data.toUnsigned(buffer, pos + lengthOffset, pos + lengthOffset - 1 + lengthSize);
-            if (length == 0)
-                break;
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
-            objs.add(_MGORG(buffer, pos, stop));
-            pos += length;
+            if (length == 0) break; int stop = pos + length - 1; if (stop > bufstop) break;
+            objs.add(_MGORG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11165,24 +10190,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MGORG obj : triplets) {
-            int length = _MGORG(obj, buffer, start);
-            start += length;
+            int length = _MGORG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MIORG(List<MIORG> objs, byte[] buffer, int start, int bufstop, int lengthOffset, int lengthSize) {
-        int pos = start;
-        while (pos <= bufstop) {
+        int pos = start; while (pos <= bufstop) {
             int length = Data.toUnsigned(buffer, pos + lengthOffset, pos + lengthOffset - 1 + lengthSize);
-            if (length == 0)
-                break;
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
-            objs.add(_MIORG(buffer, pos, stop));
-            pos += length;
+            if (length == 0) break; int stop = pos + length - 1; if (stop > bufstop) break;
+            objs.add(_MIORG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11190,21 +10208,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MIORG obj : triplets) {
-            int length = _MIORG(obj, buffer, start);
-            start += length;
+            int length = _MIORG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MMCRG(List<MMCRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_MMCRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_MMCRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11212,24 +10224,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MMCRG obj : triplets) {
-            int length = _MMCRG(obj, buffer, start);
-            start += length;
+            int length = _MMCRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MMDRG(List<MMDRG> objs, byte[] buffer, int start, int bufstop, int lengthOffset, int lengthSize) {
-        int pos = start;
-        while (pos <= bufstop) {
+        int pos = start; while (pos <= bufstop) {
             int length = Data.toUnsigned(buffer, pos + lengthOffset, pos + lengthOffset - 1 + lengthSize);
-            if (length == 0)
-                break;
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
-            objs.add(_MMDRG(buffer, pos, stop));
-            pos += length;
+            if (length == 0) break; int stop = pos + length - 1; if (stop > bufstop) break;
+            objs.add(_MMDRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11237,21 +10242,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MMDRG obj : triplets) {
-            int length = _MMDRG(obj, buffer, start);
-            start += length;
+            int length = _MMDRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MMORG(List<MMORG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_MMORG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_MMORG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11259,24 +10258,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MMORG obj : triplets) {
-            int length = _MMORG(obj, buffer, start);
-            start += length;
+            int length = _MMORG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MMTRG(List<MMTRG> objs, byte[] buffer, int start, int bufstop, int lengthOffset, int lengthSize) {
-        int pos = start;
-        while (pos <= bufstop) {
+        int pos = start; while (pos <= bufstop) {
             int length = Data.toUnsigned(buffer, pos + lengthOffset, pos + lengthOffset - 1 + lengthSize);
-            if (length == 0)
-                break;
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
-            objs.add(_MMTRG(buffer, pos, stop));
-            pos += length;
+            if (length == 0) break; int stop = pos + length - 1; if (stop > bufstop) break;
+            objs.add(_MMTRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11284,24 +10276,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MMTRG obj : triplets) {
-            int length = _MMTRG(obj, buffer, start);
-            start += length;
+            int length = _MMTRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MPGRG(List<MPGRG> objs, byte[] buffer, int start, int bufstop, int lengthOffset, int lengthSize) {
-        int pos = start;
-        while (pos <= bufstop) {
+        int pos = start; while (pos <= bufstop) {
             int length = Data.toUnsigned(buffer, pos + lengthOffset, pos + lengthOffset - 1 + lengthSize);
-            if (length == 0)
-                break;
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
-            objs.add(_MPGRG(buffer, pos, stop));
-            pos += length;
+            if (length == 0) break; int stop = pos + length - 1; if (stop > bufstop) break;
+            objs.add(_MPGRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11309,24 +10294,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MPGRG obj : triplets) {
-            int length = _MPGRG(obj, buffer, start);
-            start += length;
+            int length = _MPGRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MPORG(List<MPORG> objs, byte[] buffer, int start, int bufstop, int lengthOffset, int lengthSize) {
-        int pos = start;
-        while (pos <= bufstop) {
+        int pos = start; while (pos <= bufstop) {
             int length = Data.toUnsigned(buffer, pos + lengthOffset, pos + lengthOffset - 1 + lengthSize);
-            if (length == 0)
-                break;
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
-            objs.add(_MPORG(buffer, pos, stop));
-            pos += length;
+            if (length == 0) break; int stop = pos + length - 1; if (stop > bufstop) break;
+            objs.add(_MPORG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11334,21 +10312,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MPORG obj : triplets) {
-            int length = _MPORG(obj, buffer, start);
-            start += length;
+            int length = _MPORG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MPSRG(List<MPSRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_MPSRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_MPSRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11356,21 +10328,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MPSRG obj : triplets) {
-            int length = _MPSRG(obj, buffer, start);
-            start += length;
+            int length = _MPSRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void MSURG(List<MSURG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_MSURG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_MSURG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11378,24 +10344,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (MSURG obj : triplets) {
-            int length = _MSURG(obj, buffer, start);
-            start += length;
+            int length = _MSURG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void PGPRG(List<PGPRG> objs, byte[] buffer, int start, int bufstop, int lengthOffset, int lengthSize) {
-        int pos = start;
-        while (pos <= bufstop) {
+        int pos = start; while (pos <= bufstop) {
             int length = Data.toUnsigned(buffer, pos + lengthOffset, pos + lengthOffset - 1 + lengthSize);
-            if (length == 0)
-                break;
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
-            objs.add(_PGPRG(buffer, pos, stop));
-            pos += length;
+            if (length == 0) break; int stop = pos + length - 1; if (stop > bufstop) break;
+            objs.add(_PGPRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11403,24 +10362,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (PGPRG obj : triplets) {
-            int length = _PGPRG(obj, buffer, start);
-            start += length;
+            int length = _PGPRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void PPORG(List<PPORG> objs, byte[] buffer, int start, int bufstop, int lengthOffset, int lengthSize) {
-        int pos = start;
-        while (pos <= bufstop) {
+        int pos = start; while (pos <= bufstop) {
             int length = Data.toUnsigned(buffer, pos + lengthOffset, pos + lengthOffset - 1 + lengthSize);
-            if (length == 0)
-                break;
-            int stop = pos + length - 1;
-            if (stop > bufstop)
-                break;
-            objs.add(_PPORG(buffer, pos, stop));
-            pos += length;
+            if (length == 0) break; int stop = pos + length - 1; if (stop > bufstop) break;
+            objs.add(_PPORG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11428,21 +10380,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (PPORG obj : triplets) {
-            int length = _PPORG(obj, buffer, start);
-            start += length;
+            int length = _PPORG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void BandImageRG(List<BandImageRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_BandImageRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_BandImageRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11450,21 +10396,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (BandImageRG obj : triplets) {
-            int length = _BandImageRG(obj, buffer, start);
-            start += length;
+            int length = _BandImageRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void ExternalAlgorithmRG(List<ExternalAlgorithmRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_ExternalAlgorithmRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_ExternalAlgorithmRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11472,21 +10412,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (ExternalAlgorithmRG obj : triplets) {
-            int length = _ExternalAlgorithmRG(obj, buffer, start);
-            start += length;
+            int length = _ExternalAlgorithmRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void SamplingRatiosRG(List<SamplingRatiosRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_SamplingRatiosRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_SamplingRatiosRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11494,21 +10428,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (SamplingRatiosRG obj : triplets) {
-            int length = _SamplingRatiosRG(obj, buffer, start);
-            start += length;
+            int length = _SamplingRatiosRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
     }
 
     void TileTOCRG(List<TileTOCRG> objs, byte[] buffer, int start, int bufstop, int length) {
-        if (length == 0)
-            return;
-        int pos = start;
-        while (pos + length - 1 <= bufstop) {
-            int stop = pos + length - 1;
-            objs.add(_TileTOCRG(buffer, pos, stop));
-            pos += length;
+        if (length == 0) return; int pos = start; while (pos + length - 1 <= bufstop) {
+            int stop = pos + length - 1; objs.add(_TileTOCRG(buffer, pos, stop)); pos += length;
         }
     }
 
@@ -11516,8 +10444,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (TileTOCRG obj : triplets) {
-            int length = _TileTOCRG(obj, buffer, start);
-            start += length;
+            int length = _TileTOCRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
@@ -11570,19 +10497,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _CPIRG(CPIRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (7 + 1 > length)
-            length = 7 + 1;
+        if (7 + 1 > length) length = 7 + 1;
 
-        if (8 + 1 > length)
-            length = 8 + 1;
+        if (8 + 1 > length) length = 8 + 1;
 
-        if (9 + 1 > length)
-            length = 9 + 1;
+        if (9 + 1 > length) length = 9 + 1;
 
         if (obj.getCount() != null) {
 
-            if (10 + 1 > length)
-                length = 10 + 1;
+            if (10 + 1 > length) length = 10 + 1;
 
         }
 
@@ -11592,8 +10515,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.save(buffer, start, start + 7, obj.getGCGID(), charset);
             }
 
-            if (7 + 1 > length)
-                length = 7 + 1;
+            if (7 + 1 > length) length = 7 + 1;
 
         }
 
@@ -11601,8 +10523,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 8, start + 8, obj.getPrtFlags());
 
-            if (8 + 1 > length)
-                length = 8 + 1;
+            if (8 + 1 > length) length = 8 + 1;
 
         }
 
@@ -11610,8 +10531,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getCodePoint());
 
-            if (9 + 1 > length)
-                length = 9 + 1;
+            if (9 + 1 > length) length = 9 + 1;
 
         }
 
@@ -11619,8 +10539,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getCount());
 
-            if (10 + 1 > length)
-                length = 10 + 1;
+            if (10 + 1 > length) length = 10 + 1;
 
         }
 
@@ -11669,10 +10588,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         {
             int sstop = pos + 23;
 
-            sstop = stop;
-            if (sstop >= pos + 20)
+            sstop = stop; if (sstop >= pos + 20)
 
-                obj.setReserved(Arrays.copyOfRange(buffer, pos + 20, sstop + 1));
+            obj.setReserved(Arrays.copyOfRange(buffer, pos + 20, sstop + 1));
 
         }
 
@@ -11691,20 +10609,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _CFIRG(CFIRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (7 + 1 > length)
-            length = 7 + 1;
+        if (7 + 1 > length) length = 7 + 1;
 
-        if (15 + 1 > length)
-            length = 15 + 1;
+        if (15 + 1 > length) length = 15 + 1;
 
-        if (17 + 1 > length)
-            length = 17 + 1;
+        if (17 + 1 > length) length = 17 + 1;
 
-        if (19 + 1 > length)
-            length = 19 + 1;
+        if (19 + 1 > length) length = 19 + 1;
 
-        if (24 + 1 > length)
-            length = 24 + 1;
+        if (24 + 1 > length) length = 24 + 1;
 
         if (obj.getFCSName() != null) {
 
@@ -11712,8 +10625,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.save(buffer, start, start + 7, obj.getFCSName(), charset);
             }
 
-            if (7 + 1 > length)
-                length = 7 + 1;
+            if (7 + 1 > length) length = 7 + 1;
 
         }
 
@@ -11723,8 +10635,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.save(buffer, start + 8, start + 15, obj.getCPName(), charset);
             }
 
-            if (15 + 1 > length)
-                length = 15 + 1;
+            if (15 + 1 > length) length = 15 + 1;
 
         }
 
@@ -11732,8 +10643,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 16, start + 17, obj.getSVSize());
 
-            if (17 + 1 > length)
-                length = 17 + 1;
+            if (17 + 1 > length) length = 17 + 1;
 
         }
 
@@ -11741,8 +10651,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 18, start + 19, obj.getSHScale());
 
-            if (19 + 1 > length)
-                length = 19 + 1;
+            if (19 + 1 > length) length = 19 + 1;
 
         }
 
@@ -11750,8 +10659,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             {
                 int size = Saver.save(buffer, start + 20, obj.getReserved());
-                if (20 + size > length)
-                    length = 20 + size;
+                if (20 + size > length) length = 20 + size;
             }
 
         }
@@ -11760,8 +10668,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 24, start + 24, obj.getSection());
 
-            if (24 + 1 > length)
-                length = 24 + 1;
+            if (24 + 1 > length) length = 24 + 1;
 
         }
 
@@ -11894,72 +10801,61 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _FNIRG(FNIRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (7 + 1 > length)
-            length = 7 + 1;
+        if (7 + 1 > length) length = 7 + 1;
 
-        if (9 + 1 > length)
-            length = 9 + 1;
+        if (9 + 1 > length) length = 9 + 1;
 
         if (obj.getAscendHt() != null) {
 
-            if (11 + 1 > length)
-                length = 11 + 1;
+            if (11 + 1 > length) length = 11 + 1;
 
         }
 
         if (obj.getDescendDp() != null) {
 
-            if (13 + 1 > length)
-                length = 13 + 1;
+            if (13 + 1 > length) length = 13 + 1;
 
         }
 
         if (obj.getReserved() != null) {
 
-            if (15 + 1 > length)
-                length = 15 + 1;
+            if (15 + 1 > length) length = 15 + 1;
 
         }
 
         if (obj.getFNMCnt() != null) {
 
-            if (17 + 1 > length)
-                length = 17 + 1;
+            if (17 + 1 > length) length = 17 + 1;
 
         }
 
         if (obj.getASpace() != null) {
 
-            if (19 + 1 > length)
-                length = 19 + 1;
+            if (19 + 1 > length) length = 19 + 1;
 
         }
 
         if (obj.getBSpace() != null) {
 
-            if (21 + 1 > length)
-                length = 21 + 1;
+            if (21 + 1 > length) length = 21 + 1;
 
         }
 
         if (obj.getCSpace() != null) {
 
-            if (23 + 1 > length)
-                length = 23 + 1;
+            if (23 + 1 > length) length = 23 + 1;
 
         }
 
         if (obj.getReserved2() != null) {
 
-            if (25 + 1 > length)
-                length = 25 + 1;
+            if (25 + 1 > length) length = 25 + 1;
 
         }
 
         if (obj.getBaseOset() != null) {
 
-            if (27 + 1 > length)
-                length = 27 + 1;
+            if (27 + 1 > length) length = 27 + 1;
 
         }
 
@@ -11969,8 +10865,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.save(buffer, start, start + 7, obj.getGCGID(), charset);
             }
 
-            if (7 + 1 > length)
-                length = 7 + 1;
+            if (7 + 1 > length) length = 7 + 1;
 
         }
 
@@ -11978,8 +10873,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 8, start + 9, obj.getCharInc());
 
-            if (9 + 1 > length)
-                length = 9 + 1;
+            if (9 + 1 > length) length = 9 + 1;
 
         }
 
@@ -11989,8 +10883,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 10, start + 11, obj.getAscendHt());
             }
 
-            if (11 + 1 > length)
-                length = 11 + 1;
+            if (11 + 1 > length) length = 11 + 1;
 
         }
 
@@ -12000,8 +10893,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 12, start + 13, obj.getDescendDp());
             }
 
-            if (13 + 1 > length)
-                length = 13 + 1;
+            if (13 + 1 > length) length = 13 + 1;
 
         }
 
@@ -12009,8 +10901,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 14, start + 15, obj.getReserved());
 
-            if (15 + 1 > length)
-                length = 15 + 1;
+            if (15 + 1 > length) length = 15 + 1;
 
         }
 
@@ -12018,8 +10909,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 16, start + 17, obj.getFNMCnt());
 
-            if (17 + 1 > length)
-                length = 17 + 1;
+            if (17 + 1 > length) length = 17 + 1;
 
         }
 
@@ -12029,8 +10919,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 18, start + 19, obj.getASpace());
             }
 
-            if (19 + 1 > length)
-                length = 19 + 1;
+            if (19 + 1 > length) length = 19 + 1;
 
         }
 
@@ -12038,8 +10927,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 20, start + 21, obj.getBSpace());
 
-            if (21 + 1 > length)
-                length = 21 + 1;
+            if (21 + 1 > length) length = 21 + 1;
 
         }
 
@@ -12049,8 +10937,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 22, start + 23, obj.getCSpace());
             }
 
-            if (23 + 1 > length)
-                length = 23 + 1;
+            if (23 + 1 > length) length = 23 + 1;
 
         }
 
@@ -12058,8 +10945,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 24, start + 25, obj.getReserved2());
 
-            if (25 + 1 > length)
-                length = 25 + 1;
+            if (25 + 1 > length) length = 25 + 1;
 
         }
 
@@ -12069,8 +10955,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 26, start + 27, obj.getBaseOset());
             }
 
-            if (27 + 1 > length)
-                length = 27 + 1;
+            if (27 + 1 > length) length = 27 + 1;
 
         }
 
@@ -12113,21 +10998,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _FNMRG(FNMRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
-        if (3 + 1 > length)
-            length = 3 + 1;
+        if (3 + 1 > length) length = 3 + 1;
 
-        if (7 + 1 > length)
-            length = 7 + 1;
+        if (7 + 1 > length) length = 7 + 1;
 
         if (obj.getCharBoxWd() != null) {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getCharBoxWd());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -12135,8 +11016,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 2, start + 3, obj.getCharBoxHt());
 
-            if (3 + 1 > length)
-                length = 3 + 1;
+            if (3 + 1 > length) length = 3 + 1;
 
         }
 
@@ -12144,8 +11024,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 4, start + 7, obj.getPatDOset());
 
-            if (7 + 1 > length)
-                length = 7 + 1;
+            if (7 + 1 > length) length = 7 + 1;
 
         }
 
@@ -12158,12 +11037,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         {
             int sstop = pos + 32768;
 
-            sstop = stop;
-            if (sstop >= pos + 3) {
+            sstop = stop; if (sstop >= pos + 3) {
 
-                triplet(obj.getTriplets(), buffer, pos + 3, sstop);
+            triplet(obj.getTriplets(), buffer, pos + 3, sstop);
 
-            }
+        }
 
         }
 
@@ -12191,17 +11069,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _LLERG(LLERG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
-        if (2 + 1 > length)
-            length = 2 + 1;
+        if (2 + 1 > length) length = 2 + 1;
 
         {
 
-            int size = binary_triplets(buffer, start + 3, obj.getTriplets());
-            if (3 + size > length)
-                length = 3 + size;
+            int size = binary_triplets(buffer, start + 3, obj.getTriplets()); if (3 + size > length) length = 3 + size;
 
         }
 
@@ -12211,8 +11085,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -12220,8 +11093,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getRGFunct());
 
-            if (2 + 1 > length)
-                length = 2 + 1;
+            if (2 + 1 > length) length = 2 + 1;
 
         }
 
@@ -12259,18 +11131,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MPSRG(MPSRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (3 + 1 > length)
-            length = 3 + 1;
+        if (3 + 1 > length) length = 3 + 1;
 
-        if (11 + 1 > length)
-            length = 11 + 1;
+        if (11 + 1 > length) length = 11 + 1;
 
         if (obj.getReserved() != null) {
 
             Saver.saveUnsigned(buffer, start, start + 3, obj.getReserved());
 
-            if (3 + 1 > length)
-                length = 3 + 1;
+            if (3 + 1 > length) length = 3 + 1;
 
         }
 
@@ -12280,8 +11149,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.save(buffer, start + 4, start + 11, obj.getPsegName(), charset);
             }
 
-            if (11 + 1 > length)
-                length = 11 + 1;
+            if (11 + 1 > length) length = 11 + 1;
 
         }
 
@@ -12294,12 +11162,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         {
             int sstop = pos + 32768;
 
-            sstop = stop;
-            if (sstop >= pos + 2) {
+            sstop = stop; if (sstop >= pos + 2) {
 
-                triplet(obj.getTriplets(), buffer, pos + 2, sstop);
+            triplet(obj.getTriplets(), buffer, pos + 2, sstop);
 
-            }
+        }
 
         }
 
@@ -12318,14 +11185,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MCFRG(MCFRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
         {
 
-            int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length)
-                length = 2 + size;
+            int size = binary_triplets(buffer, start + 2, obj.getTriplets()); if (2 + size > length) length = 2 + size;
 
         }
 
@@ -12335,8 +11199,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -12376,14 +11239,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MBCRG(MBCRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
         {
 
-            int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length)
-                length = 2 + size;
+            int size = binary_triplets(buffer, start + 2, obj.getTriplets()); if (2 + size > length) length = 2 + size;
 
         }
 
@@ -12393,8 +11253,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -12411,12 +11270,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         {
             int sstop = pos + 32768;
 
-            sstop = stop;
-            if (sstop >= pos + 2) {
+            sstop = stop; if (sstop >= pos + 2) {
 
-                triplet(obj.getTriplets(), buffer, pos + 2, sstop);
+            triplet(obj.getTriplets(), buffer, pos + 2, sstop);
 
-            }
+        }
 
         }
 
@@ -12435,14 +11293,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MCARG(MCARG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
         {
 
-            int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length)
-                length = 2 + size;
+            int size = binary_triplets(buffer, start + 2, obj.getTriplets()); if (2 + size > length) length = 2 + size;
 
         }
 
@@ -12452,8 +11307,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -12493,14 +11347,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MCDRG(MCDRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
         {
 
-            int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length)
-                length = 2 + size;
+            int size = binary_triplets(buffer, start + 2, obj.getTriplets()); if (2 + size > length) length = 2 + size;
 
         }
 
@@ -12510,8 +11361,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -12528,12 +11378,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         {
             int sstop = pos + 32768;
 
-            sstop = stop;
-            if (sstop >= pos + 2) {
+            sstop = stop; if (sstop >= pos + 2) {
 
-                triplet(obj.getTriplets(), buffer, pos + 2, sstop);
+            triplet(obj.getTriplets(), buffer, pos + 2, sstop);
 
-            }
+        }
 
         }
 
@@ -12552,14 +11401,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MDRRG(MDRRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
         {
 
-            int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length)
-                length = 2 + size;
+            int size = binary_triplets(buffer, start + 2, obj.getTriplets()); if (2 + size > length) length = 2 + size;
 
         }
 
@@ -12569,8 +11415,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -12587,12 +11432,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         {
             int sstop = pos + 32768;
 
-            sstop = stop;
-            if (sstop >= pos + 2) {
+            sstop = stop; if (sstop >= pos + 2) {
 
-                triplet(obj.getTriplets(), buffer, pos + 2, sstop);
+            triplet(obj.getTriplets(), buffer, pos + 2, sstop);
 
-            }
+        }
 
         }
 
@@ -12611,14 +11455,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MGORG(MGORG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
         {
 
-            int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length)
-                length = 2 + size;
+            int size = binary_triplets(buffer, start + 2, obj.getTriplets()); if (2 + size > length) length = 2 + size;
 
         }
 
@@ -12628,8 +11469,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -12646,12 +11486,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         {
             int sstop = pos + 32768;
 
-            sstop = stop;
-            if (sstop >= pos + 2) {
+            sstop = stop; if (sstop >= pos + 2) {
 
-                triplet(obj.getTriplets(), buffer, pos + 2, sstop);
+            triplet(obj.getTriplets(), buffer, pos + 2, sstop);
 
-            }
+        }
 
         }
 
@@ -12670,14 +11509,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MIORG(MIORG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
         {
 
-            int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length)
-                length = 2 + size;
+            int size = binary_triplets(buffer, start + 2, obj.getTriplets()); if (2 + size > length) length = 2 + size;
 
         }
 
@@ -12687,8 +11523,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -12705,12 +11540,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         {
             int sstop = pos + 32768;
 
-            sstop = stop;
-            if (sstop >= pos + 2) {
+            sstop = stop; if (sstop >= pos + 2) {
 
-                triplet(obj.getTriplets(), buffer, pos + 2, sstop);
+            triplet(obj.getTriplets(), buffer, pos + 2, sstop);
 
-            }
+        }
 
         }
 
@@ -12729,14 +11563,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MMDRG(MMDRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
         {
 
-            int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length)
-                length = 2 + size;
+            int size = binary_triplets(buffer, start + 2, obj.getTriplets()); if (2 + size > length) length = 2 + size;
 
         }
 
@@ -12746,8 +11577,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -12764,12 +11594,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         {
             int sstop = pos + 32768;
 
-            sstop = stop;
-            if (sstop >= pos + 2) {
+            sstop = stop; if (sstop >= pos + 2) {
 
-                triplet(obj.getTriplets(), buffer, pos + 2, sstop);
+            triplet(obj.getTriplets(), buffer, pos + 2, sstop);
 
-            }
+        }
 
         }
 
@@ -12788,14 +11617,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MMTRG(MMTRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
         {
 
-            int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length)
-                length = 2 + size;
+            int size = binary_triplets(buffer, start + 2, obj.getTriplets()); if (2 + size > length) length = 2 + size;
 
         }
 
@@ -12805,8 +11631,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -12823,12 +11648,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         {
             int sstop = pos + 32768;
 
-            sstop = stop;
-            if (sstop >= pos + 2) {
+            sstop = stop; if (sstop >= pos + 2) {
 
-                triplet(obj.getTriplets(), buffer, pos + 2, sstop);
+            triplet(obj.getTriplets(), buffer, pos + 2, sstop);
 
-            }
+        }
 
         }
 
@@ -12847,14 +11671,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MPGRG(MPGRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
         {
 
-            int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length)
-                length = 2 + size;
+            int size = binary_triplets(buffer, start + 2, obj.getTriplets()); if (2 + size > length) length = 2 + size;
 
         }
 
@@ -12864,8 +11685,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -12882,12 +11702,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         {
             int sstop = pos + 32768;
 
-            sstop = stop;
-            if (sstop >= pos + 2) {
+            sstop = stop; if (sstop >= pos + 2) {
 
-                triplet(obj.getTriplets(), buffer, pos + 2, sstop);
+            triplet(obj.getTriplets(), buffer, pos + 2, sstop);
 
-            }
+        }
 
         }
 
@@ -12906,14 +11725,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MPORG(MPORG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
         {
 
-            int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length)
-                length = 2 + size;
+            int size = binary_triplets(buffer, start + 2, obj.getTriplets()); if (2 + size > length) length = 2 + size;
 
         }
 
@@ -12923,8 +11739,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -12941,12 +11756,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         {
             int sstop = pos + 32768;
 
-            sstop = stop;
-            if (sstop >= pos + 12) {
+            sstop = stop; if (sstop >= pos + 12) {
 
-                triplet(obj.getTriplets(), buffer, pos + 12, sstop);
+            triplet(obj.getTriplets(), buffer, pos + 12, sstop);
 
-            }
+        }
 
         }
 
@@ -13001,26 +11815,20 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _PPORG(PPORG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
-        if (2 + 1 > length)
-            length = 2 + 1;
+        if (2 + 1 > length) length = 2 + 1;
 
-        if (5 + 1 > length)
-            length = 5 + 1;
+        if (5 + 1 > length) length = 5 + 1;
 
-        if (8 + 1 > length)
-            length = 8 + 1;
+        if (8 + 1 > length) length = 8 + 1;
 
-        if (11 + 1 > length)
-            length = 11 + 1;
+        if (11 + 1 > length) length = 11 + 1;
 
         {
 
             int size = binary_triplets(buffer, start + 12, obj.getTriplets());
-            if (12 + size > length)
-                length = 12 + size;
+            if (12 + size > length) length = 12 + size;
 
         }
 
@@ -13030,8 +11838,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getRGLength());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -13039,8 +11846,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getObjType());
 
-            if (2 + 1 > length)
-                length = 2 + 1;
+            if (2 + 1 > length) length = 2 + 1;
 
         }
 
@@ -13048,8 +11854,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 5, start + 5, obj.getProcFlgs());
 
-            if (5 + 1 > length)
-                length = 5 + 1;
+            if (5 + 1 > length) length = 5 + 1;
 
         }
 
@@ -13059,8 +11864,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 6, start + 8, obj.getXocaOset());
             }
 
-            if (8 + 1 > length)
-                length = 8 + 1;
+            if (8 + 1 > length) length = 8 + 1;
 
         }
 
@@ -13070,8 +11874,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 9, start + 11, obj.getYocaOset());
             }
 
-            if (11 + 1 > length)
-                length = 11 + 1;
+            if (11 + 1 > length) length = 11 + 1;
 
         }
 
@@ -13158,32 +11961,25 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _PGPRG(PGPRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 > length)
-            length = 1;
+        if (1 > length) length = 1;
 
-        if (3 + 1 > length)
-            length = 3 + 1;
+        if (3 + 1 > length) length = 3 + 1;
 
-        if (6 + 1 > length)
-            length = 6 + 1;
+        if (6 + 1 > length) length = 6 + 1;
 
-        if (8 + 1 > length)
-            length = 8 + 1;
+        if (8 + 1 > length) length = 8 + 1;
 
-        if (9 + 1 > length)
-            length = 9 + 1;
+        if (9 + 1 > length) length = 9 + 1;
 
         if (obj.getPgFlgs() != null) {
 
-            if (10 + 1 > length)
-                length = 10 + 1;
+            if (10 + 1 > length) length = 10 + 1;
 
         }
 
         if (obj.getPMCid() != null) {
 
-            if (11 + 1 > length)
-                length = 11 + 1;
+            if (11 + 1 > length) length = 11 + 1;
 
         }
 
@@ -13193,8 +11989,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start, start, obj.getRGLength());
 
-            if (1 > length)
-                length = 1;
+            if (1 > length) length = 1;
 
         }
 
@@ -13204,8 +11999,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 1, start + 3, obj.getXmOset());
             }
 
-            if (3 + 1 > length)
-                length = 3 + 1;
+            if (3 + 1 > length) length = 3 + 1;
 
         }
 
@@ -13215,8 +12009,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 4, start + 6, obj.getYmOset());
             }
 
-            if (6 + 1 > length)
-                length = 6 + 1;
+            if (6 + 1 > length) length = 6 + 1;
 
         }
 
@@ -13224,8 +12017,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 7, start + 8, obj.getPGorient());
 
-            if (8 + 1 > length)
-                length = 8 + 1;
+            if (8 + 1 > length) length = 8 + 1;
 
         }
 
@@ -13233,8 +12025,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getSHside());
 
-            if (9 + 1 > length)
-                length = 9 + 1;
+            if (9 + 1 > length) length = 9 + 1;
 
         }
 
@@ -13242,8 +12033,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getPgFlgs());
 
-            if (10 + 1 > length)
-                length = 10 + 1;
+            if (10 + 1 > length) length = 10 + 1;
 
         }
 
@@ -13251,8 +12041,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 11, start + 11, obj.getPMCid());
 
-            if (11 + 1 > length)
-                length = 11 + 1;
+            if (11 + 1 > length) length = 11 + 1;
 
         }
 
@@ -13295,21 +12084,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MCCRG(MCCRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
-        if (3 + 1 > length)
-            length = 3 + 1;
+        if (3 + 1 > length) length = 3 + 1;
 
-        if (5 + 1 > length)
-            length = 5 + 1;
+        if (5 + 1 > length) length = 5 + 1;
 
         if (obj.getStartnum() != null) {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getStartnum());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -13317,8 +12102,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 2, start + 3, obj.getStopnum());
 
-            if (3 + 1 > length)
-                length = 3 + 1;
+            if (3 + 1 > length) length = 3 + 1;
 
         }
 
@@ -13326,8 +12110,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 5, start + 5, obj.getMMCid());
 
-            if (5 + 1 > length)
-                length = 5 + 1;
+            if (5 + 1 > length) length = 5 + 1;
 
         }
 
@@ -13370,21 +12153,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MMORG(MMORG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 > length)
-            length = 1;
+        if (1 > length) length = 1;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
-        if (11 + 1 > length)
-            length = 11 + 1;
+        if (11 + 1 > length) length = 11 + 1;
 
         if (obj.getOVLid() != null) {
 
             Saver.saveUnsigned(buffer, start, start, obj.getOVLid());
 
-            if (1 > length)
-                length = 1;
+            if (1 > length) length = 1;
 
         }
 
@@ -13392,8 +12171,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getFlags());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -13403,8 +12181,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.save(buffer, start + 4, start + 11, obj.getOVLname(), charset);
             }
 
-            if (11 + 1 > length)
-                length = 11 + 1;
+            if (11 + 1 > length) length = 11 + 1;
 
         }
 
@@ -13429,15 +12206,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _BandImageRG(BandImageRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 > length)
-            length = 1;
+        if (1 > length) length = 1;
 
         if (obj.getBITCNT() != null) {
 
             Saver.saveUnsigned(buffer, start, start, obj.getBITCNT());
 
-            if (1 > length)
-                length = 1;
+            if (1 > length) length = 1;
 
         }
 
@@ -13509,25 +12284,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MCF1RG(MCF1RG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 > length)
-            length = 1;
+        if (1 > length) length = 1;
 
-        if (2 + 1 > length)
-            length = 2 + 1;
+        if (2 + 1 > length) length = 2 + 1;
 
-        if (11 + 1 > length)
-            length = 11 + 1;
+        if (11 + 1 > length) length = 11 + 1;
 
-        if (19 + 1 > length)
-            length = 19 + 1;
+        if (19 + 1 > length) length = 19 + 1;
 
-        if (27 + 1 > length)
-            length = 27 + 1;
+        if (27 + 1 > length) length = 27 + 1;
 
         if (obj.getCharRot() != null) {
 
-            if (29 + 1 > length)
-                length = 29 + 1;
+            if (29 + 1 > length) length = 29 + 1;
 
         }
 
@@ -13535,8 +12304,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start, start, obj.getCFLid());
 
-            if (1 > length)
-                length = 1;
+            if (1 > length) length = 1;
 
         }
 
@@ -13544,8 +12312,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getSectid());
 
-            if (2 + 1 > length)
-                length = 2 + 1;
+            if (2 + 1 > length) length = 2 + 1;
 
         }
 
@@ -13555,8 +12322,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.save(buffer, start + 4, start + 11, obj.getCFName(), charset);
             }
 
-            if (11 + 1 > length)
-                length = 11 + 1;
+            if (11 + 1 > length) length = 11 + 1;
 
         }
 
@@ -13566,8 +12332,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.save(buffer, start + 12, start + 19, obj.getCPName(), charset);
             }
 
-            if (19 + 1 > length)
-                length = 19 + 1;
+            if (19 + 1 > length) length = 19 + 1;
 
         }
 
@@ -13577,8 +12342,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.save(buffer, start + 20, start + 27, obj.getFCSName(), charset);
             }
 
-            if (27 + 1 > length)
-                length = 27 + 1;
+            if (27 + 1 > length) length = 27 + 1;
 
         }
 
@@ -13586,8 +12350,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 28, start + 29, obj.getCharRot());
 
-            if (29 + 1 > length)
-                length = 29 + 1;
+            if (29 + 1 > length) length = 29 + 1;
 
         }
 
@@ -13621,18 +12384,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MMCRG(MMCRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 > length)
-            length = 1;
+        if (1 > length) length = 1;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
         if (obj.getKey() != null) {
 
             Saver.saveUnsigned(buffer, start, start, obj.getKey());
 
-            if (1 > length)
-                length = 1;
+            if (1 > length) length = 1;
 
         }
 
@@ -13640,8 +12400,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getValue());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -13783,54 +12542,39 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _FNORG(FNORG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
-        if (3 + 1 > length)
-            length = 3 + 1;
+        if (3 + 1 > length) length = 3 + 1;
 
-        if (5 + 1 > length)
-            length = 5 + 1;
+        if (5 + 1 > length) length = 5 + 1;
 
-        if (7 + 1 > length)
-            length = 7 + 1;
+        if (7 + 1 > length) length = 7 + 1;
 
-        if (9 + 1 > length)
-            length = 9 + 1;
+        if (9 + 1 > length) length = 9 + 1;
 
-        if (11 + 1 > length)
-            length = 11 + 1;
+        if (11 + 1 > length) length = 11 + 1;
 
-        if (12 + 1 > length)
-            length = 12 + 1;
+        if (12 + 1 > length) length = 12 + 1;
 
-        if (13 + 1 > length)
-            length = 13 + 1;
+        if (13 + 1 > length) length = 13 + 1;
 
-        if (15 + 1 > length)
-            length = 15 + 1;
+        if (15 + 1 > length) length = 15 + 1;
 
-        if (17 + 1 > length)
-            length = 17 + 1;
+        if (17 + 1 > length) length = 17 + 1;
 
-        if (19 + 1 > length)
-            length = 19 + 1;
+        if (19 + 1 > length) length = 19 + 1;
 
-        if (21 + 1 > length)
-            length = 21 + 1;
+        if (21 + 1 > length) length = 21 + 1;
 
-        if (23 + 1 > length)
-            length = 23 + 1;
+        if (23 + 1 > length) length = 23 + 1;
 
-        if (25 + 1 > length)
-            length = 25 + 1;
+        if (25 + 1 > length) length = 25 + 1;
 
         if (obj.getReserved() != null) {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getReserved());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -13838,8 +12582,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 2, start + 3, obj.getCharRot());
 
-            if (3 + 1 > length)
-                length = 3 + 1;
+            if (3 + 1 > length) length = 3 + 1;
 
         }
 
@@ -13849,8 +12592,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 4, start + 5, obj.getMaxBOset());
             }
 
-            if (5 + 1 > length)
-                length = 5 + 1;
+            if (5 + 1 > length) length = 5 + 1;
 
         }
 
@@ -13858,8 +12600,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 6, start + 7, obj.getMaxCharInc());
 
-            if (7 + 1 > length)
-                length = 7 + 1;
+            if (7 + 1 > length) length = 7 + 1;
 
         }
 
@@ -13867,8 +12608,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 8, start + 9, obj.getSpCharInc());
 
-            if (9 + 1 > length)
-                length = 9 + 1;
+            if (9 + 1 > length) length = 9 + 1;
 
         }
 
@@ -13876,8 +12616,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 10, start + 11, obj.getMaxBExt());
 
-            if (11 + 1 > length)
-                length = 11 + 1;
+            if (11 + 1 > length) length = 11 + 1;
 
         }
 
@@ -13885,8 +12624,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 12, start + 12, obj.getOrntFlgs());
 
-            if (12 + 1 > length)
-                length = 12 + 1;
+            if (12 + 1 > length) length = 12 + 1;
 
         }
 
@@ -13894,8 +12632,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 13, start + 13, obj.getReserved2());
 
-            if (13 + 1 > length)
-                length = 13 + 1;
+            if (13 + 1 > length) length = 13 + 1;
 
         }
 
@@ -13903,8 +12640,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 14, start + 15, obj.getEmSpInc());
 
-            if (15 + 1 > length)
-                length = 15 + 1;
+            if (15 + 1 > length) length = 15 + 1;
 
         }
 
@@ -13912,8 +12648,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 16, start + 17, obj.getReserved3());
 
-            if (17 + 1 > length)
-                length = 17 + 1;
+            if (17 + 1 > length) length = 17 + 1;
 
         }
 
@@ -13921,8 +12656,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 18, start + 19, obj.getFigSpInc());
 
-            if (19 + 1 > length)
-                length = 19 + 1;
+            if (19 + 1 > length) length = 19 + 1;
 
         }
 
@@ -13930,8 +12664,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 20, start + 21, obj.getNomCharInc());
 
-            if (21 + 1 > length)
-                length = 21 + 1;
+            if (21 + 1 > length) length = 21 + 1;
 
         }
 
@@ -13939,8 +12672,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 22, start + 23, obj.getDefBInc());
 
-            if (23 + 1 > length)
-                length = 23 + 1;
+            if (23 + 1 > length) length = 23 + 1;
 
         }
 
@@ -13948,8 +12680,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 24, start + 25, obj.getMinASp());
 
-            if (25 + 1 > length)
-                length = 25 + 1;
+            if (25 + 1 > length) length = 25 + 1;
 
         }
 
@@ -14064,45 +12795,33 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _FNPRG(FNPRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
-        if (3 + 1 > length)
-            length = 3 + 1;
+        if (3 + 1 > length) length = 3 + 1;
 
-        if (5 + 1 > length)
-            length = 5 + 1;
+        if (5 + 1 > length) length = 5 + 1;
 
-        if (7 + 1 > length)
-            length = 7 + 1;
+        if (7 + 1 > length) length = 7 + 1;
 
-        if (9 + 1 > length)
-            length = 9 + 1;
+        if (9 + 1 > length) length = 9 + 1;
 
-        if (14 + 1 > length)
-            length = 14 + 1;
+        if (14 + 1 > length) length = 14 + 1;
 
-        if (15 + 1 > length)
-            length = 15 + 1;
+        if (15 + 1 > length) length = 15 + 1;
 
-        if (16 + 1 > length)
-            length = 16 + 1;
+        if (16 + 1 > length) length = 16 + 1;
 
-        if (18 + 1 > length)
-            length = 18 + 1;
+        if (18 + 1 > length) length = 18 + 1;
 
-        if (19 + 1 > length)
-            length = 19 + 1;
+        if (19 + 1 > length) length = 19 + 1;
 
-        if (21 + 1 > length)
-            length = 21 + 1;
+        if (21 + 1 > length) length = 21 + 1;
 
         if (obj.getReserved() != null) {
 
             Saver.saveUnsigned(buffer, start, start + 1, obj.getReserved());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -14112,8 +12831,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 2, start + 3, obj.getLcHeight());
             }
 
-            if (3 + 1 > length)
-                length = 3 + 1;
+            if (3 + 1 > length) length = 3 + 1;
 
         }
 
@@ -14123,8 +12841,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 4, start + 5, obj.getCapMHt());
             }
 
-            if (5 + 1 > length)
-                length = 5 + 1;
+            if (5 + 1 > length) length = 5 + 1;
 
         }
 
@@ -14134,8 +12851,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 6, start + 7, obj.getMaxAscHt());
             }
 
-            if (7 + 1 > length)
-                length = 7 + 1;
+            if (7 + 1 > length) length = 7 + 1;
 
         }
 
@@ -14145,8 +12861,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 8, start + 9, obj.getMaxDesDp());
             }
 
-            if (9 + 1 > length)
-                length = 9 + 1;
+            if (9 + 1 > length) length = 9 + 1;
 
         }
 
@@ -14156,8 +12871,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.save(buffer, start + 10, start + 14, obj.getReserved2());
             }
 
-            if (14 + 1 > length)
-                length = 14 + 1;
+            if (14 + 1 > length) length = 14 + 1;
 
         }
 
@@ -14165,8 +12879,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 15, start + 15, obj.getRetired());
 
-            if (15 + 1 > length)
-                length = 15 + 1;
+            if (15 + 1 > length) length = 15 + 1;
 
         }
 
@@ -14174,8 +12887,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 16, start + 16, obj.getReserved3());
 
-            if (16 + 1 > length)
-                length = 16 + 1;
+            if (16 + 1 > length) length = 16 + 1;
 
         }
 
@@ -14183,8 +12895,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 17, start + 18, obj.getUscoreWd());
 
-            if (18 + 1 > length)
-                length = 18 + 1;
+            if (18 + 1 > length) length = 18 + 1;
 
         }
 
@@ -14192,8 +12903,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 19, start + 19, obj.getUscoreWdf());
 
-            if (19 + 1 > length)
-                length = 19 + 1;
+            if (19 + 1 > length) length = 19 + 1;
 
         }
 
@@ -14203,8 +12913,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 20, start + 21, obj.getUscorePos());
             }
 
-            if (21 + 1 > length)
-                length = 21 + 1;
+            if (21 + 1 > length) length = 21 + 1;
 
         }
 
@@ -14283,33 +12992,25 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _TileTOCRG(TileTOCRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (3 + 1 > length)
-            length = 3 + 1;
+        if (3 + 1 > length) length = 3 + 1;
 
-        if (7 + 1 > length)
-            length = 7 + 1;
+        if (7 + 1 > length) length = 7 + 1;
 
-        if (11 + 1 > length)
-            length = 11 + 1;
+        if (11 + 1 > length) length = 11 + 1;
 
-        if (15 + 1 > length)
-            length = 15 + 1;
+        if (15 + 1 > length) length = 15 + 1;
 
-        if (16 + 1 > length)
-            length = 16 + 1;
+        if (16 + 1 > length) length = 16 + 1;
 
-        if (17 + 1 > length)
-            length = 17 + 1;
+        if (17 + 1 > length) length = 17 + 1;
 
-        if (25 + 1 > length)
-            length = 25 + 1;
+        if (25 + 1 > length) length = 25 + 1;
 
         if (obj.getXOFFSET() != null) {
 
             Saver.saveUnsigned(buffer, start, start + 3, obj.getXOFFSET());
 
-            if (3 + 1 > length)
-                length = 3 + 1;
+            if (3 + 1 > length) length = 3 + 1;
 
         }
 
@@ -14317,8 +13018,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 4, start + 7, obj.getYOFFSET());
 
-            if (7 + 1 > length)
-                length = 7 + 1;
+            if (7 + 1 > length) length = 7 + 1;
 
         }
 
@@ -14326,8 +13026,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 8, start + 11, obj.getTHSIZE());
 
-            if (11 + 1 > length)
-                length = 11 + 1;
+            if (11 + 1 > length) length = 11 + 1;
 
         }
 
@@ -14335,8 +13034,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 12, start + 15, obj.getTVSIZE());
 
-            if (15 + 1 > length)
-                length = 15 + 1;
+            if (15 + 1 > length) length = 15 + 1;
 
         }
 
@@ -14344,8 +13042,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 16, start + 16, obj.getRELRES());
 
-            if (16 + 1 > length)
-                length = 16 + 1;
+            if (16 + 1 > length) length = 16 + 1;
 
         }
 
@@ -14353,8 +13050,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 17, start + 17, obj.getCOMPR());
 
-            if (17 + 1 > length)
-                length = 17 + 1;
+            if (17 + 1 > length) length = 17 + 1;
 
         }
 
@@ -14362,8 +13058,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 18, start + 25, obj.getDATAPOS());
 
-            if (25 + 1 > length)
-                length = 25 + 1;
+            if (25 + 1 > length) length = 25 + 1;
 
         }
 
@@ -14397,18 +13092,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _SamplingRatiosRG(SamplingRatiosRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 > length)
-            length = 1;
+        if (1 > length) length = 1;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
         if (obj.getHSAMPLE() != null) {
 
             Saver.saveUnsigned(buffer, start, start, obj.getHSAMPLE());
 
-            if (1 > length)
-                length = 1;
+            if (1 > length) length = 1;
 
         }
 
@@ -14416,8 +13108,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getVSAMPLE());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -14460,21 +13151,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _ExternalAlgorithmRG(ExternalAlgorithmRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 > length)
-            length = 1;
+        if (1 > length) length = 1;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
-        if (2 + 1 > length)
-            length = 2 + 1;
+        if (2 + 1 > length) length = 2 + 1;
 
         if (obj.getDIRCTN() != null) {
 
             Saver.saveUnsigned(buffer, start, start, obj.getDIRCTN());
 
-            if (1 > length)
-                length = 1;
+            if (1 > length) length = 1;
 
         }
 
@@ -14482,8 +13169,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getPADBDRY());
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -14491,8 +13177,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getPADALMT());
 
-            if (2 + 1 > length)
-                length = 2 + 1;
+            if (2 + 1 > length) length = 2 + 1;
 
         }
 
@@ -14526,11 +13211,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _FNNRG(FNNRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (7 + 1 > length)
-            length = 7 + 1;
+        if (7 + 1 > length) length = 7 + 1;
 
-        if (11 + 1 > length)
-            length = 11 + 1;
+        if (11 + 1 > length) length = 11 + 1;
 
         if (obj.getGCGID() != null) {
 
@@ -14538,8 +13221,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.save(buffer, start, start + 7, obj.getGCGID(), charset);
             }
 
-            if (7 + 1 > length)
-                length = 7 + 1;
+            if (7 + 1 > length) length = 7 + 1;
 
         }
 
@@ -14547,8 +13229,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 8, start + 11, obj.getTSOffset());
 
-            if (11 + 1 > length)
-                length = 11 + 1;
+            if (11 + 1 > length) length = 11 + 1;
 
         }
 
@@ -14589,8 +13270,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
         if (obj.getTSIDLen() != null) {
 
-            if (1 > length)
-                length = 1;
+            if (1 > length) length = 1;
 
         }
 
@@ -14602,17 +13282,14 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start, start, obj.getTSIDLen());
 
-            if (1 > length)
-                length = 1;
+            if (1 > length) length = 1;
 
         }
 
         if (obj.getTSID() != null) {
 
             {
-                int size = Saver.save(buffer, start + 1, obj.getTSID());
-                if (1 + size > length)
-                    length = 1 + size;
+                int size = Saver.save(buffer, start + 1, obj.getTSID()); if (1 + size > length) length = 1 + size;
             }
 
         }
@@ -14656,14 +13333,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _MSURG(MSURG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (7 + 1 > length)
-            length = 7 + 1;
+        if (7 + 1 > length) length = 7 + 1;
 
-        if (8 + 1 > length)
-            length = 8 + 1;
+        if (8 + 1 > length) length = 8 + 1;
 
-        if (9 + 1 > length)
-            length = 9 + 1;
+        if (9 + 1 > length) length = 9 + 1;
 
         if (obj.getSUPname() != null) {
 
@@ -14671,8 +13345,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.save(buffer, start, start + 7, obj.getSUPname(), charset);
             }
 
-            if (7 + 1 > length)
-                length = 7 + 1;
+            if (7 + 1 > length) length = 7 + 1;
 
         }
 
@@ -14682,8 +13355,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.save(buffer, start + 8, start + 8, obj.getReserved());
             }
 
-            if (8 + 1 > length)
-                length = 8 + 1;
+            if (8 + 1 > length) length = 8 + 1;
 
         }
 
@@ -14691,8 +13363,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
             Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getSUPid());
 
-            if (9 + 1 > length)
-                length = 9 + 1;
+            if (9 + 1 > length) length = 9 + 1;
 
         }
 
@@ -14703,24 +13374,20 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (Triplet m : triplets) {
-            int length = 0;
-            switch (m) {
+            int length = 0; switch (m) {
 
                 case AttributeQualifier obj: {
                     m.setTripletId(128);
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                     if (obj.getSeqNum() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 5, obj.getSeqNum());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -14728,14 +13395,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 9, obj.getLevNum());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(128)[0];
 
                     break;
@@ -14744,15 +13408,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case AttributeValue obj: {
                     m.setTripletId(54);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
                     if (obj.getReserved0() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 3, obj.getReserved0());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -14760,15 +13422,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 4, obj.getAttVal(), charset);
-                            if (4 + size > length)
-                                length = 4 + size;
+                            if (4 + size > length) length = 4 + size;
                         }
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(54)[0];
 
                     break;
@@ -14777,18 +13436,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case CGCSGID obj: {
                     m.setTripletId(1);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getGCSGID() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 3, obj.getGCSGID());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -14796,14 +13452,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 5, obj.getCPGID());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(1)[0];
 
                     charset = CodepageHelper.getCharset(obj.getCPGID(), obj.getGCSGID());
@@ -14814,21 +13467,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case CRCResourceManagement obj: {
                     m.setTripletId(99);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getFmtQual() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getFmtQual());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -14836,8 +13485,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 5, obj.getRMValue());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -14845,14 +13493,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 5, start + 5, obj.getResClassFlg());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(99)[0];
 
                     break;
@@ -14861,21 +13506,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case CharacterRotation obj: {
                     m.setTripletId(38);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
                     if (obj.getCharRot() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 3, obj.getCharRot());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(38)[0];
 
                     break;
@@ -14884,27 +13525,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ColorSpecification obj: {
                     m.setTripletId(78);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (8 + 1 > length)
-                        length = 8 + 1;
+                    if (8 + 1 > length) length = 8 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
                     if (obj.getColSpce() != null) {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getColSpce());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -14912,8 +13547,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 8, obj.getColSize1());
 
-                        if (8 + 1 > length)
-                            length = 8 + 1;
+                        if (8 + 1 > length) length = 8 + 1;
 
                     }
 
@@ -14921,8 +13555,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getColSize2());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -14930,8 +13563,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getColSize3());
 
-                        if (10 + 1 > length)
-                            length = 10 + 1;
+                        if (10 + 1 > length) length = 10 + 1;
 
                     }
 
@@ -14939,8 +13571,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 11, start + 11, obj.getColSize4());
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
@@ -14948,15 +13579,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 12, obj.getColor());
-                            if (12 + size > length)
-                                length = 12 + size;
+                            if (12 + size > length) length = 12 + size;
                         }
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(78)[0];
 
                     break;
@@ -14969,15 +13597,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 2, obj.getComment(), charset);
-                            if (2 + size > length)
-                                length = 2 + size;
+                            if (2 + size > length) length = 2 + size;
                         }
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(101)[0];
 
                     break;
@@ -14986,36 +13611,27 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case DataObjectFontDescriptor obj: {
                     m.setTripletId(139);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
-                    if (13 + 1 > length)
-                        length = 13 + 1;
+                    if (13 + 1 > length) length = 13 + 1;
 
-                    if (15 + 1 > length)
-                        length = 15 + 1;
+                    if (15 + 1 > length) length = 15 + 1;
 
                     if (obj.getDOFtFlgs() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getDOFtFlgs());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -15023,8 +13639,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getFontTech());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -15032,8 +13647,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 5, obj.getVFS());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -15041,8 +13655,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 7, obj.getHFS());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -15050,8 +13663,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 9, obj.getCharRot());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -15059,8 +13671,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 10, start + 11, obj.getEncEnv());
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
@@ -15068,8 +13679,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 12, start + 13, obj.getEncID());
 
-                        if (13 + 1 > length)
-                            length = 13 + 1;
+                        if (13 + 1 > length) length = 13 + 1;
 
                     }
 
@@ -15079,14 +13689,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 14, start + 15, obj.getReserved());
                         }
 
-                        if (15 + 1 > length)
-                            length = 15 + 1;
+                        if (15 + 1 > length) length = 15 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(139)[0];
 
                     break;
@@ -15095,21 +13702,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case DescriptorPosition obj: {
                     m.setTripletId(67);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getDesPosID() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getDesPosID());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(67)[0];
 
                     break;
@@ -15118,13 +13721,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case EncodingSchemeID obj: {
                     m.setTripletId(80);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
                     if (obj.getESidUD() != null) {
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -15132,8 +13733,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 3, obj.getESidCP());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -15141,14 +13741,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 5, obj.getESidUD());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(80)[0];
 
                     break;
@@ -15157,21 +13754,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case FontResolution obj: {
                     m.setTripletId(132);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getMetTech() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getMetTech());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -15179,8 +13772,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getRPuBase());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -15188,14 +13780,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 5, obj.getRPUnits());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(132)[0];
 
                     break;
@@ -15204,18 +13793,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case FullyQualifiedName obj: {
                     m.setTripletId(2);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
                     if (obj.getFQNType() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getFQNType());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -15223,8 +13809,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getFQNFormat());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -15232,19 +13817,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         if (obj.getFQNType() == FullyQualifiedNameFQNType.CONST_DATA_OBJECT_INTERNAL_RESOURCE_REFERENCE_VALUE) {
                             int lid = Integer.parseInt(obj.getFQName());
-                            Saver.saveUnsigned(buffer, start + 4, start + 4, lid);
-                            length = 4 + 1;
+                            Saver.saveUnsigned(buffer, start + 4, start + 4, lid); length = 4 + 1;
                         } else {
                             int size = Saver.save(buffer, start + 4, obj.getFQName(), charset);
-                            if (4 + size > length)
-                                length = 4 + size;
+                            if (4 + size > length) length = 4 + size;
                         }
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(2)[0];
 
                     break;
@@ -15253,36 +13834,27 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case LocalDateAndTimeStamp obj: {
                     m.setTripletId(98);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (8 + 1 > length)
-                        length = 8 + 1;
+                    if (8 + 1 > length) length = 8 + 1;
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
-                    if (12 + 1 > length)
-                        length = 12 + 1;
+                    if (12 + 1 > length) length = 12 + 1;
 
-                    if (14 + 1 > length)
-                        length = 14 + 1;
+                    if (14 + 1 > length) length = 14 + 1;
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                     if (obj.getStampType() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getStampType());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -15290,8 +13862,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getTHunYear());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -15299,8 +13870,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 5, obj.getTenYear());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -15308,8 +13878,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 8, obj.getDay());
 
-                        if (8 + 1 > length)
-                            length = 8 + 1;
+                        if (8 + 1 > length) length = 8 + 1;
 
                     }
 
@@ -15317,8 +13886,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 9, start + 10, obj.getHour());
 
-                        if (10 + 1 > length)
-                            length = 10 + 1;
+                        if (10 + 1 > length) length = 10 + 1;
 
                     }
 
@@ -15326,8 +13894,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 11, start + 12, obj.getMinute());
 
-                        if (12 + 1 > length)
-                            length = 12 + 1;
+                        if (12 + 1 > length) length = 12 + 1;
 
                     }
 
@@ -15335,8 +13902,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 13, start + 14, obj.getSecond());
 
-                        if (14 + 1 > length)
-                            length = 14 + 1;
+                        if (14 + 1 > length) length = 14 + 1;
 
                     }
 
@@ -15344,14 +13910,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 15, start + 16, obj.getHundSec());
 
-                        if (16 + 1 > length)
-                            length = 16 + 1;
+                        if (16 + 1 > length) length = 16 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(98)[0];
 
                     break;
@@ -15360,42 +13923,31 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case UniversalDateAndTimeStamp obj: {
                     m.setTripletId(114);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (4 + 1 > length)
-                        length = 4 + 1;
+                    if (4 + 1 > length) length = 4 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (6 + 1 > length)
-                        length = 6 + 1;
+                    if (6 + 1 > length) length = 6 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
-                    if (8 + 1 > length)
-                        length = 8 + 1;
+                    if (8 + 1 > length) length = 8 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
-                    if (12 + 1 > length)
-                        length = 12 + 1;
+                    if (12 + 1 > length) length = 12 + 1;
 
                     if (obj.getReserved() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getReserved());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -15403,8 +13955,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 4, obj.getYearAD());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
@@ -15412,8 +13963,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 5, start + 5, obj.getMonth());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -15421,8 +13971,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 6, obj.getDay());
 
-                        if (6 + 1 > length)
-                            length = 6 + 1;
+                        if (6 + 1 > length) length = 6 + 1;
 
                     }
 
@@ -15430,8 +13979,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 7, start + 7, obj.getHour());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -15439,8 +13987,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 8, obj.getMinute());
 
-                        if (8 + 1 > length)
-                            length = 8 + 1;
+                        if (8 + 1 > length) length = 8 + 1;
 
                     }
 
@@ -15448,8 +13995,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getSecond());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -15457,8 +14003,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getTimeZone());
 
-                        if (10 + 1 > length)
-                            length = 10 + 1;
+                        if (10 + 1 > length) length = 10 + 1;
 
                     }
 
@@ -15466,8 +14011,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 11, start + 11, obj.getUTCDiffH());
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
@@ -15475,14 +14019,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 12, start + 12, obj.getUTCDiffM());
 
-                        if (12 + 1 > length)
-                            length = 12 + 1;
+                        if (12 + 1 > length) length = 12 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(114)[0];
 
                     break;
@@ -15491,21 +14032,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case MappingOption obj: {
                     m.setTripletId(4);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getMapValue() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getMapValue());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(4)[0];
 
                     break;
@@ -15514,18 +14051,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case MediaEjectControl obj: {
                     m.setTripletId(69);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
                     if (obj.getReserved() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getReserved());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -15533,14 +14067,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getEjCtrl());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(69)[0];
 
                     break;
@@ -15549,21 +14080,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case MediumMapPageNumber obj: {
                     m.setTripletId(86);
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getPageNum() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 5, obj.getPageNum());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(86)[0];
 
                     break;
@@ -15572,21 +14099,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case MediumOrientation obj: {
                     m.setTripletId(104);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getMedOrient() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getMedOrient());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(104)[0];
 
                     break;
@@ -15595,24 +14118,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case MeasurementUnits obj: {
                     m.setTripletId(75);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
                     if (obj.getXoaBase() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getXoaBase());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -15620,8 +14138,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getYoaBase());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -15629,8 +14146,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 5, obj.getXoaUnits());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -15638,14 +14154,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 7, obj.getYoaUnits());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(75)[0];
 
                     break;
@@ -15654,18 +14167,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case MODCAInterchangeSet obj: {
                     m.setTripletId(24);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (4 + 1 > length)
-                        length = 4 + 1;
+                    if (4 + 1 > length) length = 4 + 1;
 
                     if (obj.getIStype() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getIStype());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -15673,14 +14183,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 4, obj.getISid());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(24)[0];
 
                     break;
@@ -15689,21 +14196,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ObjectAreaSize obj: {
                     m.setTripletId(76);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (8 + 1 > length)
-                        length = 8 + 1;
+                    if (8 + 1 > length) length = 8 + 1;
 
                     if (obj.getSizeType() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getSizeType());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -15711,8 +14214,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 5, obj.getXoaSize());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -15720,14 +14222,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 8, obj.getYoaSize());
 
-                        if (8 + 1 > length)
-                            length = 8 + 1;
+                        if (8 + 1 > length) length = 8 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(76)[0];
 
                     break;
@@ -15736,33 +14235,27 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ObjectClassification obj: {
                     m.setTripletId(16);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
-                    if (23 + 1 > length)
-                        length = 23 + 1;
+                    if (23 + 1 > length) length = 23 + 1;
 
                     if (obj.getObjTpName() != null) {
 
-                        if (55 + 1 > length)
-                            length = 55 + 1;
+                        if (55 + 1 > length) length = 55 + 1;
 
                     }
 
                     if (obj.getObjLev() != null) {
 
-                        if (63 + 1 > length)
-                            length = 63 + 1;
+                        if (63 + 1 > length) length = 63 + 1;
 
                     }
 
                     if (obj.getCompName() != null) {
 
-                        if (95 + 1 > length)
-                            length = 95 + 1;
+                        if (95 + 1 > length) length = 95 + 1;
 
                     }
 
@@ -15770,8 +14263,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getObjClass());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -15779,8 +14271,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 7, obj.getStrucFlgs());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -15790,8 +14281,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 8, start + 23, obj.getRegObjId());
                         }
 
-                        if (23 + 1 > length)
-                            length = 23 + 1;
+                        if (23 + 1 > length) length = 23 + 1;
 
                     }
 
@@ -15801,8 +14291,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 24, start + 55, obj.getObjTpName(), charset);
                         }
 
-                        if (55 + 1 > length)
-                            length = 55 + 1;
+                        if (55 + 1 > length) length = 55 + 1;
 
                     }
 
@@ -15812,8 +14301,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 56, start + 63, obj.getObjLev(), charset);
                         }
 
-                        if (63 + 1 > length)
-                            length = 63 + 1;
+                        if (63 + 1 > length) length = 63 + 1;
 
                     }
 
@@ -15823,14 +14311,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 64, start + 95, obj.getCompName(), charset);
                         }
 
-                        if (95 + 1 > length)
-                            length = 95 + 1;
+                        if (95 + 1 > length) length = 95 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(16)[0];
 
                     break;
@@ -15839,24 +14324,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ObjectFunctionSetSpecification obj: {
                     m.setTripletId(-33);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
                     if (obj.getObjType() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getObjType());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -15864,8 +14344,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getArchVrsn());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -15873,8 +14352,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 5, obj.getDCAFnSet());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -15882,14 +14360,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 7, obj.getOCAFnSet());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(-33)[0];
 
                     break;
@@ -15898,16 +14373,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ObjectOffset obj: {
                     m.setTripletId(90);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
                     if (obj.getObjOstHi() != null) {
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
@@ -15915,8 +14387,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getObjTpe());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -15924,8 +14395,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 7, obj.getObjOset());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -15933,14 +14403,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 11, obj.getObjOstHi());
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(90)[0];
 
                     break;
@@ -15949,18 +14416,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ResourceObjectType obj: {
                     m.setTripletId(33);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                     if (obj.getObjType() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getObjType());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -15970,14 +14434,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 3, start + 9, obj.getConData());
                         }
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(33)[0];
 
                     break;
@@ -15986,21 +14447,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case PagePositionInformation obj: {
                     m.setTripletId(129);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getPGPRG() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getPGPRG());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(129)[0];
 
                     break;
@@ -16009,21 +14466,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case PresentationControl obj: {
                     m.setTripletId(131);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getPRSFlg() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getPRSFlg());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(131)[0];
 
                     break;
@@ -16032,21 +14485,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case PresentationSpaceResetMixing obj: {
                     m.setTripletId(112);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getBgMxFlag() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getBgMxFlag());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(112)[0];
 
                     break;
@@ -16055,9 +14504,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case PresentationSpaceMixingRules obj: {
                     m.setTripletId(113);
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(113)[0];
 
                     break;
@@ -16066,18 +14513,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ResourceLocalIdentifier obj: {
                     m.setTripletId(36);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
                     if (obj.getResType() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getResType());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -16085,14 +14529,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getResLID());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(36)[0];
 
                     break;
@@ -16101,21 +14542,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ResourceSectionNumber obj: {
                     m.setTripletId(37);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getResSNum() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getResSNum());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(37)[0];
 
                     break;
@@ -16124,18 +14561,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case TextOrientation obj: {
                     m.setTripletId(29);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getIAxis() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 3, obj.getIAxis());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -16143,14 +14577,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 5, obj.getBAxis());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(29)[0];
 
                     break;
@@ -16159,21 +14590,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case FontHorizontalScaleFactor obj: {
                     m.setTripletId(93);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
                     if (obj.getHscale() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 3, obj.getHscale());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(93)[0];
 
                     break;
@@ -16182,25 +14609,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case FontDescriptorSpecification obj: {
                     m.setTripletId(31);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
-                    if (8 + 1 > length)
-                        length = 8 + 1;
+                    if (8 + 1 > length) length = 8 + 1;
 
                     if (obj.getFtUsFlags() != null) {
 
-                        if (19 + 1 > length)
-                            length = 19 + 1;
+                        if (19 + 1 > length) length = 19 + 1;
 
                     }
 
@@ -16208,8 +14629,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getFtWtClass());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -16217,8 +14637,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getFtWdClass());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -16226,8 +14645,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 5, obj.getFtHeight());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -16235,8 +14653,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 7, obj.getFtWidth());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -16244,8 +14661,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 8, obj.getFtDsFlags());
 
-                        if (8 + 1 > length)
-                            length = 8 + 1;
+                        if (8 + 1 > length) length = 8 + 1;
 
                     }
 
@@ -16253,14 +14669,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 19, start + 19, obj.getFtUsFlags());
 
-                        if (19 + 1 > length)
-                            length = 19 + 1;
+                        if (19 + 1 > length) length = 19 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(31)[0];
 
                     break;
@@ -16269,21 +14682,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case TonerSaver obj: {
                     m.setTripletId(116);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
                     if (obj.getTSvCtrl() != null) {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getTSvCtrl());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(116)[0];
 
                     break;
@@ -16292,21 +14701,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ColorFidelity obj: {
                     m.setTripletId(117);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (4 + 1 > length)
-                        length = 4 + 1;
+                    if (4 + 1 > length) length = 4 + 1;
 
-                    if (6 + 1 > length)
-                        length = 6 + 1;
+                    if (6 + 1 > length) length = 6 + 1;
 
                     if (obj.getStpCoEx() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getStpCoEx());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -16314,8 +14719,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 4, obj.getRepCoEx());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
@@ -16323,14 +14727,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 6, obj.getColSub());
 
-                        if (6 + 1 > length)
-                            length = 6 + 1;
+                        if (6 + 1 > length) length = 6 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(117)[0];
 
                     break;
@@ -16339,21 +14740,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case FontFidelity obj: {
                     m.setTripletId(120);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getStpFntEx() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getStpFntEx());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(120)[0];
 
                     break;
@@ -16362,18 +14759,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case TextFidelity obj: {
                     m.setTripletId(134);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (4 + 1 > length)
-                        length = 4 + 1;
+                    if (4 + 1 > length) length = 4 + 1;
 
                     if (obj.getStpTxtEx() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getStpTxtEx());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -16381,14 +14775,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 4, obj.getRepTxtEx());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(134)[0];
 
                     break;
@@ -16397,18 +14788,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case MediaFidelity obj: {
                     m.setTripletId(135);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (6 + 1 > length)
-                        length = 6 + 1;
+                    if (6 + 1 > length) length = 6 + 1;
 
                     if (obj.getStpMedEx() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getStpMedEx());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -16418,14 +14806,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 3, start + 6, obj.getReserved());
                         }
 
-                        if (6 + 1 > length)
-                            length = 6 + 1;
+                        if (6 + 1 > length) length = 6 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(135)[0];
 
                     break;
@@ -16434,18 +14819,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case FinishingFidelity obj: {
                     m.setTripletId(136);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (4 + 1 > length)
-                        length = 4 + 1;
+                    if (4 + 1 > length) length = 4 + 1;
 
                     if (obj.getStpFinEx() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getStpFinEx());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -16453,14 +14835,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 4, obj.getRepFinEx());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(136)[0];
 
                     break;
@@ -16469,18 +14848,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case CMRFidelity obj: {
                     m.setTripletId(150);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (4 + 1 > length)
-                        length = 4 + 1;
+                    if (4 + 1 > length) length = 4 + 1;
 
                     if (obj.getStpCMREx() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getStpCMREx());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -16488,14 +14864,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 4, obj.getRepCMREx());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(150)[0];
 
                     break;
@@ -16504,13 +14877,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ObjectByteExtent obj: {
                     m.setTripletId(87);
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getByteExtHi() != null) {
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -16518,8 +14889,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 5, obj.getByteExt());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -16527,14 +14897,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 9, obj.getByteExtHi());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(87)[0];
 
                     break;
@@ -16543,13 +14910,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ObjectByteOffset obj: {
                     m.setTripletId(45);
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getDirByHi() != null) {
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -16557,8 +14922,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 5, obj.getDirByOff());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -16566,14 +14930,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 9, obj.getDirByHi());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(45)[0];
 
                     break;
@@ -16582,13 +14943,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ObjectStructuredFieldExtent obj: {
                     m.setTripletId(89);
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getSFExtHi() != null) {
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -16596,8 +14955,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 5, obj.getSFExt());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -16605,14 +14963,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 9, obj.getSFExtHi());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(89)[0];
 
                     break;
@@ -16621,13 +14976,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ObjectStructuredFieldOffset obj: {
                     m.setTripletId(88);
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getSFOffHi() != null) {
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -16635,8 +14988,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 5, obj.getSFOff());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -16644,14 +14996,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 9, obj.getSFOffHi());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(88)[0];
 
                     break;
@@ -16660,16 +15009,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ObjectCount obj: {
                     m.setTripletId(94);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
                     if (obj.getSobjNmHi() != null) {
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
@@ -16677,8 +15023,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getSubObj());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -16686,8 +15031,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 7, obj.getSObjNum());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -16695,14 +15039,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 11, obj.getSobjNmHi());
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(94)[0];
 
                     break;
@@ -16711,24 +15052,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ObjectOriginIdentifier obj: {
                     m.setTripletId(100);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
-                    if (60 + 1 > length)
-                        length = 60 + 1;
+                    if (60 + 1 > length) length = 60 + 1;
 
                     if (obj.getSystem() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getSystem());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -16738,8 +15074,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 3, start + 10, obj.getSysID());
                         }
 
-                        if (10 + 1 > length)
-                            length = 10 + 1;
+                        if (10 + 1 > length) length = 10 + 1;
 
                     }
 
@@ -16749,8 +15084,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 11, start + 16, obj.getMedID());
                         }
 
-                        if (16 + 1 > length)
-                            length = 16 + 1;
+                        if (16 + 1 > length) length = 16 + 1;
 
                     }
 
@@ -16760,14 +15094,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 17, start + 60, obj.getDSID());
                         }
 
-                        if (60 + 1 > length)
-                            length = 60 + 1;
+                        if (60 + 1 > length) length = 60 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(100)[0];
 
                     break;
@@ -16776,21 +15107,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case LineDataObjectPositionMigration obj: {
                     m.setTripletId(39);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getTempOrient() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getTempOrient());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(39)[0];
 
                     break;
@@ -16799,18 +15126,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ColorManagementResourceDescriptor obj: {
                     m.setTripletId(145);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (4 + 1 > length)
-                        length = 4 + 1;
+                    if (4 + 1 > length) length = 4 + 1;
 
                     if (obj.getProcMode() != null) {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getProcMode());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -16818,14 +15142,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 4, obj.getCMRScpe());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(145)[0];
 
                     break;
@@ -16834,24 +15155,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ImageResolution obj: {
                     m.setTripletId(154);
 
-                    if (4 + 1 > length)
-                        length = 4 + 1;
+                    if (4 + 1 > length) length = 4 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                     if (obj.getXBase() != null) {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 4, obj.getXBase());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
@@ -16859,8 +15175,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 5, start + 5, obj.getYBase());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -16868,8 +15183,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 7, obj.getXResol());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -16877,14 +15191,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 9, obj.getYResol());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(154)[0];
 
                     break;
@@ -16893,21 +15204,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ObjectContainerPresentationSpaceSize obj: {
                     m.setTripletId(156);
 
-                    if (4 + 1 > length)
-                        length = 4 + 1;
+                    if (4 + 1 > length) length = 4 + 1;
 
                     if (obj.getPDFSize() != null) {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 4, obj.getPDFSize());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(156)[0];
 
                     break;
@@ -16916,18 +15223,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ExtendedResourceLocalIdentifier obj: {
                     m.setTripletId(34);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (6 + 1 > length)
-                        length = 6 + 1;
+                    if (6 + 1 > length) length = 6 + 1;
 
                     if (obj.getResType() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getResType());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -16935,14 +15239,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 6, obj.getResLID());
 
-                        if (6 + 1 > length)
-                            length = 6 + 1;
+                        if (6 + 1 > length) length = 6 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(34)[0];
 
                     break;
@@ -16951,33 +15252,25 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case MetricAdjustment obj: {
                     m.setTripletId(121);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (4 + 1 > length)
-                        length = 4 + 1;
+                    if (4 + 1 > length) length = 4 + 1;
 
-                    if (6 + 1 > length)
-                        length = 6 + 1;
+                    if (6 + 1 > length) length = 6 + 1;
 
-                    if (8 + 1 > length)
-                        length = 8 + 1;
+                    if (8 + 1 > length) length = 8 + 1;
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
-                    if (12 + 1 > length)
-                        length = 12 + 1;
+                    if (12 + 1 > length) length = 12 + 1;
 
-                    if (14 + 1 > length)
-                        length = 14 + 1;
+                    if (14 + 1 > length) length = 14 + 1;
 
                     if (obj.getUnitBase() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getUnitBase());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -16985,8 +15278,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 4, obj.getXUPUB());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
@@ -16994,8 +15286,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 5, start + 6, obj.getYUPUB());
 
-                        if (6 + 1 > length)
-                            length = 6 + 1;
+                        if (6 + 1 > length) length = 6 + 1;
 
                     }
 
@@ -17005,8 +15296,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 7, start + 8, obj.getHUniformIncrement());
                         }
 
-                        if (8 + 1 > length)
-                            length = 8 + 1;
+                        if (8 + 1 > length) length = 8 + 1;
 
                     }
 
@@ -17016,8 +15306,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 9, start + 10, obj.getVUniformIncrement());
                         }
 
-                        if (10 + 1 > length)
-                            length = 10 + 1;
+                        if (10 + 1 > length) length = 10 + 1;
 
                     }
 
@@ -17027,8 +15316,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 11, start + 12, obj.getHBaselineIncrement());
                         }
 
-                        if (12 + 1 > length)
-                            length = 12 + 1;
+                        if (12 + 1 > length) length = 12 + 1;
 
                     }
 
@@ -17038,14 +15326,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 13, start + 14, obj.getVBaselineIncrement());
                         }
 
-                        if (14 + 1 > length)
-                            length = 14 + 1;
+                        if (14 + 1 > length) length = 14 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(121)[0];
 
                     break;
@@ -17054,21 +15339,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ExtensionFont obj: {
                     m.setTripletId(109);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
                     if (obj.getGCSGID() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 3, obj.getGCSGID());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(109)[0];
 
                     break;
@@ -17077,30 +15358,23 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case RenderingIntent obj: {
                     m.setTripletId(149);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (4 + 1 > length)
-                        length = 4 + 1;
+                    if (4 + 1 > length) length = 4 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (6 + 1 > length)
-                        length = 6 + 1;
+                    if (6 + 1 > length) length = 6 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                     if (obj.getReserved() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 3, obj.getReserved());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -17108,8 +15382,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 4, obj.getIOCARI());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
@@ -17117,8 +15390,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 5, start + 5, obj.getOCRI());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -17126,8 +15398,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 6, obj.getPTOCRI());
 
-                        if (6 + 1 > length)
-                            length = 6 + 1;
+                        if (6 + 1 > length) length = 6 + 1;
 
                     }
 
@@ -17135,8 +15406,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 7, start + 7, obj.getGOCARI());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -17144,14 +15414,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 9, obj.getReserved2());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(149)[0];
 
                     break;
@@ -17160,18 +15427,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case FontCodedGraphicCharacterSetGlobalIdentifier obj: {
                     m.setTripletId(32);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getGCSGID() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 3, obj.getGCSGID());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -17179,14 +15443,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 5, obj.getCPGID());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(32)[0];
 
                     break;
@@ -17195,20 +15456,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case LocaleSelector obj: {
                     m.setTripletId(140);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
-                    if (19 + 1 > length)
-                        length = 19 + 1;
+                    if (19 + 1 > length) length = 19 + 1;
 
-                    if (27 + 1 > length)
-                        length = 27 + 1;
+                    if (27 + 1 > length) length = 27 + 1;
 
-                    if (35 + 1 > length)
-                        length = 35 + 1;
+                    if (35 + 1 > length) length = 35 + 1;
 
                     if (obj.getVarCde() != null) {
 
@@ -17218,8 +15474,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getLocFlgs());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -17229,8 +15484,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 4, start + 11, obj.getLangCode(), charset);
                         }
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
@@ -17240,8 +15494,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 12, start + 19, obj.getScrptCde(), charset);
                         }
 
-                        if (19 + 1 > length)
-                            length = 19 + 1;
+                        if (19 + 1 > length) length = 19 + 1;
 
                     }
 
@@ -17251,8 +15504,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 20, start + 27, obj.getRegCde(), charset);
                         }
 
-                        if (27 + 1 > length)
-                            length = 27 + 1;
+                        if (27 + 1 > length) length = 27 + 1;
 
                     }
 
@@ -17262,8 +15514,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 28, start + 35, obj.getReserved());
                         }
 
-                        if (35 + 1 > length)
-                            length = 35 + 1;
+                        if (35 + 1 > length) length = 35 + 1;
 
                     }
 
@@ -17271,15 +15522,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 36, obj.getVarCde(), charset);
-                            if (36 + size > length)
-                                length = 36 + size;
+                            if (36 + size > length) length = 36 + size;
                         }
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(140)[0];
 
                     break;
@@ -17288,17 +15536,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case FinishingOperation obj: {
                     m.setTripletId(133);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (6 + 1 > length)
-                        length = 6 + 1;
+                    if (6 + 1 > length) length = 6 + 1;
 
-                    if (8 + 1 > length)
-                        length = 8 + 1;
+                    if (8 + 1 > length) length = 8 + 1;
 
                     if (obj.getOpPos() != null) {
 
@@ -17308,8 +15552,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getFOpType());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -17317,8 +15560,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 5, start + 5, obj.getRefEdge());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -17326,8 +15568,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 6, obj.getFOpCnt());
 
-                        if (6 + 1 > length)
-                            length = 6 + 1;
+                        if (6 + 1 > length) length = 6 + 1;
 
                     }
 
@@ -17335,8 +15576,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 7, start + 8, obj.getAxOffst());
 
-                        if (8 + 1 > length)
-                            length = 8 + 1;
+                        if (8 + 1 > length) length = 8 + 1;
 
                     }
 
@@ -17344,15 +15584,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 9, obj.getOpPos());
-                            if (9 + size > length)
-                                length = 9 + size;
+                            if (9 + size > length) length = 9 + size;
                         }
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(133)[0];
 
                     break;
@@ -17361,15 +15598,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case UP3iFinishingOperation obj: {
                     m.setTripletId(142);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getSeqnum() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getSeqnum());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -17377,15 +15612,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 4, obj.getUP3iDat());
-                            if (4 + size > length)
-                                length = 4 + size;
+                            if (4 + size > length) length = 4 + size;
                         }
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(142)[0];
 
                     break;
@@ -17394,18 +15626,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case DeviceAppearance obj: {
                     m.setTripletId(151);
 
-                    if (4 + 1 > length)
-                        length = 4 + 1;
+                    if (4 + 1 > length) length = 4 + 1;
 
-                    if (6 + 1 > length)
-                        length = 6 + 1;
+                    if (6 + 1 > length) length = 6 + 1;
 
                     if (obj.getDevApp() != null) {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 4, obj.getDevApp());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
@@ -17415,14 +15644,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 5, start + 6, obj.getReserved());
                         }
 
-                        if (6 + 1 > length)
-                            length = 6 + 1;
+                        if (6 + 1 > length) length = 6 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(151)[0];
 
                     break;
@@ -17431,22 +15657,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ResourceObjectInclude obj: {
                     m.setTripletId(108);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
-                    if (13 + 1 > length)
-                        length = 13 + 1;
+                    if (13 + 1 > length) length = 13 + 1;
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                     if (obj.getObOrent() != null) {
 
-                        if (18 + 1 > length)
-                            length = 18 + 1;
+                        if (18 + 1 > length) length = 18 + 1;
 
                     }
 
@@ -17454,8 +15675,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getObjType());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -17465,8 +15685,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 3, start + 10, obj.getObjName(), charset);
                         }
 
-                        if (10 + 1 > length)
-                            length = 10 + 1;
+                        if (10 + 1 > length) length = 10 + 1;
 
                     }
 
@@ -17476,8 +15695,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 11, start + 13, obj.getXobjOset());
                         }
 
-                        if (13 + 1 > length)
-                            length = 13 + 1;
+                        if (13 + 1 > length) length = 13 + 1;
 
                     }
 
@@ -17487,8 +15705,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 14, start + 16, obj.getYobjOset());
                         }
 
-                        if (16 + 1 > length)
-                            length = 16 + 1;
+                        if (16 + 1 > length) length = 16 + 1;
 
                     }
 
@@ -17496,14 +15713,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 17, start + 18, obj.getObOrent());
 
-                        if (18 + 1 > length)
-                            length = 18 + 1;
+                        if (18 + 1 > length) length = 18 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(108)[0];
 
                     break;
@@ -17512,13 +15726,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case PageOverlayConditionalProcessing obj: {
                     m.setTripletId(70);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getLevel() != null) {
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -17526,8 +15738,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getPgOvType());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -17535,14 +15746,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getLevel());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(70)[0];
 
                     break;
@@ -17551,21 +15759,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case ResourceUsageAttribute obj: {
                     m.setTripletId(71);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getFrequency() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getFrequency());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 2;
-                    buffer[start] = Data.toUnsignedByte(length)[0];
+                    if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(length)[0];
                     buffer[start + 1] = Data.toUnsignedByte(71)[0];
 
                     break;
@@ -17573,8 +15777,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 default:
                     throw new IllegalArgumentException("unknown triplet: " + m);
-            }
-            start += length;
+            } start += length;
         }
 
         return start - bstart;
@@ -17584,16 +15787,14 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (Triplet m : triplets) {
-            int length = 0;
-            switch (m) {
+            int length = 0; switch (m) {
 
                 case BeginSegment obj: {
                     m.setTripletId(112);
 
                     if (obj.getSEGNAME() != null) {
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -17601,212 +15802,139 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 5, obj.getSEGNAME());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
                     if ((112 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(112);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(112);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(112)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(112)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case EndSegment obj: {
                     m.setTripletId(113);
 
                     if ((113 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(113);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(113);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(113)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(113)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case BeginTile obj: {
                     m.setTripletId(140);
 
                     if ((140 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(140);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(140);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(140)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(140)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case EndTile obj: {
                     m.setTripletId(141);
 
                     if ((141 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(141);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(141);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(141)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(141)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case BeginTransparencyMask obj: {
                     m.setTripletId(142);
 
                     if ((142 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(142);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(142);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(142)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(142)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case EndTransparencyMask obj: {
                     m.setTripletId(143);
 
                     if ((143 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(143);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(143);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(143)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(143)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case BeginImage obj: {
                     m.setTripletId(145);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getOBJTYPE() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getOBJTYPE());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
                     if ((145 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(145);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(145);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(145)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(145)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case EndImage obj: {
                     m.setTripletId(147);
 
                     if ((147 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(147);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(147);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(147)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(147)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case ImageSize obj: {
                     m.setTripletId(148);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (4 + 1 > length)
-                        length = 4 + 1;
+                    if (4 + 1 > length) length = 4 + 1;
 
-                    if (6 + 1 > length)
-                        length = 6 + 1;
+                    if (6 + 1 > length) length = 6 + 1;
 
-                    if (8 + 1 > length)
-                        length = 8 + 1;
+                    if (8 + 1 > length) length = 8 + 1;
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
                     if (obj.getUNITBASE() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getUNITBASE());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -17814,8 +15942,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 4, obj.getHRESOL());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
@@ -17823,8 +15950,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 5, start + 6, obj.getVRESOL());
 
-                        if (6 + 1 > length)
-                            length = 6 + 1;
+                        if (6 + 1 > length) length = 6 + 1;
 
                     }
 
@@ -17832,8 +15958,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 7, start + 8, obj.getHSIZE());
 
-                        if (8 + 1 > length)
-                            length = 8 + 1;
+                        if (8 + 1 > length) length = 8 + 1;
 
                     }
 
@@ -17841,42 +15966,30 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 9, start + 10, obj.getVSIZE());
 
-                        if (10 + 1 > length)
-                            length = 10 + 1;
+                        if (10 + 1 > length) length = 10 + 1;
 
                     }
 
                     if ((148 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(148);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(148);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(148)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(148)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case ImageEncoding obj: {
                     m.setTripletId(149);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
                     if (obj.getBITORDR() != null) {
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
@@ -17884,8 +15997,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getCOMPRID());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -17893,8 +16005,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getRECID());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -17902,106 +16013,75 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 4, obj.getBITORDR());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
                     if ((149 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(149);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(149);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(149)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(149)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case IDESize obj: {
                     m.setTripletId(150);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getIDESZ() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getIDESZ());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
                     if ((150 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(150);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(150);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(150)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(150)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case ImageLUTID obj: {
                     m.setTripletId(151);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getLUTID() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getLUTID());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
                     if ((151 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(151);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(151);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(151)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(151)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case BandImage obj: {
                     m.setTripletId(152);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     {
 
                         int size = binary_BandImageRG(buffer, start + 3, obj.getRg());
-                        if (3 + size > length)
-                            length = 3 + size;
+                        if (3 + size > length) length = 3 + size;
 
                     }
 
@@ -18009,8 +16089,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getBCOUNT());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -18019,53 +16098,39 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((152 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(152);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(152);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(152)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(152)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case IDEStructure obj: {
                     m.setTripletId(155);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
                     if (obj.getSIZE2() != null) {
 
-                        if (8 + 1 > length)
-                            length = 8 + 1;
+                        if (8 + 1 > length) length = 8 + 1;
 
                     }
 
                     if (obj.getSIZE3() != null) {
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
                     if (obj.getSIZE4() != null) {
 
-                        if (10 + 1 > length)
-                            length = 10 + 1;
+                        if (10 + 1 > length) length = 10 + 1;
 
                     }
 
@@ -18073,8 +16138,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getFLAGS());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -18082,8 +16146,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getFORMAT());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -18091,8 +16154,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 7, start + 7, obj.getSIZE1());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -18100,8 +16162,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 8, obj.getSIZE2());
 
-                        if (8 + 1 > length)
-                            length = 8 + 1;
+                        if (8 + 1 > length) length = 8 + 1;
 
                     }
 
@@ -18109,8 +16170,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getSIZE3());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -18118,40 +16178,29 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getSIZE4());
 
-                        if (10 + 1 > length)
-                            length = 10 + 1;
+                        if (10 + 1 > length) length = 10 + 1;
 
                     }
 
                     if ((155 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(155);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(155);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(155)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(155)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case ExternalAlgorithm obj: {
                     m.setTripletId(159);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     {
 
                         int size = binary_ExternalAlgorithmRG(buffer, start + 4, obj.getRg());
-                        if (4 + size > length)
-                            length = 4 + size;
+                        if (4 + size > length) length = 4 + size;
 
                     }
 
@@ -18159,8 +16208,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getALGTYPE());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -18169,38 +16217,27 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((159 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(159);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(159);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(159)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(159)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case TilePosition obj: {
                     m.setTripletId(181);
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                     if (obj.getXOFFSET() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 5, obj.getXOFFSET());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -18208,42 +16245,30 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 9, obj.getYOFFSET());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
                     if ((181 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(181);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(181);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(181)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(181)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case TileSize obj: {
                     m.setTripletId(182);
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                     if (obj.getRELRES() != null) {
 
-                        if (10 + 1 > length)
-                            length = 10 + 1;
+                        if (10 + 1 > length) length = 10 + 1;
 
                     }
 
@@ -18251,8 +16276,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 5, obj.getTHSIZE());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -18260,8 +16284,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 9, obj.getTVSIZE());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -18269,68 +16292,48 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getRELRES());
 
-                        if (10 + 1 > length)
-                            length = 10 + 1;
+                        if (10 + 1 > length) length = 10 + 1;
 
                     }
 
                     if ((182 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(182);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(182);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(182)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(182)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case TileSetColor obj: {
                     m.setTripletId(183);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (6 + 1 > length)
-                        length = 6 + 1;
+                    if (6 + 1 > length) length = 6 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
-                    if (8 + 1 > length)
-                        length = 8 + 1;
+                    if (8 + 1 > length) length = 8 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
-                    if (13 + 1 > length)
-                        length = 13 + 1;
+                    if (13 + 1 > length) length = 13 + 1;
 
-                    if (15 + 1 > length)
-                        length = 15 + 1;
+                    if (15 + 1 > length) length = 15 + 1;
 
-                    if (17 + 1 > length)
-                        length = 17 + 1;
+                    if (17 + 1 > length) length = 17 + 1;
 
                     if (obj.getCSPACE() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getCSPACE());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -18338,8 +16341,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 5, obj.getRESERVED());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -18347,8 +16349,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 6, obj.getSIZE1());
 
-                        if (6 + 1 > length)
-                            length = 6 + 1;
+                        if (6 + 1 > length) length = 6 + 1;
 
                     }
 
@@ -18356,8 +16357,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 7, start + 7, obj.getSIZE2());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -18365,8 +16365,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 8, obj.getSIZE3());
 
-                        if (8 + 1 > length)
-                            length = 8 + 1;
+                        if (8 + 1 > length) length = 8 + 1;
 
                     }
 
@@ -18374,8 +16373,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getSIZE4());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -18383,8 +16381,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 10, start + 11, obj.getCVAL1());
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
@@ -18392,8 +16389,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 12, start + 13, obj.getCVAL2());
 
-                        if (13 + 1 > length)
-                            length = 13 + 1;
+                        if (13 + 1 > length) length = 13 + 1;
 
                     }
 
@@ -18401,8 +16397,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 14, start + 15, obj.getCVAL3());
 
-                        if (15 + 1 > length)
-                            length = 15 + 1;
+                        if (15 + 1 > length) length = 15 + 1;
 
                     }
 
@@ -18410,44 +16405,32 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 16, start + 17, obj.getCVAL4());
 
-                        if (17 + 1 > length)
-                            length = 17 + 1;
+                        if (17 + 1 > length) length = 17 + 1;
 
                     }
 
                     if ((183 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(183);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(183);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(183)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(183)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case SetBiLevelImageColor obj: {
                     m.setTripletId(246);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getAREA() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getAREA());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -18455,8 +16438,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 3, obj.getReserved());
-                            if (3 + size > length)
-                                length = 3 + size;
+                            if (3 + size > length) length = 3 + size;
                         }
 
                     }
@@ -18465,44 +16447,32 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 5, obj.getNAMECOLR());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
                     if ((246 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(246);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(246);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(246)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(246)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case IOCAFunctionSetIdentification obj: {
                     m.setTripletId(247);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
                     if (obj.getCATEGORY() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getCATEGORY());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -18510,27 +16480,18 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getFCNSET());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
                     if ((247 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(247);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(247);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(247)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(247)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case ImageData obj: {
@@ -18540,38 +16501,27 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 4, obj.getDATA());
-                            if (4 + size > length)
-                                length = 4 + size;
+                            if (4 + size > length) length = 4 + size;
                         }
 
                     }
 
                     if ((65170 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(65170);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(65170);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(65170)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(65170)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case BandImageData obj: {
                     m.setTripletId(65180);
 
-                    if (4 + 1 > length)
-                        length = 4 + 1;
+                    if (4 + 1 > length) length = 4 + 1;
 
-                    if (6 + 1 > length)
-                        length = 6 + 1;
+                    if (6 + 1 > length) length = 6 + 1;
 
                     if (obj.getDATA() != null) {
 
@@ -18581,8 +16531,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 4, obj.getBANDNUM());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
@@ -18590,8 +16539,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 5, start + 6, obj.getRESERVED());
 
-                        if (6 + 1 > length)
-                            length = 6 + 1;
+                        if (6 + 1 > length) length = 6 + 1;
 
                     }
 
@@ -18599,73 +16547,53 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 7, obj.getDATA());
-                            if (7 + size > length)
-                                length = 7 + size;
+                            if (7 + size > length) length = 7 + size;
                         }
 
                     }
 
                     if ((65180 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(65180);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(65180);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(65180)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(65180)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case IncludeTile obj: {
                     m.setTripletId(65208);
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
                     if (obj.getTIRID() != null) {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 7, obj.getTIRID());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
                     if ((65208 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(65208);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(65208);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(65208)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(65208)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case ImageSubsampling obj: {
                     m.setTripletId(65230);
 
-                    if (obj.getSdfs() != null && obj.getSdfs().size() > 0) {
+                    if (obj.getSdfs() != null && !obj.getSdfs().isEmpty()) {
 
                         {
 
                             int size = binary_sdf(buffer, start + 4, obj.getSdfs());
-                            if (4 + size > length)
-                                length = 4 + size;
+                            if (4 + size > length) length = 4 + size;
 
                         }
 
@@ -18676,21 +16604,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((65230 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(65230);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(65230);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(65230)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(65230)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case SamplingRatios obj: {
@@ -18699,8 +16619,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
 
                         int size = binary_SamplingRatiosRG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length)
-                            length = 2 + size;
+                        if (2 + size > length) length = 2 + size;
 
                     }
 
@@ -18709,36 +16628,26 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((1 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(1);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(1);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(1)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(1)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 case TileTOC obj: {
                     m.setTripletId(65211);
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (obj.getRg() != null && obj.getRg().size() > 0) {
+                    if (obj.getRg() != null && !obj.getRg().isEmpty()) {
 
                         {
 
                             int size = binary_TileTOCRG(buffer, start + 6, obj.getRg());
-                            if (6 + size > length)
-                                length = 6 + size;
+                            if (6 + size > length) length = 6 + size;
 
                         }
 
@@ -18748,8 +16657,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 5, obj.getReserved());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -18758,27 +16666,18 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     }
 
                     if ((65211 & 0xff00) == 0xfe00) {
-                        if (length == 0)
-                            length = 4;
-                        byte[] bId = Data.toUnsignedShort(65211);
-                        byte[] bLength = Data.toUnsignedShort(length - 4);
-                        buffer[start] = bId[0];
-                        buffer[start + 1] = bId[1];
-                        buffer[start + 2] = bLength[0];
-                        buffer[start + 3] = bLength[1];
+                        if (length == 0) length = 4; byte[] bId = Data.toUnsignedShort(65211);
+                        byte[] bLength = Data.toUnsignedShort(length - 4); buffer[start] = bId[0];
+                        buffer[start + 1] = bId[1]; buffer[start + 2] = bLength[0]; buffer[start + 3] = bLength[1];
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = Data.toUnsignedByte(65211)[0];
+                        if (length == 0) length = 2; buffer[start] = Data.toUnsignedByte(65211)[0];
                         buffer[start + 1] = Data.toUnsignedByte(length - 2)[0];
-                    }
-                    break;
+                    } break;
                 }
 
                 default:
                     throw new IllegalArgumentException("unknown triplet: " + m);
-            }
-            start += length;
+            } start += length;
         }
 
         return start - bstart;
@@ -18788,36 +16687,28 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (Triplet m : triplets) {
-            int length = 0;
-            switch (m) {
+            int length = 0; switch (m) {
 
                 case BeginSegmentCommand obj: {
                     m.setTripletId(112);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (6 + 1 > length)
-                        length = 6 + 1;
+                    if (6 + 1 > length) length = 6 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
-                    if (13 + 1 > length)
-                        length = 13 + 1;
+                    if (13 + 1 > length) length = 13 + 1;
 
                     if (obj.getLENGTH() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getLENGTH());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -18825,8 +16716,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 5, obj.getNAME());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -18834,8 +16724,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 6, obj.getFLAG1());
 
-                        if (6 + 1 > length)
-                            length = 6 + 1;
+                        if (6 + 1 > length) length = 6 + 1;
 
                     }
 
@@ -18843,8 +16732,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 7, start + 7, obj.getFLAG2());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -18852,8 +16740,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 9, obj.getSEGL());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -18863,8 +16750,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.save(buffer, start + 10, start + 13, obj.getPSNAME(), charset);
                         }
 
-                        if (13 + 1 > length)
-                            length = 13 + 1;
+                        if (13 + 1 > length) length = 13 + 1;
 
                     }
 
@@ -18873,10 +16759,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (112 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 112;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 112; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -18890,10 +16773,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (113 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 113;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 113; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -18902,15 +16782,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GBAR obj: {
                     m.setTripletId(104);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getFLAGS() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getFLAGS());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -18919,10 +16797,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (104 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 104;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 104; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -18931,23 +16806,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GBIMG obj: {
                     m.setTripletId(209);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (6 + 1 > length)
-                        length = 6 + 1;
+                    if (6 + 1 > length) length = 6 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
                     if (obj.getXPOS() != null) {
 
@@ -18955,8 +16824,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 2, start + 3, obj.getXPOS());
                         }
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -18966,8 +16834,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 4, start + 5, obj.getYPOS());
                         }
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -18975,8 +16842,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 6, obj.getFORMAT());
 
-                        if (6 + 1 > length)
-                            length = 6 + 1;
+                        if (6 + 1 > length) length = 6 + 1;
 
                     }
 
@@ -18984,8 +16850,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 7, start + 7, obj.getRES());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -18993,8 +16858,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 9, obj.getWIDTH());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -19002,8 +16866,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 10, start + 11, obj.getHEIGHT());
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
@@ -19012,9 +16875,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (209 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 209;
+                        if (length == 0) length = 2; buffer[start] = (byte) 209;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19024,24 +16885,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GCBIMG obj: {
                     m.setTripletId(145);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
                     if (obj.getFORMAT() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getFORMAT());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -19049,8 +16905,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getRES());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -19058,8 +16913,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 5, obj.getWIDTH());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -19067,8 +16921,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 7, obj.getHEIGHT());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -19077,9 +16930,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (145 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 145;
+                        if (length == 0) length = 2; buffer[start] = (byte) 145;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19089,32 +16940,25 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GBOX obj: {
                     m.setTripletId(192);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
                     if (obj.getHAXIS() != null) {
 
-                        if (13 + 1 > length)
-                            length = 13 + 1;
+                        if (13 + 1 > length) length = 13 + 1;
 
                     }
 
                     if (obj.getVAXIS() != null) {
 
-                        if (15 + 1 > length)
-                            length = 15 + 1;
+                        if (15 + 1 > length) length = 15 + 1;
 
                     }
 
@@ -19122,8 +16966,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 3, obj.getRES());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -19133,8 +16976,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 4, start + 5, obj.getXPOS0());
                         }
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -19144,8 +16986,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 6, start + 7, obj.getYPOS0());
                         }
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -19155,8 +16996,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 8, start + 9, obj.getXPOS1());
                         }
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -19166,8 +17006,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 10, start + 11, obj.getYPOS1());
                         }
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
@@ -19175,8 +17014,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 12, start + 13, obj.getHAXIS());
 
-                        if (13 + 1 > length)
-                            length = 13 + 1;
+                        if (13 + 1 > length) length = 13 + 1;
 
                     }
 
@@ -19184,8 +17022,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 14, start + 15, obj.getVAXIS());
 
-                        if (15 + 1 > length)
-                            length = 15 + 1;
+                        if (15 + 1 > length) length = 15 + 1;
 
                     }
 
@@ -19194,9 +17031,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (192 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 192;
+                        if (length == 0) length = 2; buffer[start] = (byte) 192;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19206,26 +17041,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GCBOX obj: {
                     m.setTripletId(128);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
                     if (obj.getHAXIS() != null) {
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
                     if (obj.getVAXIS() != null) {
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
@@ -19233,8 +17063,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 3, obj.getRES());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -19244,8 +17073,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 4, start + 5, obj.getXPOS1());
                         }
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -19255,8 +17083,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 6, start + 7, obj.getYPOS1());
                         }
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -19264,8 +17091,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 9, obj.getHAXIS());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -19273,8 +17099,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 10, start + 11, obj.getVAXIS());
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
@@ -19283,9 +17108,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (128 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 128;
+                        if (length == 0) length = 2; buffer[start] = (byte) 128;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19295,11 +17118,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GCHST obj: {
                     m.setTripletId(195);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getXPOS() != null) {
 
@@ -19307,8 +17128,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 2, start + 3, obj.getXPOS());
                         }
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -19318,8 +17138,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 4, start + 5, obj.getYPOS());
                         }
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -19327,8 +17146,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 6, obj.getCP(), charset);
-                            if (6 + size > length)
-                                length = 6 + size;
+                            if (6 + size > length) length = 6 + size;
                         }
 
                     }
@@ -19338,9 +17156,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (195 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 195;
+                        if (length == 0) length = 2; buffer[start] = (byte) 195;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19354,8 +17170,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 2, obj.getCP(), charset);
-                            if (2 + size > length)
-                                length = 2 + size;
+                            if (2 + size > length) length = 2 + size;
                         }
 
                     }
@@ -19365,9 +17180,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (131 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 131;
+                        if (length == 0) length = 2; buffer[start] = (byte) 131;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19385,8 +17198,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 2, obj.getDATA());
-                            if (2 + size > length)
-                                length = 2 + size;
+                            if (2 + size > length) length = 2 + size;
                         }
 
                     }
@@ -19396,10 +17208,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (1 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 1;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 1; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -19416,8 +17225,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 2, obj.getDATA());
-                            if (2 + size > length)
-                                length = 2 + size;
+                            if (2 + size > length) length = 2 + size;
                         }
 
                     }
@@ -19427,10 +17235,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (96 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 96;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 96; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -19447,8 +17252,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 2, obj.getDATA());
-                            if (2 + size > length)
-                                length = 2 + size;
+                            if (2 + size > length) length = 2 + size;
                         }
 
                     }
@@ -19458,9 +17262,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (147 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 147;
+                        if (length == 0) length = 2; buffer[start] = (byte) 147;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19470,15 +17272,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GEPROL obj: {
                     m.setTripletId(62);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getRES() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getRES());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -19487,10 +17287,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (62 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 62;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 62; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -19502,8 +17299,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
 
                         int size = binary_GFLTRG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length)
-                            length = 2 + size;
+                        if (2 + size > length) length = 2 + size;
 
                     }
 
@@ -19516,9 +17312,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (197 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 197;
+                        if (length == 0) length = 2; buffer[start] = (byte) 197;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19531,8 +17325,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
 
                         int size = binary_GCFLTRG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length)
-                            length = 2 + size;
+                        if (2 + size > length) length = 2 + size;
 
                     }
 
@@ -19545,9 +17338,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (133 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 133;
+                        if (length == 0) length = 2; buffer[start] = (byte) 133;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19557,17 +17348,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GFARC obj: {
                     m.setTripletId(199);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (6 + 1 > length)
-                        length = 6 + 1;
+                    if (6 + 1 > length) length = 6 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
                     if (obj.getXPOS() != null) {
 
@@ -19575,8 +17362,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 2, start + 3, obj.getXPOS());
                         }
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -19586,8 +17372,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 4, start + 5, obj.getYPOS());
                         }
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -19595,8 +17380,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 6, obj.getMH());
 
-                        if (6 + 1 > length)
-                            length = 6 + 1;
+                        if (6 + 1 > length) length = 6 + 1;
 
                     }
 
@@ -19604,8 +17388,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 7, start + 7, obj.getMFR());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -19614,9 +17397,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (199 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 199;
+                        if (length == 0) length = 2; buffer[start] = (byte) 199;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19626,18 +17407,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GCFARC obj: {
                     m.setTripletId(135);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
                     if (obj.getMH() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getMH());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -19645,8 +17423,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getMFR());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -19655,9 +17432,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (135 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 135;
+                        if (length == 0) length = 2; buffer[start] = (byte) 135;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19671,8 +17446,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 2, obj.getDATA());
-                            if (2 + size > length)
-                                length = 2 + size;
+                            if (2 + size > length) length = 2 + size;
                         }
 
                     }
@@ -19682,9 +17456,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (146 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 146;
+                        if (length == 0) length = 2; buffer[start] = (byte) 146;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19697,8 +17469,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
 
                         int size = binary_GLINERG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length)
-                            length = 2 + size;
+                        if (2 + size > length) length = 2 + size;
 
                     }
 
@@ -19711,9 +17482,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (193 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 193;
+                        if (length == 0) length = 2; buffer[start] = (byte) 193;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19726,8 +17495,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
 
                         int size = binary_GCLINERG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length)
-                            length = 2 + size;
+                        if (2 + size > length) length = 2 + size;
 
                     }
 
@@ -19740,9 +17508,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (129 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 129;
+                        if (length == 0) length = 2; buffer[start] = (byte) 129;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19755,8 +17521,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
 
                         int size = binary_GMRKRG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length)
-                            length = 2 + size;
+                        if (2 + size > length) length = 2 + size;
 
                     }
 
@@ -19769,9 +17534,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (194 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 194;
+                        if (length == 0) length = 2; buffer[start] = (byte) 194;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19784,8 +17547,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
 
                         int size = binary_GCMRKRG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length)
-                            length = 2 + size;
+                        if (2 + size > length) length = 2 + size;
 
                     }
 
@@ -19798,9 +17560,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (130 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 130;
+                        if (length == 0) length = 2; buffer[start] = (byte) 130;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19818,29 +17578,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GPARC obj: {
                     m.setTripletId(227);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
-                    if (15 + 1 > length)
-                        length = 15 + 1;
+                    if (15 + 1 > length) length = 15 + 1;
 
-                    if (19 + 1 > length)
-                        length = 19 + 1;
+                    if (19 + 1 > length) length = 19 + 1;
 
                     if (obj.getXPOS() != null) {
 
@@ -19848,8 +17600,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 2, start + 3, obj.getXPOS());
                         }
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -19859,8 +17610,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 4, start + 5, obj.getYPOS());
                         }
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -19870,8 +17620,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 6, start + 7, obj.getXCENT());
                         }
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -19881,8 +17630,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 8, start + 9, obj.getYCENT());
                         }
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -19890,8 +17638,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getMH());
 
-                        if (10 + 1 > length)
-                            length = 10 + 1;
+                        if (10 + 1 > length) length = 10 + 1;
 
                     }
 
@@ -19899,8 +17646,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 11, start + 11, obj.getMFR());
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
@@ -19910,8 +17656,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 12, start + 15, obj.getSTART());
                         }
 
-                        if (15 + 1 > length)
-                            length = 15 + 1;
+                        if (15 + 1 > length) length = 15 + 1;
 
                     }
 
@@ -19921,8 +17666,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 16, start + 19, obj.getSWEEP());
                         }
 
-                        if (19 + 1 > length)
-                            length = 19 + 1;
+                        if (19 + 1 > length) length = 19 + 1;
 
                     }
 
@@ -19931,9 +17675,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (227 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 227;
+                        if (length == 0) length = 2; buffer[start] = (byte) 227;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -19943,23 +17685,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GCPARC obj: {
                     m.setTripletId(163);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (6 + 1 > length)
-                        length = 6 + 1;
+                    if (6 + 1 > length) length = 6 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
-                    if (15 + 1 > length)
-                        length = 15 + 1;
+                    if (15 + 1 > length) length = 15 + 1;
 
                     if (obj.getXCENT() != null) {
 
@@ -19967,8 +17703,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 2, start + 3, obj.getXCENT());
                         }
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -19978,8 +17713,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 4, start + 5, obj.getYCENT());
                         }
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -19987,8 +17721,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 6, obj.getMH());
 
-                        if (6 + 1 > length)
-                            length = 6 + 1;
+                        if (6 + 1 > length) length = 6 + 1;
 
                     }
 
@@ -19996,8 +17729,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 7, start + 7, obj.getMFR());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -20007,8 +17739,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 8, start + 11, obj.getSTART());
                         }
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
@@ -20018,8 +17749,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 12, start + 15, obj.getSWEEP());
                         }
 
-                        if (15 + 1 > length)
-                            length = 15 + 1;
+                        if (15 + 1 > length) length = 15 + 1;
 
                     }
 
@@ -20028,9 +17758,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (163 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 163;
+                        if (length == 0) length = 2; buffer[start] = (byte) 163;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -20040,17 +17768,14 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GRLINE obj: {
                     m.setTripletId(225);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     {
 
                         int size = binary_GRLINERG(buffer, start + 6, obj.getRg());
-                        if (6 + size > length)
-                            length = 6 + size;
+                        if (6 + size > length) length = 6 + size;
 
                     }
 
@@ -20060,8 +17785,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 2, start + 3, obj.getXPOS());
                         }
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -20071,8 +17795,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 4, start + 5, obj.getYPOS());
                         }
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -20085,9 +17808,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (225 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 225;
+                        if (length == 0) length = 2; buffer[start] = (byte) 225;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -20100,8 +17821,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
 
                         int size = binary_GCRLINERG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length)
-                            length = 2 + size;
+                        if (2 + size > length) length = 2 + size;
 
                     }
 
@@ -20114,9 +17834,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (161 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 161;
+                        if (length == 0) length = 2; buffer[start] = (byte) 161;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -20131,10 +17849,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (4 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 4;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 4; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20143,17 +17858,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSAP obj: {
                     m.setTripletId(34);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                     if (obj.getP() != null) {
 
@@ -20161,8 +17872,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 2, start + 3, obj.getP());
                         }
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -20172,8 +17882,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 4, start + 5, obj.getQ());
                         }
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -20183,8 +17892,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 6, start + 7, obj.getR());
                         }
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -20194,8 +17902,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 8, start + 9, obj.getS());
                         }
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -20204,10 +17911,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (34 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 34;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 34; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20216,15 +17920,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSBMX obj: {
                     m.setTripletId(13);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getMODE() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getMODE());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -20233,10 +17935,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (13 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 13;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 13; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20245,11 +17944,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSCA obj: {
                     m.setTripletId(52);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getXPOS() != null) {
 
@@ -20257,8 +17954,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 2, start + 3, obj.getXPOS());
                         }
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -20268,8 +17964,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 4, start + 5, obj.getYPOS());
                         }
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -20278,10 +17973,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (52 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 52;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 52; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20290,23 +17982,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSCC obj: {
                     m.setTripletId(51);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getCELLWFR() != null) {
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
                     if (obj.getCELLHFR() != null) {
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -20316,8 +18004,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 2, start + 3, obj.getCELLWI());
                         }
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -20327,8 +18014,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 4, start + 5, obj.getCELLHI());
                         }
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -20336,8 +18022,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 7, obj.getCELLWFR());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -20345,8 +18030,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 9, obj.getCELLHFR());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -20355,10 +18039,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (51 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 51;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 51; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20367,15 +18048,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSCD obj: {
                     m.setTripletId(58);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getDIRECTION() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getDIRECTION());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -20384,10 +18063,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (58 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 58;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 58; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20396,15 +18072,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSCR obj: {
                     m.setTripletId(57);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getPREC() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getPREC());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -20413,10 +18087,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (57 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 57;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 57; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20425,15 +18096,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSCS obj: {
                     m.setTripletId(56);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getLCID() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getLCID());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -20442,10 +18111,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (56 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 56;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 56; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20454,11 +18120,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSCH obj: {
                     m.setTripletId(53);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getHX() != null) {
 
@@ -20466,8 +18130,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 2, start + 3, obj.getHX());
                         }
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -20477,8 +18140,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 4, start + 5, obj.getHY());
                         }
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -20487,10 +18149,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (53 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 53;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 53; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20499,15 +18158,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSCOL obj: {
                     m.setTripletId(10);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getCOL() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getCOL());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -20516,10 +18173,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (10 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 10;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 10; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20528,11 +18182,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSCP obj: {
                     m.setTripletId(33);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getXPOS() != null) {
 
@@ -20540,8 +18192,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 2, start + 3, obj.getXPOS());
                         }
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -20551,8 +18202,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 4, start + 5, obj.getYPOS());
                         }
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -20561,10 +18211,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (33 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 33;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 33; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20573,15 +18220,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSECOL obj: {
                     m.setTripletId(38);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
                     if (obj.getCOLOR() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 3, obj.getCOLOR());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -20590,10 +18235,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (38 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 38;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 38; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20602,18 +18244,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSFLW obj: {
                     m.setTripletId(17);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
                     if (obj.getMH() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getMH());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -20621,8 +18260,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getMFR());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -20631,10 +18269,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (17 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 17;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 17; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20643,15 +18278,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSLT obj: {
                     m.setTripletId(24);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getLINETYPE() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getLINETYPE());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -20660,10 +18293,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (24 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 24;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 24; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20672,15 +18302,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSLW obj: {
                     m.setTripletId(25);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getMH() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getMH());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -20689,10 +18317,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (25 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 25;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 25; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20701,11 +18326,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSMC obj: {
                     m.setTripletId(55);
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
                     if (obj.getCELLWI() != null) {
 
@@ -20713,8 +18336,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 2, start + 3, obj.getCELLWI());
                         }
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -20724,8 +18346,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 4, start + 5, obj.getCELLHI());
                         }
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -20734,10 +18355,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (55 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 55;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 55; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20746,15 +18364,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSMP obj: {
                     m.setTripletId(59);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getPREC() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getPREC());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -20763,10 +18379,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (59 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 59;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 59; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20775,15 +18388,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSMS obj: {
                     m.setTripletId(60);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getLCID() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getLCID());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -20792,10 +18403,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (60 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 60;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 60; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20804,15 +18412,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSMT obj: {
                     m.setTripletId(41);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getMCPT() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getMCPT());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -20821,10 +18427,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (41 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 41;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 41; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20833,15 +18436,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSMX obj: {
                     m.setTripletId(12);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getMODE() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getMODE());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -20850,10 +18451,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (12 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 12;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 12; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20862,15 +18460,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSPS obj: {
                     m.setTripletId(8);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getLCID() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getLCID());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -20879,10 +18475,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (8 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 8;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 8; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20891,15 +18484,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSPT obj: {
                     m.setTripletId(40);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getPATT() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getPATT());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -20908,10 +18499,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (40 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 40;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 40; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -20920,33 +18508,25 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSPCOL obj: {
                     m.setTripletId(178);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
-                    if (8 + 1 > length)
-                        length = 8 + 1;
+                    if (8 + 1 > length) length = 8 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
                     if (obj.getRES1() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getRES1());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -20954,8 +18534,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getCOLSPCE());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -20963,8 +18542,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 7, obj.getRES2());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -20972,8 +18550,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 8, obj.getCOLSIZE1());
 
-                        if (8 + 1 > length)
-                            length = 8 + 1;
+                        if (8 + 1 > length) length = 8 + 1;
 
                     }
 
@@ -20981,8 +18558,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getCOLSIZE2());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -20990,8 +18566,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getCOLSIZE3());
 
-                        if (10 + 1 > length)
-                            length = 10 + 1;
+                        if (10 + 1 > length) length = 10 + 1;
 
                     }
 
@@ -20999,8 +18574,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 11, start + 11, obj.getCOLSIZE4());
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
@@ -21008,8 +18582,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 12, obj.getCOLVALUE());
-                            if (12 + size > length)
-                                length = 12 + size;
+                            if (12 + size > length) length = 12 + size;
                         }
 
                     }
@@ -21019,9 +18592,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (178 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 178;
+                        if (length == 0) length = 2; buffer[start] = (byte) 178;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21031,15 +18602,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSLE obj: {
                     m.setTripletId(26);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getLINEEND() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getLINEEND());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -21048,10 +18617,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (26 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 26;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 26; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -21060,15 +18626,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case GSLJ obj: {
                     m.setTripletId(27);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getLINEJOIN() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getLINEJOIN());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -21077,10 +18641,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (27 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = 27;
-                        buffer[start + 1] = (byte) (length - 2);
+                        if (length == 0) length = 2; buffer[start] = 27; buffer[start + 1] = (byte) (length - 2);
                     }
 
                     break;
@@ -21092,8 +18653,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
 
                         int size = binary_GCBEZRG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length)
-                            length = 2 + size;
+                        if (2 + size > length) length = 2 + size;
 
                     }
 
@@ -21106,9 +18666,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (229 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 229;
+                        if (length == 0) length = 2; buffer[start] = (byte) 229;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21121,8 +18679,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     {
 
                         int size = binary_GCCBEZRG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length)
-                            length = 2 + size;
+                        if (2 + size > length) length = 2 + size;
 
                     }
 
@@ -21135,9 +18692,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (165 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 165;
+                        if (length == 0) length = 2; buffer[start] = (byte) 165;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21147,45 +18702,33 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case WindowSpecification obj: {
                     m.setTripletId(246);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
-                    if (4 + 1 > length)
-                        length = 4 + 1;
+                    if (4 + 1 > length) length = 4 + 1;
 
-                    if (5 + 1 > length)
-                        length = 5 + 1;
+                    if (5 + 1 > length) length = 5 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
-                    if (13 + 1 > length)
-                        length = 13 + 1;
+                    if (13 + 1 > length) length = 13 + 1;
 
-                    if (15 + 1 > length)
-                        length = 15 + 1;
+                    if (15 + 1 > length) length = 15 + 1;
 
-                    if (17 + 1 > length)
-                        length = 17 + 1;
+                    if (17 + 1 > length) length = 17 + 1;
 
-                    if (19 + 1 > length)
-                        length = 19 + 1;
+                    if (19 + 1 > length) length = 19 + 1;
 
                     if (obj.getFLAGS() != null) {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getFLAGS());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -21193,8 +18736,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getRES3());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -21202,8 +18744,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 4, start + 4, obj.getCFORMAT());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
@@ -21211,8 +18752,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 5, start + 5, obj.getUBASE());
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -21220,8 +18760,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 6, start + 7, obj.getXRESOL());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -21229,8 +18768,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 9, obj.getYRESOL());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -21238,8 +18776,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 10, start + 11, obj.getIMGXYRES());
 
-                        if (11 + 1 > length)
-                            length = 11 + 1;
+                        if (11 + 1 > length) length = 11 + 1;
 
                     }
 
@@ -21249,8 +18786,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 12, start + 13, obj.getXLWIND());
                         }
 
-                        if (13 + 1 > length)
-                            length = 13 + 1;
+                        if (13 + 1 > length) length = 13 + 1;
 
                     }
 
@@ -21260,8 +18796,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 14, start + 15, obj.getXRWIND());
                         }
 
-                        if (15 + 1 > length)
-                            length = 15 + 1;
+                        if (15 + 1 > length) length = 15 + 1;
 
                     }
 
@@ -21271,8 +18806,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 16, start + 17, obj.getYBWIND());
                         }
 
-                        if (17 + 1 > length)
-                            length = 17 + 1;
+                        if (17 + 1 > length) length = 17 + 1;
 
                     }
 
@@ -21282,8 +18816,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 18, start + 19, obj.getYTWIND());
                         }
 
-                        if (19 + 1 > length)
-                            length = 19 + 1;
+                        if (19 + 1 > length) length = 19 + 1;
 
                     }
 
@@ -21292,9 +18825,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (246 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 246;
+                        if (length == 0) length = 2; buffer[start] = (byte) 246;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21309,9 +18840,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     } else if (247 == 0xfe) {
                         // extended - unsupported
                     } else {
-                        if (length == 0)
-                            length = 2;
-                        buffer[start] = (byte) 247;
+                        if (length == 0) length = 2; buffer[start] = (byte) 247;
                         buffer[start + 1] = (byte) (length - 2);
                     }
 
@@ -21320,8 +18849,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 default:
                     throw new IllegalArgumentException("unknown triplet: " + m);
-            }
-            start += length;
+            } start += length;
         }
 
         return start - bstart;
@@ -21331,8 +18859,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (GFLTRG obj : triplets) {
-            int length = _GFLTRG(obj, buffer, start);
-            start += length;
+            int length = _GFLTRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
@@ -21342,8 +18869,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (GCFLTRG obj : triplets) {
-            int length = _GCFLTRG(obj, buffer, start);
-            start += length;
+            int length = _GCFLTRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
@@ -21353,8 +18879,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (GLINERG obj : triplets) {
-            int length = _GLINERG(obj, buffer, start);
-            start += length;
+            int length = _GLINERG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
@@ -21364,8 +18889,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (GCLINERG obj : triplets) {
-            int length = _GCLINERG(obj, buffer, start);
-            start += length;
+            int length = _GCLINERG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
@@ -21375,8 +18899,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (GMRKRG obj : triplets) {
-            int length = _GMRKRG(obj, buffer, start);
-            start += length;
+            int length = _GMRKRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
@@ -21386,8 +18909,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (GCMRKRG obj : triplets) {
-            int length = _GCMRKRG(obj, buffer, start);
-            start += length;
+            int length = _GCMRKRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
@@ -21397,8 +18919,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (GRLINERG obj : triplets) {
-            int length = _GRLINERG(obj, buffer, start);
-            start += length;
+            int length = _GRLINERG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
@@ -21408,8 +18929,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (GCRLINERG obj : triplets) {
-            int length = _GCRLINERG(obj, buffer, start);
-            start += length;
+            int length = _GCRLINERG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
@@ -21419,8 +18939,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (GCBEZRG obj : triplets) {
-            int length = _GCBEZRG(obj, buffer, start);
-            start += length;
+            int length = _GCBEZRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
@@ -21430,8 +18949,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int start = bstart;
 
         for (GCCBEZRG obj : triplets) {
-            int length = _GCCBEZRG(obj, buffer, start);
-            start += length;
+            int length = _GCCBEZRG(obj, buffer, start); start += length;
         }
 
         return start - bstart;
@@ -21440,11 +18958,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _GFLTRG(GFLTRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
-        if (3 + 1 > length)
-            length = 3 + 1;
+        if (3 + 1 > length) length = 3 + 1;
 
         if (obj.getXPOS() != null) {
 
@@ -21452,8 +18968,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start, start + 1, obj.getXPOS());
             }
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -21463,8 +18978,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
             }
 
-            if (3 + 1 > length)
-                length = 3 + 1;
+            if (3 + 1 > length) length = 3 + 1;
 
         }
 
@@ -21474,11 +18988,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _GCFLTRG(GCFLTRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
-        if (3 + 1 > length)
-            length = 3 + 1;
+        if (3 + 1 > length) length = 3 + 1;
 
         if (obj.getXPOS() != null) {
 
@@ -21486,8 +18998,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start, start + 1, obj.getXPOS());
             }
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -21497,8 +19008,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
             }
 
-            if (3 + 1 > length)
-                length = 3 + 1;
+            if (3 + 1 > length) length = 3 + 1;
 
         }
 
@@ -21508,11 +19018,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _GLINERG(GLINERG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
-        if (3 + 1 > length)
-            length = 3 + 1;
+        if (3 + 1 > length) length = 3 + 1;
 
         if (obj.getXPOS() != null) {
 
@@ -21520,8 +19028,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start, start + 1, obj.getXPOS());
             }
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -21531,8 +19038,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
             }
 
-            if (3 + 1 > length)
-                length = 3 + 1;
+            if (3 + 1 > length) length = 3 + 1;
 
         }
 
@@ -21542,11 +19048,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _GCLINERG(GCLINERG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
-        if (3 + 1 > length)
-            length = 3 + 1;
+        if (3 + 1 > length) length = 3 + 1;
 
         if (obj.getXPOS() != null) {
 
@@ -21554,8 +19058,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start, start + 1, obj.getXPOS());
             }
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -21565,8 +19068,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
             }
 
-            if (3 + 1 > length)
-                length = 3 + 1;
+            if (3 + 1 > length) length = 3 + 1;
 
         }
 
@@ -21576,11 +19078,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _GMRKRG(GMRKRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
-        if (3 + 1 > length)
-            length = 3 + 1;
+        if (3 + 1 > length) length = 3 + 1;
 
         if (obj.getXPOS() != null) {
 
@@ -21588,8 +19088,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start, start + 1, obj.getXPOS());
             }
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -21599,8 +19098,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
             }
 
-            if (3 + 1 > length)
-                length = 3 + 1;
+            if (3 + 1 > length) length = 3 + 1;
 
         }
 
@@ -21610,11 +19108,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _GCMRKRG(GCMRKRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
-        if (3 + 1 > length)
-            length = 3 + 1;
+        if (3 + 1 > length) length = 3 + 1;
 
         if (obj.getXPOS() != null) {
 
@@ -21622,8 +19118,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start, start + 1, obj.getXPOS());
             }
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -21633,8 +19128,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
             }
 
-            if (3 + 1 > length)
-                length = 3 + 1;
+            if (3 + 1 > length) length = 3 + 1;
 
         }
 
@@ -21644,11 +19138,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _GRLINERG(GRLINERG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 > length)
-            length = 1;
+        if (1 > length) length = 1;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
         if (obj.getXOSSF() != null) {
 
@@ -21656,8 +19148,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start, start, obj.getXOSSF());
             }
 
-            if (1 > length)
-                length = 1;
+            if (1 > length) length = 1;
 
         }
 
@@ -21667,8 +19158,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 1, start + 1, obj.getYOFFS());
             }
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -21678,11 +19168,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _GCRLINERG(GCRLINERG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 > length)
-            length = 1;
+        if (1 > length) length = 1;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
         if (obj.getXOSSF() != null) {
 
@@ -21690,8 +19178,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start, start, obj.getXOSSF());
             }
 
-            if (1 > length)
-                length = 1;
+            if (1 > length) length = 1;
 
         }
 
@@ -21701,8 +19188,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 1, start + 1, obj.getYOFFS());
             }
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -21712,11 +19198,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _GCBEZRG(GCBEZRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
-        if (3 + 1 > length)
-            length = 3 + 1;
+        if (3 + 1 > length) length = 3 + 1;
 
         if (obj.getXPOS() != null) {
 
@@ -21724,8 +19208,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start, start + 1, obj.getXPOS());
             }
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -21735,8 +19218,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
             }
 
-            if (3 + 1 > length)
-                length = 3 + 1;
+            if (3 + 1 > length) length = 3 + 1;
 
         }
 
@@ -21746,11 +19228,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int _GCCBEZRG(GCCBEZRG obj, byte[] buffer, int start) {
         int length = 0;
 
-        if (1 + 1 > length)
-            length = 1 + 1;
+        if (1 + 1 > length) length = 1 + 1;
 
-        if (3 + 1 > length)
-            length = 3 + 1;
+        if (3 + 1 > length) length = 3 + 1;
 
         if (obj.getXPOS() != null) {
 
@@ -21758,8 +19238,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start, start + 1, obj.getXPOS());
             }
 
-            if (1 + 1 > length)
-                length = 1 + 1;
+            if (1 + 1 > length) length = 1 + 1;
 
         }
 
@@ -21769,8 +19248,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 Saver.saveSigned(buffer, start + 2, start + 3, obj.getYPOS());
             }
 
-            if (3 + 1 > length)
-                length = 3 + 1;
+            if (3 + 1 > length) length = 3 + 1;
 
         }
 
@@ -21780,17 +19258,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     int binary_cs(byte[] buffer, int bstart, List<Triplet> triplets) {
         int start = bstart;
 
-        boolean nextCSisUnChained = true;
-        Triplet lastTriplet = triplets.size() == 0 ? null : triplets.getLast();
+        boolean nextCSisUnChained = true; Triplet lastTriplet = triplets.isEmpty() ? null : triplets.getLast();
 
         for (Triplet m : triplets) {
             int length = 0;
 
             if (nextCSisUnChained) {
-                buffer[start] = 0x2b;
-                buffer[start + 1] = (byte) 0xd3;
-                start += 2;
-                nextCSisUnChained = false;
+                buffer[start] = 0x2b; buffer[start + 1] = (byte) 0xd3; start += 2; nextCSisUnChained = false;
             }
 
             start++; // length is not considered to be part of cs -> model error
@@ -21800,8 +19274,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 case AMB obj: {
                     m.setTripletId(210);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getDSPLCMNT() != null) {
 
@@ -21809,28 +19282,23 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 1, start + 2, obj.getDSPLCMNT());
                         }
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(210 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(210 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case AMI obj: {
                     m.setTripletId(198);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getDSPLCMNT() != null) {
 
@@ -21838,82 +19306,67 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 1, start + 2, obj.getDSPLCMNT());
                         }
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(198 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(198 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case BLN obj: {
                     m.setTripletId(216);
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(216 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(216 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case BSU obj: {
                     m.setTripletId(242);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getLID() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getLID());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(242 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(242 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case DBR obj: {
                     m.setTripletId(230);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getRWIDTH() != null) {
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
                     if (obj.getRWIDTHFRACTION() != null) {
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -21923,8 +19376,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 1, start + 2, obj.getRLENGTH());
                         }
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -21934,8 +19386,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 3, start + 4, obj.getRWIDTH());
                         }
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
@@ -21945,40 +19396,33 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 5, start + 5, obj.getRWIDTHFRACTION());
                         }
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(230 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(230 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case DIR obj: {
                     m.setTripletId(228);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getRWIDTH() != null) {
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
                     if (obj.getRWIDTHFRACTION() != null) {
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
@@ -21988,8 +19432,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 1, start + 2, obj.getRLENGTH());
                         }
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -21999,8 +19442,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 3, start + 4, obj.getRWIDTH());
                         }
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
@@ -22010,48 +19452,39 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 5, start + 5, obj.getRWIDTHFRACTION());
                         }
 
-                        if (5 + 1 > length)
-                            length = 5 + 1;
+                        if (5 + 1 > length) length = 5 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(228 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(228 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case ESU obj: {
                     m.setTripletId(244);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getLID() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getLID());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(244 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(244 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case NOPCS obj: {
@@ -22065,39 +19498,32 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 1, obj.getIGNDATA());
-                            if (1 + size > length)
-                                length = 1 + size;
+                            if (1 + size > length) length = 1 + size;
                         }
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(248 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(248 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case OVS obj: {
                     m.setTripletId(114);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
-                    if (3 + 1 > length)
-                        length = 3 + 1;
+                    if (3 + 1 > length) length = 3 + 1;
 
                     if (obj.getBYPSIDEN() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getBYPSIDEN());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -22105,28 +19531,23 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 3, obj.getOVERCHAR());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(114 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(114 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case RMB obj: {
                     m.setTripletId(212);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getINCRMENT() != null) {
 
@@ -22134,28 +19555,23 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 1, start + 2, obj.getINCRMENT());
                         }
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(212 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(212 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case RMI obj: {
                     m.setTripletId(200);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getINCRMENT() != null) {
 
@@ -22163,28 +19579,23 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 1, start + 2, obj.getINCRMENT());
                         }
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(200 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(200 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case RPS obj: {
                     m.setTripletId(238);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getRPTDATA() != null) {
 
@@ -22194,8 +19605,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 2, obj.getRLENGTH());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -22203,29 +19613,24 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 3, obj.getRPTDATA(), charset);
-                            if (3 + size > length)
-                                length = 3 + size;
+                            if (3 + size > length) length = 3 + size;
                         }
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(238 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(238 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case SBI obj: {
                     m.setTripletId(208);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getINCRMENT() != null) {
 
@@ -22233,70 +19638,55 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 1, start + 2, obj.getINCRMENT());
                         }
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(208 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(208 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case SCFL obj: {
                     m.setTripletId(240);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getLID() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getLID());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(240 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(240 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case SEC obj: {
                     m.setTripletId(128);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (7 + 1 > length)
-                        length = 7 + 1;
+                    if (7 + 1 > length) length = 7 + 1;
 
-                    if (8 + 1 > length)
-                        length = 8 + 1;
+                    if (8 + 1 > length) length = 8 + 1;
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
                     if (obj.getCOLVALUE() != null) {
 
@@ -22306,8 +19696,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getRESERVED());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -22315,8 +19704,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getCOLSPCE());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -22324,8 +19712,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 7, start + 7, obj.getCOLSIZE1());
 
-                        if (7 + 1 > length)
-                            length = 7 + 1;
+                        if (7 + 1 > length) length = 7 + 1;
 
                     }
 
@@ -22333,8 +19720,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 8, start + 8, obj.getCOLSIZE2());
 
-                        if (8 + 1 > length)
-                            length = 8 + 1;
+                        if (8 + 1 > length) length = 8 + 1;
 
                     }
 
@@ -22342,8 +19728,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getCOLSIZE3());
 
-                        if (9 + 1 > length)
-                            length = 9 + 1;
+                        if (9 + 1 > length) length = 9 + 1;
 
                     }
 
@@ -22351,8 +19736,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getCOLSIZE4());
 
-                        if (10 + 1 > length)
-                            length = 10 + 1;
+                        if (10 + 1 > length) length = 10 + 1;
 
                     }
 
@@ -22360,34 +19744,28 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 11, obj.getCOLVALUE());
-                            if (11 + size > length)
-                                length = 11 + size;
+                            if (11 + size > length) length = 11 + size;
                         }
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(128 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(128 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case SIA obj: {
                     m.setTripletId(194);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getDIRCTION() != null) {
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -22397,8 +19775,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 1, start + 2, obj.getADJSTMNT());
                         }
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -22406,28 +19783,23 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getDIRCTION());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(194 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(194 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case SIM obj: {
                     m.setTripletId(192);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getDSPLCMNT() != null) {
 
@@ -22435,33 +19807,27 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 1, start + 2, obj.getDSPLCMNT());
                         }
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(192 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(192 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case STC obj: {
                     m.setTripletId(116);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getPRECSION() != null) {
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
@@ -22469,8 +19835,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 2, obj.getFRGCOLOR());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -22478,38 +19843,31 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 3, obj.getPRECSION());
 
-                        if (3 + 1 > length)
-                            length = 3 + 1;
+                        if (3 + 1 > length) length = 3 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(116 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(116 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case STO obj: {
                     m.setTripletId(246);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
-                    if (4 + 1 > length)
-                        length = 4 + 1;
+                    if (4 + 1 > length) length = 4 + 1;
 
                     if (obj.getIORNTION() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 2, obj.getIORNTION());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -22517,28 +19875,23 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 3, start + 4, obj.getBORNTION());
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(246 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(246 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case SVI obj: {
                     m.setTripletId(196);
 
-                    if (2 + 1 > length)
-                        length = 2 + 1;
+                    if (2 + 1 > length) length = 2 + 1;
 
                     if (obj.getINCRMENT() != null) {
 
@@ -22546,40 +19899,33 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 1, start + 2, obj.getINCRMENT());
                         }
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(196 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(196 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case TBM obj: {
                     m.setTripletId(120);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getPRECSION() != null) {
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
                     if (obj.getINCRMENT() != null) {
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
@@ -22587,8 +19933,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getDIRCTION());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
@@ -22596,8 +19941,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         Saver.saveUnsigned(buffer, start + 2, start + 2, obj.getPRECSION());
 
-                        if (2 + 1 > length)
-                            length = 2 + 1;
+                        if (2 + 1 > length) length = 2 + 1;
 
                     }
 
@@ -22607,21 +19951,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             Saver.saveSigned(buffer, start + 3, start + 4, obj.getINCRMENT());
                         }
 
-                        if (4 + 1 > length)
-                            length = 4 + 1;
+                        if (4 + 1 > length) length = 4 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(120 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(120 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case TRN obj: {
@@ -22631,89 +19971,73 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                         {
                             int size = Saver.save(buffer, start + 1, obj.getTRNDATA());
-                            if (1 + size > length)
-                                length = 1 + size;
+                            if (1 + size > length) length = 1 + size;
                         }
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(218 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(218 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 case USC obj: {
                     m.setTripletId(118);
 
-                    if (1 + 1 > length)
-                        length = 1 + 1;
+                    if (1 + 1 > length) length = 1 + 1;
 
                     if (obj.getBYPSIDEN() != null) {
 
                         Saver.saveUnsigned(buffer, start + 1, start + 1, obj.getBYPSIDEN());
 
-                        if (1 + 1 > length)
-                            length = 1 + 1;
+                        if (1 + 1 > length) length = 1 + 1;
 
                     }
 
-                    if (length == 0)
-                        length = 1;
-                    buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
+                    if (length == 0) length = 1; buffer[start - 1] = Data.toUnsignedByte(length + 1)[0]; // include type
                     if (lastTriplet.equals(m)) {
                         buffer[start] = Data.toUnsignedByte(118 & 0xfe)[0]; // unchain it
                         nextCSisUnChained = true;
                     } else {
                         buffer[start] = Data.toUnsignedByte(118 | 0x01)[0]; // chain it
-                    }
-                    break;
+                    } break;
                 }
 
                 default:
                     throw new IllegalArgumentException("unknown triplet: " + m);
-            }
-            start += length;
+            } start += length;
         }
 
         return start - bstart;
     }
 
     public int binary(byte[] buffer, int start, SF sf) {
-        int length = 9;
-        if (sf instanceof UNKNSF) {
+        int length = 9; if (sf instanceof UNKNSF) {
             System.arraycopy(sf.getRawData(), 0, buffer, start, sf.getRawData().length);
-            length = sf.getRawData().length - 2;
-            return length;
-        }
-        switch (sf) {
+            length = sf.getRawData().length - 2; return length;
+        } switch (sf) {
 
             case BAG obj: {
                 sf.setId(13871305);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getAEGName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -22725,8 +20049,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getAEGName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -22740,23 +20063,20 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BBC obj: {
                 sf.setId(13871339);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getBCdoName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -22768,8 +20088,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getBCdoName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -22783,19 +20102,16 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BCA obj: {
                 sf.setId(13871223);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -22807,8 +20123,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getCATName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -22822,13 +20137,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BCF obj: {
                 sf.setId(13871242);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getRSName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -22838,8 +20151,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getRSName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -22849,23 +20161,20 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BCP obj: {
                 sf.setId(13871239);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getRSName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -22877,8 +20186,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getRSName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -22892,21 +20200,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BDA obj: {
                 sf.setId(13889259);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
-                if (11 + 1 > length)
-                    length = 11 + 1;
+                if (11 + 1 > length) length = 11 + 1;
 
-                if (13 + 1 > length)
-                    length = 13 + 1;
+                if (13 + 1 > length) length = 13 + 1;
 
                 if (obj.getFlags() != null) {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getFlags());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -22914,8 +20218,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 10, start + 11, obj.getXoffset());
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
                 }
 
@@ -22923,8 +20226,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 12, start + 13, obj.getYoffset());
 
-                    if (13 + 1 > length)
-                        length = 13 + 1;
+                    if (13 + 1 > length) length = 13 + 1;
 
                 }
 
@@ -22932,8 +20234,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     {
                         int size = Saver.save(buffer, start + 14, obj.getData());
-                        if (14 + size > length)
-                            length = 14 + size;
+                        if (14 + size > length) length = 14 + size;
                     }
 
                 }
@@ -22944,58 +20245,42 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BDD obj: {
                 sf.setId(13870827);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
-                if (10 + 1 > length)
-                    length = 10 + 1;
+                if (10 + 1 > length) length = 10 + 1;
 
-                if (12 + 1 > length)
-                    length = 12 + 1;
+                if (12 + 1 > length) length = 12 + 1;
 
-                if (14 + 1 > length)
-                    length = 14 + 1;
+                if (14 + 1 > length) length = 14 + 1;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (18 + 1 > length)
-                    length = 18 + 1;
+                if (18 + 1 > length) length = 18 + 1;
 
-                if (20 + 1 > length)
-                    length = 20 + 1;
+                if (20 + 1 > length) length = 20 + 1;
 
-                if (21 + 1 > length)
-                    length = 21 + 1;
+                if (21 + 1 > length) length = 21 + 1;
 
-                if (22 + 1 > length)
-                    length = 22 + 1;
+                if (22 + 1 > length) length = 22 + 1;
 
-                if (23 + 1 > length)
-                    length = 23 + 1;
+                if (23 + 1 > length) length = 23 + 1;
 
-                if (25 + 1 > length)
-                    length = 25 + 1;
+                if (25 + 1 > length) length = 25 + 1;
 
-                if (26 + 1 > length)
-                    length = 26 + 1;
+                if (26 + 1 > length) length = 26 + 1;
 
-                if (28 + 1 > length)
-                    length = 28 + 1;
+                if (28 + 1 > length) length = 28 + 1;
 
-                if (29 + 1 > length)
-                    length = 29 + 1;
+                if (29 + 1 > length) length = 29 + 1;
 
-                if (31 + 1 > length)
-                    length = 31 + 1;
+                if (31 + 1 > length) length = 31 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 32, obj.getTriplets());
-                        if (32 + size > length)
-                            length = 32 + size;
+                        if (32 + size > length) length = 32 + size;
 
                     }
 
@@ -23005,8 +20290,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getUBASE());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -23014,8 +20298,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getReserved());
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
                 }
 
@@ -23023,8 +20306,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 11, start + 12, obj.getXUPUB());
 
-                    if (12 + 1 > length)
-                        length = 12 + 1;
+                    if (12 + 1 > length) length = 12 + 1;
 
                 }
 
@@ -23032,8 +20314,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 13, start + 14, obj.getYUPUB());
 
-                    if (14 + 1 > length)
-                        length = 14 + 1;
+                    if (14 + 1 > length) length = 14 + 1;
 
                 }
 
@@ -23041,8 +20322,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 15, start + 16, obj.getXEXTENT());
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23050,8 +20330,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 17, start + 18, obj.getYEXTENT());
 
-                    if (18 + 1 > length)
-                        length = 18 + 1;
+                    if (18 + 1 > length) length = 18 + 1;
 
                 }
 
@@ -23059,8 +20338,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 19, start + 20, obj.getReserved2());
 
-                    if (20 + 1 > length)
-                        length = 20 + 1;
+                    if (20 + 1 > length) length = 20 + 1;
 
                 }
 
@@ -23068,8 +20346,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 21, start + 21, obj.getTYPE());
 
-                    if (21 + 1 > length)
-                        length = 21 + 1;
+                    if (21 + 1 > length) length = 21 + 1;
 
                 }
 
@@ -23077,8 +20354,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 22, start + 22, obj.getMOD());
 
-                    if (22 + 1 > length)
-                        length = 22 + 1;
+                    if (22 + 1 > length) length = 22 + 1;
 
                 }
 
@@ -23086,8 +20362,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 23, start + 23, obj.getLID());
 
-                    if (23 + 1 > length)
-                        length = 23 + 1;
+                    if (23 + 1 > length) length = 23 + 1;
 
                 }
 
@@ -23095,8 +20370,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 24, start + 25, obj.getCOLOR());
 
-                    if (25 + 1 > length)
-                        length = 25 + 1;
+                    if (25 + 1 > length) length = 25 + 1;
 
                 }
 
@@ -23104,8 +20378,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 26, start + 26, obj.getMODULEWIDTH());
 
-                    if (26 + 1 > length)
-                        length = 26 + 1;
+                    if (26 + 1 > length) length = 26 + 1;
 
                 }
 
@@ -23113,8 +20386,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 27, start + 28, obj.getELEMENTHEIGHT());
 
-                    if (28 + 1 > length)
-                        length = 28 + 1;
+                    if (28 + 1 > length) length = 28 + 1;
 
                 }
 
@@ -23122,8 +20394,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 29, start + 29, obj.getMULT());
 
-                    if (29 + 1 > length)
-                        length = 29 + 1;
+                    if (29 + 1 > length) length = 29 + 1;
 
                 }
 
@@ -23131,8 +20402,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 30, start + 31, obj.getWENE());
 
-                    if (31 + 1 > length)
-                        length = 31 + 1;
+                    if (31 + 1 > length) length = 31 + 1;
 
                 }
 
@@ -23146,23 +20416,20 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BDG obj: {
                 sf.setId(13871300);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getDEGName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -23174,8 +20441,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getDEGName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23189,23 +20455,20 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BDI obj: {
                 sf.setId(13871271);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getIndxName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -23217,8 +20480,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getIndxName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23232,22 +20494,18 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BDM obj: {
                 sf.setId(13871306);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (17 + 1 > length)
-                    length = 17 + 1;
+                if (17 + 1 > length) length = 17 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 18, obj.getTriplets());
-                        if (18 + size > length)
-                            length = 18 + size;
+                        if (18 + size > length) length = 18 + size;
 
                     }
 
@@ -23259,8 +20517,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getDMName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23268,8 +20525,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 17, start + 17, obj.getDatFmt());
 
-                    if (17 + 1 > length)
-                        length = 17 + 1;
+                    if (17 + 1 > length) length = 17 + 1;
 
                 }
 
@@ -23283,22 +20539,18 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BDT obj: {
                 sf.setId(13871272);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (18 + 1 > length)
-                    length = 18 + 1;
+                if (18 + 1 > length) length = 18 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 19, obj.getTriplets());
-                        if (19 + size > length)
-                            length = 19 + size;
+                        if (19 + size > length) length = 19 + size;
 
                     }
 
@@ -23310,8 +20562,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getDocName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23319,8 +20570,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 17, start + 18, obj.getReserved());
 
-                    if (18 + 1 > length)
-                        length = 18 + 1;
+                    if (18 + 1 > length) length = 18 + 1;
 
                 }
 
@@ -23334,11 +20584,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BDX obj: {
                 sf.setId(13871331);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
                 if (obj.getDMXName() != null) {
 
@@ -23346,8 +20594,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getDMXName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23357,13 +20604,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BFG obj: {
                 sf.setId(13871301);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getFEGName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23373,8 +20618,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getFEGName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23384,23 +20628,20 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BFM obj: {
                 sf.setId(13871309);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getFMName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -23412,8 +20653,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getFMName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23427,23 +20667,20 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BFN obj: {
                 sf.setId(13871241);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getRSName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -23455,8 +20692,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getRSName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23470,23 +20706,20 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BGR obj: {
                 sf.setId(13871291);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getGdoName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -23498,8 +20731,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getGdoName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23513,13 +20745,11 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BII obj: {
                 sf.setId(13871227);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getImoName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23529,8 +20759,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getImoName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23540,23 +20769,20 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BIM obj: {
                 sf.setId(13871355);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getIdoName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -23568,8 +20794,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getIdoName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23583,19 +20808,16 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BMM obj: {
                 sf.setId(13871308);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -23607,8 +20829,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getMMName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23622,19 +20843,16 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BMO obj: {
                 sf.setId(13871327);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -23646,8 +20864,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getOvlyName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23661,19 +20878,16 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BNG obj: {
                 sf.setId(13871277);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -23685,8 +20899,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getPGrpName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23700,17 +20913,14 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BOC obj: {
                 sf.setId(13871250);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
                 {
 
                     int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                    if (17 + size > length)
-                        length = 17 + size;
+                    if (17 + size > length) length = 17 + size;
 
                 }
 
@@ -23720,8 +20930,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getObjCName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23735,23 +20944,20 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BOG obj: {
                 sf.setId(13871303);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getOEGName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -23763,8 +20969,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getOEGName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23778,23 +20983,20 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BPF obj: {
                 sf.setId(13871269);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getPFName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -23806,8 +21008,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getPFName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23821,23 +21022,20 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BPG obj: {
                 sf.setId(13871279);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getPageName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -23849,8 +21047,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getPageName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23864,11 +21061,9 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BPM obj: {
                 sf.setId(13871307);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
                 if (obj.getPMName() != null) {
 
@@ -23876,8 +21071,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getPMName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23887,19 +21081,16 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BPS obj: {
                 sf.setId(13871199);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -23911,8 +21102,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getPsegName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23926,23 +21116,20 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BPT obj: {
                 sf.setId(13871259);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getPTdoName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -23954,8 +21141,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getPTdoName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -23969,23 +21155,20 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BRG obj: {
                 sf.setId(13871302);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getRGrpName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -23997,8 +21180,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getRGrpName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24012,17 +21194,14 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BRS obj: {
                 sf.setId(13871310);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
                 {
 
                     int size = binary_triplets(buffer, start + 19, obj.getTriplets());
-                    if (19 + size > length)
-                        length = 19 + size;
+                    if (19 + size > length) length = 19 + size;
 
                 }
 
@@ -24032,8 +21211,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getRSName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24047,23 +21225,20 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case BSG obj: {
                 sf.setId(13871321);
 
-                charsets.push(charset);
-                charset = CodepageHelper.CHARSET_IBM500;
+                charsets.push(charset); charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getREGName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -24075,8 +21250,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getREGName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24098,8 +21272,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     {
                         int size = Saver.save(buffer, start + 9, obj.getCATData());
-                        if (9 + size > length)
-                            length = 9 + size;
+                        if (9 + size > length) length = 9 + size;
                     }
 
                 }
@@ -24110,31 +21283,24 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case CDD obj: {
                 sf.setId(13870738);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
-                if (10 + 1 > length)
-                    length = 10 + 1;
+                if (10 + 1 > length) length = 10 + 1;
 
-                if (12 + 1 > length)
-                    length = 12 + 1;
+                if (12 + 1 > length) length = 12 + 1;
 
-                if (14 + 1 > length)
-                    length = 14 + 1;
+                if (14 + 1 > length) length = 14 + 1;
 
-                if (17 + 1 > length)
-                    length = 17 + 1;
+                if (17 + 1 > length) length = 17 + 1;
 
-                if (20 + 1 > length)
-                    length = 20 + 1;
+                if (20 + 1 > length) length = 20 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 21, obj.getTriplets());
-                        if (21 + size > length)
-                            length = 21 + size;
+                        if (21 + size > length) length = 21 + size;
 
                     }
 
@@ -24144,8 +21310,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getXocBase());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -24153,8 +21318,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getYocBase());
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
                 }
 
@@ -24162,8 +21326,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 11, start + 12, obj.getXocUnits());
 
-                    if (12 + 1 > length)
-                        length = 12 + 1;
+                    if (12 + 1 > length) length = 12 + 1;
 
                 }
 
@@ -24171,8 +21334,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 13, start + 14, obj.getYocUnits());
 
-                    if (14 + 1 > length)
-                        length = 14 + 1;
+                    if (14 + 1 > length) length = 14 + 1;
 
                 }
 
@@ -24180,8 +21342,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 15, start + 17, obj.getXocSize());
 
-                    if (17 + 1 > length)
-                        length = 17 + 1;
+                    if (17 + 1 > length) length = 17 + 1;
 
                 }
 
@@ -24189,8 +21350,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 18, start + 20, obj.getYocSize());
 
-                    if (20 + 1 > length)
-                        length = 20 + 1;
+                    if (20 + 1 > length) length = 20 + 1;
 
                 }
 
@@ -24204,19 +21364,16 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case CFC obj: {
                 sf.setId(13870986);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
-                if (10 + 1 > length)
-                    length = 10 + 1;
+                if (10 + 1 > length) length = 10 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 11, obj.getTriplets());
-                        if (11 + size > length)
-                            length = 11 + size;
+                        if (11 + size > length) length = 11 + size;
 
                     }
 
@@ -24226,8 +21383,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getCFIRGLen());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -24235,8 +21391,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getRetired1());
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
                 }
 
@@ -24253,8 +21408,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
 
                     int size = binary_CFIRG(buffer, start + 9, obj.getFixedLengthRG());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -24268,23 +21422,17 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case CPC obj: {
                 sf.setId(13870983);
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (17 + 1 > length)
-                    length = 17 + 1;
+                if (17 + 1 > length) length = 17 + 1;
 
-                if (18 + 1 > length)
-                    length = 18 + 1;
+                if (18 + 1 > length) length = 18 + 1;
 
-                if (19 + 1 > length)
-                    length = 19 + 1;
+                if (19 + 1 > length) length = 19 + 1;
 
-                if (20 + 1 > length)
-                    length = 20 + 1;
+                if (20 + 1 > length) length = 20 + 1;
 
-                if (21 + 1 > length)
-                    length = 21 + 1;
+                if (21 + 1 > length) length = 21 + 1;
 
                 if (obj.getDefCharID() != null) {
 
@@ -24292,8 +21440,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getDefCharID(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24301,8 +21448,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 17, start + 17, obj.getPrtFlags());
 
-                    if (17 + 1 > length)
-                        length = 17 + 1;
+                    if (17 + 1 > length) length = 17 + 1;
 
                 }
 
@@ -24310,8 +21456,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 18, start + 18, obj.getCPIRGLen());
 
-                    if (18 + 1 > length)
-                        length = 18 + 1;
+                    if (18 + 1 > length) length = 18 + 1;
 
                 }
 
@@ -24319,8 +21464,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 19, start + 19, obj.getVSCharSN());
 
-                    if (19 + 1 > length)
-                        length = 19 + 1;
+                    if (19 + 1 > length) length = 19 + 1;
 
                 }
 
@@ -24328,8 +21472,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 20, start + 20, obj.getVSChar());
 
-                    if (20 + 1 > length)
-                        length = 20 + 1;
+                    if (20 + 1 > length) length = 20 + 1;
 
                 }
 
@@ -24337,8 +21480,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 21, start + 21, obj.getVSFlags());
 
-                    if (21 + 1 > length)
-                        length = 21 + 1;
+                    if (21 + 1 > length) length = 21 + 1;
 
                 }
 
@@ -24348,25 +21490,19 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case CPD obj: {
                 sf.setId(13870727);
 
-                if (40 + 1 > length)
-                    length = 40 + 1;
+                if (40 + 1 > length) length = 40 + 1;
 
-                if (42 + 1 > length)
-                    length = 42 + 1;
+                if (42 + 1 > length) length = 42 + 1;
 
-                if (46 + 1 > length)
-                    length = 46 + 1;
+                if (46 + 1 > length) length = 46 + 1;
 
-                if (48 + 1 > length)
-                    length = 48 + 1;
+                if (48 + 1 > length) length = 48 + 1;
 
-                if (50 + 1 > length)
-                    length = 50 + 1;
+                if (50 + 1 > length) length = 50 + 1;
 
                 if (obj.getEncScheme() != null) {
 
-                    if (52 + 1 > length)
-                        length = 52 + 1;
+                    if (52 + 1 > length) length = 52 + 1;
 
                 }
 
@@ -24376,8 +21512,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 40, obj.getCPDesc(), Charset.forName("IBM500"));
                     }
 
-                    if (40 + 1 > length)
-                        length = 40 + 1;
+                    if (40 + 1 > length) length = 40 + 1;
 
                 }
 
@@ -24385,8 +21520,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 41, start + 42, obj.getGCGIDLen());
 
-                    if (42 + 1 > length)
-                        length = 42 + 1;
+                    if (42 + 1 > length) length = 42 + 1;
 
                 }
 
@@ -24394,8 +21528,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 43, start + 46, obj.getNumCdPts());
 
-                    if (46 + 1 > length)
-                        length = 46 + 1;
+                    if (46 + 1 > length) length = 46 + 1;
 
                 }
 
@@ -24403,8 +21536,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 47, start + 48, obj.getGCSGID());
 
-                    if (48 + 1 > length)
-                        length = 48 + 1;
+                    if (48 + 1 > length) length = 48 + 1;
 
                 }
 
@@ -24412,8 +21544,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 49, start + 50, obj.getCPGID());
 
-                    if (50 + 1 > length)
-                        length = 50 + 1;
+                    if (50 + 1 > length) length = 50 + 1;
 
                 }
 
@@ -24421,8 +21552,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 51, start + 52, obj.getEncScheme());
 
-                    if (52 + 1 > length)
-                        length = 52 + 1;
+                    if (52 + 1 > length) length = 52 + 1;
 
                 }
 
@@ -24434,9 +21564,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_CPIRG(buffer, start + 9, obj.getRg());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_CPIRG(buffer, start + 9, obj.getRg()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -24450,8 +21578,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case CTC obj: {
                 sf.setId(13871003);
 
-                if (18 + 1 > length)
-                    length = 18 + 1;
+                if (18 + 1 > length) length = 18 + 1;
 
                 if (obj.getConData() != null) {
 
@@ -24459,8 +21586,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 18, obj.getConData());
                     }
 
-                    if (18 + 1 > length)
-                        length = 18 + 1;
+                    if (18 + 1 > length) length = 18 + 1;
 
                 }
 
@@ -24476,15 +21602,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EAG obj: {
                 sf.setId(13871561);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getAEGName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24494,8 +21617,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getAEGName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24505,25 +21627,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EBC obj: {
                 sf.setId(13871595);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getBCdoName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -24535,8 +21653,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getBCdoName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24550,25 +21667,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case ECA obj: {
                 sf.setId(13871479);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getCATName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -24580,8 +21693,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getCATName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24595,15 +21707,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case ECF obj: {
                 sf.setId(13871498);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getRSName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24613,8 +21722,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getRSName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24624,15 +21732,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case ECP obj: {
                 sf.setId(13871495);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getRSName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24642,8 +21747,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getRSName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24653,15 +21757,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EDG obj: {
                 sf.setId(13871556);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getDEGName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24671,8 +21772,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getDEGName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24682,25 +21782,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EDI obj: {
                 sf.setId(13871527);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getIndxName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -24712,8 +21808,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getIndxName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24727,13 +21822,10 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EDM obj: {
                 sf.setId(13871562);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
                 if (obj.getDMName() != null) {
 
@@ -24741,8 +21833,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getDMName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24752,25 +21843,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EDT obj: {
                 sf.setId(13871528);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getDocName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -24782,8 +21869,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getDocName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24797,13 +21883,10 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EDX obj: {
                 sf.setId(13871587);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
                 if (obj.getDMXName() != null) {
 
@@ -24811,8 +21894,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getDMXName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24822,15 +21904,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EFG obj: {
                 sf.setId(13871557);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getFEGName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24840,8 +21919,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getFEGName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24851,15 +21929,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EFM obj: {
                 sf.setId(13871565);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getFMName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24869,8 +21944,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getFMName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24880,15 +21954,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EFN obj: {
                 sf.setId(13871497);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getRSName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24898,8 +21969,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getRSName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24909,25 +21979,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EGR obj: {
                 sf.setId(13871547);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getGdoName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -24939,8 +22005,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getGdoName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24954,15 +22019,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EII obj: {
                 sf.setId(13871483);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getImoName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24972,8 +22034,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getImoName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -24983,25 +22044,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EIM obj: {
                 sf.setId(13871611);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getIdoName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -25013,8 +22070,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getIdoName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25028,15 +22084,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EMM obj: {
                 sf.setId(13871564);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getMMName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25046,8 +22099,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getMMName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25057,25 +22109,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EMO obj: {
                 sf.setId(13871583);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getOvlyName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -25087,8 +22135,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getOvlyName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25102,25 +22149,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case ENG obj: {
                 sf.setId(13871533);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getPGrpName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -25132,8 +22175,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getPGrpName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25147,25 +22189,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EOC obj: {
                 sf.setId(13871506);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getObjCName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -25177,8 +22215,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getObjCName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25192,15 +22229,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EOG obj: {
                 sf.setId(13871559);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getOEGName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25210,8 +22244,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getOEGName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25221,25 +22254,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EPF obj: {
                 sf.setId(13871525);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getPFName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -25251,8 +22280,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getPFName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25266,25 +22294,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EPG obj: {
                 sf.setId(13871535);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getPageName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -25296,8 +22320,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getPageName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25311,13 +22334,10 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EPM obj: {
                 sf.setId(13871563);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
                 if (obj.getPMName() != null) {
 
@@ -25325,8 +22345,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getPMName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25336,15 +22355,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EPS obj: {
                 sf.setId(13871455);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getPsegName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25354,8 +22370,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getPsegName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25365,25 +22380,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case EPT obj: {
                 sf.setId(13871515);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getPTdoName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -25395,8 +22406,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getPTdoName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25410,25 +22420,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case ERG obj: {
                 sf.setId(13871558);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getRGrpName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -25440,8 +22446,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getRGrpName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25455,15 +22460,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case ERS obj: {
                 sf.setId(13871566);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getRSName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25473,8 +22475,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getRSName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25484,15 +22485,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case ESG obj: {
                 sf.setId(13871577);
 
-                if (!charsets.isEmpty())
-                    charset = charsets.pop();
-                else
-                    charset = CodepageHelper.CHARSET_IBM500;
+                if (!charsets.isEmpty()) charset = charsets.pop();
+                else charset = CodepageHelper.CHARSET_IBM500;
 
                 if (obj.getREGName() != null) {
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25502,8 +22500,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getREGName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25513,124 +22510,98 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case FNC obj: {
                 sf.setId(13870985);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
-                if (10 + 1 > length)
-                    length = 10 + 1;
+                if (10 + 1 > length) length = 10 + 1;
 
-                if (11 + 1 > length)
-                    length = 11 + 1;
+                if (11 + 1 > length) length = 11 + 1;
 
-                if (12 + 1 > length)
-                    length = 12 + 1;
+                if (12 + 1 > length) length = 12 + 1;
 
-                if (13 + 1 > length)
-                    length = 13 + 1;
+                if (13 + 1 > length) length = 13 + 1;
 
-                if (14 + 1 > length)
-                    length = 14 + 1;
+                if (14 + 1 > length) length = 14 + 1;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (18 + 1 > length)
-                    length = 18 + 1;
+                if (18 + 1 > length) length = 18 + 1;
 
-                if (20 + 1 > length)
-                    length = 20 + 1;
+                if (20 + 1 > length) length = 20 + 1;
 
-                if (22 + 1 > length)
-                    length = 22 + 1;
+                if (22 + 1 > length) length = 22 + 1;
 
-                if (23 + 1 > length)
-                    length = 23 + 1;
+                if (23 + 1 > length) length = 23 + 1;
 
-                if (24 + 1 > length)
-                    length = 24 + 1;
+                if (24 + 1 > length) length = 24 + 1;
 
-                if (25 + 1 > length)
-                    length = 25 + 1;
+                if (25 + 1 > length) length = 25 + 1;
 
-                if (28 + 1 > length)
-                    length = 28 + 1;
+                if (28 + 1 > length) length = 28 + 1;
 
-                if (29 + 1 > length)
-                    length = 29 + 1;
+                if (29 + 1 > length) length = 29 + 1;
 
-                if (30 + 1 > length)
-                    length = 30 + 1;
+                if (30 + 1 > length) length = 30 + 1;
 
                 if (obj.getResXUBase() != null) {
 
-                    if (31 + 1 > length)
-                        length = 31 + 1;
+                    if (31 + 1 > length) length = 31 + 1;
 
                 }
 
                 if (obj.getResYUBase() != null) {
 
-                    if (32 + 1 > length)
-                        length = 32 + 1;
+                    if (32 + 1 > length) length = 32 + 1;
 
                 }
 
                 if (obj.getXfrUnits() != null) {
 
-                    if (34 + 1 > length)
-                        length = 34 + 1;
+                    if (34 + 1 > length) length = 34 + 1;
 
                 }
 
                 if (obj.getYfrUnits() != null) {
 
-                    if (36 + 1 > length)
-                        length = 36 + 1;
+                    if (36 + 1 > length) length = 36 + 1;
 
                 }
 
                 if (obj.getOPatDCnt() != null) {
 
-                    if (40 + 1 > length)
-                        length = 40 + 1;
+                    if (40 + 1 > length) length = 40 + 1;
 
                 }
 
                 if (obj.getReserved2() != null) {
 
-                    if (43 + 1 > length)
-                        length = 43 + 1;
+                    if (43 + 1 > length) length = 43 + 1;
 
                 }
 
                 if (obj.getFNNRGLen() != null) {
 
-                    if (44 + 1 > length)
-                        length = 44 + 1;
+                    if (44 + 1 > length) length = 44 + 1;
 
                 }
 
                 if (obj.getFNNDCnt() != null) {
 
-                    if (48 + 1 > length)
-                        length = 48 + 1;
+                    if (48 + 1 > length) length = 48 + 1;
 
                 }
 
                 if (obj.getFNNMapCnt() != null) {
 
-                    if (50 + 1 > length)
-                        length = 50 + 1;
+                    if (50 + 1 > length) length = 50 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 51, obj.getTriplets());
-                        if (51 + size > length)
-                            length = 51 + size;
+                        if (51 + size > length) length = 51 + size;
 
                     }
 
@@ -25640,8 +22611,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getRetired());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -25649,8 +22619,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getPatTech());
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
                 }
 
@@ -25660,8 +22629,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 11, start + 11, obj.getReserved1());
                     }
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
                 }
 
@@ -25669,8 +22637,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 12, start + 12, obj.getFntFlags());
 
-                    if (12 + 1 > length)
-                        length = 12 + 1;
+                    if (12 + 1 > length) length = 12 + 1;
 
                 }
 
@@ -25678,8 +22645,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 13, start + 13, obj.getXUnitBase());
 
-                    if (13 + 1 > length)
-                        length = 13 + 1;
+                    if (13 + 1 > length) length = 13 + 1;
 
                 }
 
@@ -25687,8 +22653,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 14, start + 14, obj.getYUnitBase());
 
-                    if (14 + 1 > length)
-                        length = 14 + 1;
+                    if (14 + 1 > length) length = 14 + 1;
 
                 }
 
@@ -25696,8 +22661,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 15, start + 16, obj.getXftUnits());
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -25705,8 +22669,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 17, start + 18, obj.getYftUnits());
 
-                    if (18 + 1 > length)
-                        length = 18 + 1;
+                    if (18 + 1 > length) length = 18 + 1;
 
                 }
 
@@ -25714,8 +22677,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 19, start + 20, obj.getMaxBoxWd());
 
-                    if (20 + 1 > length)
-                        length = 20 + 1;
+                    if (20 + 1 > length) length = 20 + 1;
 
                 }
 
@@ -25723,8 +22685,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 21, start + 22, obj.getMaxBoxHt());
 
-                    if (22 + 1 > length)
-                        length = 22 + 1;
+                    if (22 + 1 > length) length = 22 + 1;
 
                 }
 
@@ -25732,8 +22693,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 23, start + 23, obj.getFNORGLen());
 
-                    if (23 + 1 > length)
-                        length = 23 + 1;
+                    if (23 + 1 > length) length = 23 + 1;
 
                 }
 
@@ -25741,8 +22701,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 24, start + 24, obj.getFNIRGLen());
 
-                    if (24 + 1 > length)
-                        length = 24 + 1;
+                    if (24 + 1 > length) length = 24 + 1;
 
                 }
 
@@ -25750,8 +22709,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 25, start + 25, obj.getPatAlign());
 
-                    if (25 + 1 > length)
-                        length = 25 + 1;
+                    if (25 + 1 > length) length = 25 + 1;
 
                 }
 
@@ -25759,8 +22717,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 26, start + 28, obj.getRPatDCnt());
 
-                    if (28 + 1 > length)
-                        length = 28 + 1;
+                    if (28 + 1 > length) length = 28 + 1;
 
                 }
 
@@ -25768,8 +22725,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 29, start + 29, obj.getFNPRGLen());
 
-                    if (29 + 1 > length)
-                        length = 29 + 1;
+                    if (29 + 1 > length) length = 29 + 1;
 
                 }
 
@@ -25777,8 +22733,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 30, start + 30, obj.getFNMRGLen());
 
-                    if (30 + 1 > length)
-                        length = 30 + 1;
+                    if (30 + 1 > length) length = 30 + 1;
 
                 }
 
@@ -25786,8 +22741,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 31, start + 31, obj.getResXUBase());
 
-                    if (31 + 1 > length)
-                        length = 31 + 1;
+                    if (31 + 1 > length) length = 31 + 1;
 
                 }
 
@@ -25795,8 +22749,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 32, start + 32, obj.getResYUBase());
 
-                    if (32 + 1 > length)
-                        length = 32 + 1;
+                    if (32 + 1 > length) length = 32 + 1;
 
                 }
 
@@ -25804,8 +22757,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 33, start + 34, obj.getXfrUnits());
 
-                    if (34 + 1 > length)
-                        length = 34 + 1;
+                    if (34 + 1 > length) length = 34 + 1;
 
                 }
 
@@ -25813,8 +22765,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 35, start + 36, obj.getYfrUnits());
 
-                    if (36 + 1 > length)
-                        length = 36 + 1;
+                    if (36 + 1 > length) length = 36 + 1;
 
                 }
 
@@ -25822,8 +22773,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 37, start + 40, obj.getOPatDCnt());
 
-                    if (40 + 1 > length)
-                        length = 40 + 1;
+                    if (40 + 1 > length) length = 40 + 1;
 
                 }
 
@@ -25833,8 +22783,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 41, start + 43, obj.getReserved2());
                     }
 
-                    if (43 + 1 > length)
-                        length = 43 + 1;
+                    if (43 + 1 > length) length = 43 + 1;
 
                 }
 
@@ -25842,8 +22791,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 44, start + 44, obj.getFNNRGLen());
 
-                    if (44 + 1 > length)
-                        length = 44 + 1;
+                    if (44 + 1 > length) length = 44 + 1;
 
                 }
 
@@ -25851,8 +22799,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 45, start + 48, obj.getFNNDCnt());
 
-                    if (48 + 1 > length)
-                        length = 48 + 1;
+                    if (48 + 1 > length) length = 48 + 1;
 
                 }
 
@@ -25860,8 +22807,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 49, start + 50, obj.getFNNMapCnt());
 
-                    if (50 + 1 > length)
-                        length = 50 + 1;
+                    if (50 + 1 > length) length = 50 + 1;
 
                 }
 
@@ -25875,64 +22821,46 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case FND obj: {
                 sf.setId(13870729);
 
-                if (40 + 1 > length)
-                    length = 40 + 1;
+                if (40 + 1 > length) length = 40 + 1;
 
-                if (41 + 1 > length)
-                    length = 41 + 1;
+                if (41 + 1 > length) length = 41 + 1;
 
-                if (42 + 1 > length)
-                    length = 42 + 1;
+                if (42 + 1 > length) length = 42 + 1;
 
-                if (44 + 1 > length)
-                    length = 44 + 1;
+                if (44 + 1 > length) length = 44 + 1;
 
-                if (46 + 1 > length)
-                    length = 46 + 1;
+                if (46 + 1 > length) length = 46 + 1;
 
-                if (48 + 1 > length)
-                    length = 48 + 1;
+                if (48 + 1 > length) length = 48 + 1;
 
-                if (50 + 1 > length)
-                    length = 50 + 1;
+                if (50 + 1 > length) length = 50 + 1;
 
-                if (52 + 1 > length)
-                    length = 52 + 1;
+                if (52 + 1 > length) length = 52 + 1;
 
-                if (54 + 1 > length)
-                    length = 54 + 1;
+                if (54 + 1 > length) length = 54 + 1;
 
-                if (55 + 1 > length)
-                    length = 55 + 1;
+                if (55 + 1 > length) length = 55 + 1;
 
-                if (56 + 1 > length)
-                    length = 56 + 1;
+                if (56 + 1 > length) length = 56 + 1;
 
-                if (57 + 1 > length)
-                    length = 57 + 1;
+                if (57 + 1 > length) length = 57 + 1;
 
-                if (72 + 1 > length)
-                    length = 72 + 1;
+                if (72 + 1 > length) length = 72 + 1;
 
-                if (74 + 1 > length)
-                    length = 74 + 1;
+                if (74 + 1 > length) length = 74 + 1;
 
-                if (84 + 1 > length)
-                    length = 84 + 1;
+                if (84 + 1 > length) length = 84 + 1;
 
-                if (86 + 1 > length)
-                    length = 86 + 1;
+                if (86 + 1 > length) length = 86 + 1;
 
-                if (88 + 1 > length)
-                    length = 88 + 1;
+                if (88 + 1 > length) length = 88 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 89, obj.getTriplets());
-                        if (89 + size > length)
-                            length = 89 + size;
+                        if (89 + size > length) length = 89 + size;
 
                     }
 
@@ -25944,8 +22872,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 40, obj.getTypeFcDesc(), Charset.forName("IBM500"));
                     }
 
-                    if (40 + 1 > length)
-                        length = 40 + 1;
+                    if (40 + 1 > length) length = 40 + 1;
 
                 }
 
@@ -25953,8 +22880,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 41, start + 41, obj.getFtWtClass());
 
-                    if (41 + 1 > length)
-                        length = 41 + 1;
+                    if (41 + 1 > length) length = 41 + 1;
 
                 }
 
@@ -25962,8 +22888,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 42, start + 42, obj.getFtWdClass());
 
-                    if (42 + 1 > length)
-                        length = 42 + 1;
+                    if (42 + 1 > length) length = 42 + 1;
 
                 }
 
@@ -25971,8 +22896,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 43, start + 44, obj.getMaxPtSize());
 
-                    if (44 + 1 > length)
-                        length = 44 + 1;
+                    if (44 + 1 > length) length = 44 + 1;
 
                 }
 
@@ -25980,8 +22904,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 45, start + 46, obj.getNomPtSize());
 
-                    if (46 + 1 > length)
-                        length = 46 + 1;
+                    if (46 + 1 > length) length = 46 + 1;
 
                 }
 
@@ -25989,8 +22912,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 47, start + 48, obj.getMinPtSize());
 
-                    if (48 + 1 > length)
-                        length = 48 + 1;
+                    if (48 + 1 > length) length = 48 + 1;
 
                 }
 
@@ -25998,8 +22920,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 49, start + 50, obj.getMaxHSize());
 
-                    if (50 + 1 > length)
-                        length = 50 + 1;
+                    if (50 + 1 > length) length = 50 + 1;
 
                 }
 
@@ -26007,8 +22928,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 51, start + 52, obj.getNomHSize());
 
-                    if (52 + 1 > length)
-                        length = 52 + 1;
+                    if (52 + 1 > length) length = 52 + 1;
 
                 }
 
@@ -26016,8 +22936,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 53, start + 54, obj.getMinHSize());
 
-                    if (54 + 1 > length)
-                        length = 54 + 1;
+                    if (54 + 1 > length) length = 54 + 1;
 
                 }
 
@@ -26025,8 +22944,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 55, start + 55, obj.getDsnGenCls());
 
-                    if (55 + 1 > length)
-                        length = 55 + 1;
+                    if (55 + 1 > length) length = 55 + 1;
 
                 }
 
@@ -26034,8 +22952,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 56, start + 56, obj.getDsnSubCls());
 
-                    if (56 + 1 > length)
-                        length = 56 + 1;
+                    if (56 + 1 > length) length = 56 + 1;
 
                 }
 
@@ -26043,8 +22960,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 57, start + 57, obj.getDsnSpcGrp());
 
-                    if (57 + 1 > length)
-                        length = 57 + 1;
+                    if (57 + 1 > length) length = 57 + 1;
 
                 }
 
@@ -26054,8 +22970,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 58, start + 72, obj.getReserved1());
                     }
 
-                    if (72 + 1 > length)
-                        length = 72 + 1;
+                    if (72 + 1 > length) length = 72 + 1;
 
                 }
 
@@ -26063,8 +22978,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 73, start + 74, obj.getFtDsFlags());
 
-                    if (74 + 1 > length)
-                        length = 74 + 1;
+                    if (74 + 1 > length) length = 74 + 1;
 
                 }
 
@@ -26074,8 +22988,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 75, start + 84, obj.getReserved2());
                     }
 
-                    if (84 + 1 > length)
-                        length = 84 + 1;
+                    if (84 + 1 > length) length = 84 + 1;
 
                 }
 
@@ -26083,8 +22996,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 85, start + 86, obj.getGCSID());
 
-                    if (86 + 1 > length)
-                        length = 86 + 1;
+                    if (86 + 1 > length) length = 86 + 1;
 
                 }
 
@@ -26092,8 +23004,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 87, start + 88, obj.getFGID());
 
-                    if (88 + 1 > length)
-                        length = 88 + 1;
+                    if (88 + 1 > length) length = 88 + 1;
 
                 }
 
@@ -26115,8 +23026,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     {
                         int size = Saver.save(buffer, start + 9, obj.getPatData());
-                        if (9 + size > length)
-                            length = 9 + size;
+                        if (9 + size > length) length = 9 + size;
                     }
 
                 }
@@ -26129,9 +23039,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_FNIRG(buffer, start + 9, obj.getRg());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_FNIRG(buffer, start + 9, obj.getRg()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -26153,8 +23061,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     {
                         int size = Saver.save(buffer, start + 9, obj.getFNNData());
-                        if (9 + size > length)
-                            length = 9 + size;
+                        if (9 + size > length) length = 9 + size;
                     }
 
                 }
@@ -26167,9 +23074,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_FNMRG(buffer, start + 9, obj.getRg());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_FNMRG(buffer, start + 9, obj.getRg()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -26185,9 +23090,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_FNORG(buffer, start + 9, obj.getRg());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_FNORG(buffer, start + 9, obj.getRg()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -26203,9 +23106,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_FNPRG(buffer, start + 9, obj.getRg());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_FNPRG(buffer, start + 9, obj.getRg()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -26227,8 +23128,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     {
                         int size = Saver.save(buffer, start + 9, obj.getGOCAdat());
-                        if (9 + size > length)
-                            length = 9 + size;
+                        if (9 + size > length) length = 9 + size;
                     }
 
                 }
@@ -26243,7 +23143,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 }
 
-                if (obj.getCommands() != null && obj.getCommands().size() > 0) {
+                if (obj.getCommands() != null && !obj.getCommands().isEmpty()) {
 
                     {
 
@@ -26255,8 +23155,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     {
                         int size = Saver.save(buffer, start + 9, obj.getGOCAdes());
-                        if (9 + size > length)
-                            length = 9 + size;
+                        if (9 + size > length) length = 9 + size;
                     }
 
                 }
@@ -26271,30 +23170,23 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case ICP obj: {
                 sf.setId(13872251);
 
-                if (10 + 1 > length)
-                    length = 10 + 1;
+                if (10 + 1 > length) length = 10 + 1;
 
-                if (12 + 1 > length)
-                    length = 12 + 1;
+                if (12 + 1 > length) length = 12 + 1;
 
-                if (14 + 1 > length)
-                    length = 14 + 1;
+                if (14 + 1 > length) length = 14 + 1;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (18 + 1 > length)
-                    length = 18 + 1;
+                if (18 + 1 > length) length = 18 + 1;
 
-                if (20 + 1 > length)
-                    length = 20 + 1;
+                if (20 + 1 > length) length = 20 + 1;
 
                 if (obj.getXCOset() != null) {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 10, obj.getXCOset());
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
                 }
 
@@ -26302,8 +23194,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 11, start + 12, obj.getYCOset());
 
-                    if (12 + 1 > length)
-                        length = 12 + 1;
+                    if (12 + 1 > length) length = 12 + 1;
 
                 }
 
@@ -26311,8 +23202,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 13, start + 14, obj.getXCSize());
 
-                    if (14 + 1 > length)
-                        length = 14 + 1;
+                    if (14 + 1 > length) length = 14 + 1;
 
                 }
 
@@ -26320,8 +23210,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 15, start + 16, obj.getYCSize());
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -26329,8 +23218,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 17, start + 18, obj.getXFilSize());
 
-                    if (18 + 1 > length)
-                        length = 18 + 1;
+                    if (18 + 1 > length) length = 18 + 1;
 
                 }
 
@@ -26338,8 +23226,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 19, start + 20, obj.getYFilSize());
 
-                    if (20 + 1 > length)
-                        length = 20 + 1;
+                    if (20 + 1 > length) length = 20 + 1;
 
                 }
 
@@ -26349,28 +23236,22 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case IDD obj: {
                 sf.setId(13870843);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
-                if (11 + 1 > length)
-                    length = 11 + 1;
+                if (11 + 1 > length) length = 11 + 1;
 
-                if (13 + 1 > length)
-                    length = 13 + 1;
+                if (13 + 1 > length) length = 13 + 1;
 
-                if (15 + 1 > length)
-                    length = 15 + 1;
+                if (15 + 1 > length) length = 15 + 1;
 
-                if (17 + 1 > length)
-                    length = 17 + 1;
+                if (17 + 1 > length) length = 17 + 1;
 
-                if (obj.getSDFS() != null && obj.getSDFS().size() > 0) {
+                if (obj.getSDFS() != null && !obj.getSDFS().isEmpty()) {
 
                     {
 
                         int size = binary_sdf(buffer, start + 18, obj.getSDFS());
-                        if (18 + size > length)
-                            length = 18 + size;
+                        if (18 + size > length) length = 18 + size;
 
                     }
 
@@ -26380,8 +23261,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getUNITBASE());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -26389,8 +23269,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 10, start + 11, obj.getXRESOL());
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
                 }
 
@@ -26398,8 +23277,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 12, start + 13, obj.getYRESOL());
 
-                    if (13 + 1 > length)
-                        length = 13 + 1;
+                    if (13 + 1 > length) length = 13 + 1;
 
                 }
 
@@ -26407,8 +23285,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 14, start + 15, obj.getXSIZE());
 
-                    if (15 + 1 > length)
-                        length = 15 + 1;
+                    if (15 + 1 > length) length = 15 + 1;
 
                 }
 
@@ -26416,8 +23293,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 16, start + 17, obj.getYSIZE());
 
-                    if (17 + 1 > length)
-                        length = 17 + 1;
+                    if (17 + 1 > length) length = 17 + 1;
 
                 }
 
@@ -26434,8 +23310,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
 
                     int size = binary_triplets(buffer, start + 9, obj.getTriplets());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -26449,41 +23324,29 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case IID obj: {
                 sf.setId(13870715);
 
-                if (20 + 1 > length)
-                    length = 20 + 1;
+                if (20 + 1 > length) length = 20 + 1;
 
-                if (21 + 1 > length)
-                    length = 21 + 1;
+                if (21 + 1 > length) length = 21 + 1;
 
-                if (22 + 1 > length)
-                    length = 22 + 1;
+                if (22 + 1 > length) length = 22 + 1;
 
-                if (24 + 1 > length)
-                    length = 24 + 1;
+                if (24 + 1 > length) length = 24 + 1;
 
-                if (26 + 1 > length)
-                    length = 26 + 1;
+                if (26 + 1 > length) length = 26 + 1;
 
-                if (28 + 1 > length)
-                    length = 28 + 1;
+                if (28 + 1 > length) length = 28 + 1;
 
-                if (30 + 1 > length)
-                    length = 30 + 1;
+                if (30 + 1 > length) length = 30 + 1;
 
-                if (36 + 1 > length)
-                    length = 36 + 1;
+                if (36 + 1 > length) length = 36 + 1;
 
-                if (38 + 1 > length)
-                    length = 38 + 1;
+                if (38 + 1 > length) length = 38 + 1;
 
-                if (40 + 1 > length)
-                    length = 40 + 1;
+                if (40 + 1 > length) length = 40 + 1;
 
-                if (42 + 1 > length)
-                    length = 42 + 1;
+                if (42 + 1 > length) length = 42 + 1;
 
-                if (44 + 1 > length)
-                    length = 44 + 1;
+                if (44 + 1 > length) length = 44 + 1;
 
                 if (obj.getConData1() != null) {
 
@@ -26491,8 +23354,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 20, obj.getConData1());
                     }
 
-                    if (20 + 1 > length)
-                        length = 20 + 1;
+                    if (20 + 1 > length) length = 20 + 1;
 
                 }
 
@@ -26500,8 +23362,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 21, start + 21, obj.getXBase());
 
-                    if (21 + 1 > length)
-                        length = 21 + 1;
+                    if (21 + 1 > length) length = 21 + 1;
 
                 }
 
@@ -26509,8 +23370,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 22, start + 22, obj.getYBase());
 
-                    if (22 + 1 > length)
-                        length = 22 + 1;
+                    if (22 + 1 > length) length = 22 + 1;
 
                 }
 
@@ -26518,8 +23378,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 23, start + 24, obj.getXUnits());
 
-                    if (24 + 1 > length)
-                        length = 24 + 1;
+                    if (24 + 1 > length) length = 24 + 1;
 
                 }
 
@@ -26527,8 +23386,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 25, start + 26, obj.getYUnits());
 
-                    if (26 + 1 > length)
-                        length = 26 + 1;
+                    if (26 + 1 > length) length = 26 + 1;
 
                 }
 
@@ -26536,8 +23394,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 27, start + 28, obj.getXSize());
 
-                    if (28 + 1 > length)
-                        length = 28 + 1;
+                    if (28 + 1 > length) length = 28 + 1;
 
                 }
 
@@ -26545,8 +23402,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 29, start + 30, obj.getYSize());
 
-                    if (30 + 1 > length)
-                        length = 30 + 1;
+                    if (30 + 1 > length) length = 30 + 1;
 
                 }
 
@@ -26556,8 +23412,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 31, start + 36, obj.getConData2());
                     }
 
-                    if (36 + 1 > length)
-                        length = 36 + 1;
+                    if (36 + 1 > length) length = 36 + 1;
 
                 }
 
@@ -26565,8 +23420,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 37, start + 38, obj.getXCSizeD());
 
-                    if (38 + 1 > length)
-                        length = 38 + 1;
+                    if (38 + 1 > length) length = 38 + 1;
 
                 }
 
@@ -26574,8 +23428,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 39, start + 40, obj.getYCSizeD());
 
-                    if (40 + 1 > length)
-                        length = 40 + 1;
+                    if (40 + 1 > length) length = 40 + 1;
 
                 }
 
@@ -26585,8 +23438,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 41, start + 42, obj.getConData3());
                     }
 
-                    if (42 + 1 > length)
-                        length = 42 + 1;
+                    if (42 + 1 > length) length = 42 + 1;
 
                 }
 
@@ -26594,8 +23446,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 43, start + 44, obj.getColor());
 
-                    if (44 + 1 > length)
-                        length = 44 + 1;
+                    if (44 + 1 > length) length = 44 + 1;
 
                 }
 
@@ -26605,16 +23456,14 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case IMM obj: {
                 sf.setId(13872076);
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length)
-                            length = 17 + size;
+                        if (17 + size > length) length = 17 + size;
 
                     }
 
@@ -26626,8 +23475,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getMMPName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -26641,38 +23489,28 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case IOB obj: {
                 sf.setId(13873091);
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (18 + 1 > length)
-                    length = 18 + 1;
+                if (18 + 1 > length) length = 18 + 1;
 
-                if (21 + 1 > length)
-                    length = 21 + 1;
+                if (21 + 1 > length) length = 21 + 1;
 
-                if (24 + 1 > length)
-                    length = 24 + 1;
+                if (24 + 1 > length) length = 24 + 1;
 
-                if (26 + 1 > length)
-                    length = 26 + 1;
+                if (26 + 1 > length) length = 26 + 1;
 
-                if (28 + 1 > length)
-                    length = 28 + 1;
+                if (28 + 1 > length) length = 28 + 1;
 
-                if (31 + 1 > length)
-                    length = 31 + 1;
+                if (31 + 1 > length) length = 31 + 1;
 
-                if (34 + 1 > length)
-                    length = 34 + 1;
+                if (34 + 1 > length) length = 34 + 1;
 
-                if (35 + 1 > length)
-                    length = 35 + 1;
+                if (35 + 1 > length) length = 35 + 1;
 
                 {
 
                     int size = binary_triplets(buffer, start + 36, obj.getTriplets());
-                    if (36 + size > length)
-                        length = 36 + size;
+                    if (36 + size > length) length = 36 + size;
 
                 }
 
@@ -26682,8 +23520,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getObjName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -26691,8 +23528,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 18, start + 18, obj.getObjType());
 
-                    if (18 + 1 > length)
-                        length = 18 + 1;
+                    if (18 + 1 > length) length = 18 + 1;
 
                 }
 
@@ -26702,8 +23538,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.saveSigned(buffer, start + 19, start + 21, obj.getXoaOset());
                     }
 
-                    if (21 + 1 > length)
-                        length = 21 + 1;
+                    if (21 + 1 > length) length = 21 + 1;
 
                 }
 
@@ -26713,8 +23548,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.saveSigned(buffer, start + 22, start + 24, obj.getYoaOset());
                     }
 
-                    if (24 + 1 > length)
-                        length = 24 + 1;
+                    if (24 + 1 > length) length = 24 + 1;
 
                 }
 
@@ -26722,8 +23556,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 25, start + 26, obj.getXoaOrent());
 
-                    if (26 + 1 > length)
-                        length = 26 + 1;
+                    if (26 + 1 > length) length = 26 + 1;
 
                 }
 
@@ -26731,8 +23564,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 27, start + 28, obj.getYoaOrent());
 
-                    if (28 + 1 > length)
-                        length = 28 + 1;
+                    if (28 + 1 > length) length = 28 + 1;
 
                 }
 
@@ -26742,8 +23574,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.saveSigned(buffer, start + 29, start + 31, obj.getXocaOset());
                     }
 
-                    if (31 + 1 > length)
-                        length = 31 + 1;
+                    if (31 + 1 > length) length = 31 + 1;
 
                 }
 
@@ -26753,8 +23584,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.saveSigned(buffer, start + 32, start + 34, obj.getYocaOset());
                     }
 
-                    if (34 + 1 > length)
-                        length = 34 + 1;
+                    if (34 + 1 > length) length = 34 + 1;
 
                 }
 
@@ -26762,8 +23592,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 35, start + 35, obj.getRefCSys());
 
-                    if (35 + 1 > length)
-                        length = 35 + 1;
+                    if (35 + 1 > length) length = 35 + 1;
 
                 }
 
@@ -26777,36 +23606,27 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case IOC obj: {
                 sf.setId(13870971);
 
-                if (11 + 1 > length)
-                    length = 11 + 1;
+                if (11 + 1 > length) length = 11 + 1;
 
-                if (14 + 1 > length)
-                    length = 14 + 1;
+                if (14 + 1 > length) length = 14 + 1;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (18 + 1 > length)
-                    length = 18 + 1;
+                if (18 + 1 > length) length = 18 + 1;
 
-                if (26 + 1 > length)
-                    length = 26 + 1;
+                if (26 + 1 > length) length = 26 + 1;
 
-                if (28 + 1 > length)
-                    length = 28 + 1;
+                if (28 + 1 > length) length = 28 + 1;
 
-                if (30 + 1 > length)
-                    length = 30 + 1;
+                if (30 + 1 > length) length = 30 + 1;
 
-                if (32 + 1 > length)
-                    length = 32 + 1;
+                if (32 + 1 > length) length = 32 + 1;
 
                 if (obj.getXoaOset() != null) {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 11, obj.getXoaOset());
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
                 }
 
@@ -26814,8 +23634,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 12, start + 14, obj.getYoaOset());
 
-                    if (14 + 1 > length)
-                        length = 14 + 1;
+                    if (14 + 1 > length) length = 14 + 1;
 
                 }
 
@@ -26823,8 +23642,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 15, start + 16, obj.getXoaOrent());
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -26832,8 +23650,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 17, start + 18, obj.getYoaOrent());
 
-                    if (18 + 1 > length)
-                        length = 18 + 1;
+                    if (18 + 1 > length) length = 18 + 1;
 
                 }
 
@@ -26843,8 +23660,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 19, start + 26, obj.getConData1());
                     }
 
-                    if (26 + 1 > length)
-                        length = 26 + 1;
+                    if (26 + 1 > length) length = 26 + 1;
 
                 }
 
@@ -26852,8 +23668,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 27, start + 28, obj.getXMap());
 
-                    if (28 + 1 > length)
-                        length = 28 + 1;
+                    if (28 + 1 > length) length = 28 + 1;
 
                 }
 
@@ -26861,8 +23676,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 29, start + 30, obj.getYMap());
 
-                    if (30 + 1 > length)
-                        length = 30 + 1;
+                    if (30 + 1 > length) length = 30 + 1;
 
                 }
 
@@ -26872,8 +23686,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 31, start + 32, obj.getConData2());
                     }
 
-                    if (32 + 1 > length)
-                        length = 32 + 1;
+                    if (32 + 1 > length) length = 32 + 1;
 
                 }
 
@@ -26891,8 +23704,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     {
                         int size = Saver.save(buffer, start + 9, obj.getIOCAdat());
-                        if (9 + size > length)
-                            length = 9 + size;
+                        if (9 + size > length) length = 9 + size;
                     }
 
                 }
@@ -26903,17 +23715,14 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case IPG obj: {
                 sf.setId(13873071);
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (25 + 1 > length)
-                    length = 25 + 1;
+                if (25 + 1 > length) length = 25 + 1;
 
                 {
 
                     int size = binary_triplets(buffer, start + 26, obj.getTriplets());
-                    if (26 + size > length)
-                        length = 26 + size;
+                    if (26 + size > length) length = 26 + size;
 
                 }
 
@@ -26923,8 +23732,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getPgName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -26932,8 +23740,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 25, start + 25, obj.getIPgFlgs());
 
-                    if (25 + 1 > length)
-                        length = 25 + 1;
+                    if (25 + 1 > length) length = 25 + 1;
 
                 }
 
@@ -26947,29 +23754,24 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case IPO obj: {
                 sf.setId(13873112);
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (19 + 1 > length)
-                    length = 19 + 1;
+                if (19 + 1 > length) length = 19 + 1;
 
-                if (22 + 1 > length)
-                    length = 22 + 1;
+                if (22 + 1 > length) length = 22 + 1;
 
                 if (obj.getOvlyOrent() != null) {
 
-                    if (24 + 1 > length)
-                        length = 24 + 1;
+                    if (24 + 1 > length) length = 24 + 1;
 
                 }
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 25, obj.getTriplets());
-                        if (25 + size > length)
-                            length = 25 + size;
+                        if (25 + size > length) length = 25 + size;
 
                     }
 
@@ -26981,8 +23783,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getOvlyName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -26992,8 +23793,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.saveSigned(buffer, start + 17, start + 19, obj.getXolOset());
                     }
 
-                    if (19 + 1 > length)
-                        length = 19 + 1;
+                    if (19 + 1 > length) length = 19 + 1;
 
                 }
 
@@ -27003,8 +23803,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.saveSigned(buffer, start + 20, start + 22, obj.getYolOset());
                     }
 
-                    if (22 + 1 > length)
-                        length = 22 + 1;
+                    if (22 + 1 > length) length = 22 + 1;
 
                 }
 
@@ -27012,8 +23811,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 23, start + 24, obj.getOvlyOrent());
 
-                    if (24 + 1 > length)
-                        length = 24 + 1;
+                    if (24 + 1 > length) length = 24 + 1;
 
                 }
 
@@ -27027,22 +23825,18 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case IPS obj: {
                 sf.setId(13872991);
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (19 + 1 > length)
-                    length = 19 + 1;
+                if (19 + 1 > length) length = 19 + 1;
 
-                if (22 + 1 > length)
-                    length = 22 + 1;
+                if (22 + 1 > length) length = 22 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 23, obj.getTriplets());
-                        if (23 + size > length)
-                            length = 23 + size;
+                        if (23 + size > length) length = 23 + size;
 
                     }
 
@@ -27054,8 +23848,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 16, obj.getPsegName(), Charset.forName("IBM500"));
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -27065,8 +23858,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.saveSigned(buffer, start + 17, start + 19, obj.getXpsOset());
                     }
 
-                    if (19 + 1 > length)
-                        length = 19 + 1;
+                    if (19 + 1 > length) length = 19 + 1;
 
                 }
 
@@ -27076,8 +23868,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.saveSigned(buffer, start + 20, start + 22, obj.getYpsOset());
                     }
 
-                    if (22 + 1 > length)
-                        length = 22 + 1;
+                    if (22 + 1 > length) length = 22 + 1;
 
                 }
 
@@ -27095,8 +23886,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     {
                         int size = Saver.save(buffer, start + 9, obj.getIMdata());
-                        if (9 + size > length)
-                            length = 9 + size;
+                        if (9 + size > length) length = 9 + size;
                     }
 
                 }
@@ -27107,14 +23897,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case LLE obj: {
                 sf.setId(13874320);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
                 {
 
                     int size = binary_LLERG(buffer, start + 11, obj.getRG());
-                    if (11 + size > length)
-                        length = 11 + size;
+                    if (11 + size > length) length = 11 + size;
 
                 }
 
@@ -27122,8 +23910,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getLnkType());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -27137,15 +23924,13 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case LNC obj: {
                 sf.setId(13871847);
 
-                if (10 + 1 > length)
-                    length = 10 + 1;
+                if (10 + 1 > length) length = 10 + 1;
 
                 if (obj.getNumDSC() != null) {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 10, obj.getNumDSC());
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
                 }
 
@@ -27155,64 +23940,46 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case LND obj: {
                 sf.setId(13870823);
 
-                if (10 + 1 > length)
-                    length = 10 + 1;
+                if (10 + 1 > length) length = 10 + 1;
 
-                if (12 + 1 > length)
-                    length = 12 + 1;
+                if (12 + 1 > length) length = 12 + 1;
 
-                if (14 + 1 > length)
-                    length = 14 + 1;
+                if (14 + 1 > length) length = 14 + 1;
 
-                if (18 + 1 > length)
-                    length = 18 + 1;
+                if (18 + 1 > length) length = 18 + 1;
 
-                if (19 + 1 > length)
-                    length = 19 + 1;
+                if (19 + 1 > length) length = 19 + 1;
 
-                if (20 + 1 > length)
-                    length = 20 + 1;
+                if (20 + 1 > length) length = 20 + 1;
 
-                if (22 + 1 > length)
-                    length = 22 + 1;
+                if (22 + 1 > length) length = 22 + 1;
 
-                if (24 + 1 > length)
-                    length = 24 + 1;
+                if (24 + 1 > length) length = 24 + 1;
 
-                if (26 + 1 > length)
-                    length = 26 + 1;
+                if (26 + 1 > length) length = 26 + 1;
 
-                if (34 + 1 > length)
-                    length = 34 + 1;
+                if (34 + 1 > length) length = 34 + 1;
 
-                if (35 + 1 > length)
-                    length = 35 + 1;
+                if (35 + 1 > length) length = 35 + 1;
 
-                if (39 + 1 > length)
-                    length = 39 + 1;
+                if (39 + 1 > length) length = 39 + 1;
 
-                if (41 + 1 > length)
-                    length = 41 + 1;
+                if (41 + 1 > length) length = 41 + 1;
 
-                if (43 + 1 > length)
-                    length = 43 + 1;
+                if (43 + 1 > length) length = 43 + 1;
 
-                if (45 + 1 > length)
-                    length = 45 + 1;
+                if (45 + 1 > length) length = 45 + 1;
 
-                if (46 + 1 > length)
-                    length = 46 + 1;
+                if (46 + 1 > length) length = 46 + 1;
 
-                if (48 + 1 > length)
-                    length = 48 + 1;
+                if (48 + 1 > length) length = 48 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 49, obj.getTriplets());
-                        if (49 + size > length)
-                            length = 49 + size;
+                        if (49 + size > length) length = 49 + size;
 
                     }
 
@@ -27222,8 +23989,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 10, obj.getLNDFlgs());
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
                 }
 
@@ -27231,8 +23997,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 11, start + 12, obj.getIPos());
 
-                    if (12 + 1 > length)
-                        length = 12 + 1;
+                    if (12 + 1 > length) length = 12 + 1;
 
                 }
 
@@ -27240,8 +24005,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 13, start + 14, obj.getBPos());
 
-                    if (14 + 1 > length)
-                        length = 14 + 1;
+                    if (14 + 1 > length) length = 14 + 1;
 
                 }
 
@@ -27249,8 +24013,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 15, start + 18, obj.getTxtOrent());
 
-                    if (18 + 1 > length)
-                        length = 18 + 1;
+                    if (18 + 1 > length) length = 18 + 1;
 
                 }
 
@@ -27258,8 +24021,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 19, start + 19, obj.getFntLID());
 
-                    if (19 + 1 > length)
-                        length = 19 + 1;
+                    if (19 + 1 > length) length = 19 + 1;
 
                 }
 
@@ -27267,8 +24029,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 20, start + 20, obj.getChnlCde());
 
-                    if (20 + 1 > length)
-                        length = 20 + 1;
+                    if (20 + 1 > length) length = 20 + 1;
 
                 }
 
@@ -27276,8 +24037,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 21, start + 22, obj.getNLNDskp());
 
-                    if (22 + 1 > length)
-                        length = 22 + 1;
+                    if (22 + 1 > length) length = 22 + 1;
 
                 }
 
@@ -27285,8 +24045,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 23, start + 24, obj.getNLNDsp());
 
-                    if (24 + 1 > length)
-                        length = 24 + 1;
+                    if (24 + 1 > length) length = 24 + 1;
 
                 }
 
@@ -27294,8 +24053,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 25, start + 26, obj.getNLNDreu());
 
-                    if (26 + 1 > length)
-                        length = 26 + 1;
+                    if (26 + 1 > length) length = 26 + 1;
 
                 }
 
@@ -27305,8 +24063,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 27, start + 34, obj.getSupName(), Charset.forName("IBM500"));
                     }
 
-                    if (34 + 1 > length)
-                        length = 34 + 1;
+                    if (34 + 1 > length) length = 34 + 1;
 
                 }
 
@@ -27314,8 +24071,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 35, start + 35, obj.getSOLid());
 
-                    if (35 + 1 > length)
-                        length = 35 + 1;
+                    if (35 + 1 > length) length = 35 + 1;
 
                 }
 
@@ -27323,8 +24079,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 36, start + 39, obj.getDataStrt());
 
-                    if (39 + 1 > length)
-                        length = 39 + 1;
+                    if (39 + 1 > length) length = 39 + 1;
 
                 }
 
@@ -27332,8 +24087,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 40, start + 41, obj.getDataLgth());
 
-                    if (41 + 1 > length)
-                        length = 41 + 1;
+                    if (41 + 1 > length) length = 41 + 1;
 
                 }
 
@@ -27341,8 +24095,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 42, start + 43, obj.getTxtColor());
 
-                    if (43 + 1 > length)
-                        length = 43 + 1;
+                    if (43 + 1 > length) length = 43 + 1;
 
                 }
 
@@ -27350,8 +24103,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 44, start + 45, obj.getNLNDccp());
 
-                    if (45 + 1 > length)
-                        length = 45 + 1;
+                    if (45 + 1 > length) length = 45 + 1;
 
                 }
 
@@ -27359,8 +24111,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 46, start + 46, obj.getSubpgID());
 
-                    if (46 + 1 > length)
-                        length = 46 + 1;
+                    if (46 + 1 > length) length = 46 + 1;
 
                 }
 
@@ -27368,8 +24119,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 47, start + 48, obj.getCCPID());
 
-                    if (48 + 1 > length)
-                        length = 48 + 1;
+                    if (48 + 1 > length) length = 48 + 1;
 
                 }
 
@@ -27385,9 +24135,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_MBCRG(buffer, start + 9, obj.getRG());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_MBCRG(buffer, start + 9, obj.getRG()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -27403,9 +24151,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_MCARG(buffer, start + 9, obj.getRG());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_MCARG(buffer, start + 9, obj.getRG()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -27421,9 +24167,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_MCCRG(buffer, start + 9, obj.getRg());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_MCCRG(buffer, start + 9, obj.getRg()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -27439,9 +24183,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_MCDRG(buffer, start + 9, obj.getRG());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_MCDRG(buffer, start + 9, obj.getRG()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -27457,9 +24199,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_MCFRG(buffer, start + 9, obj.getRG());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_MCFRG(buffer, start + 9, obj.getRG()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -27473,19 +24213,16 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MCF1 obj: {
                 sf.setId(13873546);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
                 {
 
                     int size = binary_MCF1RG(buffer, start + 13, obj.getRG());
-                    if (13 + size > length)
-                        length = 13 + size;
+                    if (13 + size > length) length = 13 + size;
 
-                    if (obj.getRG().size() > 0)
+                    if (!obj.getRG().isEmpty())
                         Saver.saveUnsigned(buffer, start + 13 + -4, start + 13 + -4 + 1 - 1, size / obj.getRG().size());
-                    else
-                        Saver.saveUnsigned(buffer, start + 13 + -4, start + 13 + -4 + 1 - 1, 0);
+                    else Saver.saveUnsigned(buffer, start + 13 + -4, start + 13 + -4 + 1 - 1, 0);
 
                 }
 
@@ -27493,8 +24230,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getRGLength());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -27508,34 +24244,26 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MDD obj: {
                 sf.setId(13870728);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
-                if (10 + 1 > length)
-                    length = 10 + 1;
+                if (10 + 1 > length) length = 10 + 1;
 
-                if (12 + 1 > length)
-                    length = 12 + 1;
+                if (12 + 1 > length) length = 12 + 1;
 
-                if (14 + 1 > length)
-                    length = 14 + 1;
+                if (14 + 1 > length) length = 14 + 1;
 
-                if (17 + 1 > length)
-                    length = 17 + 1;
+                if (17 + 1 > length) length = 17 + 1;
 
-                if (20 + 1 > length)
-                    length = 20 + 1;
+                if (20 + 1 > length) length = 20 + 1;
 
-                if (21 + 1 > length)
-                    length = 21 + 1;
+                if (21 + 1 > length) length = 21 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 22, obj.getTriplets());
-                        if (22 + size > length)
-                            length = 22 + size;
+                        if (22 + size > length) length = 22 + size;
 
                     }
 
@@ -27545,8 +24273,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getXmBase());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -27554,8 +24281,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getYmBase());
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
                 }
 
@@ -27563,8 +24289,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 11, start + 12, obj.getXmUnits());
 
-                    if (12 + 1 > length)
-                        length = 12 + 1;
+                    if (12 + 1 > length) length = 12 + 1;
 
                 }
 
@@ -27572,8 +24297,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 13, start + 14, obj.getYmUnits());
 
-                    if (14 + 1 > length)
-                        length = 14 + 1;
+                    if (14 + 1 > length) length = 14 + 1;
 
                 }
 
@@ -27581,8 +24305,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 15, start + 17, obj.getXmSize());
 
-                    if (17 + 1 > length)
-                        length = 17 + 1;
+                    if (17 + 1 > length) length = 17 + 1;
 
                 }
 
@@ -27590,8 +24313,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 18, start + 20, obj.getYmSize());
 
-                    if (20 + 1 > length)
-                        length = 20 + 1;
+                    if (20 + 1 > length) length = 20 + 1;
 
                 }
 
@@ -27599,8 +24321,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 21, start + 21, obj.getMDDFlgs());
 
-                    if (21 + 1 > length)
-                        length = 21 + 1;
+                    if (21 + 1 > length) length = 21 + 1;
 
                 }
 
@@ -27616,9 +24337,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_MDRRG(buffer, start + 9, obj.getRG());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_MDRRG(buffer, start + 9, obj.getRG()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -27632,22 +24351,18 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MFC obj: {
                 sf.setId(13869192);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
-                if (11 + 1 > length)
-                    length = 11 + 1;
+                if (11 + 1 > length) length = 11 + 1;
 
-                if (12 + 1 > length)
-                    length = 12 + 1;
+                if (12 + 1 > length) length = 12 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 13, obj.getTriplets());
-                        if (13 + size > length)
-                            length = 13 + size;
+                        if (13 + size > length) length = 13 + size;
 
                     }
 
@@ -27657,8 +24372,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getMFCFlgs());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -27666,8 +24380,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 11, start + 11, obj.getMedColl());
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
                 }
 
@@ -27675,8 +24388,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 12, start + 12, obj.getMFCScpe());
 
-                    if (12 + 1 > length)
-                        length = 12 + 1;
+                    if (12 + 1 > length) length = 12 + 1;
 
                 }
 
@@ -27692,9 +24404,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_MGORG(buffer, start + 9, obj.getRG());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_MGORG(buffer, start + 9, obj.getRG()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -27710,9 +24420,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_MIORG(buffer, start + 9, obj.getRG());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_MIORG(buffer, start + 9, obj.getRG()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -27726,19 +24434,16 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MMC obj: {
                 sf.setId(13870984);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
-                if (10 + 1 > length)
-                    length = 10 + 1;
+                if (10 + 1 > length) length = 10 + 1;
 
-                if (obj.getRg() != null && obj.getRg().size() > 0) {
+                if (obj.getRg() != null && !obj.getRg().isEmpty()) {
 
                     {
 
                         int size = binary_MMCRG(buffer, start + 11, obj.getRg());
-                        if (11 + size > length)
-                            length = 11 + size;
+                        if (11 + size > length) length = 11 + size;
 
                     }
 
@@ -27748,8 +24453,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getMMCid());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -27757,8 +24461,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getPARAMETER1());
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
                 }
 
@@ -27774,9 +24477,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_MMDRG(buffer, start + 9, obj.getRG());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_MMDRG(buffer, start + 9, obj.getRG()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -27790,14 +24491,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MMO obj: {
                 sf.setId(13873631);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
                 {
 
                     int size = binary_MMORG(buffer, start + 13, obj.getRg());
-                    if (13 + size > length)
-                        length = 13 + size;
+                    if (13 + size > length) length = 13 + size;
 
                 }
 
@@ -27805,8 +24504,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getRGLength());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -27822,9 +24520,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_MMTRG(buffer, start + 9, obj.getRG());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_MMTRG(buffer, start + 9, obj.getRG()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -27840,9 +24536,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_MPGRG(buffer, start + 9, obj.getRG());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_MPGRG(buffer, start + 9, obj.getRG()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -27858,9 +24552,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_MPORG(buffer, start + 9, obj.getRG());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_MPORG(buffer, start + 9, obj.getRG()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -27874,23 +24566,18 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MPS obj: {
                 sf.setId(13873503);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
-                if (12 + 1 > length)
-                    length = 12 + 1;
+                if (12 + 1 > length) length = 12 + 1;
 
                 {
 
                     int size = binary_MPSRG(buffer, start + 13, obj.getFixedLengthRG());
-                    if (13 + size > length)
-                        length = 13 + size;
+                    if (13 + size > length) length = 13 + size;
 
-                    if (obj.getFixedLengthRG().size() > 0)
-                        Saver.saveUnsigned(buffer, start + 13 + -4, start + 13 + -4 + 1 - 1,
-                                size / obj.getFixedLengthRG().size());
-                    else
-                        Saver.saveUnsigned(buffer, start + 13 + -4, start + 13 + -4 + 1 - 1, 0);
+                    if (!obj.getFixedLengthRG().isEmpty())
+                        Saver.saveUnsigned(buffer, start + 13 + -4, start + 13 + -4 + 1 - 1, size / obj.getFixedLengthRG().size());
+                    else Saver.saveUnsigned(buffer, start + 13 + -4, start + 13 + -4 + 1 - 1, 0);
 
                 }
 
@@ -27898,8 +24585,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getRGLength());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -27909,8 +24595,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 10, start + 12, obj.getReserved());
                     }
 
-                    if (12 + 1 > length)
-                        length = 12 + 1;
+                    if (12 + 1 > length) length = 12 + 1;
 
                 }
 
@@ -27926,9 +24611,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_MSURG(buffer, start + 9, obj.getRg());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_MSURG(buffer, start + 9, obj.getRg()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -27950,8 +24633,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     {
                         int size = Saver.save(buffer, start + 9, obj.getUndfData());
-                        if (9 + size > length)
-                            length = 9 + size;
+                        if (9 + size > length) length = 9 + size;
                     }
 
                 }
@@ -27965,8 +24647,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
 
                     int size = binary_triplets(buffer, start + 9, obj.getTriplets());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -27980,45 +24661,33 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case OBP obj: {
                 sf.setId(13872235);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
-                if (10 + 1 > length)
-                    length = 10 + 1;
+                if (10 + 1 > length) length = 10 + 1;
 
-                if (13 + 1 > length)
-                    length = 13 + 1;
+                if (13 + 1 > length) length = 13 + 1;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (18 + 1 > length)
-                    length = 18 + 1;
+                if (18 + 1 > length) length = 18 + 1;
 
-                if (20 + 1 > length)
-                    length = 20 + 1;
+                if (20 + 1 > length) length = 20 + 1;
 
-                if (24 + 1 > length)
-                    length = 24 + 1;
+                if (24 + 1 > length) length = 24 + 1;
 
-                if (27 + 1 > length)
-                    length = 27 + 1;
+                if (27 + 1 > length) length = 27 + 1;
 
-                if (29 + 1 > length)
-                    length = 29 + 1;
+                if (29 + 1 > length) length = 29 + 1;
 
-                if (31 + 1 > length)
-                    length = 31 + 1;
+                if (31 + 1 > length) length = 31 + 1;
 
-                if (32 + 1 > length)
-                    length = 32 + 1;
+                if (32 + 1 > length) length = 32 + 1;
 
                 if (obj.getOAPosID() != null) {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getOAPosID());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -28026,8 +24695,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getRGLength());
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
                 }
 
@@ -28037,8 +24705,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.saveSigned(buffer, start + 11, start + 13, obj.getXoaOset());
                     }
 
-                    if (13 + 1 > length)
-                        length = 13 + 1;
+                    if (13 + 1 > length) length = 13 + 1;
 
                 }
 
@@ -28048,8 +24715,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.saveSigned(buffer, start + 14, start + 16, obj.getYoaOset());
                     }
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -28057,8 +24723,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 17, start + 18, obj.getXoaOrent());
 
-                    if (18 + 1 > length)
-                        length = 18 + 1;
+                    if (18 + 1 > length) length = 18 + 1;
 
                 }
 
@@ -28066,8 +24731,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 19, start + 20, obj.getYoaOrent());
 
-                    if (20 + 1 > length)
-                        length = 20 + 1;
+                    if (20 + 1 > length) length = 20 + 1;
 
                 }
 
@@ -28077,8 +24741,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.saveSigned(buffer, start + 22, start + 24, obj.getXocaOset());
                     }
 
-                    if (24 + 1 > length)
-                        length = 24 + 1;
+                    if (24 + 1 > length) length = 24 + 1;
 
                 }
 
@@ -28088,8 +24751,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.saveSigned(buffer, start + 25, start + 27, obj.getYocaOset());
                     }
 
-                    if (27 + 1 > length)
-                        length = 27 + 1;
+                    if (27 + 1 > length) length = 27 + 1;
 
                 }
 
@@ -28097,8 +24759,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 28, start + 29, obj.getXocaOrent());
 
-                    if (29 + 1 > length)
-                        length = 29 + 1;
+                    if (29 + 1 > length) length = 29 + 1;
 
                 }
 
@@ -28106,8 +24767,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 30, start + 31, obj.getYocaOrent());
 
-                    if (31 + 1 > length)
-                        length = 31 + 1;
+                    if (31 + 1 > length) length = 31 + 1;
 
                 }
 
@@ -28115,8 +24775,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 32, start + 32, obj.getRefCSys());
 
-                    if (32 + 1 > length)
-                        length = 32 + 1;
+                    if (32 + 1 > length) length = 32 + 1;
 
                 }
 
@@ -28134,8 +24793,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     {
                         int size = Saver.save(buffer, start + 9, obj.getObjCdat());
-                        if (9 + size > length)
-                            length = 9 + size;
+                        if (9 + size > length) length = 9 + size;
                     }
 
                 }
@@ -28146,13 +24804,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case PEC obj: {
                 sf.setId(13871016);
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 11, obj.getTriplets());
-                        if (11 + size > length)
-                            length = 11 + size;
+                        if (11 + size > length) length = 11 + size;
 
                     }
 
@@ -28168,16 +24825,14 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case PFC obj: {
                 sf.setId(13873800);
 
-                if (10 + 1 > length)
-                    length = 10 + 1;
+                if (10 + 1 > length) length = 10 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 13, obj.getTriplets());
-                        if (13 + size > length)
-                            length = 13 + size;
+                        if (13 + size > length) length = 13 + size;
 
                     }
 
@@ -28187,8 +24842,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getPFCFlgs());
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
                 }
 
@@ -28202,34 +24856,26 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case PGD obj: {
                 sf.setId(13870767);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
-                if (10 + 1 > length)
-                    length = 10 + 1;
+                if (10 + 1 > length) length = 10 + 1;
 
-                if (12 + 1 > length)
-                    length = 12 + 1;
+                if (12 + 1 > length) length = 12 + 1;
 
-                if (14 + 1 > length)
-                    length = 14 + 1;
+                if (14 + 1 > length) length = 14 + 1;
 
-                if (17 + 1 > length)
-                    length = 17 + 1;
+                if (17 + 1 > length) length = 17 + 1;
 
-                if (20 + 1 > length)
-                    length = 20 + 1;
+                if (20 + 1 > length) length = 20 + 1;
 
-                if (23 + 1 > length)
-                    length = 23 + 1;
+                if (23 + 1 > length) length = 23 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 24, obj.getTriplets());
-                        if (24 + size > length)
-                            length = 24 + size;
+                        if (24 + size > length) length = 24 + size;
 
                     }
 
@@ -28239,8 +24885,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getXpgBase());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -28248,8 +24893,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getYpgBase());
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
                 }
 
@@ -28257,8 +24901,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 11, start + 12, obj.getXpgUnits());
 
-                    if (12 + 1 > length)
-                        length = 12 + 1;
+                    if (12 + 1 > length) length = 12 + 1;
 
                 }
 
@@ -28266,8 +24909,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 13, start + 14, obj.getYpgUnits());
 
-                    if (14 + 1 > length)
-                        length = 14 + 1;
+                    if (14 + 1 > length) length = 14 + 1;
 
                 }
 
@@ -28275,8 +24917,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 15, start + 17, obj.getXpgSize());
 
-                    if (17 + 1 > length)
-                        length = 17 + 1;
+                    if (17 + 1 > length) length = 17 + 1;
 
                 }
 
@@ -28284,8 +24925,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 18, start + 20, obj.getYpgSize());
 
-                    if (20 + 1 > length)
-                        length = 20 + 1;
+                    if (20 + 1 > length) length = 20 + 1;
 
                 }
 
@@ -28293,8 +24933,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 21, start + 23, obj.getReserved());
 
-                    if (23 + 1 > length)
-                        length = 23 + 1;
+                    if (23 + 1 > length) length = 23 + 1;
 
                 }
 
@@ -28308,14 +24947,12 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case PGP obj: {
                 sf.setId(13873583);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
                 {
 
                     int size = binary_PGPRG(buffer, start + 10, obj.getRG());
-                    if (10 + size > length)
-                        length = 10 + size;
+                    if (10 + size > length) length = 10 + size;
 
                 }
 
@@ -28323,8 +24960,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getConstant());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -28338,18 +24974,15 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case PGP1 obj: {
                 sf.setId(13872303);
 
-                if (11 + 1 > length)
-                    length = 11 + 1;
+                if (11 + 1 > length) length = 11 + 1;
 
-                if (14 + 1 > length)
-                    length = 14 + 1;
+                if (14 + 1 > length) length = 14 + 1;
 
                 if (obj.getXOset() != null) {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 11, obj.getXOset());
 
-                    if (11 + 1 > length)
-                        length = 11 + 1;
+                    if (11 + 1 > length) length = 11 + 1;
 
                 }
 
@@ -28357,8 +24990,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 12, start + 14, obj.getYOset());
 
-                    if (14 + 1 > length)
-                        length = 14 + 1;
+                    if (14 + 1 > length) length = 14 + 1;
 
                 }
 
@@ -28368,16 +25000,14 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case PMC obj: {
                 sf.setId(13871023);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
-                if (obj.getTriplets() != null && obj.getTriplets().size() > 0) {
+                if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
 
                     {
 
                         int size = binary_triplets(buffer, start + 11, obj.getTriplets());
-                        if (11 + size > length)
-                            length = 11 + size;
+                        if (11 + size > length) length = 11 + size;
 
                     }
 
@@ -28387,8 +25017,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getPMCid());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -28404,9 +25033,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_PPORG(buffer, start + 9, obj.getRG());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_PPORG(buffer, start + 9, obj.getRG()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -28420,38 +25047,30 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case PTD obj: {
                 sf.setId(13873563);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
-                if (10 + 1 > length)
-                    length = 10 + 1;
+                if (10 + 1 > length) length = 10 + 1;
 
-                if (12 + 1 > length)
-                    length = 12 + 1;
+                if (12 + 1 > length) length = 12 + 1;
 
-                if (14 + 1 > length)
-                    length = 14 + 1;
+                if (14 + 1 > length) length = 14 + 1;
 
-                if (17 + 1 > length)
-                    length = 17 + 1;
+                if (17 + 1 > length) length = 17 + 1;
 
-                if (20 + 1 > length)
-                    length = 20 + 1;
+                if (20 + 1 > length) length = 20 + 1;
 
                 if (obj.getRESERVED() != null) {
 
-                    if (22 + 1 > length)
-                        length = 22 + 1;
+                    if (22 + 1 > length) length = 22 + 1;
 
                 }
 
-                if (obj.getCS() != null && obj.getCS().size() > 0) {
+                if (obj.getCS() != null && !obj.getCS().isEmpty()) {
 
                     {
 
                         int size = binary_cs(buffer, start + 23, obj.getCS());
-                        if (23 + size > length)
-                            length = 23 + size;
+                        if (23 + size > length) length = 23 + size;
 
                     }
 
@@ -28461,8 +25080,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getXPBASE());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -28470,8 +25088,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getYPBASE());
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
                 }
 
@@ -28479,8 +25096,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 11, start + 12, obj.getXPUNITVL());
 
-                    if (12 + 1 > length)
-                        length = 12 + 1;
+                    if (12 + 1 > length) length = 12 + 1;
 
                 }
 
@@ -28488,8 +25104,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 13, start + 14, obj.getYPUNITVL());
 
-                    if (14 + 1 > length)
-                        length = 14 + 1;
+                    if (14 + 1 > length) length = 14 + 1;
 
                 }
 
@@ -28497,8 +25112,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 15, start + 17, obj.getXPEXTENT());
 
-                    if (17 + 1 > length)
-                        length = 17 + 1;
+                    if (17 + 1 > length) length = 17 + 1;
 
                 }
 
@@ -28506,8 +25120,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 18, start + 20, obj.getYPEXTENT());
 
-                    if (20 + 1 > length)
-                        length = 20 + 1;
+                    if (20 + 1 > length) length = 20 + 1;
 
                 }
 
@@ -28515,8 +25128,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 21, start + 22, obj.getRESERVED());
 
-                    if (22 + 1 > length)
-                        length = 22 + 1;
+                    if (22 + 1 > length) length = 22 + 1;
 
                 }
 
@@ -28530,28 +25142,21 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case PTD1 obj: {
                 sf.setId(13870747);
 
-                if (9 + 1 > length)
-                    length = 9 + 1;
+                if (9 + 1 > length) length = 9 + 1;
 
-                if (10 + 1 > length)
-                    length = 10 + 1;
+                if (10 + 1 > length) length = 10 + 1;
 
-                if (12 + 1 > length)
-                    length = 12 + 1;
+                if (12 + 1 > length) length = 12 + 1;
 
-                if (14 + 1 > length)
-                    length = 14 + 1;
+                if (14 + 1 > length) length = 14 + 1;
 
-                if (16 + 1 > length)
-                    length = 16 + 1;
+                if (16 + 1 > length) length = 16 + 1;
 
-                if (18 + 1 > length)
-                    length = 18 + 1;
+                if (18 + 1 > length) length = 18 + 1;
 
                 if (obj.getRESERVED() != null) {
 
-                    if (20 + 1 > length)
-                        length = 20 + 1;
+                    if (20 + 1 > length) length = 20 + 1;
 
                 }
 
@@ -28559,8 +25164,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getXPBASE());
 
-                    if (9 + 1 > length)
-                        length = 9 + 1;
+                    if (9 + 1 > length) length = 9 + 1;
 
                 }
 
@@ -28568,8 +25172,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 10, start + 10, obj.getYPBASE());
 
-                    if (10 + 1 > length)
-                        length = 10 + 1;
+                    if (10 + 1 > length) length = 10 + 1;
 
                 }
 
@@ -28577,8 +25180,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 11, start + 12, obj.getXPUNITVL());
 
-                    if (12 + 1 > length)
-                        length = 12 + 1;
+                    if (12 + 1 > length) length = 12 + 1;
 
                 }
 
@@ -28586,8 +25188,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 13, start + 14, obj.getYPUNITVL());
 
-                    if (14 + 1 > length)
-                        length = 14 + 1;
+                    if (14 + 1 > length) length = 14 + 1;
 
                 }
 
@@ -28595,8 +25196,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 15, start + 16, obj.getXPEXTENT());
 
-                    if (16 + 1 > length)
-                        length = 16 + 1;
+                    if (16 + 1 > length) length = 16 + 1;
 
                 }
 
@@ -28604,8 +25204,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 17, start + 18, obj.getYPEXTENT());
 
-                    if (18 + 1 > length)
-                        length = 18 + 1;
+                    if (18 + 1 > length) length = 18 + 1;
 
                 }
 
@@ -28613,8 +25212,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                     Saver.saveUnsigned(buffer, start + 19, start + 20, obj.getRESERVED());
 
-                    if (20 + 1 > length)
-                        length = 20 + 1;
+                    if (20 + 1 > length) length = 20 + 1;
 
                 }
 
@@ -28626,9 +25224,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 {
 
-                    int size = binary_cs(buffer, start + 9, obj.getCS());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    int size = binary_cs(buffer, start + 9, obj.getCS()); if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -28645,8 +25241,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 {
 
                     int size = binary_triplets(buffer, start + 9, obj.getTriplets());
-                    if (9 + size > length)
-                        length = 9 + size;
+                    if (9 + size > length) length = 9 + size;
 
                 }
 
@@ -28660,8 +25255,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case FGD obj: {
                 sf.setId(13870789);
 
-                if (12 + 1 > length)
-                    length = 12 + 1;
+                if (12 + 1 > length) length = 12 + 1;
 
                 if (obj.getConData() != null) {
 
@@ -28669,8 +25263,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         Saver.save(buffer, start + 9, start + 12, obj.getConData());
                     }
 
-                    if (12 + 1 > length)
-                        length = 12 + 1;
+                    if (12 + 1 > length) length = 12 + 1;
 
                 }
 

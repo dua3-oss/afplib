@@ -5,7 +5,6 @@ import java.io.IOException;
 public class AfpFormatException extends IOException {
 
     public AfpFormatException() {
-        super();
     }
 
     public AfpFormatException(String message) {
