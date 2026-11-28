@@ -10,34 +10,34 @@ import org.afplib.io.AfpInputStream;
 
 public class DumpAFP {
 
-	public static void main(String[] args) {
-		try (AfpInputStream in = new AfpInputStream(
-				new BufferedInputStream(new FileInputStream(args[0])))) {
-			
-			SF sf;
-			while((sf = in.readStructuredField()) != null) {
-				System.out.print(sf.getClass().getSimpleName()+"  ");
-				printAttributes(sf);
-				System.out.println();
-				printContents(sf, 2);
-			}
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}
-	
-	private static void printAttributes(AfpObject object) {
-		object.attributes().forEach((name, value) -> System.out.print(name + ":" + value + ","));
-	}
-	
-	private static void printContents(AfpObject object, int indent) {
-		for(AfpObject child : object.contents()) {
-			for(int i=0; i<indent; i++) System.out.print(" ");
-			System.out.print(child.getClass().getSimpleName()+"  ");
-			printAttributes(child);
-			System.out.println();
-			printContents(child, indent + 2);
-		}
-	}
-	
+    public static void main(String[] args) {
+        try (AfpInputStream in = new AfpInputStream(
+                new BufferedInputStream(new FileInputStream(args[0])))) {
+
+            SF sf;
+            while ((sf = in.readStructuredField()) != null) {
+                System.out.print(sf.getClass().getSimpleName() + "  ");
+                printAttributes(sf);
+                System.out.println();
+                printContents(sf, 2);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private static void printAttributes(AfpObject object) {
+        object.attributes().forEach((name, value) -> System.out.print(name + ":" + value + ","));
+    }
+
+    private static void printContents(AfpObject object, int indent) {
+        for (AfpObject child : object.contents()) {
+            for (int i = 0; i < indent; i++) System.out.print(" ");
+            System.out.print(child.getClass().getSimpleName() + "  ");
+            printAttributes(child);
+            System.out.println();
+            printContents(child, indent + 2);
+        }
+    }
+
 }

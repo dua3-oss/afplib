@@ -1,14 +1,21 @@
 afplib
 ======
 
-JAVA Library for reading &amp; writing AFP (Advanced Function Presentation) Files. See https://en.wikipedia.org/wiki/Advanced_Function_Presentation
+JAVA Library for reading &amp; writing AFP (Advanced Function Presentation) Files.
+See https://en.wikipedia.org/wiki/Advanced_Function_Presentation
 
-afplib provides a low level API to transform AFP files, i.e. structured fields, triplets, ... into JAVA objects and vice versa. To make use of it you need to know MO:DCA (see http://afpcinc.org/wp-content/uploads/2016/08/MODCA-Reference-Mixed-Object-Document-Content-Architecture-Reference.pdf). The AFP object model uses plain Java classes and collections.
+afplib provides a low level API to transform AFP files, i.e. structured fields, triplets, ... into JAVA objects and vice
+versa. To make use of it you need to know MO:DCA
+(see http://afpcinc.org/wp-content/uploads/2016/08/MODCA-Reference-Mixed-Object-Document-Content-Architecture-Reference.pdf).
+The AFP object model uses plain Java classes and collections.
 
 Home: http://afplib.org
 
 ##### BEGIN Advertisement
-afplib is also the base for a commercial product the author built: https://afpworx.com an analyzing tool for AFP files. If you want to understand how your AFP is structured give it a shot - Free trials are available on the website.
+
+afplib is also the base for a commercial product the author built: https://afpworx.com an analyzing tool for AFP files.
+If you want to understand how your AFP is structured give it a shot - Free trials are available on the website.
+
 ##### END Advertisement
 
 How to get started
@@ -43,26 +50,26 @@ import org.afplib.io.AfpOutputStream;
 
 public class HelloWorld {
 
-	public static void main(String[] args) {
-		try (AfpOutputStream aout = new AfpOutputStream(new FileOutputStream("hello.afp"))) {
+    public static void main(String[] args) {
+        try (AfpOutputStream aout = new AfpOutputStream(new FileOutputStream("hello.afp"))) {
 
-			BDT bdt = AfplibFactory.eINSTANCE.createBDT();
-			bdt.setDocName("HELLOWLD");
-			Comment comment = AfplibFactory.eINSTANCE.createComment();
-			comment.setComment("My first AFPLib Program");
-			bdt.getTriplets().add(comment);
-			
-			aout.writeStructuredField(bdt);
+            BDT bdt = AfplibFactory.eINSTANCE.createBDT();
+            bdt.setDocName("HELLOWLD");
+            Comment comment = AfplibFactory.eINSTANCE.createComment();
+            comment.setComment("My first AFPLib Program");
+            bdt.getTriplets().add(comment);
 
-			EDT edt = AfplibFactory.eINSTANCE.createEDT();
-			edt.setDocName("HELLOWLD");
-			aout.writeStructuredField(edt);
-			
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}
-	
+            aout.writeStructuredField(bdt);
+
+            EDT edt = AfplibFactory.eINSTANCE.createEDT();
+            edt.setDocName("HELLOWLD");
+            aout.writeStructuredField(edt);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 }
 ```
 
@@ -83,7 +90,8 @@ Integer reserved = bdt.getReserved();
 List<Triplet> triplets = bdt.getTriplets();
 ```
 
-afplib frees you from creating the structured field introducer (ID, calculating structured field length), and knowing which attributes at what position and length a structured field has.
+afplib frees you from creating the structured field introducer (ID, calculating structured field length), and knowing
+which attributes at what position and length a structured field has.
 
 Consider e.g. following file:
 
@@ -91,18 +99,19 @@ Consider e.g. following file:
 
 or broken down:
 
-| hex code | description|
-| -------- | -----------|
-|5A 00 2B | magic byte (5a) and length|
-|D3 A8 A8 00 00 00 | id (BDT) and flags|
-|C8 C5 D3 D3 D6 E6 D3 C4 00 00 | DocName = HELLOWLD (EBCDIC) |
-|19 65 | Triplet Length and ID (Comment)|
-|D4 A8 40 86 89 99 A2 A3 40 C1 C6 D7 D3 89 82 40 D7 99 96 87 99 81 94| My first AFPLib Program (EBCDIC)|
-|5A 00 10 | magic byte and length|
-|D3 A9 A8 00 00 01| id (EDT) and flags|
-|C8 C5 D3 D3 D6 E6 D3 C4|DocName = HELLOWLD (EBCDIC) |
+| hex code                                                             | description                      |
+|----------------------------------------------------------------------|----------------------------------|
+| 5A 00 2B                                                             | magic byte (5a) and length       |
+| D3 A8 A8 00 00 00                                                    | id (BDT) and flags               |
+| C8 C5 D3 D3 D6 E6 D3 C4 00 00                                        | DocName = HELLOWLD (EBCDIC)      |
+| 19 65                                                                | Triplet Length and ID (Comment)  |
+| D4 A8 40 86 89 99 A2 A3 40 C1 C6 D7 D3 89 82 40 D7 99 96 87 99 81 94 | My first AFPLib Program (EBCDIC) |
+| 5A 00 10                                                             | magic byte and length            |
+| D3 A9 A8 00 00 01                                                    | id (EDT) and flags               |
+| C8 C5 D3 D3 D6 E6 D3 C4                                              | DocName = HELLOWLD (EBCDIC)      |
 
 afplib transforms this binary data into the following:
+
 ```java
 		try(AfpInputStream ain = new AfpInputStream(new FileInputStream("hello.afp"))) {
 			
@@ -120,7 +129,9 @@ afplib transforms this binary data into the following:
 			e.printStackTrace();
 		}
 ```
+
 Output:
+
 ```bash
 HELLOWLD                # System.out.println(bdt.getDocName());
 0                       # System.out.println(bdt.getReserved());
@@ -128,7 +139,6 @@ HELLOWLD                # System.out.println(bdt.getDocName());
 My first AFPLib Program # System.out.println(((Comment)bdt.getTriplets().get(0)).getComment());
 HELLOWLD                # System.out.println(edt.getDocName());
 ```
-
 
 ## Working on the model
 
@@ -138,7 +148,8 @@ the sources as part of the library build. You can run just the generator with
 `./gradlew :org.afplib:generateAfpModel`. It uses the JDK XML parser and writes to
 `org.afplib/build/generated/sources/afpModel/java`.
 
-AFP byte layouts live in [StructuredFieldFactory.java](org.afplib/src/main/java/org/afplib/io/StructuredFieldFactory.java).
+AFP byte layouts live
+in [StructuredFieldFactory.java](org.afplib/src/main/java/org/afplib/io/StructuredFieldFactory.java).
 Update the reader and writer there when changing the format of a field. The
 original format catalog and Swift sources in `org.afplib.generator/src` are
 available for reference.

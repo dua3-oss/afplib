@@ -22,102 +22,102 @@ import org.slf4j.LoggerFactory;
  */
 public class AfpFilterChain {
 
-	private static Logger log = LoggerFactory.getLogger(AfpFilterChain.class);
+    private static Logger log = LoggerFactory.getLogger(AfpFilterChain.class);
 
-	private final File in;
-	private final File out;
+    private final File in;
+    private final File out;
 
-	public AfpFilterChain(File in, File out) {
-		this.in = in;
-		this.out = out;
-	}
+    public AfpFilterChain(File in, File out) {
+        this.in = in;
+        this.out = out;
+    }
 
-	public void filter(ChainLink... chainLinks) throws IOException {
-		boolean need2Pass = false;
-		for(ChainLink link : chainLinks) {
-			if(link.needTwoPass()) {
-				need2Pass = true;
-				break;
-			}
-		}
+    public void filter(ChainLink... chainLinks) throws IOException {
+        boolean need2Pass = false;
+        for (ChainLink link : chainLinks) {
+            if (link.needTwoPass()) {
+                need2Pass = true;
+                break;
+            }
+        }
 
-		if(!need2Pass) {
-			doFilter(in, out, chainLinks);
-			return;
-		}
+        if (!need2Pass) {
+            doFilter(in, out, chainLinks);
+            return;
+        }
 
-		LinkedList<ChainLink> links = new LinkedList<>(Arrays.asList(chainLinks));
-		File currentIn = in;
-		File currentOut = null;
-		ChainLink twoPassLink = null;
-		do {
-			LinkedList<ChainLink> toFilter = new LinkedList<>();
-			for(ChainLink link : links) {
-				if(link.needTwoPass() && link != twoPassLink) {
-					twoPassLink = link;
-					break;
-				}
-				toFilter.add(link);
-			}
+        LinkedList<ChainLink> links = new LinkedList<>(Arrays.asList(chainLinks));
+        File currentIn = in;
+        File currentOut = null;
+        ChainLink twoPassLink = null;
+        do {
+            LinkedList<ChainLink> toFilter = new LinkedList<>();
+            for (ChainLink link : links) {
+                if (link.needTwoPass() && link != twoPassLink) {
+                    twoPassLink = link;
+                    break;
+                }
+                toFilter.add(link);
+            }
 
-			if(!toFilter.isEmpty()) {
-				currentOut = File.createTempFile("filter", ".afp");
-				currentOut.delete();
-				currentOut.deleteOnExit();
-				doFilter(currentIn, currentOut, (ChainLink[]) toFilter.toArray(new ChainLink[toFilter.size()]));
-				if(currentIn != in) {
-					currentIn.delete();
-				}
-				currentIn = currentOut;
-			} else {
-				doRead(currentIn, twoPassLink); // FIXME this is still wrong
-			}
+            if (!toFilter.isEmpty()) {
+                currentOut = File.createTempFile("filter", ".afp");
+                currentOut.delete();
+                currentOut.deleteOnExit();
+                doFilter(currentIn, currentOut, (ChainLink[]) toFilter.toArray(new ChainLink[toFilter.size()]));
+                if (currentIn != in) {
+                    currentIn.delete();
+                }
+                currentIn = currentOut;
+            } else {
+                doRead(currentIn, twoPassLink); // FIXME this is still wrong
+            }
 
-			links.removeAll(toFilter);
+            links.removeAll(toFilter);
 
-		} while(!links.isEmpty());
+        } while (!links.isEmpty());
 
-		copy(currentOut, out);
+        copy(currentOut, out);
 
-	}
+    }
 
-	private void copy(File fin, File fout) throws IOException {
-		if(fout == null) return;
+    private void copy(File fin, File fout) throws IOException {
+        if (fout == null) return;
 
-		BufferedInputStream bin = new BufferedInputStream(new FileInputStream(fin));
-		BufferedOutputStream bout = new BufferedOutputStream(new FileOutputStream(fout));
+        BufferedInputStream bin = new BufferedInputStream(new FileInputStream(fin));
+        BufferedOutputStream bout = new BufferedOutputStream(new FileOutputStream(fout));
 
-		log.debug("copying {} to {}", fin.getAbsolutePath(), fout.getAbsolutePath());
+        log.debug("copying {} to {}", fin.getAbsolutePath(), fout.getAbsolutePath());
 
-		byte[] buffer = new byte[8196];
-		int len;
-		while((len = bin.read(buffer, 0, buffer.length)) > 0) {
-			bout.write(buffer, 0, len);
-		}
-		bin.close();
-		bout.close();
-	}
+        byte[] buffer = new byte[8196];
+        int len;
+        while ((len = bin.read(buffer, 0, buffer.length)) > 0) {
+            bout.write(buffer, 0, len);
+        }
+        bin.close();
+        bout.close();
+    }
 
-	private void doRead(File file, ChainLink link) throws FileNotFoundException, IOException {
-		log.debug("first pass {}", link.getClass().getSimpleName());
+    private void doRead(File file, ChainLink link) throws FileNotFoundException, IOException {
+        log.debug("first pass {}", link.getClass().getSimpleName());
         try (AfpInputStream ain = new AfpInputStream(new BufferedInputStream(new FileInputStream(file)))) {
             SF sf;
             while ((sf = ain.readStructuredField()) != null) {
                 if (!link.onStructuredField(null, sf)) break;
             }
         }
-	}
+    }
 
-	private void doFilter(File inFile, File outFile, final ChainLink...chainLinks) throws FileNotFoundException, IOException {
+    private void doFilter(File inFile, File outFile, final ChainLink... chainLinks) throws FileNotFoundException, IOException {
 
-		if(log.isDebugEnabled()) {
-			String s = "";
-			for(ChainLink l : chainLinks) {
-				if(s.length() > 0) s += ", ";
-				s += l.getClass().getSimpleName();
-			}
-			log.debug("filtering {}", s);
-		}
+        if (log.isDebugEnabled()) {
+            String s = "";
+            for (ChainLink l : chainLinks) {
+                if (s.length() > 0) s += ", ";
+                s += l.getClass().getSimpleName();
+            }
+            log.debug("filtering {}", s);
+        }
 
         log.debug("reading {} -> writing {}", inFile.getAbsolutePath(), outFile == null ? null : outFile.getAbsolutePath());
 
@@ -160,6 +160,6 @@ public class AfpFilterChain {
             }
 
         }
-	}
+    }
 
 }

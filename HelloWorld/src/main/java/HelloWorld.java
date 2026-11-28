@@ -12,40 +12,40 @@ import org.afplib.io.AfpOutputStream;
 
 public class HelloWorld {
 
-	public static void main(String[] args) {
-		try (AfpOutputStream aout = new AfpOutputStream(new FileOutputStream("hello.afp"))) {
+    public static void main(String[] args) {
+        try (AfpOutputStream aout = new AfpOutputStream(new FileOutputStream("hello.afp"))) {
 
-			BDT bdt = AfplibFactory.eINSTANCE.createBDT();
-			bdt.setDocName("HELLOWLD");
-			Comment comment = AfplibFactory.eINSTANCE.createComment();
-			comment.setComment("My first AFPLib Program");
-			bdt.getTriplets().add(comment);
-			
-			aout.writeStructuredField(bdt);
+            BDT bdt = AfplibFactory.eINSTANCE.createBDT();
+            bdt.setDocName("HELLOWLD");
+            Comment comment = AfplibFactory.eINSTANCE.createComment();
+            comment.setComment("My first AFPLib Program");
+            bdt.getTriplets().add(comment);
 
-			EDT edt = AfplibFactory.eINSTANCE.createEDT();
-			edt.setDocName("HELLOWLD");
-			aout.writeStructuredField(edt);
-			
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		
-		try(AfpInputStream ain = new AfpInputStream(new FileInputStream("hello.afp"))) {
-			
-			BDT bdt = (BDT) ain.readStructuredField();
-			EDT edt = (EDT) ain.readStructuredField();
-			
-			System.out.println(bdt.getDocName());
-			System.out.println(bdt.getReserved());
-			System.out.println(bdt.getTriplets().size());
-			System.out.println(((Comment)bdt.getTriplets().getFirst()).getComment());
+            aout.writeStructuredField(bdt);
 
-			System.out.println(edt.getDocName());
-			
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}
-	
+            EDT edt = AfplibFactory.eINSTANCE.createEDT();
+            edt.setDocName("HELLOWLD");
+            aout.writeStructuredField(edt);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        try (AfpInputStream ain = new AfpInputStream(new FileInputStream("hello.afp"))) {
+
+            BDT bdt = (BDT) ain.readStructuredField();
+            EDT edt = (EDT) ain.readStructuredField();
+
+            System.out.println(bdt.getDocName());
+            System.out.println(bdt.getReserved());
+            System.out.println(bdt.getTriplets().size());
+            System.out.println(((Comment) bdt.getTriplets().getFirst()).getComment());
+
+            System.out.println(edt.getDocName());
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 }

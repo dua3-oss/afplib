@@ -23,40 +23,40 @@ import org.junit.Test;
 
 public class FNIRGTest {
 
-	@Test
-	public void testLength10() throws IOException {
-		try (AfpInputStream afpin = new AfpInputStream(new FileInputStream("testdata/fnirg10.afp"))) {
-			SF sf = afpin.readStructuredField();
-			assertTrue(sf instanceof BFN);
-			
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof FND);
+    @Test
+    public void testLength10() throws IOException {
+        try (AfpInputStream afpin = new AfpInputStream(new FileInputStream("testdata/fnirg10.afp"))) {
+            SF sf = afpin.readStructuredField();
+            assertTrue(sf instanceof BFN);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof FNC);
-			
-			assertEquals(FNCFNIRGLen.CONST_FNI_SIZE10_VALUE, ((FNC)sf).getFNIRGLen().intValue());
-			
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof FNO);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof FND);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof FNP);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof FNC);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof FNI);
-			
-			List<FNIRG> rg = ((FNI)sf).getRg();
-			FNIRG fnirg = rg.getFirst();
+            assertEquals(FNCFNIRGLen.CONST_FNI_SIZE10_VALUE, ((FNC) sf).getFNIRGLen().intValue());
+
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof FNO);
+
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof FNP);
+
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof FNI);
+
+            List<FNIRG> rg = ((FNI) sf).getRg();
+            FNIRG fnirg = rg.getFirst();
 //			assertEquals(10, fnirg.getTripletLength());
-			assertEquals("U00000AA", fnirg.getGCGID());
-			assertNull(fnirg.getAscendHt());
-			
-			fnirg = rg.get(1);
+            assertEquals("U00000AA", fnirg.getGCGID());
+            assertNull(fnirg.getAscendHt());
+
+            fnirg = rg.get(1);
 //			assertEquals(10, fnirg.getTripletLength());
-			assertEquals("U00000AB", fnirg.getGCGID());
-			assertNull(fnirg.getAscendHt());
-		}
-	}
-	
+            assertEquals("U00000AB", fnirg.getGCGID());
+            assertNull(fnirg.getAscendHt());
+        }
+    }
+
 }

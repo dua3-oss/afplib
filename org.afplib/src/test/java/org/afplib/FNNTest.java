@@ -16,11 +16,13 @@ import org.junit.Test;
 
 public class FNNTest {
 
-	@Before public void setup() {
-		new File("out").mkdirs();
-	}
+    @Before
+    public void setup() {
+        new File("out").mkdirs();
+    }
 
-	@Test public void testOpenAndSaveType1Font() throws IOException {
+    @Test
+    public void testOpenAndSaveType1Font() throws IOException {
         try (AfpInputStream ain = new AfpInputStream(new FileInputStream("testdata/C0X00006.afp")); AfpOutputStream aout = new AfpOutputStream(new FileOutputStream("out/C0X00006.afp"))) {
 
             SF sf;
@@ -34,6 +36,6 @@ public class FNNTest {
             assertTrue(result);
 
         }
-	}
+    }
 
 }

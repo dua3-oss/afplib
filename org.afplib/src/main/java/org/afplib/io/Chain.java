@@ -11,14 +11,14 @@ import org.afplib.base.SF;
  */
 public interface Chain {
 
-	/**
-	 * Passes the structured fields to the next filter or to the
-	 * output file if link is the last filter in the chain.
-	 *
-	 * @param link the filter commiting the change
-	 * @param sf strutured fields to pass
-	 * @throws IOException
-	 */
-	void commit(ChainLink link, SF... sf) throws IOException;
+    /**
+     * Passes the structured fields to the next filter or to the
+     * output file if link is the last filter in the chain.
+     *
+     * @param link the filter commiting the change
+     * @param sf   strutured fields to pass
+     * @throws IOException
+     */
+    void commit(ChainLink link, SF... sf) throws IOException;
 
 }

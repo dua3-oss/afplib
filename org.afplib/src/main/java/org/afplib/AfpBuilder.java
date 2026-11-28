@@ -9,7 +9,9 @@ import java.util.function.Supplier;
 
 import org.afplib.base.AfpObject;
 
-/** Builds an AFP model object with typed setters and child lists. */
+/**
+ * Builds an AFP model object with typed setters and child lists.
+ */
 public final class AfpBuilder<T extends AfpObject> {
     private final Supplier<T> factory;
     private final List<Consumer<T>> changes = new ArrayList<>();

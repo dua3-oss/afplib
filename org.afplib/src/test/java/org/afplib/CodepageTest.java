@@ -25,97 +25,99 @@ import org.junit.Test;
 
 public class CodepageTest {
 
-	/**
-	 * asciiComment.afp looks like this:
-	 * BRG with RGrpName encoded in EBCDIC (IBM 500)
-	 * 	CGCSGID (setting codepage for following triplets to 850 - ASCII)
-	 *  Comment with CHAR encoded in ASCII
-	 * ERG
-	 * @throws IOException
-	 */
-	@Test
-	public void testAsciiComment() throws IOException {
+    /**
+     * asciiComment.afp looks like this:
+     * BRG with RGrpName encoded in EBCDIC (IBM 500)
+     * CGCSGID (setting codepage for following triplets to 850 - ASCII)
+     * Comment with CHAR encoded in ASCII
+     * ERG
+     *
+     * @throws IOException
+     */
+    @Test
+    public void testAsciiComment() throws IOException {
 
-		try (AfpInputStream afpin = new AfpInputStream(new FileInputStream("testdata/asciiComment.afp"))) {
-			SF sf = afpin.readStructuredField();
-			assertTrue(sf instanceof BRG);
+        try (AfpInputStream afpin = new AfpInputStream(new FileInputStream("testdata/asciiComment.afp"))) {
+            SF sf = afpin.readStructuredField();
+            assertTrue(sf instanceof BRG);
 
-			BRG brg = (BRG) sf;
-			assertEquals("RESGRP00", brg.getRGrpName());
+            BRG brg = (BRG) sf;
+            assertEquals("RESGRP00", brg.getRGrpName());
 
-			assertTrue(brg.getTriplets().get(1) instanceof Comment);
-			Comment comment = (Comment) brg.getTriplets().get(1);
-			assertEquals("My ASCII Comment", comment.getComment());
-		}
+            assertTrue(brg.getTriplets().get(1) instanceof Comment);
+            Comment comment = (Comment) brg.getTriplets().get(1);
+            assertEquals("My ASCII Comment", comment.getComment());
+        }
 
-	}
+    }
 
-	/**
-	 * asciiAndEbcdicComment.afp looks like this:
-	 * BRG with RGrpName encoded in EBCDIC (IBM 500)
-	 * 	BRS
-	 * 	  ResourceObjectType
-	 * 	  CGCSGID (setting codepage for following triplets to 850 - ASCII)
-	 *    Comment with CHAR encoded in ASCII
-	 *    BPS
-	 *      Comment with CHAR encoded in EBCDIC (BPS is resetting codepage to EBCDIC)
-	 *    EPS
-	 *  ERS
-	 *  BRS (resets the triplet codepage to EBCDIC)
-	 *    ResourceObjectType
-	 *    Comment (in EBCDIC)
-	 *  ...
-	 * ERG
-	 * @throws IOException
-	 */
-	@Test
-	public void testAsciiAndEbcdicComment() throws IOException {
+    /**
+     * asciiAndEbcdicComment.afp looks like this:
+     * BRG with RGrpName encoded in EBCDIC (IBM 500)
+     * BRS
+     * ResourceObjectType
+     * CGCSGID (setting codepage for following triplets to 850 - ASCII)
+     * Comment with CHAR encoded in ASCII
+     * BPS
+     * Comment with CHAR encoded in EBCDIC (BPS is resetting codepage to EBCDIC)
+     * EPS
+     * ERS
+     * BRS (resets the triplet codepage to EBCDIC)
+     * ResourceObjectType
+     * Comment (in EBCDIC)
+     * ...
+     * ERG
+     *
+     * @throws IOException
+     */
+    @Test
+    public void testAsciiAndEbcdicComment() throws IOException {
 
-		try (AfpInputStream afpin = new AfpInputStream(new FileInputStream("testdata/asciiAndEbcdicComment.afp"))) {
-			SF sf = afpin.readStructuredField();
-			assertTrue(sf instanceof BRG);
+        try (AfpInputStream afpin = new AfpInputStream(new FileInputStream("testdata/asciiAndEbcdicComment.afp"))) {
+            SF sf = afpin.readStructuredField();
+            assertTrue(sf instanceof BRG);
 
-			BRG brg = (BRG) sf;
-			assertEquals("RESGRP00", brg.getRGrpName());
+            BRG brg = (BRG) sf;
+            assertEquals("RESGRP00", brg.getRGrpName());
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof BRS);
-			BRS brs = (BRS) sf;
-			assertEquals("MYRES000", brs.getRSName());
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof BRS);
+            BRS brs = (BRS) sf;
+            assertEquals("MYRES000", brs.getRSName());
 
-			assertTrue(brs.getTriplets().get(2) instanceof Comment);
-			Comment comment = (Comment) brs.getTriplets().get(2);
-			assertEquals("This is ASCII", comment.getComment());
+            assertTrue(brs.getTriplets().get(2) instanceof Comment);
+            Comment comment = (Comment) brs.getTriplets().get(2);
+            assertEquals("This is ASCII", comment.getComment());
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof BPS);
-			BPS bps = (BPS) sf;
-			assertTrue(bps.getTriplets().getFirst() instanceof Comment);
-			comment = (Comment) bps.getTriplets().getFirst();
-			assertEquals("This is EBCDIC", comment.getComment());
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof BPS);
+            BPS bps = (BPS) sf;
+            assertTrue(bps.getTriplets().getFirst() instanceof Comment);
+            comment = (Comment) bps.getTriplets().getFirst();
+            assertEquals("This is EBCDIC", comment.getComment());
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof EPS);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof EPS);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof ERS);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof ERS);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof BRS);
-			brs = (BRS) sf;
-			assertEquals("MYRES001", brs.getRSName());
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof BRS);
+            brs = (BRS) sf;
+            assertEquals("MYRES001", brs.getRSName());
 
-			assertTrue(brs.getTriplets().get(1) instanceof Comment);
-			comment = (Comment) brs.getTriplets().get(1);
-			assertEquals("This is EBCDIC", comment.getComment());
-		}
+            assertTrue(brs.getTriplets().get(1) instanceof Comment);
+            comment = (Comment) brs.getTriplets().get(1);
+            assertEquals("This is EBCDIC", comment.getComment());
+        }
 
-	}
+    }
 
-	@Test
-	public void testDifferentCodePageOnTLE() throws IOException {
-		ByteArrayOutputStream bout;
-		try(AfpOutputStream aout = new AfpOutputStream(bout = new ByteArrayOutputStream())) {
+    @Test
+    public void testDifferentCodePageOnTLE() throws IOException {
+        ByteArrayOutputStream bout;
+        try (AfpOutputStream aout = new AfpOutputStream(bout = new ByteArrayOutputStream())) {
             final TLE tle = AfplibFactory.eINSTANCE.createTLE();
 
             final CGCSGID cgcsgid = AfplibFactory.eINSTANCE.createCGCSGID();
@@ -128,15 +130,15 @@ public class CodepageTest {
 
             tle.getTriplets().add(value);
             aout.writeStructuredField(tle);
-		}
+        }
 
-		byte[] data = bout.toByteArray();
-		// last 4 bytes of the TLE is the attribute value
-		String testString = new String(data, data.length-4, 4, Charset.forName("ASCII"));
-		assertEquals(" abc", testString);
+        byte[] data = bout.toByteArray();
+        // last 4 bytes of the TLE is the attribute value
+        String testString = new String(data, data.length - 4, 4, Charset.forName("ASCII"));
+        assertEquals(" abc", testString);
 
 
-		try(AfpOutputStream aout = new AfpOutputStream(bout = new ByteArrayOutputStream())) {
+        try (AfpOutputStream aout = new AfpOutputStream(bout = new ByteArrayOutputStream())) {
             final TLE tle = AfplibFactory.eINSTANCE.createTLE();
 
             final AttributeValue value = AfplibFactory.eINSTANCE.createAttributeValue();
@@ -144,43 +146,43 @@ public class CodepageTest {
 
             tle.getTriplets().add(value);
             aout.writeStructuredField(tle);
-		}
+        }
 
-		data = bout.toByteArray();
-		// last 4 bytes of the TLE is the attribute value
-		testString = new String(data, data.length-4, 4, Charset.forName("IBM500"));
-		assertEquals(" abc", testString);
-	}
-	
-   @Test
-   public void testCP1141SupportOnTLE() throws IOException {
-       
-       final ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        data = bout.toByteArray();
+        // last 4 bytes of the TLE is the attribute value
+        testString = new String(data, data.length - 4, 4, Charset.forName("IBM500"));
+        assertEquals(" abc", testString);
+    }
 
-       try (AfpOutputStream aout = new AfpOutputStream(baos)) {
-           final String TEST_VALUE = "[abcd]";
+    @Test
+    public void testCP1141SupportOnTLE() throws IOException {
 
-           final TLE tle = AfplibFactory.eINSTANCE.createTLE();
+        final ByteArrayOutputStream baos = new ByteArrayOutputStream();
 
-           final CGCSGID cgcsgid = AfplibFactory.eINSTANCE.createCGCSGID();
-           cgcsgid.setCPGID(1141);
-           cgcsgid.setGCSGID(695);
-           tle.getTriplets().add(cgcsgid);
+        try (AfpOutputStream aout = new AfpOutputStream(baos)) {
+            final String TEST_VALUE = "[abcd]";
 
-           final AttributeValue value = AfplibFactory.eINSTANCE.createAttributeValue();
-           value.setAttVal(TEST_VALUE);
+            final TLE tle = AfplibFactory.eINSTANCE.createTLE();
 
-           tle.getTriplets().add(value);
-           aout.writeStructuredField(tle);
+            final CGCSGID cgcsgid = AfplibFactory.eINSTANCE.createCGCSGID();
+            cgcsgid.setCPGID(1141);
+            cgcsgid.setGCSGID(695);
+            tle.getTriplets().add(cgcsgid);
+
+            final AttributeValue value = AfplibFactory.eINSTANCE.createAttributeValue();
+            value.setAttVal(TEST_VALUE);
+
+            tle.getTriplets().add(value);
+            aout.writeStructuredField(tle);
 
 
-           byte[] data = baos.toByteArray();
-           final String testString = new String(data, data.length - TEST_VALUE.length(), TEST_VALUE.length(), Charset.forName("CP1141"));
+            byte[] data = baos.toByteArray();
+            final String testString = new String(data, data.length - TEST_VALUE.length(), TEST_VALUE.length(), Charset.forName("CP1141"));
 
-           assertEquals(TEST_VALUE, testString);
+            assertEquals(TEST_VALUE, testString);
 
-       }
-   }
+        }
+    }
 
-	
+
 }

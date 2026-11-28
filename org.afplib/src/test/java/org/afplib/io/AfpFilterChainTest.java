@@ -11,27 +11,27 @@ import org.junit.Test;
 
 public class AfpFilterChainTest {
 
-	@Test
-	public void testNoop() throws IOException {
-		File in = new File("testdata/asciiComment.afp");
-		File out = File.createTempFile("test", ".afp");
-		out.delete();
-		out.deleteOnExit();
+    @Test
+    public void testNoop() throws IOException {
+        File in = new File("testdata/asciiComment.afp");
+        File out = File.createTempFile("test", ".afp");
+        out.delete();
+        out.deleteOnExit();
 
-		AfpFilterChain chain = new AfpFilterChain(in, out);
-		chain.filter(new ChainLink() {
+        AfpFilterChain chain = new AfpFilterChain(in, out);
+        chain.filter(new ChainLink() {
 
-			@Override
-			public boolean onStructuredField(Chain chain, SF sf) throws IOException {
-				chain.commit(this, sf);
-				return true;
-			}
+            @Override
+            public boolean onStructuredField(Chain chain, SF sf) throws IOException {
+                chain.commit(this, sf);
+                return true;
+            }
 
-			@Override
-			public boolean needTwoPass() {
-				return false;
-			}
-		});
+            @Override
+            public boolean needTwoPass() {
+                return false;
+            }
+        });
 
         try (AfpInputStream a1 = new AfpInputStream(new FileInputStream(in)); AfpInputStream a2 = new AfpInputStream(new FileInputStream(out))) {
 
@@ -42,93 +42,93 @@ public class AfpFilterChainTest {
             }
 
         }
-	}
+    }
 
-	@Test
-	public void testNoOutput() throws IOException {
-		File in = new File("testdata/asciiComment.afp");
+    @Test
+    public void testNoOutput() throws IOException {
+        File in = new File("testdata/asciiComment.afp");
 
-		AfpFilterChain chain = new AfpFilterChain(in, null);
-		chain.filter(new ChainLink() {
+        AfpFilterChain chain = new AfpFilterChain(in, null);
+        chain.filter(new ChainLink() {
 
-			@Override
-			public boolean onStructuredField(Chain chain, SF sf) throws IOException {
-				chain.commit(this, sf);
-				return true;
-			}
+            @Override
+            public boolean onStructuredField(Chain chain, SF sf) throws IOException {
+                chain.commit(this, sf);
+                return true;
+            }
 
-			@Override
-			public boolean needTwoPass() {
-				return false;
-			}
-		});
+            @Override
+            public boolean needTwoPass() {
+                return false;
+            }
+        });
 
-	}
+    }
 
-	@Test
-	public void testFilterStop() throws IOException {
-		File in = new File("testdata/asciiComment.afp");
+    @Test
+    public void testFilterStop() throws IOException {
+        File in = new File("testdata/asciiComment.afp");
 
-		AfpFilterChain chain = new AfpFilterChain(in, null);
-		chain.filter(new ChainLink() {
+        AfpFilterChain chain = new AfpFilterChain(in, null);
+        chain.filter(new ChainLink() {
 
-			private boolean once = false;
+            private boolean once = false;
 
-			@Override
-			public boolean onStructuredField(Chain chain, SF sf) throws IOException {
-				if(once) throw new IllegalAccessError();
-				chain.commit(this, sf);
-				once = true;
-				return false;
-			}
+            @Override
+            public boolean onStructuredField(Chain chain, SF sf) throws IOException {
+                if (once) throw new IllegalAccessError();
+                chain.commit(this, sf);
+                once = true;
+                return false;
+            }
 
-			@Override
-			public boolean needTwoPass() {
-				return false;
-			}
-		});
+            @Override
+            public boolean needTwoPass() {
+                return false;
+            }
+        });
 
-	}
+    }
 
-	@Test
-	public void testTwoFilterStop() throws IOException {
-		File in = new File("testdata/asciiComment.afp");
+    @Test
+    public void testTwoFilterStop() throws IOException {
+        File in = new File("testdata/asciiComment.afp");
 
-		AfpFilterChain chain = new AfpFilterChain(in, null);
-		chain.filter(new ChainLink() {
+        AfpFilterChain chain = new AfpFilterChain(in, null);
+        chain.filter(new ChainLink() {
 
-			private boolean once = false;
+            private boolean once = false;
 
-			@Override
-			public boolean onStructuredField(Chain chain, SF sf) throws IOException {
-				if(once) throw new IllegalAccessError();
-				chain.commit(this, sf);
-				once = true;
-				return false;
-			}
+            @Override
+            public boolean onStructuredField(Chain chain, SF sf) throws IOException {
+                if (once) throw new IllegalAccessError();
+                chain.commit(this, sf);
+                once = true;
+                return false;
+            }
 
-			@Override
-			public boolean needTwoPass() {
-				return false;
-			}
-		},new ChainLink() {
+            @Override
+            public boolean needTwoPass() {
+                return false;
+            }
+        }, new ChainLink() {
 
-			private boolean once = false;
+            private boolean once = false;
 
-			@Override
-			public boolean onStructuredField(Chain chain, SF sf) throws IOException {
-				if(once) throw new IllegalAccessError();
-				chain.commit(this, sf);
-				once = true;
-				return false;
-			}
+            @Override
+            public boolean onStructuredField(Chain chain, SF sf) throws IOException {
+                if (once) throw new IllegalAccessError();
+                chain.commit(this, sf);
+                once = true;
+                return false;
+            }
 
-			@Override
-			public boolean needTwoPass() {
-				return false;
-			}
-		});
+            @Override
+            public boolean needTwoPass() {
+                return false;
+            }
+        });
 
-	}
+    }
 
 }

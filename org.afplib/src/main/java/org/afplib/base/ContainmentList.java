@@ -10,7 +10,9 @@ import java.util.List;
 import java.util.Objects;
 import java.util.RandomAccess;
 
-/** An ordered list of distinct children. A child can belong to one list. */
+/**
+ * An ordered list of distinct children. A child can belong to one list.
+ */
 final class ContainmentList<T extends AfpObject> extends AbstractList<T> implements RandomAccess {
     private final AfpObject owner;
     private final List<T> children = new ArrayList<>();

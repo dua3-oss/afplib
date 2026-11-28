@@ -40,33 +40,33 @@ import org.junit.Test;
 
 public class SDFTest {
 
-	@Test
-	public void readSDF() throws IOException {
+    @Test
+    public void readSDF() throws IOException {
 
-		try (AfpInputStream afpin = new AfpInputStream(new FileInputStream("testdata/bim.afp"))) {
-			SF sf = afpin.readStructuredField();
-			assertTrue(sf instanceof BIM);
+        try (AfpInputStream afpin = new AfpInputStream(new FileInputStream("testdata/bim.afp"))) {
+            SF sf = afpin.readStructuredField();
+            assertTrue(sf instanceof BIM);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof BOG);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof BOG);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof OBD);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof OBD);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof OBP);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof OBP);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof MIO);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof MIO);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof IDD);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof IDD);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof EOG);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof EOG);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof IPD);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof IPD);
 //
 //			IPD ipd = (IPD) sf;
 //			assertEquals(10, ipd.getSdfs().size());
@@ -85,46 +85,46 @@ public class SDFTest {
 //			BandImage bands = (BandImage) ipd.getSdfs().get(8);
 //			assertEquals(4, bands.getRg().size());
 //
-		}
+        }
 
-	}
+    }
 
-	@Test
-	public void writeSDF() throws IOException {
+    @Test
+    public void writeSDF() throws IOException {
 
-		File ftmp = File.createTempFile("tmp", ".afp");
-		ftmp.deleteOnExit();
-		try (AfpOutputStream afpout = new AfpOutputStream(new FileOutputStream(ftmp));
-				AfpInputStream afpin = new AfpInputStream(new FileInputStream("testdata/bim.afp"))) {
-			SF sf;
-			while((sf = afpin.readStructuredField()) != null)
-				afpout.writeStructuredField(sf);
-		}
+        File ftmp = File.createTempFile("tmp", ".afp");
+        ftmp.deleteOnExit();
+        try (AfpOutputStream afpout = new AfpOutputStream(new FileOutputStream(ftmp));
+             AfpInputStream afpin = new AfpInputStream(new FileInputStream("testdata/bim.afp"))) {
+            SF sf;
+            while ((sf = afpin.readStructuredField()) != null)
+                afpout.writeStructuredField(sf);
+        }
 
-		try (AfpInputStream afpin = new AfpInputStream(new FileInputStream(ftmp))) {
-			SF sf = afpin.readStructuredField();
-			assertTrue(sf instanceof BIM);
+        try (AfpInputStream afpin = new AfpInputStream(new FileInputStream(ftmp))) {
+            SF sf = afpin.readStructuredField();
+            assertTrue(sf instanceof BIM);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof BOG);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof BOG);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof OBD);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof OBD);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof OBP);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof OBP);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof MIO);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof MIO);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof IDD);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof IDD);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof EOG);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof EOG);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof IPD);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof IPD);
 
 //			IPD ipd = (IPD) sf;
 //			assertEquals(10, ipd.getSdfs().size());
@@ -143,39 +143,39 @@ public class SDFTest {
 //			BandImage bands = (BandImage) ipd.getSdfs().get(8);
 //			assertEquals(4, bands.getRg().size());
 
-		}
+        }
 
-	}
+    }
 
-	@Test
-	public void testBIMwithSpanningIPD() throws IOException {
+    @Test
+    public void testBIMwithSpanningIPD() throws IOException {
 
-		try (AfpInputStream afpin = new AfpInputStream(new FileInputStream("testdata/IPDSpan.afp"))) {
-			SF sf = afpin.readStructuredField();
-			assertTrue(sf instanceof BIM);
+        try (AfpInputStream afpin = new AfpInputStream(new FileInputStream("testdata/IPDSpan.afp"))) {
+            SF sf = afpin.readStructuredField();
+            assertTrue(sf instanceof BIM);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof BOG);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof BOG);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof OBD);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof OBD);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof OBP);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof OBP);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof MIO);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof MIO);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof IDD);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof IDD);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof EOG);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof EOG);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof IPD);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof IPD);
 
-			IPD ipd = (IPD) sf;
+            IPD ipd = (IPD) sf;
 //			assertEquals(7, ipd.getSdfs().size());
 //
 //			assertTrue(ipd.getSdfs().get(0) instanceof BeginSegment);
@@ -186,30 +186,30 @@ public class SDFTest {
 //			assertTrue(ipd.getSdfs().get(5) instanceof ImageLUTID);
 //			assertTrue(ipd.getSdfs().get(6) instanceof ImageData);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof IPD);
-			ipd = (IPD) sf;
-			// ipd contains just image data no sdf
-			// TODO
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof IPD);
+            ipd = (IPD) sf;
+            // ipd contains just image data no sdf
+            // TODO
 //			assertNotNull(ipd.getImageData());
 //			assertEquals(5039, ipd.getImageData().length);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof IPD);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof IPD);
 
-			ipd = (IPD) sf;
+            ipd = (IPD) sf;
 //			assertEquals(2, ipd.getSdfs().size());
 //			assertTrue(ipd.getSdfs().get(0) instanceof EndImage);
 //			assertTrue(ipd.getSdfs().get(1) instanceof EndSegment);
 
-			sf = afpin.readStructuredField();
-			assertTrue(sf instanceof EIM);
+            sf = afpin.readStructuredField();
+            assertTrue(sf instanceof EIM);
 
-			sf = afpin.readStructuredField();
-			assertNull(sf);
+            sf = afpin.readStructuredField();
+            assertNull(sf);
 
-		}
+        }
 
-	}
+    }
 
 }

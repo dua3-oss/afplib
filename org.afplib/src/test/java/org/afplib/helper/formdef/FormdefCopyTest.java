@@ -18,7 +18,7 @@ public class FormdefCopyTest {
     public void renamingKeepsIndependentCopiesOfTheMediumMapEnvelope() {
         var begin = new BMM();
         begin.setMMName("ORIGINAL");
-        begin.setRawData(new byte[] { 1, 2, 3 });
+        begin.setRawData(new byte[]{1, 2, 3});
         var comment = new Comment();
         comment.setComment("Original comment");
         begin.getTriplets().add(comment);
@@ -27,7 +27,7 @@ public class FormdefCopyTest {
         end.setMMName("ORIGINAL");
 
         Formdef formdef = new FormdefImpl();
-        formdef.add("NEW-NAME", new SF[] { begin, end });
+        formdef.add("NEW-NAME", new SF[]{begin, end});
 
         SF[] copy = formdef.findByName("NEW-NAME").getSfs();
         var copiedBegin = (BMM) copy[0];

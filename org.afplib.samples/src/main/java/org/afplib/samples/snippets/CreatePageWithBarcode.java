@@ -76,46 +76,46 @@ import org.afplib.io.AfpOutputStream;
  */
 public class CreatePageWithBarcode {
 
-	public void createAFPwithPage(AfpOutputStream out) throws IOException {
+    public void createAFPwithPage(AfpOutputStream out) throws IOException {
 
-		int xpos = 100;
-		int ypos = 100;
+        int xpos = 100;
+        int ypos = 100;
 
-		byte[] data = new byte[] { 0x00, 0x00, 0x12, 0x00, 0x12, 0x00, 0x00, 0x00, 0x00, 0x00,  // some DMC specific introducer - see BCOCA spec
-				0x30, 0x30, 0x31, 0x30, 0x30, 0x31, 0x30, 0x31,             // actual data encoded in EBCDIC starts this line
-				0x30, 0x30, 0x36, 0x34, 0x31, 0x30, 0x30, 0x30, 0x30, 0x35,
-				0x35, 0x31, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30,
-				0x30, 0x30, 0x30, 0x30, 0x30, 0x30 };
+        byte[] data = new byte[]{0x00, 0x00, 0x12, 0x00, 0x12, 0x00, 0x00, 0x00, 0x00, 0x00,  // some DMC specific introducer - see BCOCA spec
+                0x30, 0x30, 0x31, 0x30, 0x30, 0x31, 0x30, 0x31,             // actual data encoded in EBCDIC starts this line
+                0x30, 0x30, 0x36, 0x34, 0x31, 0x30, 0x30, 0x30, 0x30, 0x35,
+                0x35, 0x31, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30,
+                0x30, 0x30, 0x30, 0x30, 0x30, 0x30};
 
-		BDT bdt = AfpBuilder.of(BDT::new)											// Begin Document
-				.with(BDT::setDocName, "MYFIRST")
-				.withMember(BDT::getTriplets, AfpBuilder.of(CGCSGID::new)
-						.with(CGCSGID::setGCSGID, 65535)
-						.with(CGCSGID::setCPGID, 500)            // Encode all CHARs in EBCDIC
-						.build())
-				.build();
+        BDT bdt = AfpBuilder.of(BDT::new)                                            // Begin Document
+                .with(BDT::setDocName, "MYFIRST")
+                .withMember(BDT::getTriplets, AfpBuilder.of(CGCSGID::new)
+                        .with(CGCSGID::setGCSGID, 65535)
+                        .with(CGCSGID::setCPGID, 500)            // Encode all CHARs in EBCDIC
+                        .build())
+                .build();
 
-		BPG bpg = AfpBuilder.of(BPG::new)											// Begin Page
-				.with(BPG::setPageName, "00000001")
-				.build();
+        BPG bpg = AfpBuilder.of(BPG::new)                                            // Begin Page
+                .with(BPG::setPageName, "00000001")
+                .build();
 
-		BAG bag = AfpBuilder.of(BAG::new)											// Active Environment Group
-				.build();
+        BAG bag = AfpBuilder.of(BAG::new)                                            // Active Environment Group
+                .build();
 
-		PGD pgd = AfpBuilder.of(PGD::new)											// Page descriptor
-				.with(PGD::setXpgBase, PGDXpgBase.CONST10INCHES_VALUE)
-				.with(PGD::setYpgBase, PGDYpgBase.CONST10INCHES_VALUE)
-				.with(PGD::setXpgUnits, 14400)					// 1440 dpi resolution
-				.with(PGD::setYpgUnits, 14400)					// 1440 dpi resolution
-				.with(PGD::setXpgSize, 12240)					// 8.5 inch
-				.with(PGD::setYpgSize, 15840)					// 11 inch
-				.with(PGD::setReserved, 0)
-				.build();
+        PGD pgd = AfpBuilder.of(PGD::new)                                            // Page descriptor
+                .with(PGD::setXpgBase, PGDXpgBase.CONST10INCHES_VALUE)
+                .with(PGD::setYpgBase, PGDYpgBase.CONST10INCHES_VALUE)
+                .with(PGD::setXpgUnits, 14400)                    // 1440 dpi resolution
+                .with(PGD::setYpgUnits, 14400)                    // 1440 dpi resolution
+                .with(PGD::setXpgSize, 12240)                    // 8.5 inch
+                .with(PGD::setYpgSize, 15840)                    // 11 inch
+                .with(PGD::setReserved, 0)
+                .build();
 
-		EAG eag = AfpBuilder.of(EAG::new)
-				.build();
+        EAG eag = AfpBuilder.of(EAG::new)
+                .build();
 
-		BBC bbc = AfpBuilder.of(BBC::new).build();
+        BBC bbc = AfpBuilder.of(BBC::new).build();
 
         BOG bog = AfpBuilder.of(BOG::new)
                 .build();
@@ -160,52 +160,52 @@ public class CreatePageWithBarcode {
                 .build();
 
         BDD bdd = AfpBuilder.of(BDD::new)
-		.with(BDD::setUBASE, BDDUBASE.CONST10IN_VALUE)
-		.with(BDD::setReserved, 0)
-		.with(BDD::setXUPUB, 3000) // 300 dpi
-		.with(BDD::setYUPUB, 300)
-		.with(BDD::setXEXTENT, 65535)
-		.with(BDD::setYEXTENT, 65535)
-		.with(BDD::setReserved2, 0)
-		.with(BDD::setTYPE, BDDTYPE.CONST_DATA_MATRIX_VALUE)
-		.with(BDD::setMOD, 0)
-		.with(BDD::setLID, 255)
-		.with(BDD::setCOLOR, BDDCOLOR.CONST_DEVICEDEFAULT_VALUE)
-		.with(BDD::setMODULEWIDTH, 16)
-		.with(BDD::setELEMENTHEIGHT, 65535)
-		.build();
+                .with(BDD::setUBASE, BDDUBASE.CONST10IN_VALUE)
+                .with(BDD::setReserved, 0)
+                .with(BDD::setXUPUB, 3000) // 300 dpi
+                .with(BDD::setYUPUB, 300)
+                .with(BDD::setXEXTENT, 65535)
+                .with(BDD::setYEXTENT, 65535)
+                .with(BDD::setReserved2, 0)
+                .with(BDD::setTYPE, BDDTYPE.CONST_DATA_MATRIX_VALUE)
+                .with(BDD::setMOD, 0)
+                .with(BDD::setLID, 255)
+                .with(BDD::setCOLOR, BDDCOLOR.CONST_DEVICEDEFAULT_VALUE)
+                .with(BDD::setMODULEWIDTH, 16)
+                .with(BDD::setELEMENTHEIGHT, 65535)
+                .build();
 
         EOG eog = AfpBuilder.of(EOG::new)
                 .build();
 
         BDA bda = AfpBuilder.of(BDA::new)
-		.with(BDA::setFlags, 128) // No HRI, no Asterisk
-		.with(BDA::setXoffset, 1)
-		.with(BDA::setYoffset, 1)
-		.with(BDA::setData, data)
-		.build();
+                .with(BDA::setFlags, 128) // No HRI, no Asterisk
+                .with(BDA::setXoffset, 1)
+                .with(BDA::setYoffset, 1)
+                .with(BDA::setData, data)
+                .build();
 
-		EBC ebc = AfpBuilder.of(EBC::new)											// End Page
-				.build();
+        EBC ebc = AfpBuilder.of(EBC::new)                                            // End Page
+                .build();
 
-		EPG epg = AfpBuilder.of(EPG::new)											// End Page
-				.build();
+        EPG epg = AfpBuilder.of(EPG::new)                                            // End Page
+                .build();
 
-		EDT edt = AfpBuilder.of(EDT::new)											// End Document
-				.build();
+        EDT edt = AfpBuilder.of(EDT::new)                                            // End Document
+                .build();
 
 
-		for(SF sf : Arrays.asList(bdt, bpg, bag, pgd, eag, bbc, bog, obd, obp, mbc, bdd, eog, bda, ebc, epg, edt)) {
-			out.writeStructuredField(sf);
-		}
-	}
+        for (SF sf : Arrays.asList(bdt, bpg, bag, pgd, eag, bbc, bog, obd, obp, mbc, bdd, eog, bda, ebc, epg, edt)) {
+            out.writeStructuredField(sf);
+        }
+    }
 
-	public static void main(String[] args) {
-		try {
-			new CreatePageWithBarcode().createAFPwithPage(new AfpOutputStream(new FileOutputStream("testbcoca.afp")));
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}
+    public static void main(String[] args) {
+        try {
+            new CreatePageWithBarcode().createAFPwithPage(new AfpOutputStream(new FileOutputStream("testbcoca.afp")));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
 }

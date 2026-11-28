@@ -20,77 +20,77 @@ import org.afplib.io.Filter;
 
 public class Anonymizer {
 
-	private static final String VOWELS = "aeiou";
-	private static final String CONSONANTS = "bcdfghklmnpst";
-	private static final String DIGITS = "0123456789";
+    private static final String VOWELS = "aeiou";
+    private static final String CONSONANTS = "bcdfghklmnpst";
+    private static final String DIGITS = "0123456789";
 
-	private static Random random = new Random();
+    private static Random random = new Random();
 
-	private static char getRandom(String characters) {
-		int index = random.nextInt(characters.length());
-		char c = characters.charAt(index);
-		return c;
-	}
+    private static char getRandom(String characters) {
+        int index = random.nextInt(characters.length());
+        char c = characters.charAt(index);
+        return c;
+    }
 
-	static void anonymize(TRN trn) {
-		Charset charset = Charset.forName("IBM500");
-		StringBuilder text = new StringBuilder(new String(trn.getTRNDATA(), charset));
+    static void anonymize(TRN trn) {
+        Charset charset = Charset.forName("IBM500");
+        StringBuilder text = new StringBuilder(new String(trn.getTRNDATA(), charset));
 
-		boolean addConsonant = true;
-		for(int i = 0; i < text.length(); i++) {
-			char c = text.charAt(i);
+        boolean addConsonant = true;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
 
-			boolean isUpperCase = Character.isUpperCase(c);
-			if (isUpperCase) {
-				c = Character.toLowerCase(c);
-			}
-			if ('a' <= c && c <= 'z') {
-				if (addConsonant) {
-					c = getRandom(CONSONANTS);
-					addConsonant = false;
-				} else {
-					c = getRandom(VOWELS);
-					addConsonant = true;
-				}
-			} else if ('0' <= c && c <= '9') {
-				c = getRandom(DIGITS);
-				addConsonant = true;
-			} else {
-				c = 'x';
-				addConsonant = true;
-			}
-			if (isUpperCase) {
-				c = Character.toUpperCase(c);
-			}
-			text.replace(i, i + 1, ""+c);
-		}
-		byte[] s = text.toString().getBytes(charset);
-		trn.setTRNDATA(s);
-	}
-	
-	public static void main(String[] args) {
-		try (AfpInputStream in = new AfpInputStream(
-				new BufferedInputStream(new FileInputStream(args[0])));
-				AfpOutputStream out = new AfpOutputStream(
-						new BufferedOutputStream(new FileOutputStream(args[1])))) {
+            boolean isUpperCase = Character.isUpperCase(c);
+            if (isUpperCase) {
+                c = Character.toLowerCase(c);
+            }
+            if ('a' <= c && c <= 'z') {
+                if (addConsonant) {
+                    c = getRandom(CONSONANTS);
+                    addConsonant = false;
+                } else {
+                    c = getRandom(VOWELS);
+                    addConsonant = true;
+                }
+            } else if ('0' <= c && c <= '9') {
+                c = getRandom(DIGITS);
+                addConsonant = true;
+            } else {
+                c = 'x';
+                addConsonant = true;
+            }
+            if (isUpperCase) {
+                c = Character.toUpperCase(c);
+            }
+            text.replace(i, i + 1, "" + c);
+        }
+        byte[] s = text.toString().getBytes(charset);
+        trn.setTRNDATA(s);
+    }
 
-			AfpFilter.filter(in, out, (Filter) sf -> {
-                switch(sf.getId()) {
-                case SFName.PTX_VALUE:
-                    PTX ptx = (PTX) sf;
-                    for(Triplet t : ptx.getCS()) {
-                        if(t instanceof TRN) {
-                            anonymize((TRN) t);
+    public static void main(String[] args) {
+        try (AfpInputStream in = new AfpInputStream(
+                new BufferedInputStream(new FileInputStream(args[0])));
+             AfpOutputStream out = new AfpOutputStream(
+                     new BufferedOutputStream(new FileOutputStream(args[1])))) {
+
+            AfpFilter.filter(in, out, (Filter) sf -> {
+                switch (sf.getId()) {
+                    case SFName.PTX_VALUE:
+                        PTX ptx = (PTX) sf;
+                        for (Triplet t : ptx.getCS()) {
+                            if (t instanceof TRN) {
+                                anonymize((TRN) t);
+                            }
                         }
-                    }
-                    return Filter.STATE.MODIFIED;
+                        return Filter.STATE.MODIFIED;
                 }
                 return Filter.STATE.UNTOUCHED;
             });
-			
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}
-	
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 }

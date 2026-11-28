@@ -7,35 +7,47 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/** A structured field, triplet, repeating group, or AFP document. */
+/**
+ * A structured field, triplet, repeating group, or AFP document.
+ */
 public abstract class AfpObject {
     ContainmentList<?> container;
 
-    /** Returns the containing object, or null for a detached object. */
+    /**
+     * Returns the containing object, or null for a detached object.
+     */
     public final AfpObject parent() {
         return container == null ? null : container.owner();
     }
 
-    /** Returns the current scalar attributes in model order. */
+    /**
+     * Returns the current scalar attributes in model order.
+     */
     public final Map<String, Object> attributes() {
         Map<String, Object> attributes = new LinkedHashMap<>();
         collectAttributes(attributes);
         return Collections.unmodifiableMap(attributes);
     }
 
-    /** Returns a snapshot of the immediate children in model order. */
+    /**
+     * Returns a snapshot of the immediate children in model order.
+     */
     public final List<AfpObject> contents() {
         return childLists().stream().<AfpObject>flatMap(List::stream).toList();
     }
 
-    /** Copies the object, including its children and mutable byte arrays. */
+    /**
+     * Copies the object, including its children and mutable byte arrays.
+     */
     public final AfpObject deepCopy() {
         AfpObject copy = newInstance();
         copyInto(copy);
         return copy;
     }
 
-    /** Compares model types, attribute values, and ordered child lists. */
+    /**
+     * Compares model types, attribute values, and ordered child lists.
+     */
     public final boolean sameContent(AfpObject other) {
         if (this == other) {
             return true;

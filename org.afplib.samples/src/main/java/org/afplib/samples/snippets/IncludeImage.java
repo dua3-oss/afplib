@@ -70,19 +70,19 @@ public class IncludeImage {
         int dpi = 300; // TODO adjust to image content
         int width = 712;
         int height = 498;
-        
-        byte[] imageType = new byte[] { 0x06, 0x07, 0x2B, 0x12, 0x00, 0x04, 0x01, 0x01, 0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+        byte[] imageType = new byte[]{0x06, 0x07, 0x2B, 0x12, 0x00, 0x04, 0x01, 0x01, 0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
         String ext = image.getName().substring(image.getName().indexOf('.'));
-        
+
         // TODO if image is not a tiff change imageType
-        
+
         out.writeStructuredField(AfpBuilder.of(BRG::new)
                 .withMember(BRG::getTriplets, AfpBuilder.of(CGCSGID::new)
                         .with(CGCSGID::setCPGID, 500)            // EBCDIC encoding
                         .with(CGCSGID::setGCSGID, 65535)
                         .build())
                 .build());
-        
+
         out.writeStructuredField(AfpBuilder.of(BRS::new)
                 .withMember(BRS::getTriplets, AfpBuilder.of(ObjectClassification::new)
                         .with(ObjectClassification::setObjClass, ObjectClassificationObjClass.CONST_TIMEINVARIANT_VALUE)
@@ -91,11 +91,11 @@ public class IncludeImage {
                         .build())
                 .withMember(BRS::getTriplets, AfpBuilder.of(ResourceObjectType::new)
                         .with(ResourceObjectType::setObjType, ResourceObjectTypeObjType.CONST_OBJECT_CONTAINER_VALUE)
-                        .with(ResourceObjectType::setConData, new byte [] { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 })
+                        .with(ResourceObjectType::setConData, new byte[]{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00})
                         .build())
                 .with(BRS::setRSName, "OC000001")
                 .build());
-        
+
         out.writeStructuredField(AfpBuilder.of(BOC::new)
                 .with(BOC::setObjCName, "OC000001")
                 .withMember(BOC::getTriplets, AfpBuilder.of(ObjectClassification::new)
@@ -124,7 +124,7 @@ public class IncludeImage {
                         .with(ObjectAreaSize::setYoaSize, height)
                         .build())
                 .build());
-        
+
         out.writeStructuredField(AfpBuilder.of(OBP::new)
                 .with(OBP::setOAPosID, 1)
                 .with(OBP::setRGLength, OBPRGLength.CONST_LENGTH23_VALUE)
@@ -151,36 +151,36 @@ public class IncludeImage {
                 .build());
 
         // now read image content into OCD but max 32k per structured field
-        try(BufferedInputStream in = new BufferedInputStream(new FileInputStream(image))) {
+        try (BufferedInputStream in = new BufferedInputStream(new FileInputStream(image))) {
 
             long toRead = image.length();
             byte[] buffer = new byte[32000];
-            
-            while(toRead > 0) {
+
+            while (toRead > 0) {
                 int len = in.read(buffer);
-                if(len <= 0) break;
-                
+                if (len <= 0) break;
+
                 byte[] b = new byte[len];
-                
+
                 System.arraycopy(buffer, 0, b, 0, len);
-                
+
                 OCD ocd = AfplibFactory.eINSTANCE.createOCD();
                 ocd.setObjCdat(b);
                 out.writeStructuredField(ocd);
-                
+
                 toRead -= len;
             }
-            
+
         }
-        
+
         out.writeStructuredField(AfpBuilder.of(EOC::new).build());
-        
+
         out.writeStructuredField(AfpBuilder.of(ERS::new).build());
 
         out.writeStructuredField(AfpBuilder.of(ERG::new).build());
 
         // End of resource group containing the image as an object container
-        
+
         out.writeStructuredField(AfpBuilder.of(BDT::new)                            // Begin Document
                 .with(BDT::setDocName, "MYFIRST")
                 .withMember(BDT::getTriplets, AfpBuilder.of(CGCSGID::new)
@@ -195,7 +195,7 @@ public class IncludeImage {
 
         out.writeStructuredField(AfpBuilder.of(BAG::new)                          // Active Environment Group
                 .build());
-        
+
         out.writeStructuredField(AfpBuilder.of(MDR::new)
                 .withMember(MDR::getRG, AfpBuilder.of(MDRRG::new)
                         .withMember(MDRRG::getTriplets, AfpBuilder.of(FullyQualifiedName::new)
@@ -250,7 +250,7 @@ public class IncludeImage {
                         .with(ObjectAreaSize::setYoaSize, height)
                         .build())
                 .build());
-        
+
         out.writeStructuredField(AfpBuilder.of(EPG::new).build());
 
         out.writeStructuredField(AfpBuilder.of(EDT::new).build());

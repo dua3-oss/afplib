@@ -12,57 +12,57 @@ import org.afplib.base.Triplet;
 
 public class SDFHelper {
 
-	public static IPD[] sdf2ipds(List<Triplet> triplets) {
+    public static IPD[] sdf2ipds(List<Triplet> triplets) {
 
-		List<IPD> ipds = new LinkedList<>();
+        List<IPD> ipds = new LinkedList<>();
 
-		StructuredFieldFactory factory = new StructuredFieldFactory();
-		byte[] iddbuffer = new byte[32000];
-		byte[] buffer = new byte[32000];
+        StructuredFieldFactory factory = new StructuredFieldFactory();
+        byte[] iddbuffer = new byte[32000];
+        byte[] buffer = new byte[32000];
 
-		int pos = 0;
-		for(Triplet t : triplets) {
+        int pos = 0;
+        for (Triplet t : triplets) {
 
-			int length = factory.binary_sdf(buffer, 0, Arrays.asList(t));
+            int length = factory.binary_sdf(buffer, 0, Arrays.asList(t));
 
-			if(pos + length >= iddbuffer.length) {
-				ipds.add(createIPD(iddbuffer, pos));
-				pos = 0;
-			}
+            if (pos + length >= iddbuffer.length) {
+                ipds.add(createIPD(iddbuffer, pos));
+                pos = 0;
+            }
 
-			System.arraycopy(buffer, 0, iddbuffer, pos, length);
-			pos += length;
+            System.arraycopy(buffer, 0, iddbuffer, pos, length);
+            pos += length;
 
-		}
-		ipds.add(createIPD(iddbuffer, pos));
+        }
+        ipds.add(createIPD(iddbuffer, pos));
 
-		return (IPD[]) ipds.toArray(new IPD[ipds.size()]);
-	}
+        return (IPD[]) ipds.toArray(new IPD[ipds.size()]);
+    }
 
-	public static Triplet[] ipds2sdf(List<IPD> ipds) {
-		List<Triplet> result = new LinkedList<>();
+    public static Triplet[] ipds2sdf(List<IPD> ipds) {
+        List<Triplet> result = new LinkedList<>();
 
-		ByteArrayOutputStream bout = new ByteArrayOutputStream();
-		for(IPD ipd : ipds) {
-			try {
-				bout.write(ipd.getIOCAdat());
-			} catch (IOException e) {}
-		}
+        ByteArrayOutputStream bout = new ByteArrayOutputStream();
+        for (IPD ipd : ipds) {
+            try {
+                bout.write(ipd.getIOCAdat());
+            } catch (IOException e) {}
+        }
 
-		byte[] buffer = bout.toByteArray();
+        byte[] buffer = bout.toByteArray();
 
-		StructuredFieldFactory factory = new StructuredFieldFactory();
-		factory.sdf(result, buffer, 0, buffer.length);
+        StructuredFieldFactory factory = new StructuredFieldFactory();
+        factory.sdf(result, buffer, 0, buffer.length);
 
-		return (Triplet[]) result.toArray(new Triplet[result.size()]);
-	}
+        return (Triplet[]) result.toArray(new Triplet[result.size()]);
+    }
 
-	private static IPD createIPD(byte[] iddbuffer, int pos) {
-		byte[] buf = new byte[pos];
-		System.arraycopy(iddbuffer, 0, buf, 0, pos);
-		IPD ipd = AfplibFactory.eINSTANCE.createIPD();
-		ipd.setIOCAdat(buf);
-		return ipd;
-	}
+    private static IPD createIPD(byte[] iddbuffer, int pos) {
+        byte[] buf = new byte[pos];
+        System.arraycopy(iddbuffer, 0, buf, 0, pos);
+        IPD ipd = AfplibFactory.eINSTANCE.createIPD();
+        ipd.setIOCAdat(buf);
+        return ipd;
+    }
 
 }

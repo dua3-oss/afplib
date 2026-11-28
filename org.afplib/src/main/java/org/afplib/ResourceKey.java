@@ -21,230 +21,230 @@ import org.afplib.base.Triplet;
  *
  */
 public class ResourceKey {
-	int type;
-	String name;
-	String objId;
+    int type;
+    String name;
+    String objId;
 
-	public ResourceKey(int type, String name) {
-		init(type, name, null);
-	}
-
-	public ResourceKey(int type, String name, byte[] objId) {
-		String id = "";
-		for(byte o : objId)
-			id+=String.format("%02x", o);
-		init(type, name, id);
-	}
-
-    public ResourceKey(ResourceObjectTypeObjType type, String objName) {
-		this(type.getValue(), objName);
-	}
-
-	public ResourceKey(int type, String name, String objId) {
-		init(type, name, objId == null ? null : objId.toLowerCase());
-	}
-
-    public ResourceKey(ResourceObjectTypeObjType type, String objName,
-			byte[] regObjId) {
-		this(type.getValue(), objName, regObjId);
-	}
-
-    public ResourceKey(ResourceObjectTypeObjType type, String objName,
-    		String regObjId) {
-		this(type.getValue(), objName, regObjId);
-	}
-
-	private void init(int type, String name, String objId) {
-		this.type = type;
-		this.name = name;
-		this.objId = objId;
+    public ResourceKey(int type, String name) {
+        init(type, name, null);
     }
 
-	public int getType() {
-		return type;
-	}
+    public ResourceKey(int type, String name, byte[] objId) {
+        String id = "";
+        for (byte o : objId)
+            id += String.format("%02x", o);
+        init(type, name, id);
+    }
 
-	public String getName() {
-		return name;
-	}
+    public ResourceKey(ResourceObjectTypeObjType type, String objName) {
+        this(type.getValue(), objName);
+    }
 
-	public String getObjId() {
-		return objId;
-	}
+    public ResourceKey(int type, String name, String objId) {
+        init(type, name, objId == null ? null : objId.toLowerCase());
+    }
 
-	public boolean matches(BRS brs) {
-		if(brs == null) return false;
+    public ResourceKey(ResourceObjectTypeObjType type, String objName,
+                       byte[] regObjId) {
+        this(type.getValue(), objName, regObjId);
+    }
 
-		int brsType = -1;
-		String rsName = brs.getRSName();
-		ObjectClassification clazz = null;
+    public ResourceKey(ResourceObjectTypeObjType type, String objName,
+                       String regObjId) {
+        this(type.getValue(), objName, regObjId);
+    }
 
-		for(Object m : brs.getTriplets()) {
-			if(m instanceof ResourceObjectType) {
-				brsType = ((ResourceObjectType)m).getObjType();
-			}
-			if(m instanceof FullyQualifiedName
-					&& ((FullyQualifiedName) m).getFQNType() == FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE) {
-				rsName = ((FullyQualifiedName)m).getFQName();
-			}
-			if(m instanceof ObjectClassification) {
-				clazz = (ObjectClassification) m;
-			}
-		}
+    private void init(int type, String name, String objId) {
+        this.type = type;
+        this.name = name;
+        this.objId = objId;
+    }
 
-		if (type != brsType) {
-			return false;
-		}
+    public int getType() {
+        return type;
+    }
 
-		if (name == null) {
-			if (rsName != null) {
-				return false;
-			}
-		} else if (!name.equals(rsName)) {
-			return false;
-		}
+    public String getName() {
+        return name;
+    }
 
-		if (objId == null) {
-			if (clazz != null) {
-				return false;
-			}
-		} else {
-			if(clazz == null) return false;
-			String rsObjId = null;
-			rsObjId = "";
-			for(byte o : clazz.getRegObjId()) {
-				rsObjId+=String.format("%02x", o);
-			}
+    public String getObjId() {
+        return objId;
+    }
 
-			if (!objId.equals(rsObjId)) {
-				return false;
-			}
-		}
+    public boolean matches(BRS brs) {
+        if (brs == null) return false;
 
-		return true;
-	}
+        int brsType = -1;
+        String rsName = brs.getRSName();
+        ObjectClassification clazz = null;
 
-	@Override
-	public int hashCode() {
-		final int prime = 31;
-		int result = 1;
-		result = prime * result + ((name == null) ? 0 : name.hashCode());
-		result = prime * result + ((objId == null) ? 0 : objId.hashCode());
-		result = prime * result + type;
-		return result;
-	}
+        for (Object m : brs.getTriplets()) {
+            if (m instanceof ResourceObjectType) {
+                brsType = ((ResourceObjectType) m).getObjType();
+            }
+            if (m instanceof FullyQualifiedName
+                    && ((FullyQualifiedName) m).getFQNType() == FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE) {
+                rsName = ((FullyQualifiedName) m).getFQName();
+            }
+            if (m instanceof ObjectClassification) {
+                clazz = (ObjectClassification) m;
+            }
+        }
 
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj)
-			return true;
-		if (obj == null)
-			return false;
-		if (getClass() != obj.getClass())
-			return false;
-		ResourceKey other = (ResourceKey) obj;
-		if (name == null) {
-			if (other.name != null)
-				return false;
-		} else if (!name.equals(other.name))
-			return false;
-		if (objId == null) {
-			if (other.objId != null)
-				return false;
-		} else if (!objId.equals(other.objId))
-			return false;
-		if (type != other.type)
-			return false;
-		return true;
-	}
+        if (type != brsType) {
+            return false;
+        }
 
-	@Override
-	public String toString() {
-		return "ResourceKey [type=" + type + ", name=" + name + ", objId="
-				+ objId + "]";
-	}
+        if (name == null) {
+            if (rsName != null) {
+                return false;
+            }
+        } else if (!name.equals(rsName)) {
+            return false;
+        }
 
-	public static ResourceKey toResourceKey(BRS brs) {
-		if(brs == null) return null;
+        if (objId == null) {
+            if (clazz != null) {
+                return false;
+            }
+        } else {
+            if (clazz == null) return false;
+            String rsObjId = null;
+            rsObjId = "";
+            for (byte o : clazz.getRegObjId()) {
+                rsObjId += String.format("%02x", o);
+            }
 
-		int brsType = -1;
-		String rsName = brs.getRSName();
-		String rsObjId = null;
+            if (!objId.equals(rsObjId)) {
+                return false;
+            }
+        }
 
-		for(Object m : brs.getTriplets()) {
-			if(m instanceof ResourceObjectType) {
-				brsType = ((ResourceObjectType)m).getObjType();
-			}
-			if(m instanceof FullyQualifiedName
-					&& ((FullyQualifiedName) m).getFQNType() == FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE) {
-				rsName = ((FullyQualifiedName)m).getFQName();
-			}
-			if(m instanceof ObjectClassification) {
-				rsObjId = "";
-				for(byte o : ((ObjectClassification)m).getRegObjId())
-					rsObjId+=String.format("%02x", o);
-			}
-		}
-		if(brsType == -1) return null;
-		if(rsObjId != null) return new ResourceKey(brsType, rsName, rsObjId);
-		return new ResourceKey(brsType, rsName);
-	}
+        return true;
+    }
 
-	public static ResourceKey toResourceKey(IPO ipo) {
-		String objName = ipo.getOvlyName();
-		objName = overrideGID(ipo.getTriplets(), objName);
-		return new ResourceKey(ResourceObjectTypeObjType.CONST_OVERLAY, objName);
-	}
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((name == null) ? 0 : name.hashCode());
+        result = prime * result + ((objId == null) ? 0 : objId.hashCode());
+        result = prime * result + type;
+        return result;
+    }
 
-	public static ResourceKey toResourceKey(IPS ips) {
-		String objName = ips.getPsegName();
-		objName = overrideGID(ips.getTriplets(), objName);
-		return new ResourceKey(ResourceObjectTypeObjType.CONST_PAGE_SEGMENT, objName);
-	}
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        ResourceKey other = (ResourceKey) obj;
+        if (name == null) {
+            if (other.name != null)
+                return false;
+        } else if (!name.equals(other.name))
+            return false;
+        if (objId == null) {
+            if (other.objId != null)
+                return false;
+        } else if (!objId.equals(other.objId))
+            return false;
+        if (type != other.type)
+            return false;
+        return true;
+    }
 
-	public static ResourceKey toResourceKey(IOB iob) {
-		IOBObjType type = IOBObjType.get(iob.getObjType());
-		if(type == null) return null;
+    @Override
+    public String toString() {
+        return "ResourceKey [type=" + type + ", name=" + name + ", objId="
+                + objId + "]";
+    }
 
-		ResourceKey key = null;
-		String objName = iob.getObjName();
+    public static ResourceKey toResourceKey(BRS brs) {
+        if (brs == null) return null;
 
-		objName = overrideGID(iob.getTriplets(), objName);
+        int brsType = -1;
+        String rsName = brs.getRSName();
+        String rsObjId = null;
 
-		switch(type) {
-		case CONST_BAR_CODE_BCOCA:
-			key = new ResourceKey(ResourceObjectTypeObjType.CONST_BCOCA, objName);
-			break;
-		case CONST_GRAPHICS_GOCA:
-			key = new ResourceKey(ResourceObjectTypeObjType.CONST_GOCA, objName);
-			break;
-		case CONST_IMAGE_IOCA:
-			key = new ResourceKey(ResourceObjectTypeObjType.CONST_IOCA, objName);
-			break;
-		case CONST_OTHEROBJECTDATA:
-			for(Triplet t : iob.getTriplets()) {
-				if(t instanceof ObjectClassification clazz) {
-                    key = new ResourceKey(ResourceObjectTypeObjType.CONST_OBJECT_CONTAINER, objName, clazz.getRegObjId());
-					break;
-				}
-			}
-			break;
-		case CONST_PAGE_SEGMENT:
-			key = new ResourceKey(ResourceObjectTypeObjType.CONST_PAGE_SEGMENT, objName);
-			break;
-		}
+        for (Object m : brs.getTriplets()) {
+            if (m instanceof ResourceObjectType) {
+                brsType = ((ResourceObjectType) m).getObjType();
+            }
+            if (m instanceof FullyQualifiedName
+                    && ((FullyQualifiedName) m).getFQNType() == FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE) {
+                rsName = ((FullyQualifiedName) m).getFQName();
+            }
+            if (m instanceof ObjectClassification) {
+                rsObjId = "";
+                for (byte o : ((ObjectClassification) m).getRegObjId())
+                    rsObjId += String.format("%02x", o);
+            }
+        }
+        if (brsType == -1) return null;
+        if (rsObjId != null) return new ResourceKey(brsType, rsName, rsObjId);
+        return new ResourceKey(brsType, rsName);
+    }
 
-		return key;
-	}
+    public static ResourceKey toResourceKey(IPO ipo) {
+        String objName = ipo.getOvlyName();
+        objName = overrideGID(ipo.getTriplets(), objName);
+        return new ResourceKey(ResourceObjectTypeObjType.CONST_OVERLAY, objName);
+    }
 
-	private static String overrideGID(List<Triplet> triplets, String objName) {
-		for (Triplet triplet : triplets) {
-			if (triplet instanceof FullyQualifiedName fqn
-					&& fqn.getFQNType() != null
-					&& fqn.getFQNType() == FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE) {
-				return fqn.getFQName();
-			}
-		}
-		return objName;
-	}
+    public static ResourceKey toResourceKey(IPS ips) {
+        String objName = ips.getPsegName();
+        objName = overrideGID(ips.getTriplets(), objName);
+        return new ResourceKey(ResourceObjectTypeObjType.CONST_PAGE_SEGMENT, objName);
+    }
+
+    public static ResourceKey toResourceKey(IOB iob) {
+        IOBObjType type = IOBObjType.get(iob.getObjType());
+        if (type == null) return null;
+
+        ResourceKey key = null;
+        String objName = iob.getObjName();
+
+        objName = overrideGID(iob.getTriplets(), objName);
+
+        switch (type) {
+            case CONST_BAR_CODE_BCOCA:
+                key = new ResourceKey(ResourceObjectTypeObjType.CONST_BCOCA, objName);
+                break;
+            case CONST_GRAPHICS_GOCA:
+                key = new ResourceKey(ResourceObjectTypeObjType.CONST_GOCA, objName);
+                break;
+            case CONST_IMAGE_IOCA:
+                key = new ResourceKey(ResourceObjectTypeObjType.CONST_IOCA, objName);
+                break;
+            case CONST_OTHEROBJECTDATA:
+                for (Triplet t : iob.getTriplets()) {
+                    if (t instanceof ObjectClassification clazz) {
+                        key = new ResourceKey(ResourceObjectTypeObjType.CONST_OBJECT_CONTAINER, objName, clazz.getRegObjId());
+                        break;
+                    }
+                }
+                break;
+            case CONST_PAGE_SEGMENT:
+                key = new ResourceKey(ResourceObjectTypeObjType.CONST_PAGE_SEGMENT, objName);
+                break;
+        }
+
+        return key;
+    }
+
+    private static String overrideGID(List<Triplet> triplets, String objName) {
+        for (Triplet triplet : triplets) {
+            if (triplet instanceof FullyQualifiedName fqn
+                    && fqn.getFQNType() != null
+                    && fqn.getFQNType() == FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE) {
+                return fqn.getFQName();
+            }
+        }
+        return objName;
+    }
 }

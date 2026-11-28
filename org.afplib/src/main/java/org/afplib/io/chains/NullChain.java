@@ -8,15 +8,15 @@ import org.afplib.io.ChainLink;
 
 public class NullChain implements ChainLink {
 
-	@Override
-	public boolean needTwoPass() {
-		return false;
-	}
+    @Override
+    public boolean needTwoPass() {
+        return false;
+    }
 
-	@Override
-	public boolean onStructuredField(Chain chain, SF sf) throws IOException {
-		chain.commit(this, sf);
-		return true;
-	}
+    @Override
+    public boolean onStructuredField(Chain chain, SF sf) throws IOException {
+        chain.commit(this, sf);
+        return true;
+    }
 
 }

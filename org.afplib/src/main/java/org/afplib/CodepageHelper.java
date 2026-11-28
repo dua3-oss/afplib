@@ -8,35 +8,35 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Helper to convert CGCGID triplet into JAVA code page.
- * 
+ *
  * @author Yan Hackl-Feldbusch <yan@hcsystems.de>
  *
  */
 public class CodepageHelper {
 
-	private static Logger log = LoggerFactory.getLogger(CodepageHelper.class);
-	
-	public static final Charset CHARSET_IBM500 = Charset.forName("ibm500");
+    private static Logger log = LoggerFactory.getLogger(CodepageHelper.class);
 
-	public static Charset getCharset(int cpgid, int gcsgid) {		
-		Charset result;
-		
+    public static final Charset CHARSET_IBM500 = Charset.forName("ibm500");
 
-		if(cpgid == 1200) {
-			result = Charset.forName("UTF-16");
-		} else if(cpgid == 1252) {
-			result = Charset.forName("windows-1252");
-		} else {
-			try {
-				result = Charset.forName("cp"+cpgid);
-			} catch (UnsupportedCharsetException e) {
-				log.error("unknown gpgid {}", cpgid);
-				result = CHARSET_IBM500; // FIXME
-			}
-		}
+    public static Charset getCharset(int cpgid, int gcsgid) {
+        Charset result;
 
-		return result;
-	}
 
-	
+        if (cpgid == 1200) {
+            result = Charset.forName("UTF-16");
+        } else if (cpgid == 1252) {
+            result = Charset.forName("windows-1252");
+        } else {
+            try {
+                result = Charset.forName("cp" + cpgid);
+            } catch (UnsupportedCharsetException e) {
+                log.error("unknown gpgid {}", cpgid);
+                result = CHARSET_IBM500; // FIXME
+            }
+        }
+
+        return result;
+    }
+
+
 }

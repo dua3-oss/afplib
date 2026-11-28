@@ -4,9 +4,9 @@ group = "org.afplib.samples"
 version = "0.0.1-SNAPSHOT"
 
 extensions.configure<BasePluginExtension> {
-	archivesName.set("HelloWorld")
+    archivesName.set("HelloWorld")
 }
 
 dependencies {
-	add("implementation", project(":org.afplib"))
+    add("implementation", project(":org.afplib"))
 }

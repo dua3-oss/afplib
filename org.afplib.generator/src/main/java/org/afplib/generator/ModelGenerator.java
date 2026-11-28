@@ -7,7 +7,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Stream;
-
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilderFactory;
 
@@ -122,16 +121,16 @@ public final class ModelGenerator {
                     """.formatted(field.member()));
             if (!field.list()) {
                 source.append("""
-
-                        public void set%s(%s value) {
-                            %s = value;
-                        }
-                    """.formatted(field.accessor(), fieldType, field.member()));
+                        
+                            public void set%s(%s value) {
+                                %s = value;
+                            }
+                        """.formatted(field.accessor(), fieldType, field.member()));
             }
         }
         if (!values.isEmpty()) {
             source.append("""
-
+                    
                         @Override
                         protected void collectAttributes(Map<String, Object> attributes) {
                             super.collectAttributes(attributes);
@@ -143,7 +142,7 @@ public final class ModelGenerator {
         }
         if (!lists.isEmpty()) {
             source.append("""
-
+                    
                         @Override
                         protected void collectChildLists(List<List<? extends AfpObject>> children) {
                             super.collectChildLists(children);
@@ -155,7 +154,7 @@ public final class ModelGenerator {
         }
         if (!abstractType) {
             source.append("""
-
+                    
                         @Override
                         protected AfpObject newInstance() {
                             return new %s();
@@ -164,7 +163,7 @@ public final class ModelGenerator {
         }
         if (!fields.isEmpty()) {
             source.append("""
-
+                    
                         @Override
                         protected void copyInto(AfpObject target) {
                             super.copyInto(target);
@@ -217,17 +216,17 @@ public final class ModelGenerator {
                     .formatted(constant.getAttribute("name"), constant.getAttribute("value")));
         }
         source.append("""
-
+                
                     public static final List<%1$s> VALUES = List.of(values());
-
+                
                     private final int value;
                     private final String literal;
-
+                
                     %1$s(int value, String literal) {
                         this.value = value;
                         this.literal = literal;
                     }
-
+                
                     public static %1$s get(int value) {
                         for (%1$s entry : VALUES) {
                             if (entry.value == value) {
@@ -236,7 +235,7 @@ public final class ModelGenerator {
                         }
                         return null;
                     }
-
+                
                     public static %1$s get(String literal) {
                         for (%1$s entry : VALUES) {
                             if (entry.literal.equals(literal)) {
@@ -245,23 +244,23 @@ public final class ModelGenerator {
                         }
                         return null;
                     }
-
+                
                     public static %1$s getByName(String name) {
                         return get(name);
                     }
-
+                
                     public int getValue() {
                         return value;
                     }
-
+                
                     public String getName() {
                         return literal;
                     }
-
+                
                     public String getLiteral() {
                         return literal;
                     }
-
+                
                     @Override
                     public String toString() {
                         return literal;
@@ -273,16 +272,16 @@ public final class ModelGenerator {
 
     private static String factory(String packageName, String name, List<String> classes) {
         var source = header(packageName).append("""
-
+                
                 public final class %1$s {
                     public static final %1$s eINSTANCE = new %1$s();
-
+                
                     private %1$s() {
                     }
                 """.formatted(name));
         for (String type : classes) {
             source.append("""
-
+                    
                         public %1$s create%1$s() {
                             return new %1$s();
                         }
@@ -302,7 +301,7 @@ public final class ModelGenerator {
         };
         String documentation = element.hasAttribute("required")
                 ? (Boolean.parseBoolean(element.getAttribute("required")) ? "Mandatory" : "Optional")
-                    + " AFP field, " + element.getAttribute("length") + " length."
+                + " AFP field, " + element.getAttribute("length") + " length."
                 : "";
         return new Field(name, accessor, element.getAttribute("type"), list, documentation);
     }
