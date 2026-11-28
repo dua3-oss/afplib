@@ -13,12 +13,12 @@ import org.afplib.afplib.ResourceObjectType;
 import org.afplib.afplib.ResourceObjectTypeObjType;
 import org.afplib.base.SF;
 import org.afplib.io.AfpOutputStream;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 class FormdefImpl implements Formdef {
 
-    private static final Logger log = LoggerFactory.getLogger(Formdef.class);
+    private static final Logger log = LogManager.getLogger(Formdef.class);
 
     private LinkedList<MediumMap> maps = new LinkedList<>();
 

@@ -3,8 +3,8 @@ package org.afplib;
 import java.nio.charset.Charset;
 import java.nio.charset.UnsupportedCharsetException;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Helper to convert CGCGID triplet into JAVA code page.
@@ -14,7 +14,7 @@ import org.slf4j.LoggerFactory;
  */
 public class CodepageHelper {
 
-    private static Logger log = LoggerFactory.getLogger(CodepageHelper.class);
+    private static Logger log = LogManager.getLogger(CodepageHelper.class);
 
     public static final Charset CHARSET_IBM500 = Charset.forName("ibm500");
 

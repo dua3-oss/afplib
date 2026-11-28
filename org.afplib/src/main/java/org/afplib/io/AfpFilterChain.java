@@ -11,8 +11,8 @@ import java.util.Arrays;
 import java.util.LinkedList;
 
 import org.afplib.base.SF;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Passes the structured fields of an AFP file through a series of
@@ -22,7 +22,7 @@ import org.slf4j.LoggerFactory;
  */
 public class AfpFilterChain {
 
-    private static Logger log = LoggerFactory.getLogger(AfpFilterChain.class);
+    private static Logger log = LogManager.getLogger(AfpFilterChain.class);
 
     private final File in;
     private final File out;

@@ -12,8 +12,7 @@ extensions.configure<BasePluginExtension> {
 
 dependencies {
     add("implementation", project(":org.afplib"))
-    add("implementation", "org.slf4j:slf4j-api:1.7.7")
-    add("implementation", "org.slf4j:slf4j-log4j12:1.7.7")
+    add("runtimeOnly", "org.apache.logging.log4j:log4j-core:2.26.1")
     add("implementation", "org.apache.commons:commons-lang3:3.3.2")
     add("testImplementation", "junit:junit:4.13.1")
 }

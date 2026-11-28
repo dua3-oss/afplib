@@ -11,7 +11,7 @@ extensions.configure<BasePluginExtension> {
 }
 
 dependencies {
-    add("api", "org.slf4j:slf4j-api:1.7.7")
+    add("api", "org.apache.logging.log4j:log4j-api:2.26.1")
     add("api", "org.apache.commons:commons-lang3:3.3.2")
     add("testImplementation", "junit:junit:4.13.1")
 }

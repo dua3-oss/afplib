@@ -73,12 +73,12 @@ import org.afplib.io.AfpOutputStream;
 import org.afplib.io.Filter;
 import org.afplib.io.Filter.STATE;
 import org.apache.commons.lang3.StringUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class AfpCombine {
 
-    private static final Logger log = LoggerFactory.getLogger(AfpCombine.class);
+    private static final Logger log = LogManager.getLogger(AfpCombine.class);
 
     class Resource {
         long start, end, ersPos;

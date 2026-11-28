@@ -12,8 +12,8 @@ import org.afplib.afplib.EMM;
 import org.afplib.afplib.ERG;
 import org.afplib.base.SF;
 import org.afplib.io.AfpInputStream;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Reads the formdef and finds all medium maps
@@ -21,7 +21,7 @@ import org.slf4j.LoggerFactory;
  */
 public class FormdefScanner {
 
-    private static final Logger log = LoggerFactory.getLogger(FormdefScanner.class);
+    private static final Logger log = LogManager.getLogger(FormdefScanner.class);
 
     /**
      * Scans the input for medium maps and adds to the

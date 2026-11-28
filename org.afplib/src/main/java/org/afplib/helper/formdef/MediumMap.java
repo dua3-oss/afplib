@@ -14,12 +14,12 @@ import org.afplib.afplib.MMT;
 import org.afplib.afplib.MMTRG;
 import org.afplib.base.SF;
 import org.afplib.base.Triplet;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class MediumMap {
 
-    private static final Logger log = LoggerFactory.getLogger(MediumMap.class);
+    private static final Logger log = LogManager.getLogger(MediumMap.class);
 
     private String mmname;
     private Plex plex;
