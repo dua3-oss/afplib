@@ -80,13 +80,13 @@ public class AfpCombine {
 
     private static final Logger LOG = LogManager.getLogger(AfpCombine.class);
 
-    class Resource {
+    static class Resource {
         long start, end, ersPos;
         byte[] content;
         String hash;
     }
 
-    class MediumMap {
+    static class MediumMap {
         long start, end;
         byte[] content;
         LinkedList<SF> sfs = new LinkedList<>();
@@ -122,7 +122,7 @@ public class AfpCombine {
         LOG.debug("out: {}", out);
 
         try {
-            new AfpCombine(out, (String[]) f.toArray(new String[f.size()])).run();
+            new AfpCombine(out, f.toArray(String[]::new)).run();
         } catch (Exception e) {
             e.printStackTrace();
             System.exit(1);
@@ -820,7 +820,7 @@ public class AfpCombine {
             if (!resourceNames.contains(res))
                 return res.toUpperCase();
         }
-        LOG.error("unable to find a resource name for hash " + hash);
+        LOG.error("unable to find a resource name for hash {}", hash);
         throw new IllegalStateException(
                 "unable to find a resource name for hash " + hash);
     }
@@ -836,7 +836,7 @@ public class AfpCombine {
             if (!mmNames.contains(res))
                 return res.toUpperCase();
         }
-        LOG.error("unable to find a resource name for hash " + hash);
+        LOG.error("unable to find a resource name for hash {}", hash);
         throw new IllegalStateException(
                 "unable to find a resource name for hash " + hash);
     }

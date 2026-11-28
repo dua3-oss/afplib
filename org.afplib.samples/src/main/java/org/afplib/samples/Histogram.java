@@ -17,7 +17,7 @@ import org.apache.logging.log4j.Logger;
 
 public class Histogram {
 
-    private static final Logger LOG = LogManager.getLogger(CountPagesAndResources.class);
+    private static final Logger LOG = LogManager.getLogger(Histogram.class);
 
     public static void main(String[] args) {
 

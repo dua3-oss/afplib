@@ -18,7 +18,7 @@ import org.apache.logging.log4j.Logger;
 
 class FormdefImpl implements Formdef {
 
-    private static final Logger LOG = LogManager.getLogger(Formdef.class);
+    private static final Logger LOG = LogManager.getLogger(FormdefImpl.class);
 
     private LinkedList<MediumMap> maps = new LinkedList<>();
 
