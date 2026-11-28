@@ -404,7 +404,7 @@ public class AfpCombine {
 
         formdef.add(AfplibFactory.INSTANCE.createEFM());
 
-        this.formdef = (SF[]) formdef.toArray(new SF[formdef.size()]);
+        this.formdef = formdef.toArray(SF[]::new);
     }
 
     @SuppressWarnings("unchecked")

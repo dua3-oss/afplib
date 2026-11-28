@@ -64,7 +64,7 @@ public class AfpFilterChain {
                 currentOut = File.createTempFile("filter", ".afp");
                 currentOut.delete();
                 currentOut.deleteOnExit();
-                doFilter(currentIn, currentOut, (ChainLink[]) toFilter.toArray(new ChainLink[toFilter.size()]));
+                doFilter(currentIn, currentOut, toFilter.toArray(ChainLink[]::new));
                 if (currentIn != in) {
                     currentIn.delete();
                 }

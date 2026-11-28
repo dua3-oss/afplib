@@ -33,7 +33,7 @@ public class CountPagesAndResources {
                 while ((s = reader.readLine()) != null)
                     f.add(s);
                 reader.close();
-                files = (String[]) f.toArray(new String[f.size()]);
+                files = f.toArray(String[]::new);
             } else {
                 files = args;
             }
@@ -61,24 +61,24 @@ public class CountPagesAndResources {
                         case SFName.BPG_VALUE:
                             pages++;
                             if (progress && pages % 1000 == 0)
-                                System.out.print(String.format("\r%06d %04d %s", pages, resources, s));
+                                System.out.printf("\r%06d %04d %s", pages, resources, s);
                             break;
                         case SFName.BRS_VALUE:
                             resources++;
                             if (progress && resources % 1000 == 0)
-                                System.out.print(String.format("\r%06d %04d %s", pages, resources, s));
+                                System.out.printf("\r%06d %04d %s", pages, resources, s);
                             break;
                     }
                 }
 
                 if (progress)
                     System.out.print("\r");
-                System.out.println(String.format("%06d %04d %s", pages, resources, s));
+                System.out.printf("%06d %04d %s%n", pages, resources, s);
 
             } catch (Exception e) {
                 if (progress)
                     System.out.print("\r");
-                System.out.println(String.format("000000 0000 %s:%s", s, e.getLocalizedMessage()));
+                System.out.printf("000000 0000 %s:%s%n", s, e.getLocalizedMessage());
             }
         }
 

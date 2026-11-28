@@ -36,7 +36,7 @@ public class SDFHelper {
         }
         ipds.add(createIPD(iddbuffer, pos));
 
-        return (IPD[]) ipds.toArray(new IPD[ipds.size()]);
+        return ipds.toArray(IPD[]::new);
     }
 
     public static Triplet[] ipds2sdf(List<IPD> ipds) {
@@ -54,7 +54,7 @@ public class SDFHelper {
         StructuredFieldFactory factory = new StructuredFieldFactory();
         factory.sdf(result, buffer, 0, buffer.length);
 
-        return (Triplet[]) result.toArray(new Triplet[result.size()]);
+        return result.toArray(Triplet[]::new);
     }
 
     private static IPD createIPD(byte[] iddbuffer, int pos) {

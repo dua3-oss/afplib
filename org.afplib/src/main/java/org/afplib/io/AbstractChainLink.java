@@ -60,7 +60,7 @@ public abstract class AbstractChainLink implements ChainLink {
     protected void commit() throws IOException {
         if (sfBuffer.isEmpty()) return;
 
-        chain.commit(this, (SF[]) sfBuffer.toArray(new SF[sfBuffer.size()]));
+        chain.commit(this, sfBuffer.toArray(SF[]::new));
         sfBuffer.clear();
     }
 

@@ -124,7 +124,7 @@ class FormdefImpl implements Formdef {
 
     @Override
     public MediumMap[] mediumMaps() {
-        return (MediumMap[]) maps.toArray(new MediumMap[maps.size()]);
+        return maps.toArray(MediumMap[]::new);
     }
 
     @Override
