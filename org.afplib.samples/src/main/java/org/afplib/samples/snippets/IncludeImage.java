@@ -164,7 +164,7 @@ public class IncludeImage {
 
                 System.arraycopy(buffer, 0, b, 0, len);
 
-                OCD ocd = AfplibFactory.eINSTANCE.createOCD();
+                OCD ocd = AfplibFactory.INSTANCE.createOCD();
                 ocd.setObjCdat(b);
                 out.writeStructuredField(ocd);
 

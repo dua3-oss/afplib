@@ -78,7 +78,7 @@ import org.apache.logging.log4j.Logger;
 
 public class AfpCombine {
 
-    private static final Logger log = LogManager.getLogger(AfpCombine.class);
+    private static final Logger LOG = LogManager.getLogger(AfpCombine.class);
 
     class Resource {
         long start, end, ersPos;
@@ -107,7 +107,7 @@ public class AfpCombine {
 
     public static void main(String[] args) {
 
-        log.info("starting...");
+        LOG.info("starting...");
 
         LinkedList<String> f = new LinkedList<>();
         String out = null;
@@ -118,8 +118,8 @@ public class AfpCombine {
             else f.add(args[i]);
         }
 
-        log.debug("in: {}", StringUtils.join(f, ':'));
-        log.debug("out: {}", out);
+        LOG.debug("in: {}", StringUtils.join(f, ':'));
+        LOG.debug("out: {}", out);
 
         try {
             new AfpCombine(out, (String[]) f.toArray(new String[f.size()])).run();
@@ -128,7 +128,7 @@ public class AfpCombine {
             System.exit(1);
         }
 
-        log.info("done.");
+        LOG.info("done.");
     }
 
     private String outFile;
@@ -199,7 +199,7 @@ public class AfpCombine {
                     }
 
                     if (sf instanceof BFM && isFirstFormdef) {
-                        log.debug("processing formdef");
+                        LOG.debug("processing formdef");
                         processingFormdef = true;
                     }
 
@@ -208,7 +208,7 @@ public class AfpCombine {
 
                     if (sf instanceof BMM bmm && isFirstFormdef) {
                         mmName = bmm.getMMName();
-                        log.debug("{}: found medium map {}", files[i].file, mmName);
+                        LOG.debug("{}: found medium map {}", files[i].file, mmName);
                         files[i].mmNames.add(mmName);
                         files[i].mediumMaps.put(mmName, mediumMap = new MediumMap());
                         mediumMap.start = prevFilePos;
@@ -230,7 +230,7 @@ public class AfpCombine {
                         if (!mmNames.contains(mmName))
                             mmNames.add(mmName);
 
-                        log.debug("{}@{}-{}: found {}, hash {}", files[i].file, mediumMap.start, mediumMap.end, mmName, mediumMap.hash);
+                        LOG.debug("{}@{}-{}: found {}, hash {}", files[i].file, mediumMap.start, mediumMap.end, mmName, mediumMap.hash);
 
                         mmName = null;
                         mediumMap = null;
@@ -254,7 +254,7 @@ public class AfpCombine {
                             if (!resourceNames.contains(key.getName()))
                                 resourceNames.add(key.getName());
 
-                            log.debug("{}@{}-{}: found {}, hash {}", files[i].file, resource.start, resource.end, key, resource.hash);
+                            LOG.debug("{}@{}-{}: found {}, hash {}", files[i].file, resource.start, resource.end, key, resource.hash);
 
                             buffer = null;
                             key = null;
@@ -276,7 +276,7 @@ public class AfpCombine {
                 InputFile f1 = files[i];
                 InputFile f2 = files[j];
 
-                log.debug("comparing resources in {} and {}", f1.file.getName(), f2.file.getName());
+                LOG.debug("comparing resources in {} and {}", f1.file.getName(), f2.file.getName());
 
                 for (ResourceKey k1 : f1.resources) {
                     if (f2.resources.contains(k1)
@@ -287,16 +287,16 @@ public class AfpCombine {
                         if (h1.equals(h2) && equals(f1.filePos.get(k1).content, f2.filePos.get(k1).content)) {
                             if (f1.renamings.containsKey(k1)) {
                                 String newName = f1.renamings.get(k1);
-                                log.debug("resource {} is same in {} and {}, but being renamed to {}", k1.getName(), f1.file.getName(), f2.file.getName(), newName);
+                                LOG.debug("resource {} is same in {} and {}, but being renamed to {}", k1.getName(), f1.file.getName(), f2.file.getName(), newName);
                                 f2.renamings.put(k1, newName);
                             } else {
-                                log.debug("resource {} is same in {} and {}", k1.getName(), f1.file.getName(), f2.file.getName());
+                                LOG.debug("resource {} is same in {} and {}", k1.getName(), f1.file.getName(), f2.file.getName());
                             }
                         } else {
                             String newName = getNewResourceName(k1.getName(), h2);
                             f2.renamings.put(k1, newName);
                             resourceNames.add(newName);
-                            log.debug("{}: renaming resource {} to {}", f2.file.getName(), k1.getName(), newName);
+                            LOG.debug("{}: renaming resource {} to {}", f2.file.getName(), k1.getName(), newName);
                         }
                     }
                 }
@@ -312,16 +312,16 @@ public class AfpCombine {
                                 && equals(f1.mediumMaps.get(mmName).content, f2.mediumMaps.get(mmName).content)) {
                             if (f1.renameIMM.containsKey(mmName)) {
                                 String newName = f1.renameIMM.get(mmName);
-                                log.debug("medium map {} is same in {} and {}, but being renamed to {}", mmName, f1.file.getName(), f2.file.getName(), newName);
+                                LOG.debug("medium map {} is same in {} and {}, but being renamed to {}", mmName, f1.file.getName(), f2.file.getName(), newName);
                                 f2.renameIMM.put(mmName, newName);
                             } else {
-                                log.debug("medium map {} is same in {} and {}", mmName, f1.file.getName(), f2.file.getName());
+                                LOG.debug("medium map {} is same in {} and {}", mmName, f1.file.getName(), f2.file.getName());
                             }
                         } else {
                             String newName = getNewFormdefName(mmName, h2);
                             f2.renameIMM.put(mmName, newName);
                             mmNames.add(newName);
-                            log.debug("{}: renaming medium map {} to {}", f2.file.getName(), mmName, newName);
+                            LOG.debug("{}: renaming medium map {} to {}", f2.file.getName(), mmName, newName);
                         }
 
                     }
@@ -341,7 +341,7 @@ public class AfpCombine {
         LinkedList<String> mmsWritten = new LinkedList<>();
 
 
-        formdef.add(AfplibFactory.eINSTANCE.createBFM());
+        formdef.add(AfplibFactory.INSTANCE.createBFM());
 
         for (int i = 0; i < inFiles.length; i++) {
 
@@ -365,17 +365,17 @@ public class AfpCombine {
                     String newName = files[i].renameIMM.get(mmName);
 
                     if (mmsWritten.contains(newName)) {
-                        log.debug("not writing resource {} as {} again", mmName, newName);
+                        LOG.debug("not writing resource {} as {} again", mmName, newName);
                         continue;
                     }
 
                     bmm.setMMName(newName);
-                    log.debug("writing medium map {} as {} from {}", mmName, bmm.getMMName(), files[i].file.getName());
+                    LOG.debug("writing medium map {} as {} from {}", mmName, bmm.getMMName(), files[i].file.getName());
                 } else if (mmsWritten.contains(mmName)) {
-                    log.debug("not writing medium map {} again", mmName);
+                    LOG.debug("not writing medium map {} again", mmName);
                     continue;
                 } else {
-                    log.debug("writing medium map {} from {}", mmName, files[i].file.getName());
+                    LOG.debug("writing medium map {} from {}", mmName, files[i].file.getName());
                 }
 
                 formdef.add(bmm);
@@ -396,13 +396,13 @@ public class AfpCombine {
                 add(formdef, bdg, map.sfs, MFC.class);
                 add(formdef, bdg, map.sfs, PEC.class);
 
-                formdef.add(AfplibFactory.eINSTANCE.createEMM());
+                formdef.add(AfplibFactory.INSTANCE.createEMM());
 
                 mmsWritten.add(bmm.getMMName());
             }
         }
 
-        formdef.add(AfplibFactory.eINSTANCE.createEFM());
+        formdef.add(AfplibFactory.INSTANCE.createEFM());
 
         this.formdef = (SF[]) formdef.toArray(new SF[formdef.size()]);
     }
@@ -433,13 +433,13 @@ public class AfpCombine {
         LinkedList<ResourceKey> resourcesWritten = new LinkedList<>();
 
         try (AfpOutputStream aout = new AfpOutputStream(new BufferedOutputStream(new FileOutputStream(outFile, false)))) {
-            BRG brg = AfplibFactory.eINSTANCE.createBRG();
+            BRG brg = AfplibFactory.INSTANCE.createBRG();
             aout.writeStructuredField(brg);
 
             {
-                BRS brs = AfplibFactory.eINSTANCE.createBRS();
+                BRS brs = AfplibFactory.INSTANCE.createBRS();
                 brs.setRSName("F1INLINE");
-                ResourceObjectType type = AfplibFactory.eINSTANCE.createResourceObjectType();
+                ResourceObjectType type = AfplibFactory.INSTANCE.createResourceObjectType();
                 type.setConData(new byte[]{0, 0, 0, 0});
                 type.setObjType(ResourceObjectTypeObjType.CONST_FORM_MAP_VALUE);
                 brs.getTriplets().add(type);
@@ -448,11 +448,11 @@ public class AfpCombine {
                 for (SF sf : formdef)
                     aout.writeStructuredField(sf);
 
-                ERS ers = AfplibFactory.eINSTANCE.createERS();
+                ERS ers = AfplibFactory.INSTANCE.createERS();
                 aout.writeStructuredField(ers);
             }
 
-            log.info("writing resource group");
+            LOG.info("writing resource group");
 
             for (int i = 0; i < inFiles.length; i++) {
                 FileInputStream fin;
@@ -460,7 +460,7 @@ public class AfpCombine {
                     for (ResourceKey key : files[i].resources) {
 
                         if (key.getType() == ResourceObjectTypeObjType.CONST_FORM_MAP_VALUE) {
-                            log.debug("not writing formdef {}", key.getName());
+                            LOG.debug("not writing formdef {}", key.getName());
                             continue;
                         }
 
@@ -471,18 +471,18 @@ public class AfpCombine {
                             String newName = files[i].renamings.get(key);
                             ResourceKey newkey = new ResourceKey(key.getType(), newName, key.getObjId());
                             if (resourcesWritten.contains(newkey)) {
-                                log.debug("not writing resource {} as {} again", key.getName(), newName);
+                                LOG.debug("not writing resource {} as {} again", key.getName(), newName);
                                 continue;
                             }
                             renameBRSERS(brs, newName);
                             resourcesWritten.add(newkey);
-                            log.debug("writing resource {} as {} from {}", key.getName(), newName, files[i].file.getName());
+                            LOG.debug("writing resource {} as {} from {}", key.getName(), newName, files[i].file.getName());
                         } else if (resourcesWritten.contains(key)) {
-                            log.debug("not writing resource {} again", key.getName());
+                            LOG.debug("not writing resource {} again", key.getName());
                             continue;
                         } else {
                             resourcesWritten.add(key);
-                            log.debug("writing resource {} from {}", key.getName(), files[i].file.getName());
+                            LOG.debug("writing resource {} from {}", key.getName(), files[i].file.getName());
                         }
 
                         aout.writeStructuredField(brs);
@@ -505,7 +505,7 @@ public class AfpCombine {
                 }
             }
 
-            ERG erg = AfplibFactory.eINSTANCE.createERG();
+            ERG erg = AfplibFactory.INSTANCE.createERG();
             aout.writeStructuredField(erg);
         }
 
@@ -530,7 +530,7 @@ public class AfpCombine {
 
     private void writeDocuments() throws IOException {
         for (int i = 0; i < inFiles.length; i++) {
-            log.info("writing documents from {}", files[i].file.getName());
+            LOG.info("writing documents from {}", files[i].file.getName());
             try (AfpInputStream in = new AfpInputStream(new FileInputStream(inFiles[i]));
                  AfpOutputStream out = new AfpOutputStream(
                          new BufferedOutputStream(new FileOutputStream(outFile, true)))) {
@@ -539,7 +539,7 @@ public class AfpCombine {
                 final InputFile file = files[i];
 
                 AfpFilter.filter(in, out, (Filter) sf -> {
-                    log.trace("{}", sf);
+                    LOG.trace("{}", sf);
                     return switch (sf.getId()) {
                         case SFName.IMM_VALUE -> rename(file, (IMM) sf);
                         case SFName.IOB_VALUE -> rename(file, (IOB) sf);
@@ -578,7 +578,7 @@ public class AfpCombine {
             String newName = file.renameIMM.get(imm.getMMPName());
             imm.setMMPName(newName);
             overrideGid(imm.getTriplets(), newName);
-            log.trace("rename {}", newName);
+            LOG.trace("rename {}", newName);
             return Filter.STATE.MODIFIED;
         }
         return Filter.STATE.UNTOUCHED;
@@ -590,7 +590,7 @@ public class AfpCombine {
             String newName = file.renamings.get(key);
             sf.setObjName(newName);
             overrideGid(sf.getTriplets(), newName);
-            log.trace("rename {}", newName);
+            LOG.trace("rename {}", newName);
             return Filter.STATE.MODIFIED;
         }
         return Filter.STATE.UNTOUCHED;
@@ -606,7 +606,7 @@ public class AfpCombine {
             String newName = file.renamings.get(key);
             sf.setOvlyName(newName);
             overrideGid(sf.getTriplets(), newName);
-            log.trace("rename {}", newName);
+            LOG.trace("rename {}", newName);
             return Filter.STATE.MODIFIED;
         }
         return Filter.STATE.UNTOUCHED;
@@ -618,7 +618,7 @@ public class AfpCombine {
             String newName = file.renamings.get(key);
             sf.setPsegName(newName);
             overrideGid(sf.getTriplets(), newName);
-            log.trace("rename {}", newName);
+            LOG.trace("rename {}", newName);
             return Filter.STATE.MODIFIED;
         }
         return Filter.STATE.UNTOUCHED;
@@ -629,13 +629,13 @@ public class AfpCombine {
         for (MCFRG rg : sf.getRG()) {
             for (Triplet t : rg.getTriplets()) {
                 if (t instanceof FullyQualifiedName fqn) {
-                    log.trace("{}", fqn);
+                    LOG.trace("{}", fqn);
                     if (fqn.getFQNType() == FullyQualifiedNameFQNType.CONST_FONT_CHARACTER_SET_NAME_REFERENCE_VALUE) {
                         ResourceKey key = new ResourceKey(ResourceObjectTypeObjType.CONST_FONT_CHARACTER_SET, fqn.getFQName());
                         if (file.renamings.containsKey(key)) {
                             String newName = file.renamings.get(key);
                             fqn.setFQName(newName);
-                            log.trace("rename {}", newName);
+                            LOG.trace("rename {}", newName);
                             result = Filter.STATE.MODIFIED;
                         }
                     }
@@ -644,7 +644,7 @@ public class AfpCombine {
                         if (file.renamings.containsKey(key)) {
                             String newName = file.renamings.get(key);
                             fqn.setFQName(newName);
-                            log.trace("rename {}", newName);
+                            LOG.trace("rename {}", newName);
                             result = Filter.STATE.MODIFIED;
                         }
                     }
@@ -653,7 +653,7 @@ public class AfpCombine {
                         if (file.renamings.containsKey(key)) {
                             String newName = file.renamings.get(key);
                             fqn.setFQName(newName);
-                            log.trace("rename {}", newName);
+                            LOG.trace("rename {}", newName);
                             result = Filter.STATE.MODIFIED;
                         }
                     }
@@ -666,7 +666,7 @@ public class AfpCombine {
     private Filter.STATE rename(InputFile file, MCF1 sf) {
         STATE result = Filter.STATE.UNTOUCHED;
         for (MCF1RG rg : sf.getRG()) {
-            log.trace("{}", rg);
+            LOG.trace("{}", rg);
 
             byte[] fcsname = rg.getFCSName().getBytes(Charset.forName("IBM500"));
             if (fcsname[0] != (byte) 0xff && fcsname[1] != (byte) 0xff) {
@@ -674,7 +674,7 @@ public class AfpCombine {
                 if (file.renamings.containsKey(key)) {
                     String newName = file.renamings.get(key);
                     rg.setFCSName(newName);
-                    log.trace("rename {}", newName);
+                    LOG.trace("rename {}", newName);
                     result = Filter.STATE.MODIFIED;
                 }
             }
@@ -685,7 +685,7 @@ public class AfpCombine {
                 if (file.renamings.containsKey(key)) {
                     String newName = file.renamings.get(key);
                     rg.setCFName(newName);
-                    log.trace("rename {}", newName);
+                    LOG.trace("rename {}", newName);
                     result = Filter.STATE.MODIFIED;
                 }
             }
@@ -696,7 +696,7 @@ public class AfpCombine {
                 if (file.renamings.containsKey(key)) {
                     String newName = file.renamings.get(key);
                     rg.setCPName(newName);
-                    log.trace("rename {}", newName);
+                    LOG.trace("rename {}", newName);
                     result = Filter.STATE.MODIFIED;
                 }
             }
@@ -712,7 +712,7 @@ public class AfpCombine {
             List<Triplet> mcfGroup = rg.getTriplets();
             for (Triplet triplet : mcfGroup) {
                 if (triplet instanceof FullyQualifiedName) {
-                    log.trace("{}", triplet);
+                    LOG.trace("{}", triplet);
                     int fqnType = ((FullyQualifiedName) triplet).getFQNType();
                     String name = ((FullyQualifiedName) triplet).getFQName();
                     ResourceKey key = null;
@@ -741,7 +741,7 @@ public class AfpCombine {
                         if (file.renamings.containsKey(key)) {
                             String newName = file.renamings.get(key);
                             ((FullyQualifiedName) triplet).setFQName(newName);
-                            log.trace("rename {}", newName);
+                            LOG.trace("rename {}", newName);
                             result = Filter.STATE.MODIFIED;
                         }
                     }
@@ -755,12 +755,12 @@ public class AfpCombine {
     private Filter.STATE rename(InputFile file, MMO sf) {
         STATE result = Filter.STATE.UNTOUCHED;
         for (MMORG rg : sf.getRg()) {
-            log.trace("{}", rg);
+            LOG.trace("{}", rg);
             ResourceKey key = new ResourceKey(ResourceObjectTypeObjType.CONST_OVERLAY, rg.getOVLname());
             if (file.renamings.containsKey(key)) {
                 String newName = file.renamings.get(key);
                 rg.setOVLname(newName);
-                log.trace("rename {}", newName);
+                LOG.trace("rename {}", newName);
                 result = Filter.STATE.MODIFIED;
             }
         }
@@ -768,14 +768,14 @@ public class AfpCombine {
     }
 
     private Filter.STATE rename(InputFile file, MPG sf) {
-        log.warn("MPG is not supported: {}", sf);
+        LOG.warn("MPG is not supported: {}", sf);
         return Filter.STATE.UNTOUCHED;
     }
 
     private Filter.STATE rename(InputFile file, MPO sf) {
         STATE result = Filter.STATE.UNTOUCHED;
         for (MPORG rg : sf.getRG()) {
-            log.trace("{}", rg);
+            LOG.trace("{}", rg);
             for (Triplet t : rg.getTriplets()) {
                 if (t instanceof FullyQualifiedName)
                     if (((FullyQualifiedName) t).getFQNType() == FullyQualifiedNameFQNType.CONST_RESOURCE_OBJECT_REFERENCE_VALUE) {
@@ -783,7 +783,7 @@ public class AfpCombine {
                         if (file.renamings.containsKey(key)) {
                             String newName = file.renamings.get(key);
                             ((FullyQualifiedName) t).setFQName(newName);
-                            log.trace("rename {}", newName);
+                            LOG.trace("rename {}", newName);
                             result = Filter.STATE.MODIFIED;
                         }
                     }
@@ -800,7 +800,7 @@ public class AfpCombine {
             if (file.renamings.containsKey(key)) {
                 String newName = file.renamings.get(key);
                 rg.setPsegName(newName);
-                log.trace("rename {}", newName);
+                LOG.trace("rename {}", newName);
                 result = Filter.STATE.MODIFIED;
             }
         }
@@ -820,7 +820,7 @@ public class AfpCombine {
             if (!resourceNames.contains(res))
                 return res.toUpperCase();
         }
-        log.error("unable to find a resource name for hash " + hash);
+        LOG.error("unable to find a resource name for hash " + hash);
         throw new IllegalStateException(
                 "unable to find a resource name for hash " + hash);
     }
@@ -836,7 +836,7 @@ public class AfpCombine {
             if (!mmNames.contains(res))
                 return res.toUpperCase();
         }
-        log.error("unable to find a resource name for hash " + hash);
+        LOG.error("unable to find a resource name for hash " + hash);
         throw new IllegalStateException(
                 "unable to find a resource name for hash " + hash);
     }

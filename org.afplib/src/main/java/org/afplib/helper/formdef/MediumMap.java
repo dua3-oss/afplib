@@ -19,7 +19,7 @@ import org.apache.logging.log4j.Logger;
 
 public class MediumMap {
 
-    private static final Logger log = LogManager.getLogger(MediumMap.class);
+    private static final Logger LOG = LogManager.getLogger(MediumMap.class);
 
     private String mmname;
     private Plex plex;
@@ -36,7 +36,7 @@ public class MediumMap {
         this.sfs = mediumMap;
 
         if (!(mediumMap[0] instanceof BMM)) {
-            log.error("INTERNAL ERROR: creating medium map but no leading BMM");
+            LOG.error("INTERNAL ERROR: creating medium map but no leading BMM");
             System.exit(1);
         }
 
@@ -70,7 +70,7 @@ public class MediumMap {
                             case CONST_MEDIATYPELOCAL_IDLOWORDERBYTE: {
                                 int mediaId = mediaHigh << 8 | rg.getValue();
                                 mediaName = lid2MediumName.get(mediaId);
-                                log.debug("mediaName: {}", mediaName);
+                                LOG.debug("mediaName: {}", mediaName);
                                 break;
                             }
                             default:
@@ -103,10 +103,10 @@ public class MediumMap {
                 }
             }
             if (lid != null && name != null) {
-                log.debug("mapping media {} to lid {}", name, lid);
+                LOG.debug("mapping media {} to lid {}", name, lid);
                 lid2MediumName.put(lid, name);
             } else {
-                log.warn("could not map media: {},{}", name, lid);
+                LOG.warn("could not map media: {},{}", name, lid);
             }
         }
     }

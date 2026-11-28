@@ -118,14 +118,14 @@ public class CodepageTest {
     public void testDifferentCodePageOnTLE() throws IOException {
         ByteArrayOutputStream bout;
         try (AfpOutputStream aout = new AfpOutputStream(bout = new ByteArrayOutputStream())) {
-            final TLE tle = AfplibFactory.eINSTANCE.createTLE();
+            final TLE tle = AfplibFactory.INSTANCE.createTLE();
 
-            final CGCSGID cgcsgid = AfplibFactory.eINSTANCE.createCGCSGID();
+            final CGCSGID cgcsgid = AfplibFactory.INSTANCE.createCGCSGID();
             cgcsgid.setCPGID(850);
             cgcsgid.setGCSGID(0);
             tle.getTriplets().add(cgcsgid);
 
-            final AttributeValue value = AfplibFactory.eINSTANCE.createAttributeValue();
+            final AttributeValue value = AfplibFactory.INSTANCE.createAttributeValue();
             value.setAttVal(" abc");
 
             tle.getTriplets().add(value);
@@ -139,9 +139,9 @@ public class CodepageTest {
 
 
         try (AfpOutputStream aout = new AfpOutputStream(bout = new ByteArrayOutputStream())) {
-            final TLE tle = AfplibFactory.eINSTANCE.createTLE();
+            final TLE tle = AfplibFactory.INSTANCE.createTLE();
 
-            final AttributeValue value = AfplibFactory.eINSTANCE.createAttributeValue();
+            final AttributeValue value = AfplibFactory.INSTANCE.createAttributeValue();
             value.setAttVal(" abc");
 
             tle.getTriplets().add(value);
@@ -162,14 +162,14 @@ public class CodepageTest {
         try (AfpOutputStream aout = new AfpOutputStream(baos)) {
             final String TEST_VALUE = "[abcd]";
 
-            final TLE tle = AfplibFactory.eINSTANCE.createTLE();
+            final TLE tle = AfplibFactory.INSTANCE.createTLE();
 
-            final CGCSGID cgcsgid = AfplibFactory.eINSTANCE.createCGCSGID();
+            final CGCSGID cgcsgid = AfplibFactory.INSTANCE.createCGCSGID();
             cgcsgid.setCPGID(1141);
             cgcsgid.setGCSGID(695);
             tle.getTriplets().add(cgcsgid);
 
-            final AttributeValue value = AfplibFactory.eINSTANCE.createAttributeValue();
+            final AttributeValue value = AfplibFactory.INSTANCE.createAttributeValue();
             value.setAttVal(TEST_VALUE);
 
             tle.getTriplets().add(value);

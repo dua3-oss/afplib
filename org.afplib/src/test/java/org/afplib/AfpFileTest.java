@@ -59,7 +59,7 @@ public class AfpFileTest {
 //			sf = file.readStructuredField();
 //			assertNull(sf);
 
-            sf = AfplibFactory.eINSTANCE.createNOP();
+            sf = AfplibFactory.INSTANCE.createNOP();
             ((NOP) sf).setUndfData(new byte[]{1, 2, 3});
             file.writeStructuredField(sf);
 

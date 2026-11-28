@@ -10,7 +10,7 @@ import java.nio.charset.Charset;
  *
  */
 public class Data {
-    public static final char[] hexLookup = new char[]{'0', '1', '2', '3',
+    public static final char[] HEX_LOOKUP = new char[]{'0', '1', '2', '3',
             '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
 
     public static final String LEFT = "  <!-- ";
@@ -107,8 +107,8 @@ public class Data {
     }
 
     public static int lookup(char c) {
-        for (int i = 0; i < hexLookup.length; i++) {
-            if (c == hexLookup[i]) {
+        for (int i = 0; i < HEX_LOOKUP.length; i++) {
+            if (c == HEX_LOOKUP[i]) {
                 return i;
             }
         }
@@ -136,8 +136,8 @@ public class Data {
 
     public static String toHex(byte signedByte) {
         int unsignedByte = toUnsignedByte(signedByte);
-        return "" + hexLookup[unsignedByte >> 4]
-                + hexLookup[unsignedByte & 0xf];
+        return "" + HEX_LOOKUP[unsignedByte >> 4]
+                + HEX_LOOKUP[unsignedByte & 0xf];
     }
 
     public static String toHex(byte[] buffer) {
@@ -212,8 +212,8 @@ public class Data {
 
             if (i < length) {
                 int bufferIndex = offset + i;
-                hexBuilder.append(hexLookup[(buffer[bufferIndex] >> 4) & 0xf]);
-                hexBuilder.append(hexLookup[(buffer[bufferIndex] & 0xf)]);
+                hexBuilder.append(HEX_LOOKUP[(buffer[bufferIndex] >> 4) & 0xf]);
+                hexBuilder.append(HEX_LOOKUP[(buffer[bufferIndex] & 0xf)]);
 
                 if (isFormatPrintables) {
                     char c = printables.charAt(i);

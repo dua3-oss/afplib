@@ -18,7 +18,7 @@ import org.apache.logging.log4j.Logger;
 
 class FormdefImpl implements Formdef {
 
-    private static final Logger log = LogManager.getLogger(Formdef.class);
+    private static final Logger LOG = LogManager.getLogger(Formdef.class);
 
     private LinkedList<MediumMap> maps = new LinkedList<>();
 
@@ -87,7 +87,7 @@ class FormdefImpl implements Formdef {
         }
         if (result.size() == 0) return null;
         if (result.size() == 1) return result.getFirst();
-        log.error("at least {} and {} share the same hash value - cannot continue.", result.getFirst(), result.get(1));
+        LOG.error("at least {} and {} share the same hash value - cannot continue.", result.getFirst(), result.get(1));
         System.exit(1);
         return null;
     }
@@ -132,7 +132,7 @@ class FormdefImpl implements Formdef {
 
         MediumMap map = new MediumMap(mediumMap);
         maps.add(map);
-        log.debug("added medium map {}", map);
+        LOG.debug("added medium map {}", map);
 
     }
 
@@ -176,7 +176,7 @@ class FormdefImpl implements Formdef {
             out.writeStructuredField(brs);
         }
 
-        out.writeStructuredField(AfplibFactory.eINSTANCE.createBFM());
+        out.writeStructuredField(AfplibFactory.INSTANCE.createBFM());
 
         if (bdg != null) {
             for (SF sf : bdg)
@@ -188,7 +188,7 @@ class FormdefImpl implements Formdef {
                 out.writeStructuredField(sf);
         }
 
-        out.writeStructuredField(AfplibFactory.eINSTANCE.createEFM());
+        out.writeStructuredField(AfplibFactory.INSTANCE.createEFM());
 
         if (asResource) {
             ERS ers = AfpBuilder.of(ERS::new)

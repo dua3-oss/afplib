@@ -22,7 +22,7 @@ import org.apache.logging.log4j.Logger;
  */
 public class AfpFilterChain {
 
-    private static Logger log = LogManager.getLogger(AfpFilterChain.class);
+    private static final Logger LOG = LogManager.getLogger(AfpFilterChain.class);
 
     private final File in;
     private final File out;
@@ -87,7 +87,7 @@ public class AfpFilterChain {
         BufferedInputStream bin = new BufferedInputStream(new FileInputStream(fin));
         BufferedOutputStream bout = new BufferedOutputStream(new FileOutputStream(fout));
 
-        log.debug("copying {} to {}", fin.getAbsolutePath(), fout.getAbsolutePath());
+        LOG.debug("copying {} to {}", fin.getAbsolutePath(), fout.getAbsolutePath());
 
         byte[] buffer = new byte[8196];
         int len;
@@ -99,7 +99,7 @@ public class AfpFilterChain {
     }
 
     private void doRead(File file, ChainLink link) throws FileNotFoundException, IOException {
-        log.debug("first pass {}", link.getClass().getSimpleName());
+        LOG.debug("first pass {}", link.getClass().getSimpleName());
         try (AfpInputStream ain = new AfpInputStream(new BufferedInputStream(new FileInputStream(file)))) {
             SF sf;
             while ((sf = ain.readStructuredField()) != null) {
@@ -110,16 +110,16 @@ public class AfpFilterChain {
 
     private void doFilter(File inFile, File outFile, final ChainLink... chainLinks) throws FileNotFoundException, IOException {
 
-        if (log.isDebugEnabled()) {
+        if (LOG.isDebugEnabled()) {
             String s = "";
             for (ChainLink l : chainLinks) {
                 if (s.length() > 0) s += ", ";
                 s += l.getClass().getSimpleName();
             }
-            log.debug("filtering {}", s);
+            LOG.debug("filtering {}", s);
         }
 
-        log.debug("reading {} -> writing {}", inFile.getAbsolutePath(), outFile == null ? null : outFile.getAbsolutePath());
+        LOG.debug("reading {} -> writing {}", inFile.getAbsolutePath(), outFile == null ? null : outFile.getAbsolutePath());
 
         try (AfpInputStream ain = new AfpInputStream(new BufferedInputStream(new FileInputStream(inFile))); AfpOutputStream aout = outFile == null ? null : new AfpOutputStream(new BufferedOutputStream(new FileOutputStream(outFile)))) {
 
@@ -134,7 +134,7 @@ public class AfpFilterChain {
                             for (SF sf : sfs) {
                                 while (i < chainLinks.length && finished.contains(chainLinks[i])) i++;
                                 if (i >= chainLinks.length) {
-                                    log.trace("write {}", sf);
+                                    LOG.trace("write {}", sf);
                                     if (aout != null) aout.writeStructuredField(sf);
                                 } else {
                                     if (!chainLinks[i].onStructuredField(this, sf)) {

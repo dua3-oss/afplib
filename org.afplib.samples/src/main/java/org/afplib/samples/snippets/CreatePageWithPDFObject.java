@@ -269,7 +269,7 @@ public class CreatePageWithPDFObject {
         byte[] buffer = new byte[MAX_OCD_SIZE];
         int l;
         while ((l = fin.read(buffer)) > 0) {
-            OCD ocd = AfplibFactory.eINSTANCE.createOCD();
+            OCD ocd = AfplibFactory.INSTANCE.createOCD();
             byte[] c = new byte[l];
             System.arraycopy(buffer, 0, c, 0, l);
             ocd.setObjCdat(c);

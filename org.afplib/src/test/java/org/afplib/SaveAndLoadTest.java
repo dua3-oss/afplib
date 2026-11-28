@@ -23,7 +23,7 @@ public class SaveAndLoadTest {
         File ftmp = File.createTempFile("tmp", ".afp");
         ftmp.deleteOnExit();
         try (AfpOutputStream afpout = new AfpOutputStream(new FileOutputStream(ftmp))) {
-            BRG brg = AfplibFactory.eINSTANCE.createBRG();
+            BRG brg = AfplibFactory.INSTANCE.createBRG();
             brg.setRGrpName("MYRESGRP");
             afpout.writeStructuredField(brg);
         }
@@ -43,10 +43,10 @@ public class SaveAndLoadTest {
         File ftmp = File.createTempFile("tmp", ".afp");
         ftmp.deleteOnExit();
         try (AfpOutputStream afpout = new AfpOutputStream(new FileOutputStream(ftmp))) {
-            BRG brg = AfplibFactory.eINSTANCE.createBRG();
+            BRG brg = AfplibFactory.INSTANCE.createBRG();
             brg.setRGrpName("MYRESGRP");
 
-            Comment comment = AfplibFactory.eINSTANCE.createComment();
+            Comment comment = AfplibFactory.INSTANCE.createComment();
             comment.setComment("My Comment");
             brg.getTriplets().add(comment);
 
@@ -72,15 +72,15 @@ public class SaveAndLoadTest {
         File ftmp = File.createTempFile("tmp", ".afp");
         ftmp.deleteOnExit();
         try (AfpOutputStream afpout = new AfpOutputStream(new FileOutputStream(ftmp))) {
-            BRG brg = AfplibFactory.eINSTANCE.createBRG();
+            BRG brg = AfplibFactory.INSTANCE.createBRG();
             brg.setRGrpName("MYRESGRP");
 
-            CGCSGID cgcsgid = AfplibFactory.eINSTANCE.createCGCSGID();
+            CGCSGID cgcsgid = AfplibFactory.INSTANCE.createCGCSGID();
             cgcsgid.setGCSGID(65535);
             cgcsgid.setCPGID(850);
             brg.getTriplets().add(cgcsgid);
 
-            Comment comment = AfplibFactory.eINSTANCE.createComment();
+            Comment comment = AfplibFactory.INSTANCE.createComment();
             comment.setComment("My Comment");
             brg.getTriplets().add(comment);
 

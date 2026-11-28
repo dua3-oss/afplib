@@ -15,8 +15,8 @@ public class MediaFidelityTest {
 
     @Test
     public void testMediaFidelity() throws IOException {
-        PFC pfc = AfplibFactory.eINSTANCE.createPFC();
-        MediaFidelity mf = AfplibFactory.eINSTANCE.createMediaFidelity();
+        PFC pfc = AfplibFactory.INSTANCE.createPFC();
+        MediaFidelity mf = AfplibFactory.INSTANCE.createMediaFidelity();
         pfc.getTriplets().add(mf);
         ByteArrayOutputStream bout = new ByteArrayOutputStream();
         AfpOutputStream out = new AfpOutputStream(bout);

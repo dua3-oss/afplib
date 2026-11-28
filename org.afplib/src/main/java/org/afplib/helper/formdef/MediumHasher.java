@@ -12,7 +12,7 @@ import org.apache.logging.log4j.Logger;
 
 public class MediumHasher {
 
-    private static final Logger log = LogManager.getLogger(MediumHasher.class);
+    private static final Logger LOG = LogManager.getLogger(MediumHasher.class);
 
     /**
      * creates a hash code based on provided structured fields.
@@ -32,7 +32,7 @@ public class MediumHasher {
             for (SF sf : sfs)
                 out.writeStructuredField(sf);
         } catch (IOException e) {
-            log.error("hashcode error", e);
+            LOG.error("hashcode error", e);
             return 0;
         } finally {
             if (out != null) try {out.close();} catch (IOException e) {}

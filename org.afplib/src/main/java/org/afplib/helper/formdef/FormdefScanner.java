@@ -21,7 +21,7 @@ import org.apache.logging.log4j.Logger;
  */
 public class FormdefScanner {
 
-    private static final Logger log = LogManager.getLogger(FormdefScanner.class);
+    private static final Logger LOG = LogManager.getLogger(FormdefScanner.class);
 
     /**
      * Scans the input for medium maps and adds to the
@@ -41,7 +41,7 @@ public class FormdefScanner {
 
         LinkedList<SF> sfbuffer = null;
         while ((sf = in.readStructuredField()) != null) {
-            log.trace("{}", sf);
+            LOG.trace("{}", sf);
 
             switch (sf) {
                 case ERG ignored -> {return null;}

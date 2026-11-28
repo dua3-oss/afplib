@@ -15,13 +15,13 @@ import org.apache.logging.log4j.Logger;
 
 public class CountPagesAndResources {
 
-    private static final Logger log = LogManager.getLogger(CountPagesAndResources.class);
+    private static final Logger LOG = LogManager.getLogger(CountPagesAndResources.class);
 
     private static boolean progress = false;
 
     public static void main(String[] args) {
 
-        log.info("starting...");
+        LOG.info("starting...");
 
         String[] files = new String[0];
         LinkedList<String> f = new LinkedList<>();
@@ -55,7 +55,7 @@ public class CountPagesAndResources {
 
                 SF sf;
                 while ((sf = in.readStructuredField()) != null) {
-                    log.trace("{}", sf);
+                    LOG.trace("{}", sf);
 
                     switch (sf.getId()) {
                         case SFName.BPG_VALUE:
@@ -82,7 +82,7 @@ public class CountPagesAndResources {
             }
         }
 
-        log.info("done...");
+        LOG.info("done...");
     }
 
 }

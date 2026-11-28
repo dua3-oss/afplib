@@ -274,7 +274,7 @@ public final class ModelGenerator {
         var source = header(packageName).append("""
                 
                 public final class %1$s {
-                    public static final %1$s eINSTANCE = new %1$s();
+                    public static final %1$s INSTANCE = new %1$s();
                 
                     private %1$s() {
                     }

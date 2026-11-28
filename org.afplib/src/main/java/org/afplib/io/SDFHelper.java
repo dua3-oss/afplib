@@ -60,7 +60,7 @@ public class SDFHelper {
     private static IPD createIPD(byte[] iddbuffer, int pos) {
         byte[] buf = new byte[pos];
         System.arraycopy(iddbuffer, 0, buf, 0, pos);
-        IPD ipd = AfplibFactory.eINSTANCE.createIPD();
+        IPD ipd = AfplibFactory.INSTANCE.createIPD();
         ipd.setIOCAdat(buf);
         return ipd;
     }

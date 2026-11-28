@@ -14,7 +14,7 @@ import org.apache.logging.log4j.Logger;
  */
 public class CodepageHelper {
 
-    private static Logger log = LogManager.getLogger(CodepageHelper.class);
+    private static final Logger LOG = LogManager.getLogger(CodepageHelper.class);
 
     public static final Charset CHARSET_IBM500 = Charset.forName("ibm500");
 
@@ -30,7 +30,7 @@ public class CodepageHelper {
             try {
                 result = Charset.forName("cp" + cpgid);
             } catch (UnsupportedCharsetException e) {
-                log.error("unknown gpgid {}", cpgid);
+                LOG.error("unknown gpgid {}", cpgid);
                 result = CHARSET_IBM500; // FIXME
             }
         }
