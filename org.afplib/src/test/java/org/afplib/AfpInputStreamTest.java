@@ -1,19 +1,20 @@
 package org.afplib;
 
-import static org.junit.Assert.*;
-
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.List;
-
 import org.afplib.afplib.BRS;
 import org.afplib.afplib.ResourceObjectType;
 import org.afplib.base.SF;
 import org.afplib.base.Triplet;
 import org.afplib.io.AfpFormatException;
 import org.afplib.io.AfpInputStream;
-import org.junit.Assert;
 import org.junit.Test;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.List;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 public class AfpInputStreamTest {
 
@@ -25,7 +26,7 @@ public class AfpInputStreamTest {
             Integer ii = Integer.valueOf(sf.substring(i, i + 2), 16);
             b[i / 2] = (byte) ii.intValue();
         }
-        assertTrue((byte) 0xD3 == b[3]);
+        assertEquals((byte) 0xD3, b[3]);
 
         ByteArrayInputStream bin = new ByteArrayInputStream(b);
         AfpInputStream afpin = new AfpInputStream(bin);
@@ -35,8 +36,8 @@ public class AfpInputStreamTest {
         afpin.close();
 
         assertTrue(s instanceof BRS);
-        assertEquals(8, ((BRS) s).getRSName().toString().length());
-        assertEquals("F1A10111", ((BRS) s).getRSName().toString());
+        assertEquals(8, ((BRS) s).getRSName().length());
+        assertEquals("F1A10111", ((BRS) s).getRSName());
         List<Triplet> g = ((BRS) s).getTriplets();
 
         assertTrue(g.getFirst() instanceof ResourceObjectType);
@@ -54,7 +55,7 @@ public class AfpInputStreamTest {
             Integer ii = Integer.valueOf(sf.substring(i, i + 2), 16);
             b[i / 2] = (byte) ii.intValue();
         }
-        assertTrue((byte) 0xD3 == b[3]);
+        assertEquals((byte) 0xD3, b[3]);
 
         ByteArrayInputStream bin = new ByteArrayInputStream(b);
         AfpInputStream afpin = new AfpInputStream(bin);
@@ -77,7 +78,7 @@ public class AfpInputStreamTest {
             Integer ii = Integer.valueOf(sf.substring(i, i + 2), 16);
             b[i / 2] = (byte) ii.intValue();
         }
-        assertTrue((byte) 0xD3 == b[3]);
+        assertEquals((byte) 0xD3, b[3]);
 
         try (AfpInputStream afpin = new AfpInputStream(new ByteArrayInputStream(b))) {
             afpin.readStructuredField();

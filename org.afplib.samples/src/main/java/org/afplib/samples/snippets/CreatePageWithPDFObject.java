@@ -66,8 +66,6 @@ import org.afplib.afplib.ResourceLocalIdentifierResType;
 import org.afplib.afplib.SCFL;
 import org.afplib.afplib.SEC;
 import org.afplib.afplib.SECCOLSPCE;
-import org.afplib.afplib.STC;
-import org.afplib.afplib.STCFRGCOLOR;
 import org.afplib.afplib.STO;
 import org.afplib.afplib.STOBORNTION;
 import org.afplib.afplib.STOIORNTION;
@@ -81,7 +79,7 @@ import org.afplib.io.AfpOutputStream;
  */
 public class CreatePageWithPDFObject {
 
-    private static int MAX_OCD_SIZE = 30000;
+    private static final int MAX_OCD_SIZE = 30000;
 
     public void createAFPwithPage(AfpOutputStream out) throws IOException {
 
