@@ -47,31 +47,29 @@ class Saver {
 	}
 
 	static void saveSigned(byte[] buffer, int start, int stop, Integer integer) {
-		byte[] bInt;
-		
-		switch(stop-start) {
-		case 0: bInt = Data.toUnsignedByte(integer); break;
-		case 1: bInt = Data.toSignedShort(integer); break;
-		case 2: bInt = Data.toSignedMedium(integer); break;
-		case 3: bInt = Data.toSignedLong(integer); break;
-		default: throw new IllegalArgumentException(""+(stop-start));
-		}
-		for(int i = start; i<=stop; i++) {
+		byte[] bInt = switch (stop - start) {
+            case 0 -> Data.toUnsignedByte(integer);
+            case 1 -> Data.toSignedShort(integer);
+            case 2 -> Data.toSignedMedium(integer);
+            case 3 -> Data.toSignedLong(integer);
+            default -> throw new IllegalArgumentException("" + (stop - start));
+        };
+
+        for(int i = start; i<=stop; i++) {
 			buffer[i] = bInt[i-start];
 		}
 	}
 	
 	static void saveUnsigned(byte[] buffer, int start, int stop, Integer integer) {
-		byte[] bInt;
-		
-		switch(stop-start) {
-		case 0: bInt = Data.toUnsignedByte(integer); break;
-		case 1: bInt = Data.toUnsignedShort(integer); break;
-		case 2: bInt = Data.toUnsignedMedium(integer); break;
-		case 3: bInt = Data.toUnsignedLong(integer); break;
-		default: throw new IllegalArgumentException(""+(stop-start));
-		}
-		for(int i = start; i<=stop; i++) {
+		byte[] bInt = switch (stop - start) {
+            case 0 -> Data.toUnsignedByte(integer);
+            case 1 -> Data.toUnsignedShort(integer);
+            case 2 -> Data.toUnsignedMedium(integer);
+            case 3 -> Data.toUnsignedLong(integer);
+            default -> throw new IllegalArgumentException("" + (stop - start));
+        };
+
+        for(int i = start; i<=stop; i++) {
 			buffer[i] = bInt[i-start];
 		}
 	}

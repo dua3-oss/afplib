@@ -46,13 +46,13 @@ public class Histogram {
 			List<String> top = histogram.entrySet()
 					.stream()
 					.sorted(Map.Entry.comparingByValue( (i1, i2) -> Integer.compare(i2, i1) ))
-					.map((e) -> e.getKey())
+					.map(Map.Entry::getKey)
 					.collect(Collectors.toList());
 			
 			List<String> topSize = sizeHistogram.entrySet()
 					.stream()
 					.sorted(Map.Entry.comparingByValue( (i1, i2) -> Integer.compare(i2, i1) ))
-					.map((e) -> e.getKey())
+					.map(Map.Entry::getKey)
 					.collect(Collectors.toList());
 			
 			System.out.println(String.format("%16s\t%s", "Type", "Count"));

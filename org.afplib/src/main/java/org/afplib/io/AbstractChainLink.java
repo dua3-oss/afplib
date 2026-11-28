@@ -8,7 +8,7 @@ import org.afplib.base.SF;
 
 public abstract class AbstractChainLink implements ChainLink {
 
-	protected List<SF> sfBuffer = new ArrayList<SF>();
+	protected List<SF> sfBuffer = new ArrayList<>();
 	protected Chain chain;
 
 	private long nsFirstPass = 0;

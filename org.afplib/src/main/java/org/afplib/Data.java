@@ -205,9 +205,7 @@ public class Data {
 					printablesBuilder = new StringBuilder(printablesCapacity);
 					printablesBuilder.append(LEFT);
 				}
-				for (int j = 0; j < indentAmount; j++) {
-					hexBuilder.append(indentString);
-				}
+                hexBuilder.repeat(indentString, Math.max(0, indentAmount));
 			} else {
 				hexBuilder.append(byteDelimiter);
 			}
@@ -246,9 +244,7 @@ public class Data {
 
 	public static String copy(String value, int copies) {
 		StringBuilder s = new StringBuilder(value.length() * copies);
-		for (int i = 0; i < copies; i++) {
-			s.append(value);
-		}
+        s.repeat(value, Math.max(0, copies));
 		return s.toString();
 	}
 

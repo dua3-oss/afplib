@@ -302,13 +302,13 @@ public class CreatePageWithIOCAImage {
 
         int start = 0;
 
-        for(int i = 0; i < ret.length; i++) {
-            if(start + chunksize > source.length) {
-                System.arraycopy(source, start, ret[i], 0, source.length - start);
+        for (byte[] bytes : ret) {
+            if (start + chunksize > source.length) {
+                System.arraycopy(source, start, bytes, 0, source.length - start);
             } else {
-                System.arraycopy(source, start, ret[i], 0, chunksize);
+                System.arraycopy(source, start, bytes, 0, chunksize);
             }
-            start += chunksize ;
+            start += chunksize;
         }
 
         return ret;

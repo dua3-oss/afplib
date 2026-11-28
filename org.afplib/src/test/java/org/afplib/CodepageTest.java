@@ -90,8 +90,8 @@ public class CodepageTest {
 			sf = afpin.readStructuredField();
 			assertTrue(sf instanceof BPS);
 			BPS bps = (BPS) sf;
-			assertTrue(bps.getTriplets().get(0) instanceof Comment);
-			comment = (Comment) bps.getTriplets().get(0);
+			assertTrue(bps.getTriplets().getFirst() instanceof Comment);
+			comment = (Comment) bps.getTriplets().getFirst();
 			assertEquals("This is EBCDIC", comment.getComment());
 
 			sf = afpin.readStructuredField();
@@ -156,13 +156,12 @@ public class CodepageTest {
    public void testCP1141SupportOnTLE() throws IOException {
        
        final ByteArrayOutputStream baos = new ByteArrayOutputStream();
-       final AfpOutputStream aout = new AfpOutputStream(baos);
-       final String TEST_VALUE = "[abcd]";
-       
-       try {
-       
+
+       try (AfpOutputStream aout = new AfpOutputStream(baos)) {
+           final String TEST_VALUE = "[abcd]";
+
            final TLE tle = AfplibFactory.eINSTANCE.createTLE();
-    
+
            final CGCSGID cgcsgid = AfplibFactory.eINSTANCE.createCGCSGID();
            cgcsgid.setCPGID(1141);
            cgcsgid.setGCSGID(695);
@@ -172,16 +171,14 @@ public class CodepageTest {
            value.setAttVal(TEST_VALUE);
 
            tle.getTriplets().add(value);
-           aout.writeStructuredField(tle); 
-           
-           
+           aout.writeStructuredField(tle);
+
+
            byte[] data = baos.toByteArray();
            final String testString = new String(data, data.length - TEST_VALUE.length(), TEST_VALUE.length(), Charset.forName("CP1141"));
-           
+
            assertEquals(TEST_VALUE, testString);
-           
-       } finally {
-           aout.close();
+
        }
    }
 

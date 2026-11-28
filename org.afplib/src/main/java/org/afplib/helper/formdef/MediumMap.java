@@ -43,7 +43,7 @@ public class MediumMap {
 		BMM bmm = (BMM) mediumMap[0];
 		mmname = bmm.getMMName();
 		
-		HashMap<Integer, String> lid2MediumName = new HashMap<Integer, String>();
+		HashMap<Integer, String> lid2MediumName = new HashMap<>();
 		
 		for(SF sf : mediumMap) {
 			switch(sf) {
@@ -148,9 +148,8 @@ public class MediumMap {
 	@Override
 	public boolean equals(Object obj) {
 		if(obj == null) return false;
-		if(!(obj instanceof MediumMap)) return false;
-		MediumMap other = (MediumMap) obj;
-		if(sfs.length != other.sfs.length) return false;
+		if(!(obj instanceof MediumMap other)) return false;
+        if(sfs.length != other.sfs.length) return false;
 		for(int i=0; i<sfs.length; i++) {
 			if(!sfs[i].sameContent(other.sfs[i])) return false;
 		}

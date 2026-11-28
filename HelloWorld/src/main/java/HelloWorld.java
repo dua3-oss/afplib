@@ -39,7 +39,7 @@ public class HelloWorld {
 			System.out.println(bdt.getDocName());
 			System.out.println(bdt.getReserved());
 			System.out.println(bdt.getTriplets().size());
-			System.out.println(((Comment)bdt.getTriplets().get(0)).getComment());
+			System.out.println(((Comment)bdt.getTriplets().getFirst()).getComment());
 
 			System.out.println(edt.getDocName());
 			

@@ -59,25 +59,17 @@ public class AfpFile extends RandomAccessFile {
 	}
 	
 	public SF readStructuredField() throws IOException {
-		AfpInputStream afpin = null;
-		try {
-			afpin = new AfpInputStream(new AfpIn(this), leadingLengthBytes);
-			SF sf = afpin.readStructuredField();
-			if(leadingLengthBytes == -1) leadingLengthBytes = afpin.getLeadingLengthBytes();
-			return sf;
-		} finally {
-			if(afpin != null) afpin.close();
-		}
+        try (AfpInputStream afpin = new AfpInputStream(new AfpIn(this), leadingLengthBytes)) {
+            SF sf = afpin.readStructuredField();
+            if (leadingLengthBytes == -1) leadingLengthBytes = afpin.getLeadingLengthBytes();
+            return sf;
+        }
 	}
 	
 	public void writeStructuredField(SF sf) throws IOException {
-		AfpOutputStream afpout = null;
-		try {
-			afpout = new AfpOutputStream(new AfpOut(this));
-			afpout.writeStructuredField(sf);
-		} finally {
-			if(afpout != null) afpout.close();
-		}
+        try (AfpOutputStream afpout = new AfpOutputStream(new AfpOut(this))) {
+            afpout.writeStructuredField(sf);
+        }
 	}
 
 }

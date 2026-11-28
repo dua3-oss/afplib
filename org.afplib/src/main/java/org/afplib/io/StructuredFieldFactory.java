@@ -17,7 +17,7 @@ import org.afplib.afplib.*;
 class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
 	Charset charset = CodepageHelper.CHARSET_IBM500;
-	Stack<Charset> charsets = new Stack<Charset>();
+	Stack<Charset> charsets = new Stack<>();
 	FNC fnc;
 
 	SF sf(byte[] buffer, int pos, int stop) {
@@ -21900,7 +21900,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 		int start = bstart;
 
 		boolean nextCSisUnChained = true;
-		Triplet lastTriplet = triplets.size() == 0 ? null : triplets.get(triplets.size() - 1);
+		Triplet lastTriplet = triplets.size() == 0 ? null : triplets.getLast();
 
 		for (Triplet m : triplets) {
 			int length = 0;

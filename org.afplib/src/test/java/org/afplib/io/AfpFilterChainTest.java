@@ -33,20 +33,15 @@ public class AfpFilterChainTest {
 			}
 		});
 
-		AfpInputStream a1 = new AfpInputStream(new FileInputStream(in));
-		AfpInputStream a2 = new AfpInputStream(new FileInputStream(out));
-		try {
+        try (AfpInputStream a1 = new AfpInputStream(new FileInputStream(in)); AfpInputStream a2 = new AfpInputStream(new FileInputStream(out))) {
 
-			SF sf1, sf2;
-			while((sf1 = a1.readStructuredField()) != null) {
-				sf2 = a2.readStructuredField();
-				assertTrue(sf1.sameContent(sf2));
-			}
+            SF sf1, sf2;
+            while ((sf1 = a1.readStructuredField()) != null) {
+                sf2 = a2.readStructuredField();
+                assertTrue(sf1.sameContent(sf2));
+            }
 
-		} finally {
-			a1.close();
-			a2.close();
-		}
+        }
 	}
 
 	@Test

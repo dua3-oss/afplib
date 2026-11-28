@@ -81,20 +81,20 @@ public class RepeatingGroupTest {
 			MCF mcf = (MCF) sf;
 			assertEquals(4, mcf.getRG().size());
 
-			assertEquals(6, mcf.getRG().get(0).getTriplets().size());
-			assertTrue(mcf.getRG().get(0).getTriplets().get(0) instanceof FullyQualifiedName);
-			assertTrue(mcf.getRG().get(0).getTriplets().get(1) instanceof FullyQualifiedName);
-			assertTrue(mcf.getRG().get(0).getTriplets().get(2) instanceof ResourceSectionNumber);
-			assertTrue(mcf.getRG().get(0).getTriplets().get(3) instanceof ResourceLocalIdentifier);
-			assertTrue(mcf.getRG().get(0).getTriplets().get(4) instanceof CharacterRotation);
-			assertTrue(mcf.getRG().get(0).getTriplets().get(5) instanceof TextOrientation);
+			assertEquals(6, mcf.getRG().getFirst().getTriplets().size());
+			assertTrue(mcf.getRG().getFirst().getTriplets().get(0) instanceof FullyQualifiedName);
+			assertTrue(mcf.getRG().getFirst().getTriplets().get(1) instanceof FullyQualifiedName);
+			assertTrue(mcf.getRG().getFirst().getTriplets().get(2) instanceof ResourceSectionNumber);
+			assertTrue(mcf.getRG().getFirst().getTriplets().get(3) instanceof ResourceLocalIdentifier);
+			assertTrue(mcf.getRG().getFirst().getTriplets().get(4) instanceof CharacterRotation);
+			assertTrue(mcf.getRG().getFirst().getTriplets().get(5) instanceof TextOrientation);
 
 			sf = afpin.readStructuredField();
 			assertTrue(sf instanceof MPS);
 
 			MPS mps = (MPS) sf;
 			assertEquals(1, mps.getFixedLengthRG().size());
-			assertEquals("S1EX002A", mps.getFixedLengthRG().get(0).getPsegName());
+			assertEquals("S1EX002A", mps.getFixedLengthRG().getFirst().getPsegName());
 
 		}
 
@@ -146,14 +146,14 @@ public class RepeatingGroupTest {
 
 			assertEquals(1, mcf.getRG().size());
 
-			assertEquals(43, mcf.getRG().get(0).getRGLength().intValue());
-			assertEquals(6, mcf.getRG().get(0).getTriplets().size());
-			assertTrue(mcf.getRG().get(0).getTriplets().get(0) instanceof FullyQualifiedName);
-			assertTrue(mcf.getRG().get(0).getTriplets().get(1) instanceof FullyQualifiedName);
-			assertTrue(mcf.getRG().get(0).getTriplets().get(2) instanceof ResourceSectionNumber);
-			assertTrue(mcf.getRG().get(0).getTriplets().get(3) instanceof ResourceLocalIdentifier);
-			assertTrue(mcf.getRG().get(0).getTriplets().get(4) instanceof CharacterRotation);
-			assertTrue(mcf.getRG().get(0).getTriplets().get(5) instanceof TextOrientation);
+			assertEquals(43, mcf.getRG().getFirst().getRGLength().intValue());
+			assertEquals(6, mcf.getRG().getFirst().getTriplets().size());
+			assertTrue(mcf.getRG().getFirst().getTriplets().get(0) instanceof FullyQualifiedName);
+			assertTrue(mcf.getRG().getFirst().getTriplets().get(1) instanceof FullyQualifiedName);
+			assertTrue(mcf.getRG().getFirst().getTriplets().get(2) instanceof ResourceSectionNumber);
+			assertTrue(mcf.getRG().getFirst().getTriplets().get(3) instanceof ResourceLocalIdentifier);
+			assertTrue(mcf.getRG().getFirst().getTriplets().get(4) instanceof CharacterRotation);
+			assertTrue(mcf.getRG().getFirst().getTriplets().get(5) instanceof TextOrientation);
 
 		}
 
@@ -210,7 +210,7 @@ public class RepeatingGroupTest {
 		try (AfpInputStream afpin = new AfpInputStream(new FileInputStream(ftmp))) {
 			mcd = (MCD) afpin.readStructuredField();
 
-			assertEquals(5, mcd.getRG().get(0).getRGLength().intValue());
+			assertEquals(5, mcd.getRG().getFirst().getRGLength().intValue());
 		}
 	}
 
@@ -281,7 +281,7 @@ public class RepeatingGroupTest {
 		try (AfpInputStream afpin = new AfpInputStream(new FileInputStream(ftmp))) {
 			mio = (MIO) afpin.readStructuredField();
 
-			assertEquals(5, mio.getRG().get(0).getRGLength().intValue());
+			assertEquals(5, mio.getRG().getFirst().getRGLength().intValue());
 		}
 	}
 

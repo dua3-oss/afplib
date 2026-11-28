@@ -47,7 +47,7 @@ public class FNIRGTest {
 			assertTrue(sf instanceof FNI);
 			
 			List<FNIRG> rg = ((FNI)sf).getRg();
-			FNIRG fnirg = rg.get(0);
+			FNIRG fnirg = rg.getFirst();
 //			assertEquals(10, fnirg.getTripletLength());
 			assertEquals("U00000AA", fnirg.getGCGID());
 			assertNull(fnirg.getAscendHt());

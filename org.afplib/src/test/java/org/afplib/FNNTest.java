@@ -21,27 +21,19 @@ public class FNNTest {
 	}
 
 	@Test public void testOpenAndSaveType1Font() throws IOException {
-		AfpInputStream ain = null;
-		AfpOutputStream aout = null;
-		try {
+        try (AfpInputStream ain = new AfpInputStream(new FileInputStream("testdata/C0X00006.afp")); AfpOutputStream aout = new AfpOutputStream(new FileOutputStream("out/C0X00006.afp"))) {
 
-			ain = new AfpInputStream(new FileInputStream("testdata/C0X00006.afp"));
-			aout = new AfpOutputStream(new FileOutputStream("out/C0X00006.afp"));
+            SF sf;
+            while ((sf = ain.readStructuredField()) != null) {
+                aout.writeStructuredField(sf);
+            }
 
-			SF sf;
-			while((sf = ain.readStructuredField()) != null) {
-				aout.writeStructuredField(sf);
-			}
+            PrintWriter report = new PrintWriter(System.out);
+            boolean result = BinaryAFPCompare.equals(new File("testdata/C0X00006.afp"), new File("out/C0X00006.afp"), report);
+            report.flush();
+            assertTrue(result);
 
-			PrintWriter report = new PrintWriter(System.out);
-			boolean result = BinaryAFPCompare.equals(new File("testdata/C0X00006.afp"), new File("out/C0X00006.afp"), report);
-			report.flush();
-			assertTrue(result);
-
-		} finally {
-			if(ain != null) ain.close();
-			if(aout != null) aout.close();
-		}
+        }
 	}
 
 }

@@ -20,7 +20,7 @@ class FormdefImpl implements Formdef {
 
 	private static final Logger log = LoggerFactory.getLogger(Formdef.class);
 
-	private LinkedList<MediumMap> maps = new LinkedList<MediumMap>();
+	private LinkedList<MediumMap> maps = new LinkedList<>();
 
 	private SF[] bdg;
 	
@@ -39,7 +39,7 @@ class FormdefImpl implements Formdef {
 	@Override
 	public MediumMap findFirstByBin(int bin) {
 		for(MediumMap map : maps) {
-			if(map.getBin() != null && map.getBin().intValue() == bin)
+			if(map.getBin() != null && map.getBin() == bin)
 				return map;
 		}
 		return null;
@@ -49,7 +49,7 @@ class FormdefImpl implements Formdef {
 	public MediumMap findFirstByBin(int bin, Plex plex) {
 		if(plex == Plex.UNKNOWN) return findFirstByBin(bin);
 		for(MediumMap map : maps) {
-			if(map.getBin() != null && map.getBin().intValue() == bin) {
+			if(map.getBin() != null && map.getBin() == bin) {
 				if(map.getPlex() != null && map.getPlex() == plex)
 					return map;
 			}
@@ -80,7 +80,7 @@ class FormdefImpl implements Formdef {
 
 	@Override
 	public MediumMap findByHash(int hash) {
-		LinkedList<MediumMap> result = new LinkedList<MediumMap>();
+		LinkedList<MediumMap> result = new LinkedList<>();
 		for(MediumMap map : maps) {
 			if(hash == map.hashCode())
 				result.add(map);
@@ -96,7 +96,7 @@ class FormdefImpl implements Formdef {
 	public MediumMap findEqual(MediumMap map) {
 		int hash = map.hashCode();
 		
-		LinkedList<MediumMap> result = new LinkedList<MediumMap>();
+		LinkedList<MediumMap> result = new LinkedList<>();
 		for(MediumMap m : maps) {
 			if(hash == m.hashCode())
 				result.add(m);

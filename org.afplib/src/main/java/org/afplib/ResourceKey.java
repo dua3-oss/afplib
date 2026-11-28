@@ -223,9 +223,8 @@ public class ResourceKey {
 			break;
 		case CONST_OTHEROBJECTDATA:
 			for(Triplet t : iob.getTriplets()) {
-				if(t instanceof ObjectClassification) {
-					ObjectClassification clazz = (ObjectClassification) t;
-					key = new ResourceKey(ResourceObjectTypeObjType.CONST_OBJECT_CONTAINER, objName, clazz.getRegObjId());
+				if(t instanceof ObjectClassification clazz) {
+                    key = new ResourceKey(ResourceObjectTypeObjType.CONST_OBJECT_CONTAINER, objName, clazz.getRegObjId());
 					break;
 				}
 			}

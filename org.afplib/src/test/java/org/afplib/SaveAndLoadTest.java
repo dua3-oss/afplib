@@ -60,7 +60,7 @@ public class SaveAndLoadTest {
 			assertEquals("MYRESGRP", brg.getRGrpName());
 			
 			assertEquals(1, brg.getTriplets().size());
-			Comment comment = (Comment) brg.getTriplets().get(0);
+			Comment comment = (Comment) brg.getTriplets().getFirst();
 			assertEquals("My Comment", comment.getComment());
 			
 			assertNull(afpin.readStructuredField());

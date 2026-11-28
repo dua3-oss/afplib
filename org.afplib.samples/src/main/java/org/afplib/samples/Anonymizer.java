@@ -34,7 +34,7 @@ public class Anonymizer {
 
 	static void anonymize(TRN trn) {
 		Charset charset = Charset.forName("IBM500");
-		StringBuffer text = new StringBuffer(new String(trn.getTRNDATA(), charset));
+		StringBuilder text = new StringBuilder(new String(trn.getTRNDATA(), charset));
 
 		boolean addConsonant = true;
 		for(int i = 0; i < text.length(); i++) {
@@ -74,22 +74,19 @@ public class Anonymizer {
 				AfpOutputStream out = new AfpOutputStream(
 						new BufferedOutputStream(new FileOutputStream(args[1])))) {
 
-			AfpFilter.filter(in, out, new Filter() {
-				@Override
-				public STATE onStructuredField(SF sf) {
-					switch(sf.getId()) {
-					case SFName.PTX_VALUE:
-						PTX ptx = (PTX) sf;
-						for(Triplet t : ptx.getCS()) {
-							if(t instanceof TRN) {
-								anonymize((TRN) t);
-							}
-						}
-						return STATE.MODIFIED;
-					}
-					return STATE.UNTOUCHED;
-				}
-			}); 
+			AfpFilter.filter(in, out, (Filter) sf -> {
+                switch(sf.getId()) {
+                case SFName.PTX_VALUE:
+                    PTX ptx = (PTX) sf;
+                    for(Triplet t : ptx.getCS()) {
+                        if(t instanceof TRN) {
+                            anonymize((TRN) t);
+                        }
+                    }
+                    return Filter.STATE.MODIFIED;
+                }
+                return Filter.STATE.UNTOUCHED;
+            });
 			
 		} catch (IOException e) {
 			e.printStackTrace();

@@ -28,9 +28,9 @@ public class AfpBuilderTest {
 		
 		assertNotNull(bag);
 		assertEquals("BAGTEST0", bag.getAEGName());
-		assertTrue(bag.getTriplets().get(0) instanceof Comment);
-		assertEquals("Mein Kommentar", ((Comment)bag.getTriplets().get(0)).getComment());
-		assertTrue(bag.getChildren().get(0) instanceof NOP);
+		assertTrue(bag.getTriplets().getFirst() instanceof Comment);
+		assertEquals("Mein Kommentar", ((Comment)bag.getTriplets().getFirst()).getComment());
+		assertTrue(bag.getChildren().getFirst() instanceof NOP);
 	}
 
 }

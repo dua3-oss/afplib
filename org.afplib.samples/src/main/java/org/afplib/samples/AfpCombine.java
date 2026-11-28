@@ -89,27 +89,27 @@ public class AfpCombine {
 	class MediumMap {
 		long start, end;
 		byte[] content;
-		LinkedList<SF> sfs = new LinkedList<SF>();
+		LinkedList<SF> sfs = new LinkedList<>();
 		String hash;
 	}
 	
 	class InputFile {
 		File file;
-		List<ResourceKey> resources = new LinkedList<ResourceKey>();
-		Map<ResourceKey, Resource> filePos = new HashMap<ResourceKey, Resource>();
-		Map<ResourceKey, String> renamings = new HashMap<ResourceKey, String>();
-		Map<String, String> renameIMM = new HashMap<String, String>();
+		List<ResourceKey> resources = new LinkedList<>();
+		Map<ResourceKey, Resource> filePos = new HashMap<>();
+		Map<ResourceKey, String> renamings = new HashMap<>();
+		Map<String, String> renameIMM = new HashMap<>();
 		long documentStart;
-		LinkedList<SF> formdef = new LinkedList<SF>();
-		LinkedList<String> mmNames = new LinkedList<String>();
-		Map<String, MediumMap> mediumMaps = new HashMap<String, MediumMap>();
+		LinkedList<SF> formdef = new LinkedList<>();
+		LinkedList<String> mmNames = new LinkedList<>();
+		Map<String, MediumMap> mediumMaps = new HashMap<>();
 	}
 
 	public static void main(String[] args) {
 
 		log.info("starting...");
 		
-		LinkedList<String> f = new LinkedList<String>();
+		LinkedList<String> f = new LinkedList<>();
 		String out = null;
 		
 		for(int i=0; i<args.length; i++) {
@@ -135,8 +135,8 @@ public class AfpCombine {
 	private String[] inFiles;
 	private InputFile[] files;
 	private MessageDigest algorithm;
-	private LinkedList<String> resourceNames = new LinkedList<String>();
-	private LinkedList<String> mmNames = new LinkedList<String>();
+	private LinkedList<String> resourceNames = new LinkedList<>();
+	private LinkedList<String> mmNames = new LinkedList<>();
 	private SF[] formdef;
 	private boolean checkResourceEquality = true;
 	
@@ -206,9 +206,8 @@ public class AfpCombine {
 					if(processingFormdef)
 						files[i].formdef.add(sf);
 
-					if(sf instanceof BMM && isFirstFormdef) {
-						BMM bmm = (BMM) sf;
-						mmName = bmm.getMMName();
+					if(sf instanceof BMM bmm && isFirstFormdef) {
+                        mmName = bmm.getMMName();
 						log.debug("{}: found medium map {}", files[i].file, mmName);
 						files[i].mmNames.add(mmName);
 						files[i].mediumMaps.put(mmName, mediumMap = new MediumMap());
@@ -338,8 +337,8 @@ public class AfpCombine {
 	}
 
 	private void buildFormdef() {
-		LinkedList<SF> formdef = new LinkedList<SF>();
-		LinkedList<String> mmsWritten = new LinkedList<String>();
+		LinkedList<SF> formdef = new LinkedList<>();
+		LinkedList<String> mmsWritten = new LinkedList<>();
 		
 		
 		formdef.add(AfplibFactory.eINSTANCE.createBFM());
@@ -347,7 +346,7 @@ public class AfpCombine {
 		for(int i=0; i<inFiles.length; i++) {
 			
 			// build environment group
-			LinkedList<SF> bdg = new LinkedList<SF>();
+			LinkedList<SF> bdg = new LinkedList<>();
 			boolean isbdg = false;
 			for(SF sf : files[i].formdef) {
 				if(sf instanceof BDG) { isbdg = true; continue; }
@@ -409,7 +408,7 @@ public class AfpCombine {
 	private <T extends SF> void add(LinkedList<SF> dest, LinkedList<SF> bdg,
 			LinkedList<SF> map, Class<T> clazz) {
 
-		LinkedList<T> result = new LinkedList<T>();
+		LinkedList<T> result = new LinkedList<>();
 		
 		for(SF sf : map) {
 			if(clazz.isInstance(sf) || (clazz.equals(PGP.class) && sf instanceof PGP1)) {
@@ -428,7 +427,7 @@ public class AfpCombine {
 	}
 
 	private void writeResourceGroup() throws IOException {
-		LinkedList<ResourceKey> resourcesWritten = new LinkedList<ResourceKey>();
+		LinkedList<ResourceKey> resourcesWritten = new LinkedList<>();
 		
 		try(AfpOutputStream aout = new AfpOutputStream(new BufferedOutputStream(new FileOutputStream(outFile, false)))) {
 			BRG brg = AfplibFactory.eINSTANCE.createBRG();
@@ -514,10 +513,9 @@ public class AfpCombine {
 			((BRS)sf).setRSName(newName);
 			List<Triplet> triplets = ((BRS)sf).getTriplets();
 			for(Object t : triplets) {
-				if(t instanceof FullyQualifiedName) {
-					FullyQualifiedName fqn = (FullyQualifiedName) t;
-					if(fqn.getFQNType() == null) continue;
-					if(FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE != fqn.getFQNType().intValue()) continue;
+				if(t instanceof FullyQualifiedName fqn) {
+                    if(fqn.getFQNType() == null) continue;
+					if(FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE != fqn.getFQNType()) continue;
 					fqn.setFQName(newName);
 					break;
 				}
@@ -537,29 +535,24 @@ public class AfpCombine {
 				in.position(files[i].documentStart);
 				final InputFile file = files[i];
 				
-				AfpFilter.filter(in, out, new Filter() {
-					@Override
-					public STATE onStructuredField(SF sf) {
-						log.trace("{}", sf);
-						switch(sf.getId()) {
-						case SFName.IMM_VALUE: return rename(file, (IMM)sf);
-						case SFName.IOB_VALUE: return rename(file, (IOB)sf);
-						case SFName.IPG_VALUE: return rename(file, (IPG)sf);
-						case SFName.IPO_VALUE: return rename(file, (IPO)sf);
-						case SFName.IPS_VALUE: return rename(file, (IPS)sf);
-						case SFName.MCF_VALUE: return rename(file, (MCF)sf);
-						case SFName.MCF1_VALUE: return rename(file, (MCF1)sf);
-						case SFName.MDR_VALUE: return rename(file, (MDR)sf);
-						case SFName.MMO_VALUE: return rename(file, (MMO)sf);
-						case SFName.MPG_VALUE: return rename(file, (MPG)sf);
-						case SFName.MPO_VALUE: return rename(file, (MPO)sf);
-						case SFName.MPS_VALUE: return rename(file, (MPS)sf);
-						}
-						return STATE.UNTOUCHED;
-					}
-
-					
-				}); 
+				AfpFilter.filter(in, out, (Filter) sf -> {
+                    log.trace("{}", sf);
+                    return switch (sf.getId()) {
+                        case SFName.IMM_VALUE -> rename(file, (IMM) sf);
+                        case SFName.IOB_VALUE -> rename(file, (IOB) sf);
+                        case SFName.IPG_VALUE -> rename(file, (IPG) sf);
+                        case SFName.IPO_VALUE -> rename(file, (IPO) sf);
+                        case SFName.IPS_VALUE -> rename(file, (IPS) sf);
+                        case SFName.MCF_VALUE -> rename(file, (MCF) sf);
+                        case SFName.MCF1_VALUE -> rename(file, (MCF1) sf);
+                        case SFName.MDR_VALUE -> rename(file, (MDR) sf);
+                        case SFName.MMO_VALUE -> rename(file, (MMO) sf);
+                        case SFName.MPG_VALUE -> rename(file, (MPG) sf);
+                        case SFName.MPO_VALUE -> rename(file, (MPO) sf);
+                        case SFName.MPS_VALUE -> rename(file, (MPS) sf);
+                        default -> STATE.UNTOUCHED;
+                    };
+                });
 				
 			}			
 		}
@@ -567,10 +560,9 @@ public class AfpCombine {
 
 	private void overrideGid(List<Triplet> triplets, String newName) {
 		for(Object t : triplets) {
-			if(t instanceof FullyQualifiedName) {
-				FullyQualifiedName fqn = (FullyQualifiedName) t;
-				if(fqn.getFQNType() == null) continue;
-				if(FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE != fqn.getFQNType().intValue()) continue;
+			if(t instanceof FullyQualifiedName fqn) {
+                if(fqn.getFQNType() == null) continue;
+				if(FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE != fqn.getFQNType()) continue;
 				fqn.setFQName(newName);
 				break;
 			}
@@ -633,9 +625,8 @@ public class AfpCombine {
 		Filter.STATE result = Filter.STATE.UNTOUCHED;
 		for(MCFRG rg : sf.getRG()) {
 			for(Triplet t : rg.getTriplets()) {
-				if(t instanceof FullyQualifiedName) {
-					FullyQualifiedName fqn = (FullyQualifiedName) t;
-					log.trace("{}", fqn);
+				if(t instanceof FullyQualifiedName fqn) {
+                    log.trace("{}", fqn);
 					if(fqn.getFQNType() == FullyQualifiedNameFQNType.CONST_FONT_CHARACTER_SET_NAME_REFERENCE_VALUE) {
 						ResourceKey key = new ResourceKey(ResourceObjectTypeObjType.CONST_FONT_CHARACTER_SET, fqn.getFQName());
 						if(file.renamings.containsKey(key)) {
@@ -723,23 +714,26 @@ public class AfpCombine {
 					String name = ((FullyQualifiedName) triplet).getFQName();						
 					ResourceKey key = null;
 
-					if(fqnType == FullyQualifiedNameFQNType.CONST_RESOURCE_OBJECT_REFERENCE_VALUE) {
-						key = new ResourceKey(ResourceObjectTypeObjType.CONST_IOCA, name);
-					} else if(fqnType == FullyQualifiedNameFQNType.CONST_OTHER_OBJECT_DATA_REFERENCE_VALUE) {
-						for(Triplet t : rg.getTriplets()) {
-							if(t instanceof ObjectClassification) {
-								ObjectClassification clazz = (ObjectClassification) t;
-								key = new ResourceKey(ResourceObjectTypeObjType.CONST_OBJECT_CONTAINER, name, clazz.getRegObjId());
-							}
-						}
-					} else if(fqnType == FullyQualifiedNameFQNType.CONST_DATA_OBJECT_EXTERNAL_RESOURCE_REFERENCE_VALUE) {
-						for(Triplet t : rg.getTriplets()) {
-							if(t instanceof ObjectClassification) {
-								ObjectClassification clazz = (ObjectClassification) t;
-								key = new ResourceKey(ResourceObjectTypeObjType.CONST_OBJECT_CONTAINER, name, clazz.getRegObjId());
-							}
-						}
-					}
+                    switch (fqnType) {
+                        case FullyQualifiedNameFQNType.CONST_RESOURCE_OBJECT_REFERENCE_VALUE ->
+                                key = new ResourceKey(ResourceObjectTypeObjType.CONST_IOCA, name);
+                        case FullyQualifiedNameFQNType.CONST_OTHER_OBJECT_DATA_REFERENCE_VALUE -> {
+                            for (Triplet t : rg.getTriplets()) {
+                                if (t instanceof ObjectClassification) {
+                                    ObjectClassification clazz = (ObjectClassification) t;
+                                    key = new ResourceKey(ResourceObjectTypeObjType.CONST_OBJECT_CONTAINER, name, clazz.getRegObjId());
+                                }
+                            }
+                        }
+                        case FullyQualifiedNameFQNType.CONST_DATA_OBJECT_EXTERNAL_RESOURCE_REFERENCE_VALUE -> {
+                            for (Triplet t : rg.getTriplets()) {
+                                if (t instanceof ObjectClassification) {
+                                    ObjectClassification clazz = (ObjectClassification) t;
+                                    key = new ResourceKey(ResourceObjectTypeObjType.CONST_OBJECT_CONTAINER, name, clazz.getRegObjId());
+                                }
+                            }
+                        }
+                    }
 					if(key != null) {
 						if(file.renamings.containsKey(key)) {
 							String newName = file.renamings.get(key);
@@ -781,7 +775,7 @@ public class AfpCombine {
 			log.trace("{}", rg);
 			for(Triplet t : rg.getTriplets()) {
 				if(t instanceof FullyQualifiedName)
-					if(((FullyQualifiedName) t).getFQNType().intValue() == FullyQualifiedNameFQNType.CONST_RESOURCE_OBJECT_REFERENCE_VALUE) {
+					if(((FullyQualifiedName) t).getFQNType() == FullyQualifiedNameFQNType.CONST_RESOURCE_OBJECT_REFERENCE_VALUE) {
 						ResourceKey key = new ResourceKey(ResourceObjectTypeObjType.CONST_OVERLAY, ((FullyQualifiedName) t).getFQName());
 						if(file.renamings.containsKey(key)) {
 							String newName = file.renamings.get(key);
@@ -850,10 +844,10 @@ public class AfpCombine {
 		algorithm.update(bytes);
 		byte messageDigest[] = algorithm.digest();
 
-		StringBuffer hexString = new StringBuffer();
-		for (int i = 0; i < messageDigest.length; i++) {
-			hexString.append(Integer.toHexString(0xFF & messageDigest[i]));
-		}
+		StringBuilder hexString = new StringBuilder();
+        for (byte b : messageDigest) {
+            hexString.append(Integer.toHexString(0xFF & b));
+        }
 		return hexString.toString();
 	}
 	

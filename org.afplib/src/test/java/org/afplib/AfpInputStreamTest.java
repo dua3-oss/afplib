@@ -38,8 +38,8 @@ public class AfpInputStreamTest {
 		assertEquals("F1A10111", ((BRS)s).getRSName().toString());
 		List<Triplet> g = ((BRS)s).getTriplets();
 
-		assertTrue(g.get(0) instanceof ResourceObjectType);
-		Object e = g.get(0);
+		assertTrue(g.getFirst() instanceof ResourceObjectType);
+		Object e = g.getFirst();
 				
 		assertEquals(0xfe, ((ResourceObjectType)e).getObjType().intValue());
 	}

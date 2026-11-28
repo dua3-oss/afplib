@@ -24,7 +24,7 @@ public class CountPagesAndResources {
 		log.info("starting...");
 		
 		String[] files = new String[0];
-		LinkedList<String> f = new LinkedList<String>();
+		LinkedList<String> f = new LinkedList<>();
 		
 		try {
 			if(args.length == 0) {
