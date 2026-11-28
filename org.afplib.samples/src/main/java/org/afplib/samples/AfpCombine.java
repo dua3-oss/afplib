@@ -572,8 +572,7 @@ public class AfpCombine {
         }
     }
 
-    private Filter.STATE rename(InputFile file, IMM sf) {
-        IMM imm = (IMM) sf;
+    private Filter.STATE rename(InputFile file, IMM imm) {
         if (file.renameIMM.containsKey(imm.getMMPName())) {
             String newName = file.renameIMM.get(imm.getMMPName());
             imm.setMMPName(newName);

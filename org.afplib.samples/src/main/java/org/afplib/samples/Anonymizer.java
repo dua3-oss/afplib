@@ -30,8 +30,7 @@ public final class Anonymizer {
 
     private static char getRandom(String characters) {
         int index = random.nextInt(characters.length());
-        char c = characters.charAt(index);
-        return c;
+        return characters.charAt(index);
     }
 
     static void anonymize(TRN trn) {

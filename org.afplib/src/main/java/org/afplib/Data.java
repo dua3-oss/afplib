@@ -1,6 +1,5 @@
 package org.afplib;
 
-import java.io.UnsupportedEncodingException;
 import java.nio.charset.Charset;
 
 /**
@@ -10,7 +9,7 @@ import java.nio.charset.Charset;
  *
  */
 public final class Data {
-    public static final char[] HEX_LOOKUP = new char[]{'0', '1', '2', '3',
+    public static final char[] HEX_LOOKUP = {'0', '1', '2', '3',
             '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
 
     public static final String LEFT = "  <!-- ";
@@ -42,22 +41,22 @@ public final class Data {
         return bytes;
     }
 
-    public static final int toUnsignedByte(byte b) {
+    public static int toUnsignedByte(byte b) {
         return b & 0xff;
     }
 
-    public static final byte[] toUnsignedByte(int value) {
+    public static byte[] toUnsignedByte(int value) {
         byte[] bytes = new byte[1];
         bytes[0] = (byte) (value & 0xff);
         return bytes;
     }
 
-    public static final int toUnsignedShort(byte[] buffer, int offset) {
+    public static int toUnsignedShort(byte[] buffer, int offset) {
         return (Data.toUnsignedByte(buffer[offset]) << 8)
                 | Data.toUnsignedByte(buffer[offset + 1]);
     }
 
-    public static final byte[] toUnsignedShort(int value) {
+    public static byte[] toUnsignedShort(int value) {
         byte[] bytes = new byte[2];
         bytes[0] = (byte) (((value & 0xff00) >> 8) & 0xff);
         bytes[1] = (byte) (value & 0xff);
@@ -252,52 +251,12 @@ public final class Data {
 
     public static String get(byte[] buffer, int start, int length,
                              Charset charset) {
-        // Java 1.5 does not support the Java 1.6 String.String(byte[], int,
-        // int, Charset) constructor
-        // return new String(buffer, start, length, charset);
-        try {
-            return new String(buffer, start, length, charset.name());
-        } catch (UnsupportedEncodingException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    public static byte[] copyOf(byte[] buffer, int newLength) {
-        // Java 1.5 does not support the Java 1.6 Arrays.copyOf(byte[], int)
-        // method
-        // returnBuffer = Arrays.copyOf(buffer, length + 3);
-        byte[] returnBuffer = new byte[newLength];
-        for (int i = 0; i < newLength; i++) {
-            returnBuffer[i] = buffer[i];
-        }
-        return returnBuffer;
-    }
-
-    public static byte[] copyOf(byte[] buffer, int offset, int length) {
-        byte[] returnBuffer = new byte[length];
-        for (int i = 0; i < length; i++) {
-            returnBuffer[i] = buffer[offset + i];
-        }
-        return returnBuffer;
-    }
-
-    public static byte[] getBytes(String value, Charset charset) {
-        // Java 1.5 does not support the Java 1.6 String.getBytes(Charset)
-        // method
-        // byte[] byteValue = value.getBytes(c);
-        try {
-            byte[] byteValue = value.getBytes(charset.name());
-            return byteValue;
-        } catch (UnsupportedEncodingException e) {
-            throw new RuntimeException(e);
-        }
+        return new String(buffer, start, length, charset);
     }
 
     private enum UrlDecoderState {
         INITIAL, FIRST_HEX, SECOND_HEX,
     }
-
-    ;
 
     // Like java.net.URLDecoder except no conversion of "+" to space
 

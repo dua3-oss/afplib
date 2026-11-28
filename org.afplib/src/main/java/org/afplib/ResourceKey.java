@@ -105,9 +105,7 @@ public class ResourceKey {
         }
 
         if (objId == null) {
-            if (clazz != null) {
-                return false;
-            }
+            return clazz == null;
         } else {
             if (clazz == null) return false;
             String rsObjId = null;
@@ -116,12 +114,8 @@ public class ResourceKey {
                 rsObjId += String.format("%02x", o);
             }
 
-            if (!objId.equals(rsObjId)) {
-                return false;
-            }
+            return objId.equals(rsObjId);
         }
-
-        return true;
     }
 
     @Override
@@ -153,9 +147,7 @@ public class ResourceKey {
                 return false;
         } else if (!objId.equals(other.objId))
             return false;
-        if (type != other.type)
-            return false;
-        return true;
+        return type == other.type;
     }
 
     @Override
