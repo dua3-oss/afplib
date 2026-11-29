@@ -73,6 +73,7 @@ import com.dua3.afp.lib.io.Filter;
 import com.dua3.afp.lib.io.Filter.STATE;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.jspecify.annotations.Nullable;
 
 public class AfpCombine {
 
@@ -82,19 +83,19 @@ public class AfpCombine {
 
     static class Resource {
         long start, end, ersPos;
-        byte[] content;
-        String hash;
+        byte @Nullable [] content;
+        @Nullable String hash;
     }
 
     static class MediumMap {
         long start, end;
-        byte[] content;
+        byte @Nullable [] content;
         LinkedList<SF> sfs = new LinkedList<>();
-        String hash;
+        @Nullable String hash;
     }
 
     static class InputFile {
-        File file;
+        @Nullable File file;
         List<ResourceKey> resources = new LinkedList<>();
         Map<ResourceKey, Resource> filePos = new HashMap<>();
         Map<ResourceKey, String> renamings = new HashMap<>();
@@ -137,7 +138,7 @@ public class AfpCombine {
     private MessageDigest algorithm;
     private LinkedList<String> resourceNames = new LinkedList<>();
     private LinkedList<String> mmNames = new LinkedList<>();
-    private SF[] formdef;
+    private SF @Nullable [] formdef;
     private boolean checkResourceEquality = true;
 
     public AfpCombine(String outFile, String[] inFiles) {

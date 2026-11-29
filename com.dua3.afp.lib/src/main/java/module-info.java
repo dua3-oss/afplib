@@ -1,4 +1,8 @@
+import org.jspecify.annotations.NullMarked;
+
+@NullMarked
 module com.dua3.afp.lib {
+    requires static transitive org.jspecify;
     requires org.apache.logging.log4j;
 
     exports com.dua3.afp.lib;

@@ -1,5 +1,7 @@
 package com.dua3.afp.lib.helper.formdef;
 
+import org.jspecify.annotations.Nullable;
+
 import java.io.IOException;
 
 import com.dua3.afp.lib.base.SF;
@@ -12,19 +14,19 @@ import com.dua3.afp.lib.io.AfpOutputStream;
  */
 public interface Formdef {
 
-    MediumMap findByName(String mmname);
+    @Nullable MediumMap findByName(String mmname);
 
-    MediumMap findFirstByBin(int bin);
+    @Nullable MediumMap findFirstByBin(int bin);
 
-    MediumMap findFirstByBin(int bin, Plex plex);
+    @Nullable MediumMap findFirstByBin(int bin, Plex plex);
 
-    MediumMap findFirstByMediaName(String media);
+    @Nullable MediumMap findFirstByMediaName(String media);
 
-    MediumMap findFirstByMediaName(String media, Plex plex);
+    @Nullable MediumMap findFirstByMediaName(String media, Plex plex);
 
-    MediumMap findByHash(int hash);
+    @Nullable MediumMap findByHash(int hash);
 
-    MediumMap findEqual(MediumMap map);
+    @Nullable MediumMap findEqual(MediumMap map);
 
     MediumMap[] mediumMaps();
 

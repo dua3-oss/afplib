@@ -1,5 +1,7 @@
 package com.dua3.afp.lib.io;
 
+import org.jspecify.annotations.Nullable;
+
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.File;
@@ -25,9 +27,9 @@ public class AfpFilterChain {
     private static final Logger LOG = LogManager.getLogger(AfpFilterChain.class);
 
     private final File in;
-    private final File out;
+    private final @Nullable File out;
 
-    public AfpFilterChain(File in, File out) {
+    public AfpFilterChain(File in, @Nullable File out) {
         this.in = in;
         this.out = out;
     }
@@ -81,7 +83,7 @@ public class AfpFilterChain {
 
     }
 
-    private void copy(File fin, File fout) throws IOException {
+    private void copy(File fin, @Nullable File fout) throws IOException {
         if (fout == null) return;
 
         BufferedInputStream bin = new BufferedInputStream(new FileInputStream(fin));
@@ -108,7 +110,7 @@ public class AfpFilterChain {
         }
     }
 
-    private void doFilter(File inFile, File outFile, final ChainLink... chainLinks) throws IOException {
+    private void doFilter(File inFile, @Nullable File outFile, final ChainLink... chainLinks) throws IOException {
 
         if (LOG.isDebugEnabled()) {
             StringBuilder s = new StringBuilder();

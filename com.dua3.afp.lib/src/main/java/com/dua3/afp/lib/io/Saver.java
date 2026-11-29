@@ -1,5 +1,7 @@
 package com.dua3.afp.lib.io;
 
+import org.jspecify.annotations.Nullable;
+
 import java.nio.charset.Charset;
 
 import com.dua3.afp.lib.Data;
@@ -10,13 +12,13 @@ final class Saver {
 
     private Saver() {}
 
-    static void save(byte[] buffer, int start, int stop, String string, Charset charset) {
+    static void save(byte[] buffer, int start, int stop, String string, @Nullable Charset charset) {
         byte[] bString = string.getBytes(charset == null ? DEFAULT_CHARSET : charset);
 
         save(buffer, start, stop, bString);
     }
 
-    static int save(byte[] buffer, int start, String string, Charset charset) {
+    static int save(byte[] buffer, int start, @Nullable String string, @Nullable Charset charset) {
 //		CharsetEncoder enc = charset == null ? DEFAULT_CHARSET.newEncoder() : charset.newEncoder();
         byte[] bString = string == null ? new byte[0] : string.getBytes(charset == null ? DEFAULT_CHARSET : charset);
 
@@ -38,7 +40,7 @@ final class Saver {
             buffer[i] = (byte) 0x0;
     }
 
-    static int save(byte[] buffer, int start, byte[] b) {
+    static int save(byte[] buffer, int start, byte @Nullable [] b) {
         if (b == null) return 0;
         int stop = start + b.length - 1;
 

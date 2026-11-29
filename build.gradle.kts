@@ -19,8 +19,14 @@ project(":com.dua3.afp.lib").version = libs.versions.afplib.get()
 project(":com.dua3.afp.samples").version = libs.versions.samples.get()
 project(":HelloWorld").version = libs.versions.hello.world.get()
 
+val jspecifyDependency = libs.jspecify
+
 subprojects {
     apply(plugin = "java-library")
+
+    dependencies {
+        add("compileOnly", jspecifyDependency)
+    }
 
     extensions.configure<JavaPluginExtension> {
         sourceCompatibility = JavaVersion.VERSION_21

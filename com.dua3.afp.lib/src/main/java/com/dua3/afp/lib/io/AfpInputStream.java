@@ -1,5 +1,7 @@
 package com.dua3.afp.lib.io;
 
+import org.jspecify.annotations.Nullable;
+
 import java.io.FileInputStream;
 import java.io.FilterInputStream;
 import java.io.IOException;
@@ -12,7 +14,7 @@ import com.dua3.afp.lib.base.SF;
 public class AfpInputStream extends FilterInputStream {
 
     StructuredFieldFactory factory = new StructuredFieldFactory();
-    byte[] header = new byte[5];
+    byte @Nullable [] header = new byte[5];
     byte[] data = new byte[32768];
     int length;
 
@@ -55,7 +57,7 @@ public class AfpInputStream extends FilterInputStream {
      * @return structured field or null if end of input.
      * @throws IOException
      */
-    public SF readStructuredField() throws IOException {
+    public @Nullable SF readStructuredField() throws IOException {
 
         int buf = 0;
 

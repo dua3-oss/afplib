@@ -1,5 +1,7 @@
 package com.dua3.afp.lib.io;
 
+import org.jspecify.annotations.Nullable;
+
 import java.io.IOException;
 
 import com.dua3.afp.lib.base.SF;
@@ -34,6 +36,6 @@ public interface ChainLink {
      * @return false, if the work of this filter is done.
      * @throws IOException
      */
-    boolean onStructuredField(Chain chain, SF sf) throws IOException;
+    boolean onStructuredField(@Nullable Chain chain, SF sf) throws IOException;
 
 }

@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.dua3.afp.lib.Data;
 import com.dua3.afp.lib.base.Triplet;
+import org.jspecify.annotations.Nullable;
 
 public abstract class AbstractStructuredFieldFactory {
 
@@ -91,6 +92,6 @@ public abstract class AbstractStructuredFieldFactory {
         }
     }
 
-    abstract Triplet cs(byte[] buffer, int start, int stop, int functionType);
+    abstract @Nullable Triplet cs(byte[] buffer, int start, int stop, int functionType);
 
 }

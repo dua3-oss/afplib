@@ -6,11 +6,12 @@ import java.io.OutputStream;
 
 import com.dua3.afp.lib.Data;
 import com.dua3.afp.lib.base.SF;
+import org.jspecify.annotations.Nullable;
 
 public class AfpOutputStream extends FilterOutputStream {
 
     StructuredFieldFactory factory = new StructuredFieldFactory();
-    byte[] buffer;
+    byte @Nullable [] buffer;
     int index;
 
     public AfpOutputStream(OutputStream out) {

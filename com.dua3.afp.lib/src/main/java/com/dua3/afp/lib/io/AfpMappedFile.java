@@ -1,5 +1,7 @@
 package com.dua3.afp.lib.io;
 
+import org.jspecify.annotations.Nullable;
+
 import java.io.Closeable;
 import java.io.File;
 import java.io.FileInputStream;
@@ -22,7 +24,7 @@ public class AfpMappedFile implements Closeable {
     int length;
     int leadingLengthBytes = -1;
 
-    private MappedByteBuffer afpData;
+    private @Nullable MappedByteBuffer afpData;
 
     public AfpMappedFile(File afp) throws IOException {
         try (FileInputStream fis = new FileInputStream(afp)) {
@@ -38,7 +40,7 @@ public class AfpMappedFile implements Closeable {
      * @return structured field or null if end of input.
      * @throws IOException
      */
-    public SF next() throws IOException {
+    public @Nullable SF next() throws IOException {
 
         int remaining = afpData.remaining();
         if (remaining == 0) return null;

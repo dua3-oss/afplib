@@ -13,6 +13,7 @@ import com.dua3.afp.lib.afplib.ObjectClassification;
 import com.dua3.afp.lib.afplib.ResourceObjectType;
 import com.dua3.afp.lib.afplib.ResourceObjectTypeObjType;
 import com.dua3.afp.lib.base.Triplet;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Identifies an AFP resource.
@@ -22,39 +23,39 @@ import com.dua3.afp.lib.base.Triplet;
  */
 public class ResourceKey {
     int type;
-    String name;
-    String objId;
+    @Nullable String name;
+    @Nullable String objId;
 
-    public ResourceKey(int type, String name) {
+    public ResourceKey(int type, @Nullable String name) {
         init(type, name, null);
     }
 
-    public ResourceKey(int type, String name, byte[] objId) {
+    public ResourceKey(int type, @Nullable String name, byte[] objId) {
         StringBuilder id = new StringBuilder();
         for (byte o : objId)
             id.append(String.format("%02x", o));
         init(type, name, id.toString());
     }
 
-    public ResourceKey(ResourceObjectTypeObjType type, String objName) {
+    public ResourceKey(ResourceObjectTypeObjType type, @Nullable String objName) {
         this(type.getValue(), objName);
     }
 
-    public ResourceKey(int type, String name, String objId) {
+    public ResourceKey(int type, @Nullable String name, @Nullable String objId) {
         init(type, name, objId == null ? null : objId.toLowerCase());
     }
 
-    public ResourceKey(ResourceObjectTypeObjType type, String objName,
+    public ResourceKey(ResourceObjectTypeObjType type, @Nullable String objName,
                        byte[] regObjId) {
         this(type.getValue(), objName, regObjId);
     }
 
-    public ResourceKey(ResourceObjectTypeObjType type, String objName,
-                       String regObjId) {
+    public ResourceKey(ResourceObjectTypeObjType type, @Nullable String objName,
+                       @Nullable String regObjId) {
         this(type.getValue(), objName, regObjId);
     }
 
-    private void init(int type, String name, String objId) {
+    private void init(int type, @Nullable String name, @Nullable String objId) {
         this.type = type;
         this.name = name;
         this.objId = objId;
@@ -64,15 +65,15 @@ public class ResourceKey {
         return type;
     }
 
-    public String getName() {
+    public @Nullable String getName() {
         return name;
     }
 
-    public String getObjId() {
+    public @Nullable String getObjId() {
         return objId;
     }
 
-    public boolean matches(BRS brs) {
+    public boolean matches(@Nullable BRS brs) {
         if (brs == null) return false;
 
         int brsType = -1;
@@ -129,7 +130,7 @@ public class ResourceKey {
     }
 
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(@Nullable Object obj) {
         if (this == obj)
             return true;
         if (obj == null)
@@ -156,7 +157,7 @@ public class ResourceKey {
                 + objId + "]";
     }
 
-    public static ResourceKey toResourceKey(BRS brs) {
+    public static @Nullable ResourceKey toResourceKey(@Nullable BRS brs) {
         if (brs == null) return null;
 
         int brsType = -1;
@@ -194,7 +195,7 @@ public class ResourceKey {
         return new ResourceKey(ResourceObjectTypeObjType.CONST_PAGE_SEGMENT, objName);
     }
 
-    public static ResourceKey toResourceKey(IOB iob) {
+    public static @Nullable ResourceKey toResourceKey(IOB iob) {
         IOBObjType type = IOBObjType.get(iob.getObjType());
         if (type == null) return null;
 
@@ -229,7 +230,7 @@ public class ResourceKey {
         return key;
     }
 
-    private static String overrideGID(List<Triplet> triplets, String objName) {
+    private static @Nullable String overrideGID(List<Triplet> triplets, @Nullable String objName) {
         for (Triplet triplet : triplets) {
             if (triplet instanceof FullyQualifiedName fqn
                     && fqn.getFQNType() != null

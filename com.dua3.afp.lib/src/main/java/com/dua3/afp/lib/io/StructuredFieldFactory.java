@@ -1,5 +1,7 @@
 package com.dua3.afp.lib.io;
 
+import org.jspecify.annotations.Nullable;
+
 import com.dua3.afp.lib.CodepageHelper;
 import com.dua3.afp.lib.Data;
 import com.dua3.afp.lib.afplib.*;
@@ -3844,7 +3846,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         return obj;
     }
 
-    Triplet cs(byte[] buffer, int pos, int stop, int id) {
+    @Nullable Triplet cs(byte[] buffer, int pos, int stop, int id) {
         switch (id) {
             case 210 -> {
                 AMB obj = AfplibFactory.INSTANCE.createAMB();

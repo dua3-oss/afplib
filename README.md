@@ -21,6 +21,7 @@ The AFP object model uses plain Java classes and collections.
 - The Eclipse Modeling Framework (EMF) dependency was removed. EMF types in the API were replaced by plain Java model classes and collections, so code using the original EMF API needs to be adapted.
 - Other dependencies, including Apache Commons Lang 3, were removed. The library still uses the Log4j API.
 - Java module declarations were added, including `com.dua3.afp.lib` and `com.dua3.afp.samples`.
+- JSpecify annotations mark packages and modules as non-null by default, with `@Nullable` for optional values. Generated model scalar properties can be null until set; their collection getters return non-null lists.
 
 AI was used for some of the refactorings.
 

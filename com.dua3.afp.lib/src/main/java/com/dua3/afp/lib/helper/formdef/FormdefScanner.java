@@ -1,5 +1,7 @@
 package com.dua3.afp.lib.helper.formdef;
 
+import org.jspecify.annotations.Nullable;
+
 import java.io.IOException;
 import java.util.LinkedList;
 
@@ -37,7 +39,7 @@ public final class FormdefScanner {
      * @return formdef in memory representation of the formdef
      * @throws IOException
      */
-    public static Formdef scan(AfpInputStream in) throws IOException {
+    public static @Nullable Formdef scan(AfpInputStream in) throws IOException {
         Formdef formdef = new FormdefImpl();
         SF sf;
 

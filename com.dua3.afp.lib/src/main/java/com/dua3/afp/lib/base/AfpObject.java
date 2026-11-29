@@ -1,5 +1,7 @@
 package com.dua3.afp.lib.base;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -11,20 +13,20 @@ import java.util.Objects;
  * A structured field, triplet, repeating group, or AFP document.
  */
 public abstract class AfpObject {
-    ContainmentList<?> container;
+    @Nullable ContainmentList<?> container;
 
     /**
      * Returns the containing object, or null for a detached object.
      */
-    public final AfpObject parent() {
+    public final @Nullable AfpObject parent() {
         return container == null ? null : container.owner();
     }
 
     /**
      * Returns the current scalar attributes in model order.
      */
-    public final Map<String, Object> attributes() {
-        Map<String, Object> attributes = new LinkedHashMap<>();
+    public final Map<String, @Nullable Object> attributes() {
+        Map<String, @Nullable Object> attributes = new LinkedHashMap<>();
         collectAttributes(attributes);
         return Collections.unmodifiableMap(attributes);
     }
@@ -48,7 +50,7 @@ public abstract class AfpObject {
     /**
      * Compares model types, attribute values, and ordered child lists.
      */
-    public final boolean sameContent(AfpObject other) {
+    public final boolean sameContent(@Nullable AfpObject other) {
         if (this == other) {
             return true;
         }
@@ -85,7 +87,7 @@ public abstract class AfpObject {
         return children;
     }
 
-    protected void collectAttributes(Map<String, Object> attributes) {
+    protected void collectAttributes(Map<String, @Nullable Object> attributes) {
     }
 
     protected void collectChildLists(List<List<? extends AfpObject>> children) {

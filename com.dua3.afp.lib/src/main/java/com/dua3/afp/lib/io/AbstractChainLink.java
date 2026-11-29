@@ -1,5 +1,7 @@
 package com.dua3.afp.lib.io;
 
+import org.jspecify.annotations.Nullable;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -9,7 +11,7 @@ import com.dua3.afp.lib.base.SF;
 public abstract class AbstractChainLink implements ChainLink {
 
     protected List<SF> sfBuffer = new ArrayList<>();
-    protected Chain chain;
+    protected @Nullable Chain chain;
 
     private long nsFirstPass = 0;
     private long nsSecondPass = 0;
@@ -28,7 +30,7 @@ public abstract class AbstractChainLink implements ChainLink {
     }
 
     @Override
-    public final boolean onStructuredField(Chain chain, SF sf) throws IOException {
+    public final boolean onStructuredField(@Nullable Chain chain, SF sf) throws IOException {
         long time = System.nanoTime();
 
         if (chain == null) {

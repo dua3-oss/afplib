@@ -1,5 +1,7 @@
 package com.dua3.afp.lib.helper.formdef;
 
+import org.jspecify.annotations.Nullable;
+
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -22,7 +24,7 @@ public final class MediumHasher {
      * @param sfs array of structured fields
      * @return hash code
      */
-    public static int hashCode(SF[] sfs) {
+    public static int hashCode(SF @Nullable [] sfs) {
 
         if (sfs == null || sfs.length == 0) return 0;
 

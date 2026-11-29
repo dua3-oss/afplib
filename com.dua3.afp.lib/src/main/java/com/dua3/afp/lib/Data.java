@@ -1,5 +1,7 @@
 package com.dua3.afp.lib;
 
+import org.jspecify.annotations.Nullable;
+
 import java.nio.charset.Charset;
 
 /**
@@ -80,7 +82,7 @@ public final class Data {
         return bytes;
     }
 
-    public static Integer toUnsigned(byte[] buffer, int start, int end) {
+    public static @Nullable Integer toUnsigned(byte[] buffer, int start, int end) {
 
         if (start > end) throw new IllegalArgumentException("start > end");
         if (end - start > 4) throw new IllegalArgumentException("code size > 32 bit");

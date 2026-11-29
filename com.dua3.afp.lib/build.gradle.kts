@@ -11,6 +11,7 @@ extensions.configure<BasePluginExtension> {
 
 dependencies {
     add("api", libs.log4j.api)
+    add("api", libs.jspecify)
     add("testImplementation", libs.junit)
 }
 
@@ -38,6 +39,9 @@ val generatorProject = layout.projectDirectory.dir("../com.dua3.afp.generator")
 val sourceSets = extensions.getByType<SourceSetContainer>()
 val generator = sourceSets.create("generator") {
     java.srcDir(generatorProject.dir("src/main/java"))
+}
+dependencies {
+    add(generator.implementationConfigurationName, libs.jspecify)
 }
 val model = generatorProject.file("src/model/afp-java-model.xml")
 val generatedModel = layout.buildDirectory.dir("generated/sources/afpModel/java")

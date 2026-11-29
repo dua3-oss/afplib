@@ -1,5 +1,7 @@
 package com.dua3.afp.lib;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -24,7 +26,7 @@ public final class AfpBuilder<T extends AfpObject> {
         return new AfpBuilder<>(factory);
     }
 
-    public <V> AfpBuilder<T> with(BiConsumer<T, V> setter, V value) {
+    public <V extends @Nullable Object> AfpBuilder<T> with(BiConsumer<T, V> setter, V value) {
         changes.add(object -> setter.accept(object, value));
         return this;
     }

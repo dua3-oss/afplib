@@ -1,5 +1,7 @@
 package com.dua3.afp.lib.helper.formdef;
 
+import org.jspecify.annotations.Nullable;
+
 import java.io.IOException;
 import java.util.LinkedList;
 
@@ -22,13 +24,13 @@ class FormdefImpl implements Formdef {
 
     private LinkedList<MediumMap> maps = new LinkedList<>();
 
-    private SF[] bdg;
+    private SF @Nullable [] bdg;
 
     FormdefImpl() {
     }
 
     @Override
-    public MediumMap findByName(String mmname) {
+    public @Nullable MediumMap findByName(String mmname) {
         for (MediumMap map : maps) {
             if (mmname.equals(map.getMmname()))
                 return map;
@@ -37,7 +39,7 @@ class FormdefImpl implements Formdef {
     }
 
     @Override
-    public MediumMap findFirstByBin(int bin) {
+    public @Nullable MediumMap findFirstByBin(int bin) {
         for (MediumMap map : maps) {
             if (map.getBin() != null && map.getBin() == bin)
                 return map;
@@ -46,7 +48,7 @@ class FormdefImpl implements Formdef {
     }
 
     @Override
-    public MediumMap findFirstByBin(int bin, Plex plex) {
+    public @Nullable MediumMap findFirstByBin(int bin, Plex plex) {
         if (plex == Plex.UNKNOWN) return findFirstByBin(bin);
         for (MediumMap map : maps) {
             if (map.getBin() != null && map.getBin() == bin) {
@@ -58,7 +60,7 @@ class FormdefImpl implements Formdef {
     }
 
     @Override
-    public MediumMap findFirstByMediaName(String media) {
+    public @Nullable MediumMap findFirstByMediaName(String media) {
         for (MediumMap map : maps) {
             if (media.equals(map.getMediaName()))
                 return map;
@@ -67,7 +69,7 @@ class FormdefImpl implements Formdef {
     }
 
     @Override
-    public MediumMap findFirstByMediaName(String media, Plex plex) {
+    public @Nullable MediumMap findFirstByMediaName(String media, Plex plex) {
         if (plex == Plex.UNKNOWN) return findFirstByMediaName(media);
         for (MediumMap map : maps) {
             if (media.equals(map.getMediaName())) {
@@ -79,7 +81,7 @@ class FormdefImpl implements Formdef {
     }
 
     @Override
-    public MediumMap findByHash(int hash) {
+    public @Nullable MediumMap findByHash(int hash) {
         LinkedList<MediumMap> result = new LinkedList<>();
         for (MediumMap map : maps) {
             if (hash == map.hashCode())
@@ -93,7 +95,7 @@ class FormdefImpl implements Formdef {
     }
 
     @Override
-    public MediumMap findEqual(MediumMap map) {
+    public @Nullable MediumMap findEqual(MediumMap map) {
         int hash = map.hashCode();
 
         LinkedList<MediumMap> result = new LinkedList<>();

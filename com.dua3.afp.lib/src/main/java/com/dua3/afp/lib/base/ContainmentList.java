@@ -1,5 +1,7 @@
 package com.dua3.afp.lib.base;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -102,7 +104,7 @@ final class ContainmentList<T extends AfpObject> extends AbstractList<T> impleme
     }
 
     @Override
-    public void sort(Comparator<? super T> comparator) {
+    public void sort(@Nullable Comparator<? super T> comparator) {
         children.sort(comparator);
         modCount++;
     }
@@ -112,7 +114,7 @@ final class ContainmentList<T extends AfpObject> extends AbstractList<T> impleme
         if (child.container == this) {
             throw new IllegalArgumentException("The child already belongs to this list");
         }
-        for (AfpObject ancestor = owner; ancestor != null; ancestor = ancestor.parent()) {
+        for (@Nullable AfpObject ancestor = owner; ancestor != null; ancestor = ancestor.parent()) {
             if (ancestor == child) {
                 throw new IllegalArgumentException("Adding this child would create a containment cycle");
             }

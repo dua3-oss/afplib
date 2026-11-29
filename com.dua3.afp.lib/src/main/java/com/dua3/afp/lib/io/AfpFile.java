@@ -9,6 +9,7 @@ import java.io.OutputStream;
 import java.io.RandomAccessFile;
 
 import com.dua3.afp.lib.base.SF;
+import org.jspecify.annotations.Nullable;
 
 public class AfpFile extends RandomAccessFile {
 
@@ -58,7 +59,7 @@ public class AfpFile extends RandomAccessFile {
         super(file, mode);
     }
 
-    public SF readStructuredField() throws IOException {
+    public @Nullable SF readStructuredField() throws IOException {
         try (AfpInputStream afpin = new AfpInputStream(new AfpIn(this), leadingLengthBytes)) {
             SF sf = afpin.readStructuredField();
             if (leadingLengthBytes == -1) leadingLengthBytes = afpin.getLeadingLengthBytes();

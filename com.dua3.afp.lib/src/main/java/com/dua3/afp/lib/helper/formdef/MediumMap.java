@@ -1,5 +1,7 @@
 package com.dua3.afp.lib.helper.formdef;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.HashMap;
 
 import com.dua3.afp.lib.afplib.BMM;
@@ -21,16 +23,16 @@ public class MediumMap {
 
     private static final Logger LOG = LogManager.getLogger(MediumMap.class);
 
-    private String mmname;
-    private Plex plex;
-    private Integer bin; // maybe null
-    private String mediaName; // maybe null
+    private @Nullable String mmname;
+    private @Nullable Plex plex;
+    private @Nullable Integer bin; // maybe null
+    private @Nullable String mediaName; // maybe null
     private SF[] sfs;
 
     private boolean isHashCodeSet;
     private int hashCode;
 
-    private MFC mfc;
+    private @Nullable MFC mfc;
 
     public MediumMap(SF[] mediumMap) {
         this.sfs = mediumMap;
@@ -111,11 +113,11 @@ public class MediumMap {
         }
     }
 
-    public String getMmname() {
+    public @Nullable String getMmname() {
         return mmname;
     }
 
-    public Plex getPlex() {
+    public @Nullable Plex getPlex() {
         return plex;
     }
 
@@ -123,15 +125,15 @@ public class MediumMap {
         return sfs;
     }
 
-    public Integer getBin() {
+    public @Nullable Integer getBin() {
         return bin;
     }
 
-    public String getMediaName() {
+    public @Nullable String getMediaName() {
         return mediaName;
     }
 
-    public MFC getMFC() {
+    public @Nullable MFC getMFC() {
         return mfc;
     }
 
@@ -151,7 +153,7 @@ public class MediumMap {
     }
 
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(@Nullable Object obj) {
         if (obj == null) return false;
         if (!(obj instanceof MediumMap other)) return false;
         if (sfs.length != other.sfs.length) return false;

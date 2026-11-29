@@ -75,6 +75,9 @@ public final class ModelGenerator {
         List<Field> values = fields.stream().filter(f -> !f.list()).toList();
         List<Field> lists = fields.stream().filter(Field::list).toList();
         var source = header(packageName);
+        if (!fields.isEmpty()) {
+            source.append("import org.jspecify.annotations.Nullable;\n");
+        }
         if (!lists.isEmpty()) {
             source.append("import java.util.List;\n");
         }
@@ -93,10 +96,10 @@ public final class ModelGenerator {
         for (Field field : fields) {
             if (field.list()) {
                 String fieldType = qualifiedListType(packageName, field.type());
-                source.append("    private List<%s> %s;\n"
+                source.append("    private @Nullable List<%s> %s;\n"
                         .formatted(fieldType, field.member()));
             } else {
-                source.append("    private %s %s;\n".formatted(field.type(), field.member()));
+                source.append("    private %s %s;\n".formatted(nullableType(field.type()), field.member()));
             }
         }
         for (Field field : fields) {
@@ -104,7 +107,7 @@ public final class ModelGenerator {
             if (!field.documentation().isEmpty()) {
                 source.append("    /** %s */\n".formatted(field.documentation()));
             }
-            String fieldType = field.list() ? "List<" + qualifiedListType(packageName, field.type()) + ">" : field.type();
+            String fieldType = field.list() ? "List<" + qualifiedListType(packageName, field.type()) + ">" : nullableType(field.type());
             source.append("""
                         public %s get%s() {
                     """.formatted(fieldType, field.accessor()));
@@ -132,7 +135,7 @@ public final class ModelGenerator {
             source.append("""
                     
                         @Override
-                        protected void collectAttributes(Map<String, Object> attributes) {
+                        protected void collectAttributes(Map<String, @Nullable Object> attributes) {
                             super.collectAttributes(attributes);
                     """);
             for (Field field : values) {
@@ -196,10 +199,19 @@ public final class ModelGenerator {
         return type;
     }
 
+    private static String nullableType(String type) {
+        return switch (type) {
+            case "int", "long", "boolean", "byte", "short", "char", "float", "double" -> type;
+            case "byte[]" -> "byte @Nullable []";
+            case "java.nio.charset.Charset" -> "java.nio.charset.@Nullable Charset";
+            default -> "@Nullable " + type;
+        };
+    }
+
     private static String modelEnum(String packageName, Element type) {
         String name = type.getAttribute("name");
         List<Element> constants = elements(type).toList();
-        var source = header(packageName).append("import java.util.List;\n\n")
+        var source = header(packageName).append("import java.util.List;\nimport org.jspecify.annotations.Nullable;\n\n")
                 .append("public enum ").append(name).append(" {\n");
         for (Element constant : constants) {
             String identifier = constant.getAttribute("name");
@@ -227,7 +239,7 @@ public final class ModelGenerator {
                         this.literal = literal;
                     }
                 
-                    public static %1$s get(int value) {
+                    public static @Nullable %1$s get(int value) {
                         for (%1$s entry : VALUES) {
                             if (entry.value == value) {
                                 return entry;
@@ -236,7 +248,7 @@ public final class ModelGenerator {
                         return null;
                     }
                 
-                    public static %1$s get(String literal) {
+                    public static @Nullable %1$s get(@Nullable String literal) {
                         for (%1$s entry : VALUES) {
                             if (entry.literal.equals(literal)) {
                                 return entry;
@@ -245,7 +257,7 @@ public final class ModelGenerator {
                         return null;
                     }
                 
-                    public static %1$s getByName(String name) {
+                    public static @Nullable %1$s getByName(@Nullable String name) {
                         return get(name);
                     }
                 
