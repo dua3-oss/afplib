@@ -151,8 +151,7 @@ the sources as part of the library build. You can run just the generator with
 AFP byte layouts live
 in [StructuredFieldFactory.java](org.afplib/src/main/java/com/dua3/afp/lib/io/StructuredFieldFactory.java).
 Update the reader and writer there when changing the format of a field. The
-original format catalog and Swift sources in `org.afplib.generator/src` are
-available for reference.
+original [format catalog](org.afplib.generator/src/model.xmi) is available for reference.
 
 To construct model objects, use a constructor, a factory method, or
 `AfpBuilder.of(BDT::new).with(BDT::setDocName, "HELLOWLD").build()`.
