@@ -489,7 +489,7 @@ public class AfpCombine {
                         byte[] buffer = new byte[8 * 1024];
                         int l;
                         long left = files[i].filePos.get(key).ersPos - ain.getCurrentOffset();
-                        while ((l = fin.read(buffer, 0, left > buffer.length ? buffer.length : (int) left)) > 0) {
+                        while ((l = fin.read(buffer, 0, (int) Math.min(left, buffer.length))) > 0) {
                             aout.write(buffer, 0, l);
                             left -= l;
                         }

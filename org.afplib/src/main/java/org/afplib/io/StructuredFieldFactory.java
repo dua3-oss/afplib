@@ -5032,7 +5032,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int length = 3;
         {
             int size = binary_triplets(buffer, start + 3, obj.getTriplets());
-            if (3 + size > length) length = 3 + size;
+            length = Math.max(length, 3 + size);
         }
         obj.setRGLength(length);
         if (obj.getRGLength() != null) {
@@ -5081,7 +5081,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int length = 2;
         {
             int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length) length = 2 + size;
+            length = Math.max(length, 2 + size);
         }
         obj.setRGLength(length);
         if (obj.getRGLength() != null) {
@@ -5106,7 +5106,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int length = 2;
         {
             int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length) length = 2 + size;
+            length = Math.max(length, 2 + size);
         }
         obj.setRGLength(length);
         if (obj.getRGLength() != null) {
@@ -5131,7 +5131,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int length = 2;
         {
             int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length) length = 2 + size;
+            length = Math.max(length, 2 + size);
         }
         obj.setRGLength(length);
         if (obj.getRGLength() != null) {
@@ -5156,7 +5156,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int length = 2;
         {
             int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length) length = 2 + size;
+            length = Math.max(length, 2 + size);
         }
         obj.setRGLength(length);
         if (obj.getRGLength() != null) {
@@ -5181,7 +5181,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int length = 2;
         {
             int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length) length = 2 + size;
+            length = Math.max(length, 2 + size);
         }
         obj.setRGLength(length);
         if (obj.getRGLength() != null) {
@@ -5206,7 +5206,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int length = 2;
         {
             int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length) length = 2 + size;
+            length = Math.max(length, 2 + size);
         }
         obj.setRGLength(length);
         if (obj.getRGLength() != null) {
@@ -5231,7 +5231,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int length = 2;
         {
             int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length) length = 2 + size;
+            length = Math.max(length, 2 + size);
         }
         obj.setRGLength(length);
         if (obj.getRGLength() != null) {
@@ -5256,7 +5256,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int length = 2;
         {
             int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length) length = 2 + size;
+            length = Math.max(length, 2 + size);
         }
         obj.setRGLength(length);
         if (obj.getRGLength() != null) {
@@ -5281,7 +5281,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int length = 2;
         {
             int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length) length = 2 + size;
+            length = Math.max(length, 2 + size);
         }
         obj.setRGLength(length);
         if (obj.getRGLength() != null) {
@@ -5306,7 +5306,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int length = 2;
         {
             int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length) length = 2 + size;
+            length = Math.max(length, 2 + size);
         }
         obj.setRGLength(length);
         if (obj.getRGLength() != null) {
@@ -5331,7 +5331,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int length = 2;
         {
             int size = binary_triplets(buffer, start + 2, obj.getTriplets());
-            if (2 + size > length) length = 2 + size;
+            length = Math.max(length, 2 + size);
         }
         obj.setRGLength(length);
         if (obj.getRGLength() != null) {
@@ -5360,7 +5360,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         int length = 12;
         {
             int size = binary_triplets(buffer, start + 12, obj.getTriplets());
-            if (12 + size > length) length = 12 + size;
+            length = Math.max(length, 12 + size);
         }
         obj.setRGLength(length);
         if (obj.getRGLength() != null) {
@@ -5836,7 +5836,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         if (obj.getTSID() != null) {
             {
                 int size = Saver.save(buffer, start + 1, obj.getTSID());
-                if (1 + size > length) length = 1 + size;
+                length = Math.max(length, 1 + size);
             }
         }
 
@@ -5898,7 +5898,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getAttVal() != null) {
                         {
                             int size = Saver.save(buffer, start + 4, obj.getAttVal(), charset);
-                            if (4 + size > length) length = 4 + size;
+                            length = Math.max(length, 4 + size);
                         }
                     }
 
@@ -5978,7 +5978,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getColor() != null) {
                         {
                             int size = Saver.save(buffer, start + 12, obj.getColor());
-                            if (12 + size > length) length = 12 + size;
+                            length = Math.max(length, 12 + size);
                         }
                     }
 
@@ -5991,7 +5991,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getComment() != null) {
                         {
                             int size = Saver.save(buffer, start + 2, obj.getComment(), charset);
-                            if (2 + size > length) length = 2 + size;
+                            length = Math.max(length, 2 + size);
                         }
                     }
 
@@ -6108,7 +6108,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                             length = 5;
                         } else {
                             int size = Saver.save(buffer, start + 4, obj.getFQName(), charset);
-                            if (4 + size > length) length = 4 + size;
+                            length = Math.max(length, 4 + size);
                         }
                     }
 
@@ -6961,7 +6961,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getVarCde() != null) {
                         {
                             int size = Saver.save(buffer, start + 36, obj.getVarCde(), charset);
-                            if (36 + size > length) length = 36 + size;
+                            length = Math.max(length, 36 + size);
                         }
                     }
 
@@ -6992,7 +6992,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getOpPos() != null) {
                         {
                             int size = Saver.save(buffer, start + 9, obj.getOpPos());
-                            if (9 + size > length) length = 9 + size;
+                            length = Math.max(length, 9 + size);
                         }
                     }
 
@@ -7010,7 +7010,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getUP3iDat() != null) {
                         {
                             int size = Saver.save(buffer, start + 4, obj.getUP3iDat());
-                            if (4 + size > length) length = 4 + size;
+                            length = Math.max(length, 4 + size);
                         }
                     }
 
@@ -7252,7 +7252,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     length = 3;
                     {
                         int size = binary_BandImageRG(buffer, start + 3, obj.getRg());
-                        if (3 + size > length) length = 3 + size;
+                        length = Math.max(length, 3 + size);
                     }
 
                     if (obj.getBCOUNT() != null) {
@@ -7313,7 +7313,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     length = 3;
                     {
                         int size = binary_ExternalAlgorithmRG(buffer, start + 4, obj.getRg());
-                        if (4 + size > length) length = 4 + size;
+                        length = Math.max(length, 4 + size);
                     }
 
                     if (obj.getALGTYPE() != null) {
@@ -7419,7 +7419,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getReserved() != null) {
                         {
                             int size = Saver.save(buffer, start + 3, obj.getReserved());
-                            if (3 + size > length) length = 3 + size;
+                            length = Math.max(length, 3 + size);
                         }
                     }
 
@@ -7451,7 +7451,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getDATA() != null) {
                         {
                             int size = Saver.save(buffer, start + 4, obj.getDATA());
-                            if (4 + size > length) length = 4 + size;
+                            length = Math.max(length, 4 + size);
                         }
                     }
 
@@ -7479,7 +7479,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getDATA() != null) {
                         {
                             int size = Saver.save(buffer, start + 7, obj.getDATA());
-                            if (7 + size > length) length = 7 + size;
+                            length = Math.max(length, 7 + size);
                         }
                     }
 
@@ -7511,7 +7511,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getSdfs() != null && !obj.getSdfs().isEmpty()) {
                         {
                             int size = binary_sdf(buffer, start + 4, obj.getSdfs());
-                            if (4 + size > length) length = 4 + size;
+                            length = Math.max(length, 4 + size);
                         }
                     }
 
@@ -7528,7 +7528,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     m.setTripletId(1);
                     {
                         int size = binary_SamplingRatiosRG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length) length = 2 + size;
+                        length = Math.max(length, 2 + size);
                     }
 
                     if (length == 0) length = 2;
@@ -7542,7 +7542,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getRg() != null && !obj.getRg().isEmpty()) {
                         {
                             int size = binary_TileTOCRG(buffer, start + 6, obj.getRg());
-                            if (6 + size > length) length = 6 + size;
+                            length = Math.max(length, 6 + size);
                         }
                     }
 
@@ -7766,7 +7766,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getCP() != null) {
                         {
                             int size = Saver.save(buffer, start + 6, obj.getCP(), charset);
-                            if (6 + size > length) length = 6 + size;
+                            length = Math.max(length, 6 + size);
                         }
                     }
 
@@ -7779,7 +7779,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getCP() != null) {
                         {
                             int size = Saver.save(buffer, start + 2, obj.getCP(), charset);
-                            if (2 + size > length) length = 2 + size;
+                            length = Math.max(length, 2 + size);
                         }
                     }
 
@@ -7794,7 +7794,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getDATA() != null) {
                         {
                             int size = Saver.save(buffer, start + 2, obj.getDATA());
-                            if (2 + size > length) length = 2 + size;
+                            length = Math.max(length, 2 + size);
                         }
                     }
 
@@ -7809,7 +7809,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getDATA() != null) {
                         {
                             int size = Saver.save(buffer, start + 2, obj.getDATA());
-                            if (2 + size > length) length = 2 + size;
+                            length = Math.max(length, 2 + size);
                         }
                     }
 
@@ -7824,7 +7824,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getDATA() != null) {
                         {
                             int size = Saver.save(buffer, start + 2, obj.getDATA());
-                            if (2 + size > length) length = 2 + size;
+                            length = Math.max(length, 2 + size);
                         }
                     }
 
@@ -7847,7 +7847,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     m.setTripletId(197);
                     {
                         int size = binary_GFLTRG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length) length = 2 + size;
+                        length = Math.max(length, 2 + size);
                     }
 
                     if (length == 0) length = 2;
@@ -7859,7 +7859,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     m.setTripletId(133);
                     {
                         int size = binary_GCFLTRG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length) length = 2 + size;
+                        length = Math.max(length, 2 + size);
                     }
 
                     if (length == 0) length = 2;
@@ -7910,7 +7910,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getDATA() != null) {
                         {
                             int size = Saver.save(buffer, start + 2, obj.getDATA());
-                            if (2 + size > length) length = 2 + size;
+                            length = Math.max(length, 2 + size);
                         }
                     }
 
@@ -7923,7 +7923,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     m.setTripletId(193);
                     {
                         int size = binary_GLINERG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length) length = 2 + size;
+                        length = Math.max(length, 2 + size);
                     }
 
                     if (length == 0) length = 2;
@@ -7935,7 +7935,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     m.setTripletId(129);
                     {
                         int size = binary_GCLINERG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length) length = 2 + size;
+                        length = Math.max(length, 2 + size);
                     }
 
                     if (length == 0) length = 2;
@@ -7947,7 +7947,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     m.setTripletId(194);
                     {
                         int size = binary_GMRKRG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length) length = 2 + size;
+                        length = Math.max(length, 2 + size);
                     }
 
                     if (length == 0) length = 2;
@@ -7959,7 +7959,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     m.setTripletId(130);
                     {
                         int size = binary_GCMRKRG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length) length = 2 + size;
+                        length = Math.max(length, 2 + size);
                     }
 
                     if (length == 0) length = 2;
@@ -8048,7 +8048,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     length = 6;
                     {
                         int size = binary_GRLINERG(buffer, start + 6, obj.getRg());
-                        if (6 + size > length) length = 6 + size;
+                        length = Math.max(length, 6 + size);
                     }
 
                     if (obj.getXPOS() != null) {
@@ -8067,7 +8067,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     m.setTripletId(161);
                     {
                         int size = binary_GCRLINERG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length) length = 2 + size;
+                        length = Math.max(length, 2 + size);
                     }
 
                     if (length == 0) length = 2;
@@ -8387,7 +8387,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getCOLVALUE() != null) {
                         {
                             int size = Saver.save(buffer, start + 12, obj.getCOLVALUE());
-                            if (12 + size > length) length = 12 + size;
+                            length = Math.max(length, 12 + size);
                         }
                     }
 
@@ -8419,7 +8419,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     m.setTripletId(229);
                     {
                         int size = binary_GCBEZRG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length) length = 2 + size;
+                        length = Math.max(length, 2 + size);
                     }
 
                     if (length == 0) length = 2;
@@ -8431,7 +8431,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     m.setTripletId(165);
                     {
                         int size = binary_GCCBEZRG(buffer, start + 2, obj.getRg());
-                        if (2 + size > length) length = 2 + size;
+                        length = Math.max(length, 2 + size);
                     }
 
                     if (length == 0) length = 2;
@@ -8889,7 +8889,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getIGNDATA() != null) {
                         {
                             int size = Saver.save(buffer, start + 1, obj.getIGNDATA());
-                            if (1 + size > length) length = 1 + size;
+                            length = Math.max(length, 1 + size);
                         }
                     }
 
@@ -8966,7 +8966,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getRPTDATA() != null) {
                         {
                             int size = Saver.save(buffer, start + 3, obj.getRPTDATA(), charset);
-                            if (3 + size > length) length = 3 + size;
+                            length = Math.max(length, 3 + size);
                         }
                     }
 
@@ -9042,7 +9042,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getCOLVALUE() != null) {
                         {
                             int size = Saver.save(buffer, start + 11, obj.getCOLVALUE());
-                            if (11 + size > length) length = 11 + size;
+                            length = Math.max(length, 11 + size);
                         }
                     }
 
@@ -9194,7 +9194,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                     if (obj.getTRNDATA() != null) {
                         {
                             int size = Saver.save(buffer, start + 1, obj.getTRNDATA());
-                            if (1 + size > length) length = 1 + size;
+                            length = Math.max(length, 1 + size);
                         }
                     }
 
@@ -9251,7 +9251,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9280,7 +9280,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9306,7 +9306,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9354,7 +9354,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9390,7 +9390,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getData() != null) {
                     {
                         int size = Saver.save(buffer, start + 14, obj.getData());
-                        if (14 + size > length) length = 14 + size;
+                        length = Math.max(length, 14 + size);
                     }
                 }
 
@@ -9403,7 +9403,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 32, obj.getTriplets());
-                        if (32 + size > length) length = 32 + size;
+                        length = Math.max(length, 32 + size);
                     }
                 }
 
@@ -9481,7 +9481,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9510,7 +9510,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9536,7 +9536,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 18, obj.getTriplets());
-                        if (18 + size > length) length = 18 + size;
+                        length = Math.max(length, 18 + size);
                     }
                 }
 
@@ -9564,7 +9564,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 19, obj.getTriplets());
-                        if (19 + size > length) length = 19 + size;
+                        length = Math.max(length, 19 + size);
                     }
                 }
 
@@ -9632,7 +9632,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9662,7 +9662,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9691,7 +9691,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9740,7 +9740,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9766,7 +9766,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9790,7 +9790,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9814,7 +9814,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9837,7 +9837,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = 17;
                 {
                     int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                    if (17 + size > length) length = 17 + size;
+                    length = Math.max(length, 17 + size);
                 }
 
                 if (obj.getObjCName() != null) {
@@ -9863,7 +9863,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9892,7 +9892,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9921,7 +9921,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9964,7 +9964,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -9991,7 +9991,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -10019,7 +10019,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                    if (17 + size > length) length = 17 + size;
+                    length = Math.max(length, 17 + size);
                 }
 
                 if (obj.getRGrpName() != null) {
@@ -10043,7 +10043,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = 17;
                 {
                     int size = binary_triplets(buffer, start + 19, obj.getTriplets());
-                    if (19 + size > length) length = 19 + size;
+                    length = Math.max(length, 19 + size);
                 }
 
                 if (obj.getRSName() != null) {
@@ -10069,7 +10069,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -10093,7 +10093,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getCATData() != null) {
                     {
                         int size = Saver.save(buffer, start + 9, obj.getCATData());
-                        if (9 + size > length) length = 9 + size;
+                        length = Math.max(length, 9 + size);
                     }
                 }
 
@@ -10106,7 +10106,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 21, obj.getTriplets());
-                        if (21 + size > length) length = 21 + size;
+                        length = Math.max(length, 21 + size);
                     }
                 }
 
@@ -10143,7 +10143,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 11, obj.getTriplets());
-                        if (11 + size > length) length = 11 + size;
+                        length = Math.max(length, 11 + size);
                     }
                 }
 
@@ -10157,7 +10157,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 sf.setId(13864074);
                 {
                     int size = binary_CFIRG(buffer, start + 9, obj.getFixedLengthRG());
-                    if (9 + size > length) length = 9 + size;
+                    length = Math.max(length, 9 + size);
                 }
 
                 return length;
@@ -10245,7 +10245,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 sf.setId(13864071);
                 {
                     int size = binary_CPIRG(buffer, start + 9, obj.getRg());
-                    if (9 + size > length) length = 9 + size;
+                    length = Math.max(length, 9 + size);
                 }
 
                 return length;
@@ -10297,7 +10297,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -10326,7 +10326,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -10415,7 +10415,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -10461,7 +10461,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -10568,7 +10568,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -10617,7 +10617,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -10666,7 +10666,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -10695,7 +10695,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -10724,7 +10724,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -10773,7 +10773,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -10802,7 +10802,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -10868,7 +10868,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -10897,7 +10897,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                        if (17 + size > length) length = 17 + size;
+                        length = Math.max(length, 17 + size);
                     }
                 }
 
@@ -10997,7 +10997,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     int size = binary_triplets(buffer, start + 51, obj.getTriplets());
-                    if (51 + size > length) length = 51 + size;
+                    length = Math.max(length, 51 + size);
                 }
 
                 buffer[start + 9] = FNCRetired.CONST_RETIRED_VALUE;
@@ -11111,7 +11111,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 89, obj.getTriplets());
-                        if (89 + size > length) length = 89 + size;
+                        length = Math.max(length, 89 + size);
                     }
                 }
 
@@ -11197,7 +11197,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getPatData() != null) {
                     {
                         int size = Saver.save(buffer, start + 9, obj.getPatData());
-                        if (9 + size > length) length = 9 + size;
+                        length = Math.max(length, 9 + size);
                     }
                 }
 
@@ -11208,7 +11208,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 sf.setId(13864073);
                 {
                     int size = binary_FNIRG(buffer, start + 9, obj.getRg());
-                    if (9 + size > length) length = 9 + size;
+                    length = Math.max(length, 9 + size);
                 }
 
                 return length;
@@ -11220,7 +11220,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getFNNData() != null) {
                     {
                         int size = Saver.save(buffer, start + 9, obj.getFNNData());
-                        if (9 + size > length) length = 9 + size;
+                        length = Math.max(length, 9 + size);
                     }
                 }
 
@@ -11231,7 +11231,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 sf.setId(13869705);
                 {
                     int size = binary_FNMRG(buffer, start + 9, obj.getRg());
-                    if (9 + size > length) length = 9 + size;
+                    length = Math.max(length, 9 + size);
                 }
 
                 return length;
@@ -11241,7 +11241,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 sf.setId(13872777);
                 {
                     int size = binary_FNORG(buffer, start + 9, obj.getRg());
-                    if (9 + size > length) length = 9 + size;
+                    length = Math.max(length, 9 + size);
                 }
 
                 return length;
@@ -11251,7 +11251,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 sf.setId(13872265);
                 {
                     int size = binary_FNPRG(buffer, start + 9, obj.getRg());
-                    if (9 + size > length) length = 9 + size;
+                    length = Math.max(length, 9 + size);
                 }
 
                 return length;
@@ -11263,7 +11263,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getGOCAdat() != null) {
                     {
                         int size = Saver.save(buffer, start + 9, obj.getGOCAdat());
-                        if (9 + size > length) length = 9 + size;
+                        length = Math.max(length, 9 + size);
                     }
                 }
 
@@ -11275,7 +11275,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 if (obj.getGOCAdes() != null) {
                     int size = Saver.save(buffer, start + 9, obj.getGOCAdes());
-                    if (9 + size > length) length = 9 + size;
+                    length = Math.max(length, 9 + size);
                 }
 
                 return length;
@@ -11317,7 +11317,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getSDFS() != null && !obj.getSDFS().isEmpty()) {
                     {
                         int size = binary_sdf(buffer, start + 18, obj.getSDFS());
-                        if (18 + size > length) length = 18 + size;
+                        length = Math.max(length, 18 + size);
                     }
                 }
 
@@ -11347,7 +11347,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case IEL obj -> {
                 sf.setId(13873831);
                 int size = binary_triplets(buffer, start + 9, obj.getTriplets());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -11411,7 +11411,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = 17;
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     int size = binary_triplets(buffer, start + 17, obj.getTriplets());
-                    if (17 + size > length) length = 17 + size;
+                    length = Math.max(length, 17 + size);
                 }
 
                 if (obj.getMMPName() != null) {
@@ -11431,7 +11431,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = 36;
                 {
                     int size = binary_triplets(buffer, start + 36, obj.getTriplets());
-                    if (36 + size > length) length = 36 + size;
+                    length = Math.max(length, 36 + size);
                 }
 
                 if (obj.getObjName() != null) {
@@ -11521,7 +11521,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 if (obj.getIOCAdat() != null) {
                     int size = Saver.save(buffer, start + 9, obj.getIOCAdat());
-                    if (9 + size > length) length = 9 + size;
+                    length = Math.max(length, 9 + size);
                 }
 
                 return length;
@@ -11532,7 +11532,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = 26;
                 {
                     int size = binary_triplets(buffer, start + 26, obj.getTriplets());
-                    if (26 + size > length) length = 26 + size;
+                    length = Math.max(length, 26 + size);
                 }
 
                 if (obj.getPgName() != null) {
@@ -11560,7 +11560,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     int size = binary_triplets(buffer, start + 25, obj.getTriplets());
-                    if (25 + size > length) length = 25 + size;
+                    length = Math.max(length, 25 + size);
                 }
 
                 if (obj.getOvlyName() != null) {
@@ -11594,7 +11594,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     {
                         int size = binary_triplets(buffer, start + 23, obj.getTriplets());
-                        if (23 + size > length) length = 23 + size;
+                        length = Math.max(length, 23 + size);
                     }
                 }
 
@@ -11622,7 +11622,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 sf.setId(13889147);
                 if (obj.getIMdata() != null) {
                     int size = Saver.save(buffer, start + 9, obj.getIMdata());
-                    if (9 + size > length) length = 9 + size;
+                    length = Math.max(length, 9 + size);
                 }
 
                 return length;
@@ -11632,7 +11632,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 sf.setId(13874320);
                 length = 10;
                 int size = binary_LLERG(buffer, start + 11, obj.getRG());
-                if (11 + size > length) length = 11 + size;
+                length = Math.max(length, 11 + size);
 
                 if (obj.getLnkType() != null) {
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getLnkType());
@@ -11656,7 +11656,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = 49;
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     int size = binary_triplets(buffer, start + 49, obj.getTriplets());
-                    if (49 + size > length) length = 49 + size;
+                    length = Math.max(length, 49 + size);
                 }
 
                 if (obj.getLNDFlgs() != null) {
@@ -11738,7 +11738,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MBC obj -> {
                 sf.setId(13872107);
                 int size = binary_MBCRG(buffer, start + 9, obj.getRG());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -11746,7 +11746,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MCA obj -> {
                 sf.setId(13871991);
                 int size = binary_MCARG(buffer, start + 9, obj.getRG());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -11754,7 +11754,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MCC obj -> {
                 sf.setId(13869704);
                 int size = binary_MCCRG(buffer, start + 9, obj.getRg());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -11762,7 +11762,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MCD obj -> {
                 sf.setId(13872018);
                 int size = binary_MCDRG(buffer, start + 9, obj.getRG());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -11770,7 +11770,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MCF obj -> {
                 sf.setId(13872010);
                 int size = binary_MCFRG(buffer, start + 9, obj.getRG());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -11780,7 +11780,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = 10;
 
                 int size = binary_MCF1RG(buffer, start + 13, obj.getRG());
-                if (13 + size > length) length = 13 + size;
+                length = Math.max(length, 13 + size);
                 if (!obj.getRG().isEmpty())
                     Saver.saveUnsigned(
                             buffer,
@@ -11801,7 +11801,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = 22;
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     int size = binary_triplets(buffer, start + 22, obj.getTriplets());
-                    if (22 + size > length) length = 22 + size;
+                    length = Math.max(length, 22 + size);
                 }
 
                 if (obj.getXmBase() != null) {
@@ -11838,7 +11838,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MDR obj -> {
                 sf.setId(13872067);
                 int size = binary_MDRRG(buffer, start + 9, obj.getRG());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -11848,7 +11848,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = 13;
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     int size = binary_triplets(buffer, start + 13, obj.getTriplets());
-                    if (13 + size > length) length = 13 + size;
+                    length = Math.max(length, 13 + size);
                 }
 
                 if (obj.getMFCFlgs() != null) {
@@ -11869,7 +11869,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MGO obj -> {
                 sf.setId(13872059);
                 int size = binary_MGORG(buffer, start + 9, obj.getRG());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -11877,7 +11877,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MIO obj -> {
                 sf.setId(13872123);
                 int size = binary_MIORG(buffer, start + 9, obj.getRG());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -11887,7 +11887,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = 11;
                 if (obj.getRg() != null && !obj.getRg().isEmpty()) {
                     int size = binary_MMCRG(buffer, start + 11, obj.getRg());
-                    if (11 + size > length) length = 11 + size;
+                    length = Math.max(length, 11 + size);
                 }
 
                 if (obj.getMMCid() != null) {
@@ -11904,7 +11904,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MMD obj -> {
                 sf.setId(13872077);
                 int size = binary_MMDRG(buffer, start + 9, obj.getRG());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -11914,7 +11914,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = 10;
 
                 int size = binary_MMORG(buffer, start + 13, obj.getRg());
-                if (13 + size > length) length = 13 + size;
+                length = Math.max(length, 13 + size);
 
                 if (obj.getRGLength() != null) {
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getRGLength());
@@ -11926,7 +11926,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MMT obj -> {
                 sf.setId(13872008);
                 int size = binary_MMTRG(buffer, start + 9, obj.getRG());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -11934,7 +11934,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MPG obj -> {
                 sf.setId(13872047);
                 int size = binary_MPGRG(buffer, start + 9, obj.getRG());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -11942,7 +11942,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MPO obj -> {
                 sf.setId(13872088);
                 int size = binary_MPORG(buffer, start + 9, obj.getRG());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -11952,7 +11952,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = 13;
 
                 int size = binary_MPSRG(buffer, start + 13, obj.getFixedLengthRG());
-                if (13 + size > length) length = 13 + size;
+                length = Math.max(length, 13 + size);
                 if (!obj.getFixedLengthRG().isEmpty())
                     Saver.saveUnsigned(
                             buffer,
@@ -11975,7 +11975,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case MSU obj -> {
                 sf.setId(13872106);
                 int size = binary_MSURG(buffer, start + 9, obj.getRg());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -11985,7 +11985,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 if (obj.getUndfData() != null) {
                     int size = Saver.save(buffer, start + 9, obj.getUndfData());
-                    if (9 + size > length) length = 9 + size;
+                    length = Math.max(length, 9 + size);
                 }
 
                 return length;
@@ -11994,7 +11994,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case OBD obj -> {
                 sf.setId(13870699);
                 int size = binary_triplets(buffer, start + 9, obj.getTriplets());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -12054,7 +12054,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 if (obj.getObjCdat() != null) {
                     int size = Saver.save(buffer, start + 9, obj.getObjCdat());
-                    if (9 + size > length) length = 9 + size;
+                    length = Math.max(length, 9 + size);
                 }
 
                 return length;
@@ -12064,7 +12064,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 sf.setId(13871016);
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     int size = binary_triplets(buffer, start + 11, obj.getTriplets());
-                    if (11 + size > length) length = 11 + size;
+                    length = Math.max(length, 11 + size);
                 }
 
                 return length;
@@ -12075,7 +12075,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = 11;
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     int size = binary_triplets(buffer, start + 13, obj.getTriplets());
-                    if (13 + size > length) length = 13 + size;
+                    length = Math.max(length, 13 + size);
                 }
 
                 if (obj.getPFCFlgs() != null) {
@@ -12090,7 +12090,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = 24;
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     int size = binary_triplets(buffer, start + 24, obj.getTriplets());
-                    if (24 + size > length) length = 24 + size;
+                    length = Math.max(length, 24 + size);
                 }
 
                 if (obj.getXpgBase() != null) {
@@ -12129,7 +12129,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = 10;
 
                 int size = binary_PGPRG(buffer, start + 10, obj.getRG());
-                if (10 + size > length) length = 10 + size;
+                length = Math.max(length, 10 + size);
 
                 if (obj.getConstant() != null) {
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getConstant());
@@ -12157,7 +12157,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 length = 10;
                 if (obj.getTriplets() != null && !obj.getTriplets().isEmpty()) {
                     int size = binary_triplets(buffer, start + 11, obj.getTriplets());
-                    if (11 + size > length) length = 11 + size;
+                    length = Math.max(length, 11 + size);
                 }
 
                 if (obj.getPMCid() != null) {
@@ -12170,7 +12170,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case PPO obj -> {
                 sf.setId(13872579);
                 int size = binary_PPORG(buffer, start + 9, obj.getRG());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -12184,7 +12184,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
 
                 if (obj.getCS() != null && !obj.getCS().isEmpty()) {
                     int size = binary_cs(buffer, start + 23, obj.getCS());
-                    if (23 + size > length) length = 23 + size;
+                    length = Math.max(length, 23 + size);
                 }
 
                 if (obj.getXPBASE() != null) {
@@ -12260,7 +12260,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case PTX obj -> {
                 sf.setId(13889179);
                 int size = binary_cs(buffer, start + 9, obj.getCS());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
@@ -12268,7 +12268,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case TLE obj -> {
                 sf.setId(13869200);
                 int size = binary_triplets(buffer, start + 9, obj.getTriplets());
-                if (9 + size > length) length = 9 + size;
+                length = Math.max(length, 9 + size);
 
                 return length;
             }
