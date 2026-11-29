@@ -1,14 +1,27 @@
 How to get started
 
-1. Use JDK 21 or newer and add the library to a Gradle project:
+1. Use JDK 21 or newer. Build and publish the library from the project root:
 
-```groovy
-dependencies {
-    implementation 'com.dua3.afp:afplib:<released-version>'
+   ./gradlew build
+   ./gradlew :com.dua3.afp.lib:publishToMavenLocal
+
+2. Add the library to a Gradle project. Replace <version> with the afplib
+   version in gradle/libs.versions.toml:
+
+repositories {
+    mavenLocal()
+    mavenCentral()
 }
-```
 
-3. Create a Hello World App
+dependencies {
+    implementation 'com.dua3.afp:afplib:<version>'
+}
+
+If the application has a module-info.java, add:
+
+    requires com.dua3.afp.lib;
+
+3. Create a Hello World app:
 
 import java.io.FileOutputStream;
 import java.io.IOException;

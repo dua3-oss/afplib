@@ -1,19 +1,34 @@
 afplib
 ======
 
-Java Library for reading &amp; writing AFP (Advanced Function Presentation) Files.
+Java library for reading and writing AFP (Advanced Function Presentation) files.
 See https://en.wikipedia.org/wiki/Advanced_Function_Presentation
+
+This project started as a fork of [the original afplib](https://github.com/yan74/afplib)
+by Yan Hackl-Feldbusch. It retains the low-level AFP API while modernizing the build
+and object model.
 
 afplib provides a low level API to transform AFP files, i.e. structured fields, triplets, ... into JAVA objects and vice
 versa. To make use of it you need to know MO:DCA
 (see http://afpcinc.org/wp-content/uploads/2016/08/MODCA-Reference-Mixed-Object-Document-Content-Architecture-Reference.pdf).
 The AFP object model uses plain Java classes and collections.
 
-Home: http://afplib.org
+### Changes from the original
+
+- Java 21 is the minimum supported version.
+- The build uses Gradle instead of Maven.
+- Packages were renamed from `org.afplib` to `com.dua3.afp.lib` and related `com.dua3.afp` packages.
+- The Eclipse Modeling Framework (EMF) dependency was removed. EMF types in the API were replaced by plain Java model classes and collections, so code using the original EMF API needs to be adapted.
+- Other dependencies, including Apache Commons Lang 3, were removed. The library still uses the Log4j API.
+- Java module declarations were added, including `com.dua3.afp.lib` and `com.dua3.afp.samples`.
+
+AI was used for some of the refactorings.
+
+Original project home: http://afplib.org
 
 ##### BEGIN Advertisement
 
-afplib is also the base for a commercial product the author built: https://afpworx.com an analyzing tool for AFP files.
+The original afplib is also the base for a commercial product its author built: https://afpworx.com, an analyzing tool for AFP files.
 If you want to understand how your AFP is structured give it a shot - Free trials are available on the website.
 
 ##### END Advertisement
@@ -27,13 +42,27 @@ The project requires JDK 21 or newer. Build the library, samples, and `HelloWorl
 ./gradlew build
 ```
 
-To use the library in another Gradle project, add it as a dependency:
+To use a locally built copy in another project, first publish it to your local Maven repository:
+
+```sh
+./gradlew :com.dua3.afp.lib:publishToMavenLocal
+```
+
+Then add the repository and dependency to the consuming Gradle project. Replace
+`<version>` with the `afplib` version in `gradle/libs.versions.toml`:
 
 ```groovy
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
 dependencies {
-    implementation 'com.dua3.afp:afplib:<released-version>'
+    implementation 'com.dua3.afp:afplib:<version>'
 }
 ```
+
+For a modular Java application, add `requires com.dua3.afp.lib;` to its `module-info.java`.
 
 Create a Hello World App
 
@@ -77,7 +106,7 @@ Overview
 --------
 
 Have a look on the definition of Begin Document (BDT) - MOD:CA reference page 128:
-![BDT](https://raw.githubusercontent.com/yan74/afplib/master/org.afplib/docs/BDT-Definition.png)
+![BDT](com.dua3.afp.lib/docs/BDT-Definition.png)
 
 and afplib's representation of it:
 
