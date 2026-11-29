@@ -39,8 +39,7 @@ public final class DumpTLE {
                     group++;
                 }
 
-                if (sf instanceof TLE) {
-                    TLE tle = (TLE) sf;
+                if (sf instanceof TLE tle) {
 
                     Optional<FullyQualifiedName> fqn = tle.getTriplets().stream()
                             .filter(FullyQualifiedName.class::isInstance).map(FullyQualifiedName.class::cast)

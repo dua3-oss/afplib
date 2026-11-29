@@ -72,7 +72,6 @@ import org.afplib.io.AfpInputStream;
 import org.afplib.io.AfpOutputStream;
 import org.afplib.io.Filter;
 import org.afplib.io.Filter.STATE;
-import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -118,7 +117,7 @@ public class AfpCombine {
             else f.add(args[i]);
         }
 
-        LOG.debug("in: {}", StringUtils.join(f, ':'));
+        LOG.debug("in: {}", () -> String.join(":", f));
         LOG.debug("out: {}", out);
 
         try {
@@ -721,16 +720,14 @@ public class AfpCombine {
                                 key = new ResourceKey(ResourceObjectTypeObjType.CONST_IOCA, name);
                         case FullyQualifiedNameFQNType.CONST_OTHER_OBJECT_DATA_REFERENCE_VALUE -> {
                             for (Triplet t : rg.getTriplets()) {
-                                if (t instanceof ObjectClassification) {
-                                    ObjectClassification clazz = (ObjectClassification) t;
+                                if (t instanceof ObjectClassification clazz) {
                                     key = new ResourceKey(ResourceObjectTypeObjType.CONST_OBJECT_CONTAINER, name, clazz.getRegObjId());
                                 }
                             }
                         }
                         case FullyQualifiedNameFQNType.CONST_DATA_OBJECT_EXTERNAL_RESOURCE_REFERENCE_VALUE -> {
                             for (Triplet t : rg.getTriplets()) {
-                                if (t instanceof ObjectClassification) {
-                                    ObjectClassification clazz = (ObjectClassification) t;
+                                if (t instanceof ObjectClassification clazz) {
                                     key = new ResourceKey(ResourceObjectTypeObjType.CONST_OBJECT_CONTAINER, name, clazz.getRegObjId());
                                 }
                             }

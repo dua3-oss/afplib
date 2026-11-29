@@ -3,6 +3,7 @@ package org.afplib.io;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -158,7 +159,7 @@ public class StructuredFieldLayoutTest {
         List<Triplet> commands = new ArrayList<>();
         factory.cmd(commands, data, 0, data.length - 1);
         assertEquals(1, commands.size());
-        assertEquals(GNOP1.class, commands.getFirst().getClass());
+        assertSame(GNOP1.class, commands.getFirst().getClass());
         assertEquals(1, commands.getFirst().getTripletLength());
     }
 
