@@ -98,7 +98,7 @@ public class AfpFilterChain {
         bout.close();
     }
 
-    private void doRead(File file, ChainLink link) throws FileNotFoundException, IOException {
+    private void doRead(File file, ChainLink link) throws IOException {
         LOG.debug("first pass {}", link.getClass().getSimpleName());
         try (AfpInputStream ain = new AfpInputStream(new BufferedInputStream(new FileInputStream(file)))) {
             SF sf;
@@ -108,13 +108,13 @@ public class AfpFilterChain {
         }
     }
 
-    private void doFilter(File inFile, File outFile, final ChainLink... chainLinks) throws FileNotFoundException, IOException {
+    private void doFilter(File inFile, File outFile, final ChainLink... chainLinks) throws IOException {
 
         if (LOG.isDebugEnabled()) {
-            String s = "";
+            StringBuilder s = new StringBuilder();
             for (ChainLink l : chainLinks) {
-                if (!s.isEmpty()) s += ", ";
-                s += l.getClass().getSimpleName();
+                if (!s.isEmpty()) s.append(", ");
+                s.append(l.getClass().getSimpleName());
             }
             LOG.debug("filtering {}", s);
         }

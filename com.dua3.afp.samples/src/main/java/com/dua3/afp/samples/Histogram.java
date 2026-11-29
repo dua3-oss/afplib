@@ -49,24 +49,24 @@ public final class Histogram {
                     .stream()
                     .sorted(Map.Entry.comparingByValue((i1, i2) -> Integer.compare(i2, i1)))
                     .map(Map.Entry::getKey)
-                    .collect(Collectors.toList());
+                    .toList();
 
             List<String> topSize = sizeHistogram.entrySet()
                     .stream()
                     .sorted(Map.Entry.comparingByValue((i1, i2) -> Integer.compare(i2, i1)))
                     .map(Map.Entry::getKey)
-                    .collect(Collectors.toList());
+                    .toList();
 
-            System.out.println(String.format("%16s\t%s", "Type", "Count"));
+            System.out.printf("%16s\t%s%n", "Type", "Count");
             for (String t : top) {
                 String d = t.length() <= 16 ? t : t.substring(0, 13) + "...";
-                System.out.println(String.format("%16s\t%d", d, histogram.get(t)));
+                System.out.printf("%16s\t%d%n", d, histogram.get(t));
             }
             System.out.println();
-            System.out.println(String.format("%16s\t%s", "Type", "Size"));
+            System.out.printf("%16s\t%s%n", "Type", "Size");
             for (String t : topSize) {
                 String d = t.length() <= 16 ? t : t.substring(0, 13) + "...";
-                System.out.println(String.format("%16s\t%d", d, sizeHistogram.get(t)));
+                System.out.printf("%16s\t%d%n", d, sizeHistogram.get(t));
             }
 
         } catch (IOException e) {

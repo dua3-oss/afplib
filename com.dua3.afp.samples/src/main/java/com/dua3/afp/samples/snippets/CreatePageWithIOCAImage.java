@@ -232,8 +232,7 @@ public class CreatePageWithIOCAImage {
         EndImage endImage = AfpBuilder.of(EndImage::new).build();
         EndSegment endSegment = AfpBuilder.of(EndSegment::new).build();
 
-        List<Triplet> triplets = new LinkedList<>();
-        triplets.addAll(Arrays.asList(beginSegment, beginImage,
+        List<Triplet> triplets = new LinkedList<>(Arrays.asList(beginSegment, beginImage,
                 toc, beginTile, tilePosition, tileSize, imageEncoding, ideSize,
                 bandImage, ideStructure));
 

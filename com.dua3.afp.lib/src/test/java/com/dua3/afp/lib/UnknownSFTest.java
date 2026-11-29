@@ -1,5 +1,6 @@
 package com.dua3.afp.lib;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
@@ -7,7 +8,6 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.util.Arrays;
 
 import com.dua3.afp.lib.base.SF;
 import com.dua3.afp.lib.base.UNKNSF;
@@ -38,8 +38,7 @@ public class UnknownSFTest {
             while ((l = f1.read(b1)) > 0) {
                 int l2 = f2.read(b2);
                 assertEquals(l, l2);
-
-                assertTrue(Arrays.equals(b1, b2));
+                assertArrayEquals(b1, b2);
             }
         }
 

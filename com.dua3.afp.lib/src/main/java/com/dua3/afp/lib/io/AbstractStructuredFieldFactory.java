@@ -16,7 +16,7 @@ public abstract class AbstractStructuredFieldFactory {
     }
 
     private int unchain(int functionType) {
-        return functionType &= 0xfe;
+        return functionType & 0xfe;
     }
 
     void cs(List<Triplet> triplets, byte[] buffer, int start, int bufstop) {

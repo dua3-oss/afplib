@@ -30,10 +30,10 @@ public class ResourceKey {
     }
 
     public ResourceKey(int type, String name, byte[] objId) {
-        String id = "";
+        StringBuilder id = new StringBuilder();
         for (byte o : objId)
-            id += String.format("%02x", o);
-        init(type, name, id);
+            id.append(String.format("%02x", o));
+        init(type, name, id.toString());
     }
 
     public ResourceKey(ResourceObjectTypeObjType type, String objName) {
@@ -80,15 +80,15 @@ public class ResourceKey {
         ObjectClassification clazz = null;
 
         for (Object m : brs.getTriplets()) {
-            if (m instanceof ResourceObjectType) {
-                brsType = ((ResourceObjectType) m).getObjType();
+            if (m instanceof ResourceObjectType rot) {
+                brsType = rot.getObjType();
             }
-            if (m instanceof FullyQualifiedName
-                    && ((FullyQualifiedName) m).getFQNType() == FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE) {
-                rsName = ((FullyQualifiedName) m).getFQName();
+            if (m instanceof FullyQualifiedName fqn
+                    && fqn.getFQNType() == FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE) {
+                rsName = fqn.getFQName();
             }
-            if (m instanceof ObjectClassification) {
-                clazz = (ObjectClassification) m;
+            if (m instanceof ObjectClassification oc) {
+                clazz = oc;
             }
         }
 
@@ -108,13 +108,13 @@ public class ResourceKey {
             return clazz == null;
         } else {
             if (clazz == null) return false;
-            String rsObjId = null;
-            rsObjId = "";
+            StringBuilder rsObjId = null;
+            rsObjId = new StringBuilder();
             for (byte o : clazz.getRegObjId()) {
-                rsObjId += String.format("%02x", o);
+                rsObjId.append(String.format("%02x", o));
             }
 
-            return objId.equals(rsObjId);
+            return objId.equals(rsObjId.toString());
         }
     }
 
@@ -161,24 +161,24 @@ public class ResourceKey {
 
         int brsType = -1;
         String rsName = brs.getRSName();
-        String rsObjId = null;
+        StringBuilder rsObjId = null;
 
         for (Object m : brs.getTriplets()) {
-            if (m instanceof ResourceObjectType) {
-                brsType = ((ResourceObjectType) m).getObjType();
+            if (m instanceof ResourceObjectType rot) {
+                brsType = rot.getObjType();
             }
-            if (m instanceof FullyQualifiedName
-                    && ((FullyQualifiedName) m).getFQNType() == FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE) {
-                rsName = ((FullyQualifiedName) m).getFQName();
+            if (m instanceof FullyQualifiedName fqn
+                    && fqn.getFQNType() == FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE) {
+                rsName = fqn.getFQName();
             }
-            if (m instanceof ObjectClassification) {
-                rsObjId = "";
-                for (byte o : ((ObjectClassification) m).getRegObjId())
-                    rsObjId += String.format("%02x", o);
+            if (m instanceof ObjectClassification oc) {
+                rsObjId = new StringBuilder();
+                for (byte o : oc.getRegObjId())
+                    rsObjId.append(String.format("%02x", o));
             }
         }
         if (brsType == -1) return null;
-        if (rsObjId != null) return new ResourceKey(brsType, rsName, rsObjId);
+        if (rsObjId != null) return new ResourceKey(brsType, rsName, rsObjId.toString());
         return new ResourceKey(brsType, rsName);
     }
 

@@ -42,8 +42,7 @@ final class Saver {
         if (b == null) return 0;
         int stop = start + b.length - 1;
 
-        for (int i = start; i <= stop; i++)
-            buffer[i] = b[i - start];
+        if (stop + 1 - start >= 0) System.arraycopy(b, start - start, buffer, start, stop + 1 - start);
 
         return b.length;
     }
@@ -57,9 +56,7 @@ final class Saver {
             default -> throw new IllegalArgumentException("" + (stop - start));
         };
 
-        for (int i = start; i <= stop; i++) {
-            buffer[i] = bInt[i - start];
-        }
+        if (stop + 1 - start >= 0) System.arraycopy(bInt, start - start, buffer, start, stop + 1 - start);
     }
 
     static void saveUnsigned(byte[] buffer, int start, int stop, Integer integer) {
@@ -71,9 +68,7 @@ final class Saver {
             default -> throw new IllegalArgumentException("" + (stop - start));
         };
 
-        for (int i = start; i <= stop; i++) {
-            buffer[i] = bInt[i - start];
-        }
+        if (stop + 1 - start >= 0) System.arraycopy(bInt, start - start, buffer, start, stop + 1 - start);
     }
 
 }

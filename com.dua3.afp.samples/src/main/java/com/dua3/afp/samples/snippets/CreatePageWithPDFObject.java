@@ -140,7 +140,7 @@ public class CreatePageWithPDFObject {
         BPT bpt = AfpBuilder.of(BPT::new)
                 .build();
 
-        byte[] text = new String("Hello World").getBytes(Charset.forName("IBM500")); // Encode our text in EBCDIC
+        byte[] text = "Hello World".getBytes(Charset.forName("IBM500")); // Encode our text in EBCDIC
 
         PTX ptx = AfpBuilder.of(PTX::new)
                 .withMember(PTX::getCS, AfpBuilder.of(STO::new)                                // Text Orientation -> Left to Right // Top to Bottom

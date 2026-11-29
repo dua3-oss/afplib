@@ -8,7 +8,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 /**
- * Helper to convert CGCGID triplet into JAVA code page.
+ * Helper to convert CGCGID triplet into Java code page.
  *
  * @author Yan Hackl-Feldbusch <yan@hcsystems.de>
  *
@@ -25,16 +25,20 @@ public final class CodepageHelper {
         Charset result;
 
 
-        if (cpgid == 1200) {
-            result = StandardCharsets.UTF_16;
-        } else if (cpgid == 1252) {
-            result = Charset.forName("windows-1252");
-        } else {
-            try {
-                result = Charset.forName("cp" + cpgid);
-            } catch (UnsupportedCharsetException e) {
-                LOG.error("unknown gpgid {}", cpgid);
-                result = CHARSET_IBM500; // FIXME
+        switch (cpgid) {
+            case 1200 -> {
+                result = StandardCharsets.UTF_16;
+            }
+            case 1252 -> {
+                result = Charset.forName("windows-1252");
+            }
+            default -> {
+                try {
+                    result = Charset.forName("cp" + cpgid);
+                } catch (UnsupportedCharsetException e) {
+                    LOG.error("unknown gpgid {}", cpgid);
+                    result = CHARSET_IBM500; // FIXME
+                }
             }
         }
 

@@ -11784,10 +11784,10 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (!obj.getRG().isEmpty())
                     Saver.saveUnsigned(
                             buffer,
-                            start + 13 + -4,
-                            start + 13 + -4 + 1 - 1,
+                            start + 13 - 4,
+                            start + 13 - 4 + 1 - 1,
                             size / obj.getRG().size());
-                else Saver.saveUnsigned(buffer, start + 13 + -4, start + 13 + -4 + 1 - 1, 0);
+                else Saver.saveUnsigned(buffer, start + 13 - 4, start + 13 - 4 + 1 - 1, 0);
 
                 if (obj.getRGLength() != null) {
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getRGLength());
@@ -11956,10 +11956,10 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 if (!obj.getFixedLengthRG().isEmpty())
                     Saver.saveUnsigned(
                             buffer,
-                            start + 13 + -4,
-                            start + 13 + -4 + 1 - 1,
+                            start + 13 - 4,
+                            start + 13 - 4 + 1 - 1,
                             size / obj.getFixedLengthRG().size());
-                else Saver.saveUnsigned(buffer, start + 13 + -4, start + 13 + -4 + 1 - 1, 0);
+                else Saver.saveUnsigned(buffer, start + 13 - 4, start + 13 - 4 + 1 - 1, 0);
 
                 if (obj.getRGLength() != null) {
                     Saver.saveUnsigned(buffer, start + 9, start + 9, obj.getRGLength());

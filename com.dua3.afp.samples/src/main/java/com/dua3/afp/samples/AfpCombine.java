@@ -5,7 +5,6 @@ import java.io.BufferedOutputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.Charset;
@@ -79,6 +78,8 @@ public class AfpCombine {
 
     private static final Logger LOG = LogManager.getLogger(AfpCombine.class);
 
+    private static final Charset CHARSET_IBM_500 = Charset.forName("IBM500");
+
     static class Resource {
         long start, end, ersPos;
         byte[] content;
@@ -92,7 +93,7 @@ public class AfpCombine {
         String hash;
     }
 
-    class InputFile {
+    static class InputFile {
         File file;
         List<ResourceKey> resources = new LinkedList<>();
         Map<ResourceKey, Resource> filePos = new HashMap<>();
@@ -163,7 +164,7 @@ public class AfpCombine {
         writeDocuments();
     }
 
-    private void scanResources() throws IOException, FileNotFoundException {
+    private void scanResources() throws IOException {
         for (int i = 0; i < inFiles.length; i++) {
             files[i] = new InputFile();
 
@@ -454,8 +455,8 @@ public class AfpCombine {
             LOG.info("writing resource group");
 
             for (int i = 0; i < inFiles.length; i++) {
-                FileInputStream fin;
-                try (AfpInputStream ain = new AfpInputStream(fin = new FileInputStream(inFiles[i]))) {
+                try (FileInputStream fin = new FileInputStream(inFiles[i]);
+                     AfpInputStream ain = new AfpInputStream(fin)) {
                     for (ResourceKey key : files[i].resources) {
 
                         if (key.getType() == ResourceObjectTypeObjType.CONST_FORM_MAP_VALUE) {
@@ -511,9 +512,9 @@ public class AfpCombine {
     }
 
     private void renameBRSERS(SF sf, String newName) {
-        if (sf instanceof BRS) {
-            ((BRS) sf).setRSName(newName);
-            List<Triplet> triplets = ((BRS) sf).getTriplets();
+        if (sf instanceof BRS brs) {
+            brs.setRSName(newName);
+            List<Triplet> triplets = brs.getTriplets();
             for (Object t : triplets) {
                 if (t instanceof FullyQualifiedName fqn) {
                     if (fqn.getFQNType() == null) continue;
@@ -666,7 +667,7 @@ public class AfpCombine {
         for (MCF1RG rg : sf.getRG()) {
             LOG.trace("{}", rg);
 
-            byte[] fcsname = rg.getFCSName().getBytes(Charset.forName("IBM500"));
+            byte[] fcsname = rg.getFCSName().getBytes(CHARSET_IBM_500);
             if (fcsname[0] != (byte) 0xff && fcsname[1] != (byte) 0xff) {
                 ResourceKey key = new ResourceKey(ResourceObjectTypeObjType.CONST_FONT_CHARACTER_SET, rg.getFCSName());
                 if (file.renamings.containsKey(key)) {
@@ -677,7 +678,7 @@ public class AfpCombine {
                 }
             }
 
-            byte[] cfname = rg.getCFName().getBytes(Charset.forName("IBM500"));
+            byte[] cfname = rg.getCFName().getBytes(CHARSET_IBM_500);
             if (cfname[0] != (byte) 0xff && cfname[1] != (byte) 0xff) {
                 ResourceKey key = new ResourceKey(ResourceObjectTypeObjType.CONST_CODED_FONT, rg.getCFName());
                 if (file.renamings.containsKey(key)) {
@@ -688,7 +689,7 @@ public class AfpCombine {
                 }
             }
 
-            byte[] cpname = rg.getCPName().getBytes(Charset.forName("IBM500"));
+            byte[] cpname = rg.getCPName().getBytes(CHARSET_IBM_500);
             if (cpname[0] != (byte) 0xff && cpname[1] != (byte) 0xff) {
                 ResourceKey key = new ResourceKey(ResourceObjectTypeObjType.CONST_CODE_PAGE, rg.getCPName());
                 if (file.renamings.containsKey(key)) {
@@ -709,10 +710,10 @@ public class AfpCombine {
         for (MDRRG rg : sf.getRG()) {
             List<Triplet> mcfGroup = rg.getTriplets();
             for (Triplet triplet : mcfGroup) {
-                if (triplet instanceof FullyQualifiedName) {
+                if (triplet instanceof FullyQualifiedName fqn) {
                     LOG.trace("{}", triplet);
-                    int fqnType = ((FullyQualifiedName) triplet).getFQNType();
-                    String name = ((FullyQualifiedName) triplet).getFQName();
+                    int fqnType = fqn.getFQNType();
+                    String name = fqn.getFQName();
                     ResourceKey key = null;
 
                     switch (fqnType) {
@@ -736,7 +737,7 @@ public class AfpCombine {
                     if (key != null) {
                         if (file.renamings.containsKey(key)) {
                             String newName = file.renamings.get(key);
-                            ((FullyQualifiedName) triplet).setFQName(newName);
+                            fqn.setFQName(newName);
                             LOG.trace("rename {}", newName);
                             result = Filter.STATE.MODIFIED;
                         }
@@ -773,12 +774,12 @@ public class AfpCombine {
         for (MPORG rg : sf.getRG()) {
             LOG.trace("{}", rg);
             for (Triplet t : rg.getTriplets()) {
-                if (t instanceof FullyQualifiedName)
-                    if (((FullyQualifiedName) t).getFQNType() == FullyQualifiedNameFQNType.CONST_RESOURCE_OBJECT_REFERENCE_VALUE) {
-                        ResourceKey key = new ResourceKey(ResourceObjectTypeObjType.CONST_OVERLAY, ((FullyQualifiedName) t).getFQName());
+                if (t instanceof FullyQualifiedName fqn)
+                    if (fqn.getFQNType() == FullyQualifiedNameFQNType.CONST_RESOURCE_OBJECT_REFERENCE_VALUE) {
+                        ResourceKey key = new ResourceKey(ResourceObjectTypeObjType.CONST_OVERLAY, fqn.getFQName());
                         if (file.renamings.containsKey(key)) {
                             String newName = file.renamings.get(key);
-                            ((FullyQualifiedName) t).setFQName(newName);
+                            fqn.setFQName(newName);
                             LOG.trace("rename {}", newName);
                             result = Filter.STATE.MODIFIED;
                         }

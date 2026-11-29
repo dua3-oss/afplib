@@ -2,7 +2,6 @@ package com.dua3.afp.lib.io;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -25,7 +24,7 @@ public final class SDFHelper {
         int pos = 0;
         for (Triplet t : triplets) {
 
-            int length = factory.binary_sdf(buffer, 0, Arrays.asList(t));
+            int length = factory.binary_sdf(buffer, 0, List.of(t));
 
             if (pos + length >= iddbuffer.length) {
                 ipds.add(createIPD(iddbuffer, pos));

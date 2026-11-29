@@ -11,16 +11,16 @@ import org.junit.Test;
 
 public class StreamVsMappedFile {
 
-    private final String testFile = "testdata/bim.afp"; // TODO find some larger file
+    private static final String TEST_FILE = "testdata/bim.afp"; // TODO find some larger file
 
     @Test
     public void testMappedFile() throws IOException {
-        try (AfpMappedFile afp = new AfpMappedFile(new File(testFile))) {
+        try (AfpMappedFile afp = new AfpMappedFile(new File(TEST_FILE))) {
             // run once to load all the classes involved
             while (afp.next() != null) ;
         }
 
-        try (AfpMappedFile afp = new AfpMappedFile(new File(testFile))) {
+        try (AfpMappedFile afp = new AfpMappedFile(new File(TEST_FILE))) {
             long counter = 0;
             long milis = System.nanoTime();
             while (afp.next() != null) counter++;
@@ -31,12 +31,12 @@ public class StreamVsMappedFile {
 
     @Test
     public void testStream() throws IOException {
-        try (AfpInputStream afp = new AfpInputStream(new BufferedInputStream(new FileInputStream(testFile)))) {
+        try (AfpInputStream afp = new AfpInputStream(new BufferedInputStream(new FileInputStream(TEST_FILE)))) {
             // run once to load all the classes involved
             while (afp.readStructuredField() != null) ;
         }
 
-        try (AfpInputStream afp = new AfpInputStream(new BufferedInputStream(new FileInputStream(testFile)))) {
+        try (AfpInputStream afp = new AfpInputStream(new BufferedInputStream(new FileInputStream(TEST_FILE)))) {
             long counter = 0;
             long milis = System.nanoTime();
             while (afp.readStructuredField() != null) counter++;

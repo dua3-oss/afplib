@@ -5,7 +5,9 @@ import java.io.BufferedReader;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.LinkedList;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.dua3.afp.lib.afplib.SFName;
 import com.dua3.afp.lib.base.SF;
@@ -23,12 +25,12 @@ public final class CountPagesAndResources {
 
         LOG.info("starting...");
 
-        String[] files = new String[0];
-        LinkedList<String> f = new LinkedList<>();
+        String[] files = {};
+        List<String> f = new ArrayList<>();
 
         try {
             if (args.length == 0) {
-                BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+                BufferedReader reader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
                 String s;
                 while ((s = reader.readLine()) != null)
                     f.add(s);
@@ -47,7 +49,7 @@ public final class CountPagesAndResources {
         for (String s : files) {
             boolean progress = false;
             if (progress)
-                System.out.print(String.format("            %s", s));
+                System.out.printf("            %s", s);
             try (AfpInputStream in = new AfpInputStream(
                     new BufferedInputStream(new FileInputStream(s)))) {
 

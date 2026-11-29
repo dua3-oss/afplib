@@ -1,7 +1,7 @@
 afplib
 ======
 
-JAVA Library for reading &amp; writing AFP (Advanced Function Presentation) Files.
+Java Library for reading &amp; writing AFP (Advanced Function Presentation) Files.
 See https://en.wikipedia.org/wiki/Advanced_Function_Presentation
 
 afplib provides a low level API to transform AFP files, i.e. structured fields, triplets, ... into JAVA objects and vice
