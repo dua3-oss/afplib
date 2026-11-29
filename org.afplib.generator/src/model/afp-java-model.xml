@@ -123,7 +123,7 @@
             <constant name="CONST_DOUBLE_BYTE" value="11" literal="ConstDoubleByte"/>
             <constant name="CONST_SINGLE_BYTE_WITH_UNICODE_SCALAR" value="254"
                       literal="ConstSingleByteWithUnicodeScalar"/>
-            <constant name="CONST_DOUBLE_BYTE_WITH_UNICODE_SCALAR" value="221"
+            <constant name="CONST_DOUBLE_BYTE_WITH_UNICODE_SCALAR" value="255"
                       literal="ConstDoubleByteWithUnicodeScalar"/>
         </enum>
         <enum name="CPCVSFlags">
@@ -1305,6 +1305,7 @@
             <value name="VSCharSN" type="Integer" required="true" length="fixed"/>
             <value name="VSChar" type="Integer" required="true" length="fixed"/>
             <value name="VSFlags" type="Integer" required="true" length="fixed"/>
+            <value name="DefaultUnicodeScalar" type="Integer" required="false" length="fixed"/>
         </class>
         <class name="CPD" extends="SF">
             <value name="CPDesc" type="String" required="true" length="fixed"/>
@@ -2109,6 +2110,8 @@
             <value name="PrtFlags" type="Integer" required="true" length="fixed"/>
             <value name="CodePoint" type="Integer" required="true" length="fixed"/>
             <value name="Count" type="Integer" required="false" length="fixed"/>
+            <!-- Four-byte big-endian Unicode scalar values in stream order. -->
+            <value name="UnicodeScalars" type="byte[]" required="false" length="variable"/>
         </class>
         <class name="CFIRG" extends="Triplet">
             <value name="FCSName" type="String" required="true" length="fixed"/>
@@ -2267,7 +2270,8 @@
             <value name="TVSIZE" type="Integer" required="true" length="fixed"/>
             <value name="RELRES" type="Integer" required="true" length="fixed"/>
             <value name="COMPR" type="Integer" required="true" length="fixed"/>
-            <value name="DATAPOS" type="Integer" required="true" length="fixed"/>
+            <!-- Bit pattern of the unsigned 64-bit tile data offset. -->
+            <value name="DATAPOS" type="Long" required="true" length="fixed"/>
         </class>
         <class name="SamplingRatiosRG" extends="Triplet">
             <value name="HSAMPLE" type="Integer" required="true" length="fixed"/>
