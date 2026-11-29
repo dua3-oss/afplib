@@ -3,9 +3,14 @@ import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.tasks.compile.JavaCompile
+import org.gradle.api.tasks.bundling.Jar
 import org.gradle.api.tasks.javadoc.Javadoc
 import org.gradle.external.javadoc.StandardJavadocDocletOptions
 import org.gradle.plugins.signing.SigningExtension
+
+plugins {
+    alias(libs.plugins.cabe) apply false
+}
 
 allprojects {
     group = "com.dua3.afp"
@@ -23,6 +28,9 @@ val jspecifyDependency = libs.jspecify
 
 subprojects {
     apply(plugin = "java-library")
+    afterEvaluate {
+        apply(plugin = "com.dua3.cabe")
+    }
 
     dependencies {
         add("compileOnly", jspecifyDependency)
@@ -42,6 +50,10 @@ subprojects {
 
     tasks.withType<Javadoc>().configureEach {
         (options as StandardJavadocDocletOptions).addBooleanOption("Xdoclint:none", true)
+    }
+
+    tasks.withType<Jar>().matching { it.name == "sourcesJar" || it.name == "javadocJar" }.configureEach {
+        exclude("**/*.class")
     }
 }
 
@@ -101,13 +113,11 @@ configure(listOf(project(":com.dua3.afp.lib"), project(":com.dua3.afp.samples"))
 
     val signingExtension = extensions.getByType(SigningExtension::class.java)
     signingExtension.useGpgCmd()
-    signingExtension.setRequired(false)
+    signingExtension.isRequired = false
     signingExtension.sign(publishingExtension.publications["mavenJava"])
     gradle.taskGraph.whenReady {
-        signingExtension.setRequired(
-            allTasks.any { task ->
-                task.name.startsWith("publish") && !task.name.contains("ToMavenLocal")
-            }
-        )
+        signingExtension.isRequired = allTasks.any { task ->
+            task.name.startsWith("publish") && !task.name.contains("ToMavenLocal")
+        }
     }
 }

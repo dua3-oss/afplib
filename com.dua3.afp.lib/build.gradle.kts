@@ -1,6 +1,7 @@
 import org.gradle.api.plugins.BasePluginExtension
 import org.gradle.api.tasks.SourceSetContainer
 import org.gradle.api.tasks.bundling.Jar
+import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.api.file.DuplicatesStrategy
 
 description = "Java object library able to read and write AFP (Advanced Function Presentation) files."
@@ -54,6 +55,20 @@ val generateAfpModel = tasks.register<JavaExec>("generateAfpModel") {
     inputs.file(model).withPathSensitivity(PathSensitivity.RELATIVE)
     outputs.dir(generatedModel)
     args(model.asFile.absolutePath, generatedModel.get().asFile.absolutePath)
+}
+
+afterEvaluate {
+    // Cabe normally adds the main output to every JavaExec. The generator must
+    // use its own instrumented output to avoid a cycle with compileJava.
+    val instrumentGenerator = tasks.named("cabeGenerator")
+    val generatorClasses = tasks.named<JavaCompile>("compileGeneratorJava")
+    generateAfpModel.configure {
+        dependsOn(instrumentGenerator)
+        classpath = files(
+            layout.buildDirectory.dir("classes-cabe/generator"),
+            generator.runtimeClasspath.filter { it != generatorClasses.get().destinationDirectory.get().asFile }
+        )
+    }
 }
 
 sourceSets.named("main") {

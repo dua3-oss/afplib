@@ -22,6 +22,7 @@ The AFP object model uses plain Java classes and collections.
 - Other dependencies, including Apache Commons Lang 3, were removed. The library still uses the Log4j API.
 - Java module declarations were added, including `com.dua3.afp.lib` and `com.dua3.afp.samples`.
 - JSpecify annotations mark packages and modules as non-null by default, with `@Nullable` for optional values. Generated model scalar properties can be null until set; their collection getters return non-null lists.
+- The Cabe Gradle plugin adds runtime checks for non-null parameters based on those annotations.
 
 AI was used for some of the refactorings.
 

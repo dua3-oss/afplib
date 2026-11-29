@@ -12,6 +12,11 @@ import static org.junit.Assert.*;
 
 public class NullabilityTest {
     @Test
+    public void rejectsNullForNonNullPublicParameters() {
+        assertThrows(NullPointerException.class, () -> AfpBuilder.of(null));
+    }
+
+    @Test
     public void generatedModelExposesOptionalValuesAndNonNullLists() throws Exception {
         BDT bdt = new BDT();
         assertNull(bdt.getDocName());
