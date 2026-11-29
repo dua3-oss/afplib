@@ -21,6 +21,7 @@ tasks.register<Jar>("fatJar") {
     group = "build"
     description = "Assembles the AFP library and its runtime dependencies into a JAR."
     archiveClassifier.set("jar-with-dependencies")
+    manifest.attributes["Automatic-Module-Name"] = "com.dua3.afp.lib"
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(mainOutput)
     dependsOn(runtimeClasspath)
@@ -30,6 +31,7 @@ tasks.register<Jar>("fatJar") {
         }
     })
     exclude("META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
+    exclude("**/module-info.class")
 }
 
 val generatorProject = layout.projectDirectory.dir("../org.afplib.generator")
@@ -43,6 +45,7 @@ val generateAfpModel = tasks.register<JavaExec>("generateAfpModel") {
     group = "build"
     description = "Generates Java classes and factories for the AFP model."
     classpath = generator.runtimeClasspath
+    mainModule.set("com.dua3.afp.generator")
     mainClass.set("com.dua3.afp.generator.ModelGenerator")
     inputs.file(model).withPathSensitivity(PathSensitivity.RELATIVE)
     outputs.dir(generatedModel)

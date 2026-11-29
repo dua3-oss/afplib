@@ -10,7 +10,8 @@ extensions.configure<BasePluginExtension> {
 }
 
 dependencies {
-    add("implementation", project(":org.afplib"))
+    add("api", project(":org.afplib"))
+    add("implementation", libs.log4j.api)
     add("runtimeOnly", libs.log4j.core)
     add("testImplementation", libs.junit)
 }
@@ -22,6 +23,7 @@ tasks.register<Jar>("fatJar") {
     group = "build"
     description = "Assembles the AFP samples and their runtime dependencies into a JAR."
     archiveClassifier.set("jar-with-dependencies")
+    manifest.attributes["Automatic-Module-Name"] = "com.dua3.afp.samples"
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(mainOutput)
     dependsOn(runtimeClasspath)
@@ -31,4 +33,5 @@ tasks.register<Jar>("fatJar") {
         }
     })
     exclude("META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
+    exclude("**/module-info.class")
 }
