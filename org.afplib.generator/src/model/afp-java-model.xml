@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <model>
-    <package name="org.afplib.base">
+    <package name="com.dua3.afp.lib.base">
         <class name="AFP">
             <list name="structuredFields" type="SF"/>
         </class>
@@ -24,7 +24,7 @@
             <value name="tripletNumber" type="int"/>
         </class>
     </package>
-    <package name="org.afplib.afplib">
+    <package name="com.dua3.afp.lib.afplib">
         <class name="LineData" extends="SF">
             <value name="linedata" type="String"/>
         </class>

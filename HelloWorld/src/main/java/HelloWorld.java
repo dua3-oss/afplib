@@ -2,12 +2,12 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
-import org.afplib.afplib.AfplibFactory;
-import org.afplib.afplib.BDT;
-import org.afplib.afplib.Comment;
-import org.afplib.afplib.EDT;
-import org.afplib.io.AfpInputStream;
-import org.afplib.io.AfpOutputStream;
+import com.dua3.afp.lib.afplib.AfplibFactory;
+import com.dua3.afp.lib.afplib.BDT;
+import com.dua3.afp.lib.afplib.Comment;
+import com.dua3.afp.lib.afplib.EDT;
+import com.dua3.afp.lib.io.AfpInputStream;
+import com.dua3.afp.lib.io.AfpOutputStream;
 
 
 public final class HelloWorld {

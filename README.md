@@ -41,11 +41,11 @@ Create a Hello World App
 import java.io.FileOutputStream;
 import java.io.IOException;
 
-import org.afplib.afplib.AfplibFactory;
-import org.afplib.afplib.BDT;
-import org.afplib.afplib.Comment;
-import org.afplib.afplib.EDT;
-import org.afplib.io.AfpOutputStream;
+import com.dua3.afp.lib.afplib.AfplibFactory;
+import com.dua3.afp.lib.afplib.BDT;
+import com.dua3.afp.lib.afplib.Comment;
+import com.dua3.afp.lib.afplib.EDT;
+import com.dua3.afp.lib.io.AfpOutputStream;
 
 
 public class HelloWorld {
@@ -149,7 +149,7 @@ the sources as part of the library build. You can run just the generator with
 `org.afplib/build/generated/sources/afpModel/java`.
 
 AFP byte layouts live
-in [StructuredFieldFactory.java](org.afplib/src/main/java/org/afplib/io/StructuredFieldFactory.java).
+in [StructuredFieldFactory.java](org.afplib/src/main/java/com/dua3/afp/lib/io/StructuredFieldFactory.java).
 Update the reader and writer there when changing the format of a field. The
 original format catalog and Swift sources in `org.afplib.generator/src` are
 available for reference.

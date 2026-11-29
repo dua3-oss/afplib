@@ -43,7 +43,7 @@ val generateAfpModel = tasks.register<JavaExec>("generateAfpModel") {
     group = "build"
     description = "Generates Java classes and factories for the AFP model."
     classpath = generator.runtimeClasspath
-    mainClass.set("org.afplib.generator.ModelGenerator")
+    mainClass.set("com.dua3.afp.generator.ModelGenerator")
     inputs.file(model).withPathSensitivity(PathSensitivity.RELATIVE)
     outputs.dir(generatedModel)
     args(model.asFile.absolutePath, generatedModel.get().asFile.absolutePath)
