@@ -10,7 +10,7 @@ extensions.configure<BasePluginExtension> {
 }
 
 dependencies {
-    add("api", project(":org.afplib"))
+    add("api", project(":com.dua3.afp.lib"))
     add("implementation", libs.log4j.api)
     add("runtimeOnly", libs.log4j.core)
     add("testImplementation", libs.junit)

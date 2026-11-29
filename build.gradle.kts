@@ -8,15 +8,15 @@ import org.gradle.external.javadoc.StandardJavadocDocletOptions
 import org.gradle.plugins.signing.SigningExtension
 
 allprojects {
-    group = "org.afplib"
+    group = "com.dua3.afp"
     repositories {
         mavenCentral()
     }
 }
 
 version = libs.versions.project.get()
-project(":org.afplib").version = libs.versions.afplib.get()
-project(":org.afplib.samples").version = libs.versions.samples.get()
+project(":com.dua3.afp.lib").version = libs.versions.afplib.get()
+project(":com.dua3.afp.samples").version = libs.versions.samples.get()
 project(":HelloWorld").version = libs.versions.hello.world.get()
 
 subprojects {
@@ -39,7 +39,7 @@ subprojects {
     }
 }
 
-configure(listOf(project(":org.afplib"), project(":org.afplib.samples"))) {
+configure(listOf(project(":com.dua3.afp.lib"), project(":com.dua3.afp.samples"))) {
     val publicationProject = this
     apply(plugin = "maven-publish")
     apply(plugin = "signing")
@@ -48,10 +48,10 @@ configure(listOf(project(":org.afplib"), project(":org.afplib.samples"))) {
     publishingExtension.publications {
         create<MavenPublication>("mavenJava") {
             from(publicationProject.components["java"])
-            artifactId = if (publicationProject.name == "org.afplib") "afplib" else "samples"
+            artifactId = if (publicationProject.name == "com.dua3.afp.lib") "afplib" else "samples"
 
             pom {
-                name.set(if (publicationProject.name == "org.afplib") "AFP Library" else "AFP Library Samples")
+                name.set(if (publicationProject.name == "com.dua3.afp.lib") "AFP Library" else "AFP Library Samples")
                 description.set(publicationProject.description)
                 url.set("https://github.com/yan74/afplib")
                 licenses {

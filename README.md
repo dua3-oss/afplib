@@ -31,7 +31,7 @@ To use the library in another Gradle project, add it as a dependency:
 
 ```groovy
 dependencies {
-    implementation 'org.afplib:afplib:<released-version>'
+    implementation 'com.dua3.afp:afplib:<released-version>'
 }
 ```
 
@@ -142,14 +142,14 @@ HELLOWLD                # System.out.println(edt.getDocName());
 
 ## Working on the model
 
-Edit [the Java model schema](org.afplib.generator/src/model/afp-java-model.xml)
+Edit [the Java model schema](com.dua3.afp.generator/src/model/afp-java-model.xml)
 to change the generated classes, enums, or factory methods. Gradle generates
 the sources as part of the library build. You can run just the generator with
-`./gradlew :org.afplib:generateAfpModel`. It uses the JDK XML parser and writes to
-`org.afplib/build/generated/sources/afpModel/java`.
+`./gradlew :com.dua3.afp.lib:generateAfpModel`. It uses the JDK XML parser and writes to
+`com.dua3.afp.lib/build/generated/sources/afpModel/java`.
 
 AFP byte layouts live
-in [StructuredFieldFactory.java](org.afplib/src/main/java/com/dua3/afp/lib/io/StructuredFieldFactory.java).
+in [StructuredFieldFactory.java](com.dua3.afp.lib/src/main/java/com/dua3/afp/lib/io/StructuredFieldFactory.java).
 Update the reader and writer there when changing the format of a field.
 
 To construct model objects, use a constructor, a factory method, or

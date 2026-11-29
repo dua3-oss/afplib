@@ -7,5 +7,5 @@ extensions.configure<BasePluginExtension> {
 }
 
 dependencies {
-    add("implementation", project(":org.afplib"))
+    add("implementation", project(":com.dua3.afp.lib"))
 }

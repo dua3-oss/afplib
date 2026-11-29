@@ -1,3 +1,3 @@
 rootProject.name = "afplib-all"
 
-include("org.afplib", "org.afplib.samples", "HelloWorld")
+include("com.dua3.afp.lib", "com.dua3.afp.samples", "HelloWorld")

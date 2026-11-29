@@ -34,7 +34,7 @@ tasks.register<Jar>("fatJar") {
     exclude("**/module-info.class")
 }
 
-val generatorProject = layout.projectDirectory.dir("../org.afplib.generator")
+val generatorProject = layout.projectDirectory.dir("../com.dua3.afp.generator")
 val sourceSets = extensions.getByType<SourceSetContainer>()
 val generator = sourceSets.create("generator") {
     java.srcDir(generatorProject.dir("src/main/java"))
