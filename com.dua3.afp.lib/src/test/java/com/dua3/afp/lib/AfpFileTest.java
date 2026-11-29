@@ -1,6 +1,6 @@
 package com.dua3.afp.lib;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.io.IOException;
@@ -14,7 +14,7 @@ import com.dua3.afp.lib.afplib.ERG;
 import com.dua3.afp.lib.afplib.NOP;
 import com.dua3.afp.lib.base.SF;
 import com.dua3.afp.lib.io.AfpFile;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class AfpFileTest {
 

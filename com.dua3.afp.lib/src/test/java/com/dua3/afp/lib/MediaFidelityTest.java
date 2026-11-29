@@ -1,6 +1,6 @@
 package com.dua3.afp.lib;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -9,7 +9,7 @@ import com.dua3.afp.lib.afplib.AfplibFactory;
 import com.dua3.afp.lib.afplib.MediaFidelity;
 import com.dua3.afp.lib.afplib.PFC;
 import com.dua3.afp.lib.io.AfpOutputStream;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class MediaFidelityTest {
 

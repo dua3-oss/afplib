@@ -6,15 +6,16 @@ import com.dua3.afp.lib.base.SF;
 import com.dua3.afp.lib.base.Triplet;
 import com.dua3.afp.lib.io.AfpFormatException;
 import com.dua3.afp.lib.io.AfpInputStream;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.List;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class AfpInputStreamTest {
 
@@ -70,7 +71,7 @@ public class AfpInputStreamTest {
 
     }
 
-    @Test(expected = AfpFormatException.class)
+    @Test
     public void testPrematureEndOfFile() throws IOException {
         String sf = "5A001CD3A8CE000000C6F1C1F1F0F1F1F100000A21FE00";
         byte[] b = new byte[sf.length() / 2];
@@ -80,8 +81,10 @@ public class AfpInputStreamTest {
         }
         assertEquals((byte) 0xD3, b[3]);
 
-        try (AfpInputStream afpin = new AfpInputStream(new ByteArrayInputStream(b))) {
-            afpin.readStructuredField();
-        }
+        assertThrows(AfpFormatException.class, () -> {
+            try (AfpInputStream afpin = new AfpInputStream(new ByteArrayInputStream(b))) {
+                afpin.readStructuredField();
+            }
+        });
     }
 }

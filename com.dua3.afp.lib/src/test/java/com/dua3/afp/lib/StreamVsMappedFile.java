@@ -7,7 +7,7 @@ import java.io.IOException;
 
 import com.dua3.afp.lib.io.AfpInputStream;
 import com.dua3.afp.lib.io.AfpMappedFile;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class StreamVsMappedFile {
 

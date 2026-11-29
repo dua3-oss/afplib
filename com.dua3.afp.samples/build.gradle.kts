@@ -13,7 +13,6 @@ dependencies {
     add("api", project(":com.dua3.afp.lib"))
     add("implementation", libs.log4j.api)
     add("runtimeOnly", libs.log4j.core)
-    add("testImplementation", libs.junit)
 }
 
 val mainOutput = extensions.getByType<SourceSetContainer>().getByName("main").output

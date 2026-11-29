@@ -1,17 +1,17 @@
 package com.dua3.afp.lib.helper.formdef;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotSame;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertSame;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.dua3.afp.lib.afplib.BMM;
 import com.dua3.afp.lib.afplib.Comment;
 import com.dua3.afp.lib.afplib.EMM;
 import com.dua3.afp.lib.base.SF;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class FormdefCopyTest {
     @Test

@@ -4,14 +4,16 @@ afplib = "0.0.16-SNAPSHOT"
 samples = "0.0.9-SNAPSHOT"
 hello-world = "0.0.1-SNAPSHOT"
 log4j = "2.26.1"
-junit = "4.13.1"
+junit = "5.14.5"
 jspecify = "1.0.1"
 cabe = "4.5.0"
 
 [libraries]
 log4j-api = { module = "org.apache.logging.log4j:log4j-api", version.ref = "log4j" }
 log4j-core = { module = "org.apache.logging.log4j:log4j-core", version.ref = "log4j" }
-junit = { module = "junit:junit", version.ref = "junit" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
 
 [plugins]

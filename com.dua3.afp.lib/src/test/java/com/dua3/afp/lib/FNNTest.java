@@ -1,6 +1,6 @@
 package com.dua3.afp.lib;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -11,12 +11,12 @@ import java.io.PrintWriter;
 import com.dua3.afp.lib.base.SF;
 import com.dua3.afp.lib.io.AfpInputStream;
 import com.dua3.afp.lib.io.AfpOutputStream;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class FNNTest {
 
-    @Before
+    @BeforeEach
     public void setup() {
         new File("out").mkdirs();
     }

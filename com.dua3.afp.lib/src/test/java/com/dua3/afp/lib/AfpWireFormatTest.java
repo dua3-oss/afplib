@@ -1,6 +1,6 @@
 package com.dua3.afp.lib;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.ByteArrayOutputStream;
 import java.nio.file.Files;
@@ -12,7 +12,7 @@ import java.util.Map;
 import com.dua3.afp.lib.base.SF;
 import com.dua3.afp.lib.io.AfpInputStream;
 import com.dua3.afp.lib.io.AfpOutputStream;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class AfpWireFormatTest {
     // SHA-256 of the bytes written by the original codec after reading each file.
@@ -39,8 +39,8 @@ public class AfpWireFormatTest {
                     out.writeStructuredField(field);
                 }
             }
-            assertEquals(fixture.getKey(), fixture.getValue(),
-                    HexFormat.of().formatHex(sha256.digest(bytes.toByteArray())));
+            assertEquals(fixture.getValue(),
+                    HexFormat.of().formatHex(sha256.digest(bytes.toByteArray())), fixture.getKey());
         }
     }
 }

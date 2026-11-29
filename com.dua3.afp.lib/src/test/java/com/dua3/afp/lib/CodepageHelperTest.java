@@ -1,12 +1,12 @@
 package com.dua3.afp.lib;
 
 import static com.dua3.afp.lib.CodepageHelper.getCharset;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class CodepageHelperTest {
 

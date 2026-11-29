@@ -1,8 +1,8 @@
 package com.dua3.afp.lib;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -18,7 +18,7 @@ import com.dua3.afp.lib.afplib.FNO;
 import com.dua3.afp.lib.afplib.FNP;
 import com.dua3.afp.lib.base.SF;
 import com.dua3.afp.lib.io.AfpInputStream;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class FNIRGTest {
 

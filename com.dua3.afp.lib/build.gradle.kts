@@ -13,7 +13,6 @@ extensions.configure<BasePluginExtension> {
 dependencies {
     add("api", libs.log4j.api)
     add("api", libs.jspecify)
-    add("testImplementation", libs.junit)
 }
 
 val mainOutput = extensions.getByType<SourceSetContainer>().getByName("main").output

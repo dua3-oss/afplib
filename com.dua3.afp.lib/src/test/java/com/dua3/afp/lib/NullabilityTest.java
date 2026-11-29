@@ -6,9 +6,9 @@ import com.dua3.afp.lib.base.SF;
 import com.dua3.afp.lib.io.AfpInputStream;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class NullabilityTest {
     @Test

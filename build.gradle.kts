@@ -5,6 +5,7 @@ import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.api.tasks.bundling.Jar
 import org.gradle.api.tasks.javadoc.Javadoc
+import org.gradle.api.tasks.testing.Test
 import org.gradle.external.javadoc.StandardJavadocDocletOptions
 import org.gradle.plugins.signing.SigningExtension
 
@@ -25,6 +26,9 @@ project(":com.dua3.afp.samples").version = libs.versions.samples.get()
 project(":HelloWorld").version = libs.versions.hello.world.get()
 
 val jspecifyDependency = libs.jspecify
+val junitBom = libs.junit.bom
+val junitJupiter = libs.junit.jupiter
+val junitLauncher = libs.junit.platform.launcher
 
 subprojects {
     apply(plugin = "java-library")
@@ -34,6 +38,9 @@ subprojects {
 
     dependencies {
         add("compileOnly", jspecifyDependency)
+        add("testImplementation", platform(junitBom))
+        add("testImplementation", junitJupiter)
+        add("testRuntimeOnly", junitLauncher)
     }
 
     extensions.configure<JavaPluginExtension> {
@@ -46,6 +53,10 @@ subprojects {
     tasks.withType<JavaCompile>().configureEach {
         options.release = 21
         options.encoding = "UTF-8"
+    }
+
+    tasks.withType<Test>().configureEach {
+        useJUnitPlatform()
     }
 
     tasks.withType<Javadoc>().configureEach {

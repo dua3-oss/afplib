@@ -1,9 +1,9 @@
 package com.dua3.afp.lib.io;
 
-import static org.junit.Assert.assertArrayEquals;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertSame;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -27,7 +27,7 @@ import com.dua3.afp.lib.afplib.TileTOC;
 import com.dua3.afp.lib.afplib.TileTOCRG;
 import com.dua3.afp.lib.base.SF;
 import com.dua3.afp.lib.base.Triplet;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class StructuredFieldLayoutTest {
     @Test
