@@ -14,7 +14,10 @@ allprojects {
     }
 }
 
-version = "0.0.7-SNAPSHOT"
+version = libs.versions.project.get()
+project(":org.afplib").version = libs.versions.afplib.get()
+project(":org.afplib.samples").version = libs.versions.samples.get()
+project(":HelloWorld").version = libs.versions.hello.world.get()
 
 subprojects {
     apply(plugin = "java-library")

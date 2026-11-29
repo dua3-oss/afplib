@@ -3,7 +3,6 @@ import org.gradle.api.tasks.SourceSetContainer
 import org.gradle.api.tasks.bundling.Jar
 import org.gradle.api.file.DuplicatesStrategy
 
-version = "0.0.9-SNAPSHOT"
 description = "Samples using the object library able to read and write AFP (Advanced Function Presentation) files."
 
 extensions.configure<BasePluginExtension> {
@@ -12,14 +11,16 @@ extensions.configure<BasePluginExtension> {
 
 dependencies {
     add("implementation", project(":org.afplib"))
-    add("runtimeOnly", "org.apache.logging.log4j:log4j-core:2.26.1")
-    add("testImplementation", "junit:junit:4.13.1")
+    add("runtimeOnly", libs.log4j.core)
+    add("testImplementation", libs.junit)
 }
 
 val mainOutput = extensions.getByType<SourceSetContainer>().getByName("main").output
 val runtimeClasspath = configurations.getByName("runtimeClasspath")
 
 tasks.register<Jar>("fatJar") {
+    group = "build"
+    description = "Assembles the AFP samples and their runtime dependencies into a JAR."
     archiveClassifier.set("jar-with-dependencies")
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from(mainOutput)
