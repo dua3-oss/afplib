@@ -114,14 +114,13 @@ public final class Data {
             }
         }
 
-        throw new RuntimeException("Invalid hex character (" + c + ")");
+        throw new IllegalArgumentException("Invalid hex character (" + c + ")");
     }
 
     public static byte[] fromHex(String value) {
         int length = value.length();
         if (length % 2 != 0) {
-            throw new RuntimeException("Invalid hex string length (" + value
-                    + ")");
+            throw new IllegalArgumentException("Invalid hex string length (" + value + ")");
         }
 
         byte[] bytes = new byte[length / 2];
@@ -137,8 +136,7 @@ public final class Data {
 
     public static String toHex(byte signedByte) {
         int unsignedByte = toUnsignedByte(signedByte);
-        return "" + HEX_LOOKUP[unsignedByte >> 4]
-                + HEX_LOOKUP[unsignedByte & 0xf];
+        return "" + HEX_LOOKUP[unsignedByte >> 4] + HEX_LOOKUP[unsignedByte & 0xf];
     }
 
     public static String toHex(byte[] buffer) {
@@ -244,9 +242,7 @@ public final class Data {
     }
 
     public static String copy(String value, int copies) {
-        StringBuilder s = new StringBuilder(value.length() * copies);
-        s.repeat(value, Math.max(0, copies));
-        return s.toString();
+        return value.repeat(Math.max(0, copies));
     }
 
     public static String get(byte[] buffer, int start, int length,

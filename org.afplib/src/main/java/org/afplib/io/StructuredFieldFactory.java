@@ -1279,7 +1279,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case 13873546 -> {
                 MCF1 obj = AfplibFactory.INSTANCE.createMCF1();
                 if (stop >= pos + 13) {
-                    int length = Data.toUnsigned(buffer, pos + 13 + -4, pos + 13 + -4 - 1 + 1);
+                    int length = Data.toUnsigned(buffer, pos + 13 - 4, pos + 13 - 4 - 1 + 1);
                     MCF1RG(obj.getRG(), buffer, pos + 13, stop, length);
                 }
 
@@ -1396,7 +1396,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             case 13873503 -> {
                 MPS obj = AfplibFactory.INSTANCE.createMPS();
                 if (stop >= pos + 13) {
-                    int length = Data.toUnsigned(buffer, pos + 13 + -4, pos + 13 + -4 - 1 + 1);
+                    int length = Data.toUnsigned(buffer, pos + 13 - 4, pos + 13 - 4 - 1 + 1);
                     MPSRG(obj.getFixedLengthRG(), buffer, pos + 13, stop, length);
                 }
 
@@ -1772,13 +1772,10 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                         obj.setFQName(new String(buffer, pos + 4, stop - pos - 4 + 1, charset));
 
                     triplets.add(obj);
-                    if (obj.getFQNType()
-                            == FullyQualifiedNameFQNType
-                            .CONST_DATA_OBJECT_INTERNAL_RESOURCE_REFERENCE_VALUE) {
-                        if (stop >= pos + 4) {
-                            Integer lid = Data.toUnsigned(buffer, pos + 4, pos + 4);
-                            obj.setFQName(lid.toString());
-                        }
+                    if (obj.getFQNType() == FullyQualifiedNameFQNType.CONST_DATA_OBJECT_INTERNAL_RESOURCE_REFERENCE_VALUE
+                            && stop >= pos + 4) {
+                        Integer lid = Data.toUnsigned(buffer, pos + 4, pos + 4);
+                        obj.setFQName(lid.toString());
                     }
                 }
 
@@ -3852,8 +3849,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
             }
 
             case 216 -> {
-                BLN obj = AfplibFactory.INSTANCE.createBLN();
-                return obj;
+                return AfplibFactory.INSTANCE.createBLN();
             }
 
             case 242 -> {
