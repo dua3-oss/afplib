@@ -15,9 +15,9 @@ public class AfpFile extends RandomAccessFile {
     int leadingLengthBytes = -1;
 
     private static final class AfpIn extends InputStream {
-        private AfpFile afpFile;
+        private final AfpFile afpFile;
 
-        public AfpIn(AfpFile afpFile) {
+        private AfpIn(AfpFile afpFile) {
             this.afpFile = afpFile;
         }
 
@@ -39,7 +39,7 @@ public class AfpFile extends RandomAccessFile {
     private static final class AfpOut extends OutputStream {
         private AfpFile afpFile;
 
-        public AfpOut(AfpFile afpFile) {
+        private AfpOut(AfpFile afpFile) {
             this.afpFile = afpFile;
         }
 

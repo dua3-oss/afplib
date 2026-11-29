@@ -114,7 +114,7 @@ public class ResourceKey {
                 rsObjId.append(String.format("%02x", o));
             }
 
-            return objId.equals(rsObjId.toString());
+            return objId.contentEquals(rsObjId);
         }
     }
 

@@ -24,7 +24,7 @@ public class AfpMappedFile implements Closeable {
 
     private MappedByteBuffer afpData;
 
-    public AfpMappedFile(File afp) throws FileNotFoundException, IOException {
+    public AfpMappedFile(File afp) throws IOException {
         try (FileInputStream fis = new FileInputStream(afp)) {
             long size = afp.length();
             afpData = fis.getChannel().map(MapMode.READ_ONLY, 0, size);

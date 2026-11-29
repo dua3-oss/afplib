@@ -10,9 +10,10 @@ import com.dua3.afp.lib.base.UNKNSF;
 
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
+import java.util.ArrayDeque;
 import java.util.Arrays;
+import java.util.Deque;
 import java.util.List;
-import java.util.Stack;
 
 class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     private static final int FNO_GROUP_LENGTH = FNCFNORGLen.CONST_FNO_SIZE_VALUE;
@@ -22,7 +23,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
     private static final int FNI_LONG_GROUP_LENGTH = FNCFNIRGLen.CONST_FNI_SIZE28_VALUE;
 
     Charset charset = CodepageHelper.CHARSET_IBM500;
-    Stack<Charset> charsets = new Stack<>();
+    Deque<Charset> charsets = new ArrayDeque<>();
     private int fniGroupLength = FNI_LONG_GROUP_LENGTH;
     private int cpiFormat = CPCCPIRGLen.CONST_SINGLE_BYTE_VALUE;
 
