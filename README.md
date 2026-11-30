@@ -18,10 +18,12 @@ The AFP object model uses plain Java classes and collections.
 - Java 21 is the minimum supported version.
 - The build uses Gradle instead of Maven.
 - Packages were renamed from `org.afplib` to `com.dua3.afp.lib` and related `com.dua3.afp` packages.
-- The Eclipse Modeling Framework (EMF) dependency was removed. EMF types in the API were replaced by plain Java model classes and collections, so code using the original EMF API needs to be adapted.
+- The Eclipse Modeling Framework (EMF) dependency was removed. EMF types in the API were replaced by plain Java model
+  classes and collections, so code using the original EMF API needs to be adapted.
 - Other dependencies, including Apache Commons Lang 3, were removed. The library still uses the Log4j API.
 - Java module declarations were added, including `com.dua3.afp.lib` and `com.dua3.afp.samples`.
-- JSpecify annotations mark packages and modules as non-null by default, with `@Nullable` for optional values. Generated model scalar properties can be null until set; their collection getters return non-null lists.
+- JSpecify annotations mark packages and modules as non-null by default, with `@Nullable` for optional values. Generated
+  model scalar properties can be null until set; their collection getters return non-null lists.
 - The Cabe Gradle plugin adds runtime checks for non-null parameters based on those annotations.
 
 AI was used for some of the refactorings.
@@ -30,7 +32,8 @@ Original project home: http://afplib.org
 
 ##### BEGIN Advertisement
 
-The original afplib is also the base for a commercial product its author built: https://afpworx.com, an analyzing tool for AFP files.
+The original afplib is also the base for a commercial product its author built: https://afpworx.com, an analyzing tool
+for AFP files.
 If you want to understand how your AFP is structured give it a shot - Free trials are available on the website.
 
 ##### END Advertisement

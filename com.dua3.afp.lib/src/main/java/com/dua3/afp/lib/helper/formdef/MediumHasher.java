@@ -2,7 +2,6 @@ package com.dua3.afp.lib.helper.formdef;
 
 import org.jspecify.annotations.Nullable;
 
-
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.Arrays;

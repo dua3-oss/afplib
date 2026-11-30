@@ -1,7 +1,6 @@
 package com.dua3.afp.lib.io;
 
 import org.jspecify.annotations.Nullable;
-
 import com.dua3.afp.lib.CodepageHelper;
 import com.dua3.afp.lib.Data;
 import com.dua3.afp.lib.afplib.*;
