@@ -31,6 +31,9 @@ allprojects {
     group = "com.dua3.afp"
     version = projectVersion
     apply(plugin = rootProject.libs.plugins.versions.get().pluginId)
+    dependencyLocking {
+        lockAllConfigurations()
+    }
     repositories {
         mavenCentral()
     }
