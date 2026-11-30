@@ -114,9 +114,17 @@ project(":com.dua3.afp.lib") {
                 }
                 developers {
                     developer {
+                        id.set("yan74")
+                        name.set("Yan Hackl-Feldbusch")
+                        email.set("yan@hcsystems.de")
+                        roles.add("original-developer")
+                    }
+                    developer {
                         id.set("axh")
                         name.set("Axel Howind")
                         email.set("axh@dua3.com")
+                        roles.add("developer")
+                        roles.add("maintainer")
                     }
                 }
                 scm {
