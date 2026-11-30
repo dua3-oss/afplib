@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
 
-./gradlew clean buil dependencies test --write-locks
+./gradlew clean build dependencies --write-locks

@@ -66,6 +66,21 @@ dependencies {
 
 For a modular Java application, add `requires com.dua3.afp.lib;` to its `module-info.java`.
 
+Releasing to Maven Central
+--------------------------
+
+CI builds and tests on Linux and Windows with Java 21 and 25. A push of a tag
+matching the project version, such as `v0.1.0`, deploys the library after all
+builds pass. Snapshot versions are deployed to the Central Portal snapshot
+repository. Other versions are deployed to Maven Central.
+
+Configure the GitHub repository secrets `SONATYPE_USERNAME` and
+`SONATYPE_PASSWORD` with a Central Portal user token, and
+`JRELEASER_GPG_PUBLIC_KEY`, `JRELEASER_GPG_SECRET_KEY`, and
+`JRELEASER_GPG_PASSPHRASE` with an ASCII-armored signing key and its passphrase.
+The signing public key must be published to a public key server, and the
+`com.dua3.afp` namespace must be registered with the Central Portal account.
+
 Create a Hello World App
 
 ```java

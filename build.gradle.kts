@@ -8,11 +8,12 @@ import org.gradle.api.tasks.bundling.Jar
 import org.gradle.api.tasks.javadoc.Javadoc
 import org.gradle.api.tasks.testing.Test
 import org.gradle.external.javadoc.StandardJavadocDocletOptions
-import org.gradle.plugins.signing.SigningExtension
 
 plugins {
+    base
     alias(libs.plugins.cabe) apply false
     alias(libs.plugins.versions) apply false
+    alias(libs.plugins.jreleaser)
 }
 
 private val nonStableVersionPattern = Regex(
@@ -94,7 +95,6 @@ subprojects {
 project(":com.dua3.afp.lib") {
     val publicationProject = this
     apply(plugin = "maven-publish")
-    apply(plugin = "signing")
 
     val publishingExtension = extensions.getByType(PublishingExtension::class.java)
     publishingExtension.publications {
@@ -104,8 +104,8 @@ project(":com.dua3.afp.lib") {
 
             pom {
                 name.set("AFP Library")
-                description.set(publicationProject.description)
-                url.set("https://github.com/yan74/afplib")
+                description.set(provider { publicationProject.description })
+                url.set("https://github.com/xzel23/afplib")
                 licenses {
                     license {
                         name.set("The Apache Software License, Version 2.0")
@@ -120,9 +120,9 @@ project(":com.dua3.afp.lib") {
                     }
                 }
                 scm {
-                    connection.set("scm:git:git@github.com:yan74/afplib.git")
-                    developerConnection.set("scm:git:git@github.com:yan74/afplib.git")
-                    url.set("git@github.com:yan74/afplib.git")
+                    connection.set("scm:git:https://github.com/xzel23/afplib.git")
+                    developerConnection.set("scm:git:git@github.com:xzel23/afplib.git")
+                    url.set("https://github.com/xzel23/afplib")
                 }
             }
         }
@@ -130,28 +130,57 @@ project(":com.dua3.afp.lib") {
 
     publishingExtension.repositories {
         maven {
-            name = "sonatype"
-            url = if (publicationProject.version.toString().endsWith("SNAPSHOT")) {
-                publicationProject.uri("https://oss.sonatype.org/content/repositories/snapshots")
-            } else {
-                publicationProject.uri("https://oss.sonatype.org/service/local/staging/deploy/maven2/")
-            }
-            credentials {
-                username = publicationProject.providers.gradleProperty("ossrhUsername")
-                    .orElse(publicationProject.providers.environmentVariable("OSSRH_USERNAME")).orNull
-                password = publicationProject.providers.gradleProperty("ossrhPassword")
-                    .orElse(publicationProject.providers.environmentVariable("OSSRH_PASSWORD")).orNull
-            }
+            name = "stagingDirectory"
+            url = rootProject.layout.buildDirectory.dir("staging-deploy").get().asFile.toURI()
+        }
+    }
+}
+
+jreleaser {
+    project {
+        name.set("afplib")
+        version.set(projectVersion)
+        group = "com.dua3.afp"
+        authors.set(listOf("Yan Hackl-Feldbusch"))
+        license.set("Apache-2.0")
+        links {
+            homepage.set("https://github.com/xzel23/afplib")
         }
     }
 
-    val signingExtension = extensions.getByType(SigningExtension::class.java)
-    signingExtension.useGpgCmd()
-    signingExtension.isRequired = false
-    signingExtension.sign(publishingExtension.publications["mavenJava"])
-    gradle.taskGraph.whenReady {
-        signingExtension.isRequired = allTasks.any { task ->
-            task.name.startsWith("publish") && !task.name.contains("ToMavenLocal")
+    signing {
+        active.set(org.jreleaser.model.Active.ALWAYS)
+        pgp {
+            armored.set(true)
         }
     }
+
+    deploy {
+        maven {
+            mavenCentral {
+                create("release-deploy") {
+                    active.set(org.jreleaser.model.Active.RELEASE)
+                    url.set("https://central.sonatype.com/api/v1/publisher")
+                    stagingRepositories.add("build/staging-deploy")
+                }
+            }
+            nexus2 {
+                create("snapshot-deploy") {
+                    active.set(org.jreleaser.model.Active.SNAPSHOT)
+                    snapshotUrl.set("https://central.sonatype.com/repository/maven-snapshots/")
+                    applyMavenCentralRules.set(true)
+                    snapshotSupported.set(true)
+                    closeRepository.set(true)
+                    releaseRepository.set(true)
+                    stagingRepositories.add("build/staging-deploy")
+                }
+            }
+        }
+    }
+}
+
+tasks.register("printVersion") {
+    description = "Print the project version."
+    group = "help"
+    doLast { println(projectVersion) }
 }
