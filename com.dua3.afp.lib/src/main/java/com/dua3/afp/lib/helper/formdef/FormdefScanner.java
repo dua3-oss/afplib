@@ -3,7 +3,8 @@ package com.dua3.afp.lib.helper.formdef;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
-import java.util.LinkedList;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.dua3.afp.lib.afplib.BDG;
 import com.dua3.afp.lib.afplib.BDT;
@@ -43,7 +44,7 @@ public final class FormdefScanner {
         Formdef formdef = new FormdefImpl();
         SF sf;
 
-        LinkedList<SF> sfbuffer = null;
+        List<SF> sfbuffer = null;
         while ((sf = in.readStructuredField()) != null) {
             LOG.trace("{}", sf);
 
@@ -51,13 +52,13 @@ public final class FormdefScanner {
                 case ERG ignored -> {return null;}
                 case BDT ignored -> {return null;}
                 case EFM ignored -> {return formdef;}
-                case BDG ignored -> sfbuffer = new LinkedList<>();
+                case BDG ignored -> sfbuffer = new ArrayList<>();
                 case EDG ignored -> {
                     sfbuffer.add(sf);
                     formdef.setBDG(sfbuffer.toArray(SF[]::new));
                     sfbuffer = null;
                 }
-                case BMM ignored -> sfbuffer = new LinkedList<>();
+                case BMM ignored -> sfbuffer = new ArrayList<>();
                 case EMM ignored -> {
                     sfbuffer.add(sf);
                     formdef.add(sfbuffer.toArray(SF[]::new));

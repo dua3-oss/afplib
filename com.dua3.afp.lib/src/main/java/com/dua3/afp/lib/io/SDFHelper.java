@@ -2,7 +2,7 @@ package com.dua3.afp.lib.io;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.dua3.afp.lib.afplib.AfplibFactory;
@@ -15,7 +15,7 @@ public final class SDFHelper {
 
     public static IPD[] sdf2ipds(List<Triplet> triplets) {
 
-        List<IPD> ipds = new LinkedList<>();
+        List<IPD> ipds = new ArrayList<>();
 
         StructuredFieldFactory factory = new StructuredFieldFactory();
         byte[] iddbuffer = new byte[32000];
@@ -41,7 +41,7 @@ public final class SDFHelper {
     }
 
     public static Triplet[] ipds2sdf(List<IPD> ipds) {
-        List<Triplet> result = new LinkedList<>();
+        List<Triplet> result = new ArrayList<>();
 
         ByteArrayOutputStream bout = new ByteArrayOutputStream();
         for (IPD ipd : ipds) {

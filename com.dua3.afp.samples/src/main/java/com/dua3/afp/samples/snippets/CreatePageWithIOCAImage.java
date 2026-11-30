@@ -5,8 +5,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.LinkedList;
 import java.util.List;
 
 import com.dua3.afp.lib.AfpBuilder;
@@ -232,7 +232,7 @@ public class CreatePageWithIOCAImage {
         EndImage endImage = AfpBuilder.of(EndImage::new).build();
         EndSegment endSegment = AfpBuilder.of(EndSegment::new).build();
 
-        List<Triplet> triplets = new LinkedList<>(Arrays.asList(beginSegment, beginImage,
+        List<Triplet> triplets = new ArrayList<>(Arrays.asList(beginSegment, beginImage,
                 toc, beginTile, tilePosition, tileSize, imageEncoding, ideSize,
                 bandImage, ideStructure));
 

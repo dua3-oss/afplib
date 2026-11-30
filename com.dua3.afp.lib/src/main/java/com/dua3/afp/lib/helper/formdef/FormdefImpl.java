@@ -3,7 +3,8 @@ package com.dua3.afp.lib.helper.formdef;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
-import java.util.LinkedList;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.dua3.afp.lib.AfpBuilder;
 import com.dua3.afp.lib.afplib.AfplibFactory;
@@ -22,7 +23,7 @@ class FormdefImpl implements Formdef {
 
     private static final Logger LOG = LogManager.getLogger(FormdefImpl.class);
 
-    private LinkedList<MediumMap> maps = new LinkedList<>();
+    private final List<MediumMap> maps = new ArrayList<>();
 
     private SF @Nullable [] bdg;
 
@@ -82,7 +83,7 @@ class FormdefImpl implements Formdef {
 
     @Override
     public @Nullable MediumMap findByHash(int hash) {
-        LinkedList<MediumMap> result = new LinkedList<>();
+        List<MediumMap> result = new ArrayList<>();
         for (MediumMap map : maps) {
             if (hash == map.hashCode())
                 result.add(map);
@@ -98,7 +99,7 @@ class FormdefImpl implements Formdef {
     public @Nullable MediumMap findEqual(MediumMap map) {
         int hash = map.hashCode();
 
-        LinkedList<MediumMap> result = new LinkedList<>();
+        List<MediumMap> result = new ArrayList<>();
         for (MediumMap m : maps) {
             if (hash == m.hashCode())
                 result.add(m);

@@ -26,12 +26,8 @@ public final class CodepageHelper {
 
 
         switch (cpgid) {
-            case 1200 -> {
-                result = StandardCharsets.UTF_16;
-            }
-            case 1252 -> {
-                result = Charset.forName("windows-1252");
-            }
+            case 1200 -> result = StandardCharsets.UTF_16;
+            case 1252 -> result = Charset.forName("windows-1252");
             default -> {
                 try {
                     result = Charset.forName("cp" + cpgid);

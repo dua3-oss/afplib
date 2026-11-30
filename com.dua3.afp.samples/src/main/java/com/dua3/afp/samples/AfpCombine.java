@@ -10,10 +10,10 @@ import java.io.IOException;
 import java.nio.charset.Charset;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
@@ -90,19 +90,19 @@ public class AfpCombine {
     static class MediumMap {
         long start, end;
         byte @Nullable [] content;
-        LinkedList<SF> sfs = new LinkedList<>();
+        List<SF> sfs = new ArrayList<>();
         @Nullable String hash;
     }
 
     static class InputFile {
         @Nullable File file;
-        List<ResourceKey> resources = new LinkedList<>();
+        List<ResourceKey> resources = new ArrayList<>();
         Map<ResourceKey, Resource> filePos = new HashMap<>();
         Map<ResourceKey, String> renamings = new HashMap<>();
         Map<String, String> renameIMM = new HashMap<>();
         long documentStart;
-        LinkedList<SF> formdef = new LinkedList<>();
-        LinkedList<String> mmNames = new LinkedList<>();
+        List<SF> formdef = new ArrayList<>();
+        List<String> mmNames = new ArrayList<>();
         Map<String, MediumMap> mediumMaps = new HashMap<>();
     }
 
@@ -110,7 +110,7 @@ public class AfpCombine {
 
         LOG.info("starting...");
 
-        LinkedList<String> f = new LinkedList<>();
+        List<String> f = new ArrayList<>();
         String out = null;
 
         for (int i = 0; i < args.length; i++) {
@@ -132,14 +132,15 @@ public class AfpCombine {
         LOG.info("done.");
     }
 
-    private String outFile;
-    private String[] inFiles;
-    private InputFile[] files;
-    private MessageDigest algorithm;
-    private LinkedList<String> resourceNames = new LinkedList<>();
-    private LinkedList<String> mmNames = new LinkedList<>();
+    private final String outFile;
+    private final String[] inFiles;
+    private final InputFile[] files;
+    private final List<String> resourceNames = new ArrayList<>();
+    private final List<String> mmNames = new ArrayList<>();
+    private final boolean checkResourceEquality = true;
+    private final MessageDigest algorithm;
+
     private SF @Nullable [] formdef;
-    private boolean checkResourceEquality = true;
 
     public AfpCombine(String outFile, String[] inFiles) {
         this.outFile = outFile;
@@ -148,7 +149,7 @@ public class AfpCombine {
         try {
             algorithm = MessageDigest.getInstance(System.getProperty("security.digest", "MD5"));
         } catch (NoSuchAlgorithmException e) {
-            throw new RuntimeException(e);
+            throw new IllegalStateException(e);
         }
     }
 
@@ -338,8 +339,8 @@ public class AfpCombine {
     }
 
     private void buildFormdef() {
-        LinkedList<SF> formdef = new LinkedList<>();
-        LinkedList<String> mmsWritten = new LinkedList<>();
+        List<SF> formdef = new ArrayList<>();
+        List<String> mmsWritten = new ArrayList<>();
 
 
         formdef.add(AfplibFactory.INSTANCE.createBFM());
@@ -347,7 +348,7 @@ public class AfpCombine {
         for (int i = 0; i < inFiles.length; i++) {
 
             // build environment group
-            LinkedList<SF> bdg = new LinkedList<>();
+            List<SF> bdg = new ArrayList<>();
             boolean isbdg = false;
             for (SF sf : files[i].formdef) {
                 if (sf instanceof BDG) {
@@ -409,10 +410,10 @@ public class AfpCombine {
     }
 
     @SuppressWarnings("unchecked")
-    private <T extends SF> void add(LinkedList<SF> dest, LinkedList<SF> bdg,
-                                    LinkedList<SF> map, Class<T> clazz) {
+    private <T extends SF> void add(List<SF> dest, List<SF> bdg,
+                                    List<SF> map, Class<T> clazz) {
 
-        LinkedList<T> result = new LinkedList<>();
+        List<T> result = new ArrayList<>();
 
         for (SF sf : map) {
             if (clazz.isInstance(sf) || (clazz.equals(PGP.class) && sf instanceof PGP1)) {
@@ -431,7 +432,7 @@ public class AfpCombine {
     }
 
     private void writeResourceGroup() throws IOException {
-        LinkedList<ResourceKey> resourcesWritten = new LinkedList<>();
+        List<ResourceKey> resourcesWritten = new ArrayList<>();
 
         try (AfpOutputStream aout = new AfpOutputStream(new BufferedOutputStream(new FileOutputStream(outFile, false)))) {
             BRG brg = AfplibFactory.INSTANCE.createBRG();

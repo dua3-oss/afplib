@@ -6,11 +6,11 @@ import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.LinkedList;
+import java.util.List;
 
 import com.dua3.afp.lib.base.SF;
 import org.apache.logging.log4j.LogManager;
@@ -48,12 +48,12 @@ public class AfpFilterChain {
             return;
         }
 
-        LinkedList<ChainLink> links = new LinkedList<>(Arrays.asList(chainLinks));
+        List<ChainLink> links = new ArrayList<>(Arrays.asList(chainLinks));
         File currentIn = in;
         File currentOut = null;
         ChainLink twoPassLink = null;
         do {
-            LinkedList<ChainLink> toFilter = new LinkedList<>();
+            List<ChainLink> toFilter = new ArrayList<>();
             for (ChainLink link : links) {
                 if (link.needTwoPass() && link != twoPassLink) {
                     twoPassLink = link;
@@ -126,7 +126,7 @@ public class AfpFilterChain {
         try (AfpInputStream ain = new AfpInputStream(new BufferedInputStream(new FileInputStream(inFile))); AfpOutputStream aout = outFile == null ? null : new AfpOutputStream(new BufferedOutputStream(new FileOutputStream(outFile)))) {
 
             Chain chain = new Chain() {
-                LinkedList<ChainLink> finished = new LinkedList<>();
+                List<ChainLink> finished = new ArrayList<>();
 
                 @Override
                 public void commit(ChainLink link, SF... sfs) throws IOException {
