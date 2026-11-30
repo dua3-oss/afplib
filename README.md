@@ -51,7 +51,7 @@ To use a locally built copy in another project, first publish it to your local M
 ```
 
 Then add the repository and dependency to the consuming Gradle project. Replace
-`<version>` with the `afplib` version in `gradle/libs.versions.toml`:
+`<version>` with the `project` version in `gradle/libs.versions.toml`:
 
 ```groovy
 repositories {

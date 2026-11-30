@@ -1,3 +1,4 @@
+import com.github.benmanes.gradle.versions.updates.DependencyUpdatesTask
 import org.gradle.api.JavaVersion
 import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.api.publish.PublishingExtension
@@ -11,19 +12,38 @@ import org.gradle.plugins.signing.SigningExtension
 
 plugins {
     alias(libs.plugins.cabe) apply false
+    alias(libs.plugins.versions) apply false
 }
+
+private val nonStableVersionPattern = Regex(
+    "[0-9,.v-]+-(?:rc|ea|alpha|beta|b|M|SNAPSHOT)(?:[+-]?[0-9]+)?",
+    RegexOption.IGNORE_CASE
+)
+
+private fun isStableVersion(version: String): Boolean {
+    val stableKeyword = listOf("RELEASE", "FINAL", "GA").any { version.uppercase().contains(it) }
+    return stableKeyword || !nonStableVersionPattern.matches(version)
+}
+
+val projectVersion = libs.versions.project.get()
 
 allprojects {
     group = "com.dua3.afp"
+    version = projectVersion
+    apply(plugin = rootProject.libs.plugins.versions.get().pluginId)
     repositories {
         mavenCentral()
     }
+
+    tasks.withType<DependencyUpdatesTask>().configureEach {
+        notCompatibleWithConfigurationCache("The gradle-versions-plugin does not support the configuration cache.")
+        rejectVersionIf { !isStableVersion(candidate.version) }
+    }
 }
 
-version = libs.versions.project.get()
-project(":com.dua3.afp.lib").version = libs.versions.afplib.get()
-project(":com.dua3.afp.samples").version = libs.versions.samples.get()
-project(":HelloWorld").version = libs.versions.hello.world.get()
+if (gradle.startParameter.taskNames.any { it == "dependencyUpdates" || it.endsWith(":dependencyUpdates") }) {
+    gradle.startParameter.isParallelProjectExecutionEnabled = false
+}
 
 val jspecifyDependency = libs.jspecify
 val junitBom = libs.junit.bom
@@ -68,7 +88,7 @@ subprojects {
     }
 }
 
-configure(listOf(project(":com.dua3.afp.lib"), project(":com.dua3.afp.samples"))) {
+project(":com.dua3.afp.lib") {
     val publicationProject = this
     apply(plugin = "maven-publish")
     apply(plugin = "signing")
@@ -77,10 +97,10 @@ configure(listOf(project(":com.dua3.afp.lib"), project(":com.dua3.afp.samples"))
     publishingExtension.publications {
         create<MavenPublication>("mavenJava") {
             from(publicationProject.components["java"])
-            artifactId = if (publicationProject.name == "com.dua3.afp.lib") "afplib" else "samples"
+            artifactId = "afplib"
 
             pom {
-                name.set(if (publicationProject.name == "com.dua3.afp.lib") "AFP Library" else "AFP Library Samples")
+                name.set("AFP Library")
                 description.set(publicationProject.description)
                 url.set("https://github.com/yan74/afplib")
                 licenses {

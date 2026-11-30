@@ -5,7 +5,7 @@ How to get started
    ./gradlew build
    ./gradlew :com.dua3.afp.lib:publishToMavenLocal
 
-2. Add the library to a Gradle project. Replace <version> with the afplib
+2. Add the library to a Gradle project. Replace <version> with the project
    version in gradle/libs.versions.toml:
 
 repositories {
