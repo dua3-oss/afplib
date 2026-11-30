@@ -105,7 +105,7 @@ project(":com.dua3.afp.lib") {
             pom {
                 name.set("AFP Library")
                 description.set(provider { publicationProject.description })
-                url.set("https://github.com/xzel23/afplib")
+                url.set("https://github.com/dua3-oss/afplib")
                 licenses {
                     license {
                         name.set("The Apache Software License, Version 2.0")
@@ -128,9 +128,9 @@ project(":com.dua3.afp.lib") {
                     }
                 }
                 scm {
-                    connection.set("scm:git:https://github.com/xzel23/afplib.git")
-                    developerConnection.set("scm:git:https://github.com/xzel23/afplib.git")
-                    url.set("https://github.com/xzel23/afplib")
+                    connection.set("scm:git:https://github.com/dua3-oss/afplib.git")
+                    developerConnection.set("scm:git:https://github.com/dua3-oss/afplib.git")
+                    url.set("https://github.com/dua3-oss/afplib")
                 }
             }
         }
@@ -152,7 +152,7 @@ jreleaser {
         authors.set(listOf("Yan Hackl-Feldbusch"))
         license.set("Apache-2.0")
         links {
-            homepage.set("https://github.com/xzel23/afplib")
+            homepage.set("https://github.com/dua3-oss/afplib")
         }
     }
 
