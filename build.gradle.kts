@@ -114,14 +114,14 @@ project(":com.dua3.afp.lib") {
                 }
                 developers {
                     developer {
-                        id.set("yan74")
-                        name.set("Yan Hackl-Feldbusch")
-                        email.set("yan@hcsystems.de")
+                        id.set("axh")
+                        name.set("Axel Howind")
+                        email.set("axh@dua3.com")
                     }
                 }
                 scm {
                     connection.set("scm:git:https://github.com/xzel23/afplib.git")
-                    developerConnection.set("scm:git:git@github.com:xzel23/afplib.git")
+                    developerConnection.set("scm:git:https://github.com/xzel23/afplib.git")
                     url.set("https://github.com/xzel23/afplib")
                 }
             }
