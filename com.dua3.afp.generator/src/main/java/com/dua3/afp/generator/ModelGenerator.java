@@ -44,25 +44,23 @@ public final class ModelGenerator {
         }
         for (Element pkg : elements(model).toList()) {
             String packageName = pkg.getAttribute("name");
-            String factoryName = packageName.endsWith(".base") ? "BaseFactory" : "AfplibFactory";
             var directory = Files.createDirectories(output.resolve(packageName.replace('.', '/')));
-            List<String> concreteClasses = new ArrayList<>();
             for (Element type : elements(pkg).toList()) {
                 String name = type.getAttribute("name");
                 String source = switch (type.getTagName()) {
-                    case "class" -> {
-                        if (!isAbstract(type)) {
-                            concreteClasses.add(name);
-                        }
-                        yield modelClass(packageName, type);
-                    }
+                    case "class" -> modelClass(packageName, type);
                     case "enum" -> modelEnum(packageName, type);
                     default -> throw new IllegalArgumentException("Unknown model type " + type.getTagName());
                 };
                 Files.writeString(directory.resolve(name + ".java"), source);
             }
-            Files.writeString(directory.resolve(factoryName + ".java"),
-                    factory(packageName, factoryName, concreteClasses));
+            if (packageName.endsWith(".base")) {
+                List<String> concreteClasses = elements(pkg)
+                        .filter(type -> type.getTagName().equals("class") && !isAbstract(type))
+                        .map(type -> type.getAttribute("name"))
+                        .toList();
+                Files.writeString(directory.resolve("BaseFactory.java"), baseFactory(packageName, concreteClasses));
+            }
         }
     }
 
@@ -319,15 +317,15 @@ public final class ModelGenerator {
                 """).toString();
     }
 
-    private static String factory(String packageName, String name, List<String> classes) {
+    private static String baseFactory(String packageName, List<String> classes) {
         var source = header(packageName).append("""
                 
-                public final class %1$s {
-                    public static final %1$s INSTANCE = new %1$s();
+                public final class BaseFactory {
+                    public static final BaseFactory INSTANCE = new BaseFactory();
                 
-                    private %1$s() {
+                    private BaseFactory() {
                     }
-                """.formatted(name));
+                """);
         for (String type : classes) {
             source.append("""
                     

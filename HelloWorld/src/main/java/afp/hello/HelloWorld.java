@@ -4,7 +4,6 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
-import com.dua3.afp.lib.afplib.AfplibFactory;
 import com.dua3.afp.lib.afplib.BDT;
 import com.dua3.afp.lib.afplib.Comment;
 import com.dua3.afp.lib.afplib.EDT;
@@ -19,15 +18,15 @@ public final class HelloWorld {
     public static void main(String[] args) {
         try (AfpOutputStream aout = new AfpOutputStream(new FileOutputStream("hello.afp"))) {
 
-            BDT bdt = AfplibFactory.INSTANCE.createBDT();
+            BDT bdt = new BDT();
             bdt.setDocName("HELLOWLD");
-            Comment comment = AfplibFactory.INSTANCE.createComment();
+            Comment comment = new Comment();
             comment.setComment("My first AFPLib Program");
             bdt.getTriplets().add(comment);
 
             aout.writeStructuredField(bdt);
 
-            EDT edt = AfplibFactory.INSTANCE.createEDT();
+            EDT edt = new EDT();
             edt.setDocName("HELLOWLD");
             aout.writeStructuredField(edt);
 

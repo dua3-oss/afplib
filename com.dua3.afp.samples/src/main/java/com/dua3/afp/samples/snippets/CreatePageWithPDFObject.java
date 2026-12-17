@@ -11,7 +11,6 @@ import java.util.Arrays;
 import com.dua3.afp.lib.AfpBuilder;
 import com.dua3.afp.lib.afplib.AMB;
 import com.dua3.afp.lib.afplib.AMI;
-import com.dua3.afp.lib.afplib.AfplibFactory;
 import com.dua3.afp.lib.afplib.BAG;
 import com.dua3.afp.lib.afplib.BDT;
 import com.dua3.afp.lib.afplib.BOC;
@@ -266,7 +265,7 @@ public class CreatePageWithPDFObject {
         byte[] buffer = new byte[MAX_OCD_SIZE];
         int l;
         while ((l = fin.read(buffer)) > 0) {
-            OCD ocd = AfplibFactory.INSTANCE.createOCD();
+            OCD ocd = new OCD();
             byte[] c = new byte[l];
             System.arraycopy(buffer, 0, c, 0, l);
             ocd.setObjCdat(c);

@@ -7,7 +7,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 
 import com.dua3.afp.lib.AfpBuilder;
-import com.dua3.afp.lib.afplib.AfplibFactory;
 import com.dua3.afp.lib.afplib.BAG;
 import com.dua3.afp.lib.afplib.BDT;
 import com.dua3.afp.lib.afplib.BOC;
@@ -162,7 +161,7 @@ public class IncludeImage {
 
                 System.arraycopy(buffer, 0, b, 0, len);
 
-                OCD ocd = AfplibFactory.INSTANCE.createOCD();
+                OCD ocd = new OCD();
                 ocd.setObjCdat(b);
                 out.writeStructuredField(ocd);
 

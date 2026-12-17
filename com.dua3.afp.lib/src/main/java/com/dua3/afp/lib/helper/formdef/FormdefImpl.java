@@ -7,9 +7,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.dua3.afp.lib.AfpBuilder;
-import com.dua3.afp.lib.afplib.AfplibFactory;
+import com.dua3.afp.lib.afplib.BFM;
 import com.dua3.afp.lib.afplib.BMM;
 import com.dua3.afp.lib.afplib.BRS;
+import com.dua3.afp.lib.afplib.EFM;
 import com.dua3.afp.lib.afplib.EMM;
 import com.dua3.afp.lib.afplib.ERS;
 import com.dua3.afp.lib.afplib.ResourceObjectType;
@@ -177,7 +178,7 @@ class FormdefImpl implements Formdef {
             out.writeStructuredField(brs);
         }
 
-        out.writeStructuredField(AfplibFactory.INSTANCE.createBFM());
+        out.writeStructuredField(new BFM());
 
         if (bdg != null) {
             for (SF sf : bdg)
@@ -189,7 +190,7 @@ class FormdefImpl implements Formdef {
                 out.writeStructuredField(sf);
         }
 
-        out.writeStructuredField(AfplibFactory.INSTANCE.createEFM());
+        out.writeStructuredField(new EFM());
 
         if (asResource) {
             ERS ers = AfpBuilder.of(ERS::new)

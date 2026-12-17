@@ -8,7 +8,6 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
-import com.dua3.afp.lib.afplib.AfplibFactory;
 import com.dua3.afp.lib.afplib.BAG;
 import com.dua3.afp.lib.afplib.BMO;
 import com.dua3.afp.lib.afplib.BRG;
@@ -103,35 +102,35 @@ public class RepeatingGroupTest {
 
     @Test
     public void testRGSaveWithVariableLength() throws IOException {
-        MCF mcf = AfplibFactory.INSTANCE.createMCF();
-        MCFRG rg = AfplibFactory.INSTANCE.createMCFRG();
+        MCF mcf = new MCF();
+        MCFRG rg = new MCFRG();
         mcf.getRG().add(rg);
-        FullyQualifiedName fqn = AfplibFactory.INSTANCE.createFullyQualifiedName();
+        FullyQualifiedName fqn = new FullyQualifiedName();
         fqn.setFQName("T1000000");
         fqn.setFQNFormat(FullyQualifiedNameFQNFormat.CONST_CHARACTERSTRING_VALUE);
         fqn.setFQNType(FullyQualifiedNameFQNType.CONST_CODE_PAGE_NAME_REFERENCE_VALUE);
         rg.getTriplets().add(fqn);
 
-        fqn = AfplibFactory.INSTANCE.createFullyQualifiedName();
+        fqn = new FullyQualifiedName();
         fqn.setFQName("C0000000");
         fqn.setFQNFormat(FullyQualifiedNameFQNFormat.CONST_CHARACTERSTRING_VALUE);
         fqn.setFQNType(FullyQualifiedNameFQNType.CONST_FONT_CHARACTER_SET_NAME_REFERENCE_VALUE);
         rg.getTriplets().add(fqn);
 
-        ResourceSectionNumber section = AfplibFactory.INSTANCE.createResourceSectionNumber();
+        ResourceSectionNumber section = new ResourceSectionNumber();
         section.setResSNum(0);
         rg.getTriplets().add(section);
 
-        ResourceLocalIdentifier lid = AfplibFactory.INSTANCE.createResourceLocalIdentifier();
+        ResourceLocalIdentifier lid = new ResourceLocalIdentifier();
         lid.setResLID(1);
         lid.setResType(ResourceLocalIdentifierResType.CONST_CODED_FONT_VALUE);
         rg.getTriplets().add(lid);
 
-        CharacterRotation rot = AfplibFactory.INSTANCE.createCharacterRotation();
+        CharacterRotation rot = new CharacterRotation();
         rot.setCharRot(0);
         rg.getTriplets().add(rot);
 
-        TextOrientation orent = AfplibFactory.INSTANCE.createTextOrientation();
+        TextOrientation orent = new TextOrientation();
         orent.setIAxis(TextOrientationIAxis.CONST0DEGREES_VALUE);
         orent.setBAxis(TextOrientationBAxis.CONST90DEGREES_VALUE);
         rg.getTriplets().add(orent);
@@ -162,13 +161,13 @@ public class RepeatingGroupTest {
 
     @Test
     public void testRGSaveWithFixedLength() throws IOException {
-        MPS mps = AfplibFactory.INSTANCE.createMPS();
-        MPSRG rg = AfplibFactory.INSTANCE.createMPSRG();
+        MPS mps = new MPS();
+        MPSRG rg = new MPSRG();
         rg.setReserved(0);
         rg.setPsegName("S1EX002A");
         mps.getFixedLengthRG().add(rg);
 
-        rg = AfplibFactory.INSTANCE.createMPSRG();
+        rg = new MPSRG();
         rg.setReserved(0);
         rg.setPsegName("S1EX002B");
         mps.getFixedLengthRG().add(rg);

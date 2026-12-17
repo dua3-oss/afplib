@@ -7,7 +7,6 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
-import com.dua3.afp.lib.afplib.AfplibFactory;
 import com.dua3.afp.lib.afplib.BRG;
 import com.dua3.afp.lib.afplib.CGCSGID;
 import com.dua3.afp.lib.afplib.Comment;
@@ -23,7 +22,7 @@ public class SaveAndLoadTest {
         File ftmp = File.createTempFile("tmp", ".afp");
         ftmp.deleteOnExit();
         try (AfpOutputStream afpout = new AfpOutputStream(new FileOutputStream(ftmp))) {
-            BRG brg = AfplibFactory.INSTANCE.createBRG();
+            BRG brg = new BRG();
             brg.setRGrpName("MYRESGRP");
             afpout.writeStructuredField(brg);
         }
@@ -43,10 +42,10 @@ public class SaveAndLoadTest {
         File ftmp = File.createTempFile("tmp", ".afp");
         ftmp.deleteOnExit();
         try (AfpOutputStream afpout = new AfpOutputStream(new FileOutputStream(ftmp))) {
-            BRG brg = AfplibFactory.INSTANCE.createBRG();
+            BRG brg = new BRG();
             brg.setRGrpName("MYRESGRP");
 
-            Comment comment = AfplibFactory.INSTANCE.createComment();
+            Comment comment = new Comment();
             comment.setComment("My Comment");
             brg.getTriplets().add(comment);
 
@@ -72,15 +71,15 @@ public class SaveAndLoadTest {
         File ftmp = File.createTempFile("tmp", ".afp");
         ftmp.deleteOnExit();
         try (AfpOutputStream afpout = new AfpOutputStream(new FileOutputStream(ftmp))) {
-            BRG brg = AfplibFactory.INSTANCE.createBRG();
+            BRG brg = new BRG();
             brg.setRGrpName("MYRESGRP");
 
-            CGCSGID cgcsgid = AfplibFactory.INSTANCE.createCGCSGID();
+            CGCSGID cgcsgid = new CGCSGID();
             cgcsgid.setGCSGID(65535);
             cgcsgid.setCPGID(850);
             brg.getTriplets().add(cgcsgid);
 
-            Comment comment = AfplibFactory.INSTANCE.createComment();
+            Comment comment = new Comment();
             comment.setComment("My Comment");
             brg.getTriplets().add(comment);
 

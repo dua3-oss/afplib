@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.Map;
 
 import com.dua3.afp.lib.ResourceKey;
-import com.dua3.afp.lib.afplib.AfplibFactory;
 import com.dua3.afp.lib.afplib.BDG;
 import com.dua3.afp.lib.afplib.BFM;
 import com.dua3.afp.lib.afplib.BMM;
@@ -345,7 +344,7 @@ public class AfpCombine {
         List<String> mmsWritten = new ArrayList<>();
 
 
-        formdef.add(AfplibFactory.INSTANCE.createBFM());
+        formdef.add(new BFM());
 
         for (int i = 0; i < inFiles.length; i++) {
 
@@ -400,13 +399,13 @@ public class AfpCombine {
                 add(formdef, bdg, map.sfs, MFC.class);
                 add(formdef, bdg, map.sfs, PEC.class);
 
-                formdef.add(AfplibFactory.INSTANCE.createEMM());
+                formdef.add(new EMM());
 
                 mmsWritten.add(bmm.getMMName());
             }
         }
 
-        formdef.add(AfplibFactory.INSTANCE.createEFM());
+        formdef.add(new EFM());
 
         this.formdef = formdef.toArray(SF[]::new);
     }
@@ -437,13 +436,13 @@ public class AfpCombine {
         List<ResourceKey> resourcesWritten = new ArrayList<>();
 
         try (AfpOutputStream aout = new AfpOutputStream(new BufferedOutputStream(new FileOutputStream(outFile, false)))) {
-            BRG brg = AfplibFactory.INSTANCE.createBRG();
+            BRG brg = new BRG();
             aout.writeStructuredField(brg);
 
             {
-                BRS brs = AfplibFactory.INSTANCE.createBRS();
+                BRS brs = new BRS();
                 brs.setRSName("F1INLINE");
-                ResourceObjectType type = AfplibFactory.INSTANCE.createResourceObjectType();
+                ResourceObjectType type = new ResourceObjectType();
                 type.setConData(new byte[]{0, 0, 0, 0});
                 type.setObjType(ResourceObjectTypeObjType.CONST_FORM_MAP_VALUE);
                 brs.getTriplets().add(type);
@@ -452,7 +451,7 @@ public class AfpCombine {
                 for (SF sf : formdef)
                     aout.writeStructuredField(sf);
 
-                ERS ers = AfplibFactory.INSTANCE.createERS();
+                ERS ers = new ERS();
                 aout.writeStructuredField(ers);
             }
 
@@ -509,7 +508,7 @@ public class AfpCombine {
                 }
             }
 
-            ERG erg = AfplibFactory.INSTANCE.createERG();
+            ERG erg = new ERG();
             aout.writeStructuredField(erg);
         }
 

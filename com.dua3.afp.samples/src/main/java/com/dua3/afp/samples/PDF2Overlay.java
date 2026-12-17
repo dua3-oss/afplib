@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.io.InputStream;
 
 import com.dua3.afp.lib.AfpBuilder;
-import com.dua3.afp.lib.afplib.AfplibFactory;
 import com.dua3.afp.lib.afplib.BAG;
 import com.dua3.afp.lib.afplib.BMO;
 import com.dua3.afp.lib.afplib.BOC;
@@ -173,7 +172,7 @@ public class PDF2Overlay {
             byte[] buffer = new byte[MAX_OCD_SIZE];
             int l;
             while ((l = fin.read(buffer)) > 0) {
-                OCD ocd = AfplibFactory.INSTANCE.createOCD();
+                OCD ocd = new OCD();
                 byte[] c = new byte[l];
                 System.arraycopy(buffer, 0, c, 0, l);
                 ocd.setObjCdat(c);

@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.dua3.afp.lib.afplib.AfplibFactory;
 import com.dua3.afp.lib.afplib.IPD;
 import com.dua3.afp.lib.base.Triplet;
 
@@ -61,7 +60,7 @@ public final class SDFHelper {
     private static IPD createIPD(byte[] iddbuffer, int pos) {
         byte[] buf = new byte[pos];
         System.arraycopy(iddbuffer, 0, buf, 0, pos);
-        IPD ipd = AfplibFactory.INSTANCE.createIPD();
+        IPD ipd = new IPD();
         ipd.setIOCAdat(buf);
         return ipd;
     }

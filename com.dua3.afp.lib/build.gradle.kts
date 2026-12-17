@@ -47,7 +47,7 @@ val model = generatorProject.file("src/model/afp-java-model.xml")
 val generatedModel = layout.buildDirectory.dir("generated/sources/afpModel/java")
 val generateAfpModel = tasks.register<JavaExec>("generateAfpModel") {
     group = "build"
-    description = "Generates Java classes and factories for the AFP model."
+    description = "Generates Java sources for the AFP model."
     classpath = generator.runtimeClasspath
     mainModule.set("com.dua3.afp.generator")
     mainClass.set("com.dua3.afp.generator.ModelGenerator")

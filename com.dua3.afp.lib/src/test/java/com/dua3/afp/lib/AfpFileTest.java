@@ -6,7 +6,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 
-import com.dua3.afp.lib.afplib.AfplibFactory;
 import com.dua3.afp.lib.afplib.BIM;
 import com.dua3.afp.lib.afplib.BOG;
 import com.dua3.afp.lib.afplib.BRG;
@@ -58,7 +57,7 @@ public class AfpFileTest {
 //			sf = file.readStructuredField();
 //			assertNull(sf);
 
-            sf = AfplibFactory.INSTANCE.createNOP();
+            sf = new NOP();
             ((NOP) sf).setUndfData(new byte[]{1, 2, 3});
             file.writeStructuredField(sf);
 

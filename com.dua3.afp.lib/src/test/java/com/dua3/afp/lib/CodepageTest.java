@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
-import com.dua3.afp.lib.afplib.AfplibFactory;
 import com.dua3.afp.lib.afplib.AttributeValue;
 import com.dua3.afp.lib.afplib.BPS;
 import com.dua3.afp.lib.afplib.BRG;
@@ -119,14 +118,14 @@ public class CodepageTest {
     public void testDifferentCodePageOnTLE() throws IOException {
         ByteArrayOutputStream bout;
         try (AfpOutputStream aout = new AfpOutputStream(bout = new ByteArrayOutputStream())) {
-            final TLE tle = AfplibFactory.INSTANCE.createTLE();
+            final TLE tle = new TLE();
 
-            final CGCSGID cgcsgid = AfplibFactory.INSTANCE.createCGCSGID();
+            final CGCSGID cgcsgid = new CGCSGID();
             cgcsgid.setCPGID(850);
             cgcsgid.setGCSGID(0);
             tle.getTriplets().add(cgcsgid);
 
-            final AttributeValue value = AfplibFactory.INSTANCE.createAttributeValue();
+            final AttributeValue value = new AttributeValue();
             value.setAttVal(" abc");
 
             tle.getTriplets().add(value);
@@ -140,9 +139,9 @@ public class CodepageTest {
 
 
         try (AfpOutputStream aout = new AfpOutputStream(bout = new ByteArrayOutputStream())) {
-            final TLE tle = AfplibFactory.INSTANCE.createTLE();
+            final TLE tle = new TLE();
 
-            final AttributeValue value = AfplibFactory.INSTANCE.createAttributeValue();
+            final AttributeValue value = new AttributeValue();
             value.setAttVal(" abc");
 
             tle.getTriplets().add(value);
@@ -163,14 +162,14 @@ public class CodepageTest {
         try (AfpOutputStream aout = new AfpOutputStream(baos)) {
             final String TEST_VALUE = "[abcd]";
 
-            final TLE tle = AfplibFactory.INSTANCE.createTLE();
+            final TLE tle = new TLE();
 
-            final CGCSGID cgcsgid = AfplibFactory.INSTANCE.createCGCSGID();
+            final CGCSGID cgcsgid = new CGCSGID();
             cgcsgid.setCPGID(1141);
             cgcsgid.setGCSGID(695);
             tle.getTriplets().add(cgcsgid);
 
-            final AttributeValue value = AfplibFactory.INSTANCE.createAttributeValue();
+            final AttributeValue value = new AttributeValue();
             value.setAttVal(TEST_VALUE);
 
             tle.getTriplets().add(value);
