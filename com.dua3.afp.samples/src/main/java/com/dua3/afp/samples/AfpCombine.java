@@ -13,6 +13,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HexFormat;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -137,7 +138,7 @@ public class AfpCombine {
     private final InputFile[] files;
     private final List<String> resourceNames = new ArrayList<>();
     private final List<String> mmNames = new ArrayList<>();
-    private final boolean checkResourceEquality = true;
+    private static final boolean checkResourceEquality = true;
     private final MessageDigest algorithm;
 
     private SF @Nullable [] formdef;
@@ -845,11 +846,7 @@ public class AfpCombine {
         algorithm.update(bytes);
         byte[] messageDigest = algorithm.digest();
 
-        StringBuilder hexString = new StringBuilder();
-        for (byte b : messageDigest) {
-            hexString.append(Integer.toHexString(0xFF & b));
-        }
-        return hexString.toString();
+        return HexFormat.of().formatHex(messageDigest);
     }
 
 }

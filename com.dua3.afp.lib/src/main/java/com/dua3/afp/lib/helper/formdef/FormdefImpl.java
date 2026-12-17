@@ -90,9 +90,7 @@ class FormdefImpl implements Formdef {
         }
         if (result.isEmpty()) return null;
         if (result.size() == 1) return result.getFirst();
-        LOG.error("at least {} and {} share the same hash value - cannot continue.", result.getFirst(), result.get(1));
-        System.exit(1);
-        return null;
+        throw new IllegalStateException("at least %s and %s share the same hash value - cannot continue.".formatted(result.getFirst(), result.get(1)));
     }
 
     @Override

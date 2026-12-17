@@ -19,7 +19,6 @@ final class Saver {
     }
 
     static int save(byte[] buffer, int start, @Nullable String string, @Nullable Charset charset) {
-//		CharsetEncoder enc = charset == null ? DEFAULT_CHARSET.newEncoder() : charset.newEncoder();
         byte[] bString = string == null ? new byte[0] : string.getBytes(charset == null ? DEFAULT_CHARSET : charset);
 
         // TODO replace this hack with something reasonable (supress BOM)
@@ -44,7 +43,7 @@ final class Saver {
         if (b == null) return 0;
         int stop = start + b.length - 1;
 
-        if (stop + 1 - start >= 0) System.arraycopy(b, start - start, buffer, start, stop + 1 - start);
+        if (stop + 1 - start >= 0) System.arraycopy(b, 0, buffer, start, stop + 1 - start);
 
         return b.length;
     }
@@ -58,7 +57,7 @@ final class Saver {
             default -> throw new IllegalArgumentException("" + (stop - start));
         };
 
-        if (stop + 1 - start >= 0) System.arraycopy(bInt, start - start, buffer, start, stop + 1 - start);
+        if (stop + 1 - start >= 0) System.arraycopy(bInt, 0, buffer, start, stop + 1 - start);
     }
 
     static void saveUnsigned(byte[] buffer, int start, int stop, Integer integer) {
@@ -70,7 +69,7 @@ final class Saver {
             default -> throw new IllegalArgumentException("" + (stop - start));
         };
 
-        if (stop + 1 - start >= 0) System.arraycopy(bInt, start - start, buffer, start, stop + 1 - start);
+        if (stop + 1 - start >= 0) System.arraycopy(bInt, 0, buffer, start, stop + 1 - start);
     }
 
 }

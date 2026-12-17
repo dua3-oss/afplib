@@ -15,7 +15,7 @@ import java.util.RandomAccess;
 /**
  * An ordered list of distinct children. A child can belong to one list.
  */
-final class ContainmentList<T extends AfpObject> extends AbstractList<T> implements RandomAccess {
+final class ContainmentList<T extends @Nullable AfpObject> extends AbstractList<T> implements RandomAccess {
     private final AfpObject owner;
     private final List<T> children = new ArrayList<>();
 
@@ -114,7 +114,7 @@ final class ContainmentList<T extends AfpObject> extends AbstractList<T> impleme
         if (child.container == this) {
             throw new IllegalArgumentException("The child already belongs to this list");
         }
-        for (@Nullable AfpObject ancestor = owner; ancestor != null; ancestor = ancestor.parent()) {
+        for (AfpObject ancestor = owner; ancestor != null; ancestor = ancestor.parent()) {
             if (ancestor == child) {
                 throw new IllegalArgumentException("Adding this child would create a containment cycle");
             }

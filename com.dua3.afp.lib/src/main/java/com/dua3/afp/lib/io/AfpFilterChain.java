@@ -83,24 +83,17 @@ public class AfpFilterChain {
 
     }
 
-    private void copy(File fin, @Nullable File fout) throws IOException {
+    private static void copy(File fin, @Nullable File fout) throws IOException {
         if (fout == null) return;
 
-        BufferedInputStream bin = new BufferedInputStream(new FileInputStream(fin));
-        BufferedOutputStream bout = new BufferedOutputStream(new FileOutputStream(fout));
-
         LOG.debug("copying {} to {}", fin.getAbsolutePath(), fout.getAbsolutePath());
-
-        byte[] buffer = new byte[8196];
-        int len;
-        while ((len = bin.read(buffer, 0, buffer.length)) > 0) {
-            bout.write(buffer, 0, len);
+        try (BufferedInputStream bin = new BufferedInputStream(new FileInputStream(fin));
+             BufferedOutputStream bout = new BufferedOutputStream(new FileOutputStream(fout))) {
+            bin.transferTo(bout);
         }
-        bin.close();
-        bout.close();
     }
 
-    private void doRead(File file, ChainLink link) throws IOException {
+    private static void doRead(File file, ChainLink link) throws IOException {
         LOG.debug("first pass {}", link.getClass().getSimpleName());
         try (AfpInputStream ain = new AfpInputStream(new BufferedInputStream(new FileInputStream(file)))) {
             SF sf;

@@ -4,19 +4,21 @@ import java.util.List;
 
 import com.dua3.afp.lib.Data;
 import com.dua3.afp.lib.base.Triplet;
+import org.apache.logging.log4j.Logger;
 import org.jspecify.annotations.Nullable;
 
 public abstract class AbstractStructuredFieldFactory {
+    private static final Logger LOG = org.apache.logging.log4j.LogManager.getLogger(AbstractStructuredFieldFactory.class);
 
     private enum State {
         READ_PREFIX_AND_CLASS, READ_LENGTH, READ_TYPE, READ_CHAINED, READ_UNCHAINED, TERMINATE
     }
 
-    private boolean isChained(int functionType) {
+    private static boolean isChained(int functionType) {
         return (functionType & 0x01) == 1;
     }
 
-    private int unchain(int functionType) {
+    private static int unchain(int functionType) {
         return functionType & 0xfe;
     }
 
@@ -39,13 +41,15 @@ public abstract class AbstractStructuredFieldFactory {
 
                         Triplet m = cs(buffer, start, bufstop, 0xda);
                         number++;
-                        if (m != null) {
+                        if (m == null) {
+                            LOG.warn("failed CS construction.");
+                        } else {
                             m.setTripletId(0xda);
                             m.setTripletNumber(number);
                             m.setTripletLength(len + 1);
                             m.setFileOffset(start);
                             triplets.add(m);
-                        } else System.out.println("failed CS construction."); // FIXME
+                        }
                         start += buffer.length;
 
                         state = State.TERMINATE;
@@ -73,13 +77,15 @@ public abstract class AbstractStructuredFieldFactory {
                         state = State.READ_UNCHAINED;
                     }
                     Triplet m = cs(buffer, start, start + len - 1, functionType);
-                    if (m != null) {
+                    if (m == null) {
+                        LOG.warn("failed CS construction.");
+                    } else {
                         m.setTripletId(functionType);
                         m.setTripletNumber(number);
                         m.setTripletLength(len + 1);
                         m.setFileOffset(start);
                         triplets.add(m);
-                    } else System.out.println("failed CS construction."); // FIXME
+                    }
                     number++;
                     start += len;
                     if (start == buffer.length) {

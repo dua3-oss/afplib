@@ -103,7 +103,7 @@ public abstract class AfpObject {
     }
 
     @SuppressWarnings("unchecked")
-    protected final <T extends AfpObject> void copyChildren(List<T> source, List<T> target) {
+    protected static <T extends AfpObject> void copyChildren(List<T> source, List<T> target) {
         for (T child : source) {
             // A model object's factory always produces the same concrete type.
             target.add((T) child.deepCopy());

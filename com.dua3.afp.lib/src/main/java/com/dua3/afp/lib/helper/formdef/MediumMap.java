@@ -27,10 +27,9 @@ public class MediumMap {
     private @Nullable Plex plex;
     private @Nullable Integer bin; // maybe null
     private @Nullable String mediaName; // maybe null
-    private SF[] sfs;
+    private final SF[] sfs;
 
-    private boolean isHashCodeSet;
-    private int hashCode;
+    private int hashCode = 0;
 
     private @Nullable MFC mfc;
 
@@ -38,8 +37,7 @@ public class MediumMap {
         this.sfs = mediumMap;
 
         if (!(mediumMap[0] instanceof BMM)) {
-            LOG.error("INTERNAL ERROR: creating medium map but no leading BMM");
-            System.exit(1);
+            throw new IllegalStateException("INTERNAL ERROR: creating medium map but no leading BMM");
         }
 
         BMM bmm = (BMM) mediumMap[0];
@@ -144,17 +142,16 @@ public class MediumMap {
      */
     @Override
     public int hashCode() {
-        if (isHashCodeSet) return hashCode;
-        if (sfs == null || sfs.length == 0) return 0;
-
-        hashCode = MediumHasher.hashCode(sfs);
-        isHashCodeSet = true;
-        return hashCode;
+        int h = hashCode;
+        if (h == 0 && sfs.length != 0) {
+            hashCode = MediumHasher.hashCode(sfs);
+            h = hashCode;
+        }
+        return h;
     }
 
     @Override
     public boolean equals(@Nullable Object obj) {
-        if (obj == null) return false;
         if (!(obj instanceof MediumMap other)) return false;
         if (sfs.length != other.sfs.length) return false;
         for (int i = 0; i < sfs.length; i++) {
