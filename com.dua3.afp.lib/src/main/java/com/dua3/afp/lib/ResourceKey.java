@@ -29,21 +29,12 @@ public final class ResourceKey {
     final @Nullable String objId;
     final int hash;
 
-    public ResourceKey(int type, @Nullable String name) {
-        this(type, name, (String) null);
-    }
-
-    public ResourceKey(int type, @Nullable String name, byte[] objId) {
-        this(type, name, Data.toHex(objId, 0, objId.length));
-    }
-
     public ResourceKey(ResourceObjectTypeObjType type, @Nullable String objName) {
-        this(type.getValue(), objName);
+        this(type.getValue(), objName, null);
     }
 
-    public ResourceKey(ResourceObjectTypeObjType type, @Nullable String objName,
-                       byte[] regObjId) {
-        this(type.getValue(), objName, regObjId);
+    public ResourceKey(ResourceObjectTypeObjType type, @Nullable String objName, byte[] regObjId) {
+        this(type.getValue(), objName, Data.toHex(regObjId, 0, regObjId.length));
     }
 
     public ResourceKey(int type, @Nullable String name, @Nullable String objId) {
@@ -110,7 +101,7 @@ public final class ResourceKey {
         }
         if (brsType == -1) return null;
         if (rsObjId != null) return new ResourceKey(brsType, rsName, rsObjId.toString());
-        return new ResourceKey(brsType, rsName);
+        return new ResourceKey(brsType, rsName, (String) null);
     }
 
     public static ResourceKey toResourceKey(IPO ipo) {
