@@ -29,1117 +29,1117 @@
             <value name="linedata" type="String"/>
         </class>
         <enum name="BDAFlags">
-            <constant name="HRI" value="128"/>
-            <constant name="POSITION1" value="64" literal="Position1"/>
-            <constant name="POSITION2" value="32" literal="Position2"/>
-            <constant name="SSCAST" value="16"/>
-            <constant name="SUPRESS_BC" value="4" literal="SupressBC"/>
-            <constant name="SUPRESS_BLANKS" value="2" literal="SupressBlanks"/>
+            <constant name="HRI" value="0x80"/>
+            <constant name="POSITION1" value="0x40" literal="Position1"/>
+            <constant name="POSITION2" value="0x20" literal="Position2"/>
+            <constant name="SSCAST" value="0x10"/>
+            <constant name="SUPRESS_BC" value="0x04" literal="SupressBC"/>
+            <constant name="SUPRESS_BLANKS" value="0x02" literal="SupressBlanks"/>
         </enum>
         <enum name="BDDUBASE">
-            <constant name="CONST10IN" value="0" literal="Const10in"/>
-            <constant name="CONST10CM" value="1" literal="Const10cm"/>
+            <constant name="CONST10IN" value="0x00" literal="Const10in"/>
+            <constant name="CONST10CM" value="0x01" literal="Const10cm"/>
         </enum>
         <enum name="BDDReserved">
-            <constant name="CONST_RESERVED" value="0" literal="ConstReserved"/>
+            <constant name="CONST_RESERVED" value="0x00" literal="ConstReserved"/>
         </enum>
         <enum name="BDDReserved2">
-            <constant name="CONST_RESERVED" value="0" literal="ConstReserved"/>
+            <constant name="CONST_RESERVED" value="0x00" literal="ConstReserved"/>
         </enum>
         <enum name="BDDTYPE">
-            <constant name="CONST_CODE39" value="1" literal="ConstCode39"/>
-            <constant name="CONST_MSI" value="2" literal="ConstMSI"/>
-            <constant name="CONST_UPCCGPCA" value="3" literal="ConstUPCCGPCA"/>
-            <constant name="CONST_UPCCGPCE" value="5" literal="ConstUPCCGPCE"/>
-            <constant name="CONST_UPC2" value="6" literal="ConstUPC2"/>
-            <constant name="CONST_UPC5" value="7" literal="ConstUPC5"/>
-            <constant name="CONST_EAN8" value="8" literal="ConstEAN8"/>
-            <constant name="CONST_EAN13" value="9" literal="ConstEAN13"/>
-            <constant name="CONST_INDUSTRIAL2OF5" value="10" literal="ConstIndustrial2of5"/>
-            <constant name="CONST_MATRIX2OF5" value="11" literal="ConstMatrix2of5"/>
-            <constant name="CONST_INTERLEAVED2OF5" value="12" literal="ConstInterleaved2of5"/>
-            <constant name="CONST_CODABAR2OF7" value="13" literal="ConstCodabar2of7"/>
-            <constant name="CONST_CODE128" value="17" literal="ConstCode128"/>
-            <constant name="CONST_EAN_2DIGIT" value="22" literal="ConstEAN2digit"/>
-            <constant name="CONST_EAN_5DIGIT" value="23" literal="ConstEAN5digit"/>
-            <constant name="CONST_POSTNET" value="24" literal="ConstPOSTNET"/>
-            <constant name="CONST_RM4SCC" value="26" literal="ConstRM4SCC"/>
-            <constant name="CONST_JAPAN_POSTAL_BAR_CODE" value="27" literal="ConstJapanPostalBarCode"/>
-            <constant name="CONST_DATA_MATRIX" value="28" literal="ConstDataMatrix"/>
-            <constant name="CONST_MAXI_CODE" value="29" literal="ConstMaxiCode"/>
-            <constant name="CONST_PDF417" value="30" literal="ConstPDF417"/>
-            <constant name="CONST_AUSTRALIA_POST_BAR_CODE" value="31" literal="ConstAustraliaPostBarCode"/>
-            <constant name="CONST_QR_CODE" value="32" literal="ConstQRCode"/>
-            <constant name="CONST_CODE93" value="33" literal="ConstCode93"/>
-            <constant name="CONST_USPS" value="34" literal="ConstUSPS"/>
+            <constant name="CONST_CODE39" value="0x01" literal="ConstCode39"/>
+            <constant name="CONST_MSI" value="0x02" literal="ConstMSI"/>
+            <constant name="CONST_UPCCGPCA" value="0x03" literal="ConstUPCCGPCA"/>
+            <constant name="CONST_UPCCGPCE" value="0x05" literal="ConstUPCCGPCE"/>
+            <constant name="CONST_UPC2" value="0x06" literal="ConstUPC2"/>
+            <constant name="CONST_UPC5" value="0x07" literal="ConstUPC5"/>
+            <constant name="CONST_EAN8" value="0x08" literal="ConstEAN8"/>
+            <constant name="CONST_EAN13" value="0x09" literal="ConstEAN13"/>
+            <constant name="CONST_INDUSTRIAL2OF5" value="0x0A" literal="ConstIndustrial2of5"/>
+            <constant name="CONST_MATRIX2OF5" value="0x0B" literal="ConstMatrix2of5"/>
+            <constant name="CONST_INTERLEAVED2OF5" value="0x0C" literal="ConstInterleaved2of5"/>
+            <constant name="CONST_CODABAR2OF7" value="0x0D" literal="ConstCodabar2of7"/>
+            <constant name="CONST_CODE128" value="0x11" literal="ConstCode128"/>
+            <constant name="CONST_EAN_2DIGIT" value="0x16" literal="ConstEAN2digit"/>
+            <constant name="CONST_EAN_5DIGIT" value="0x17" literal="ConstEAN5digit"/>
+            <constant name="CONST_POSTNET" value="0x18" literal="ConstPOSTNET"/>
+            <constant name="CONST_RM4SCC" value="0x1A" literal="ConstRM4SCC"/>
+            <constant name="CONST_JAPAN_POSTAL_BAR_CODE" value="0x1B" literal="ConstJapanPostalBarCode"/>
+            <constant name="CONST_DATA_MATRIX" value="0x1C" literal="ConstDataMatrix"/>
+            <constant name="CONST_MAXI_CODE" value="0x1D" literal="ConstMaxiCode"/>
+            <constant name="CONST_PDF417" value="0x1E" literal="ConstPDF417"/>
+            <constant name="CONST_AUSTRALIA_POST_BAR_CODE" value="0x1F" literal="ConstAustraliaPostBarCode"/>
+            <constant name="CONST_QR_CODE" value="0x20" literal="ConstQRCode"/>
+            <constant name="CONST_CODE93" value="0x21" literal="ConstCode93"/>
+            <constant name="CONST_USPS" value="0x22" literal="ConstUSPS"/>
         </enum>
         <enum name="BDDCOLOR">
-            <constant name="CONST_DEVICEDEFAULT" value="0" literal="ConstDevicedefault"/>
-            <constant name="CONST_DEVICEDEFAULT2" value="65280" literal="ConstDevicedefault2"/>
-            <constant name="CONST_BLUE" value="1" literal="ConstBlue"/>
-            <constant name="CONST_BLUE2" value="65281" literal="ConstBlue2"/>
-            <constant name="CONST_RED" value="2" literal="ConstRed"/>
-            <constant name="CONST_RED2" value="65282" literal="ConstRed2"/>
-            <constant name="CONST_PINK_MAGENTA" value="3" literal="ConstPinkMagenta"/>
-            <constant name="CONST_PINK_MAGENTA2" value="65283" literal="ConstPinkMagenta2"/>
-            <constant name="CONST_GREEN" value="4" literal="ConstGreen"/>
-            <constant name="CONST_GREEN2" value="65284" literal="ConstGreen2"/>
-            <constant name="CONST_TURQUOISE_CYAN" value="5" literal="ConstTurquoiseCyan"/>
-            <constant name="CONST_TURQUOISE_CYAN2" value="65285" literal="ConstTurquoiseCyan2"/>
-            <constant name="CONST_YELLOW" value="6" literal="ConstYellow"/>
-            <constant name="CONST_YELLOW2" value="65286" literal="ConstYellow2"/>
-            <constant name="CONST_BLACK" value="8" literal="ConstBlack"/>
-            <constant name="CONST_BROWN" value="16" literal="ConstBrown"/>
-            <constant name="CONST_DEVICEDEFAULT3" value="65287" literal="ConstDevicedefault3"/>
-            <constant name="CONST_RESET_COLOR" value="65288" literal="ConstResetColor"/>
-            <constant name="CONST_DEFAULT_INDICATOR" value="65535" literal="ConstDefaultIndicator"/>
+            <constant name="CONST_DEVICEDEFAULT" value="0x00" literal="ConstDevicedefault"/>
+            <constant name="CONST_DEVICEDEFAULT2" value="0xFF00" literal="ConstDevicedefault2"/>
+            <constant name="CONST_BLUE" value="0x01" literal="ConstBlue"/>
+            <constant name="CONST_BLUE2" value="0xFF01" literal="ConstBlue2"/>
+            <constant name="CONST_RED" value="0x02" literal="ConstRed"/>
+            <constant name="CONST_RED2" value="0xFF02" literal="ConstRed2"/>
+            <constant name="CONST_PINK_MAGENTA" value="0x03" literal="ConstPinkMagenta"/>
+            <constant name="CONST_PINK_MAGENTA2" value="0xFF03" literal="ConstPinkMagenta2"/>
+            <constant name="CONST_GREEN" value="0x04" literal="ConstGreen"/>
+            <constant name="CONST_GREEN2" value="0xFF04" literal="ConstGreen2"/>
+            <constant name="CONST_TURQUOISE_CYAN" value="0x05" literal="ConstTurquoiseCyan"/>
+            <constant name="CONST_TURQUOISE_CYAN2" value="0xFF05" literal="ConstTurquoiseCyan2"/>
+            <constant name="CONST_YELLOW" value="0x06" literal="ConstYellow"/>
+            <constant name="CONST_YELLOW2" value="0xFF06" literal="ConstYellow2"/>
+            <constant name="CONST_BLACK" value="0x08" literal="ConstBlack"/>
+            <constant name="CONST_BROWN" value="0x10" literal="ConstBrown"/>
+            <constant name="CONST_DEVICEDEFAULT3" value="0xFF07" literal="ConstDevicedefault3"/>
+            <constant name="CONST_RESET_COLOR" value="0xFF08" literal="ConstResetColor"/>
+            <constant name="CONST_DEFAULT_INDICATOR" value="0xFFFF" literal="ConstDefaultIndicator"/>
         </enum>
         <enum name="BDMDatFmt">
-            <constant name="CONST_LND" value="0" literal="ConstLND"/>
-            <constant name="CONST_RCD" value="1" literal="ConstRCD"/>
-            <constant name="CONST_XMD" value="2" literal="ConstXMD"/>
+            <constant name="CONST_LND" value="0x00" literal="ConstLND"/>
+            <constant name="CONST_RCD" value="0x01" literal="ConstRCD"/>
+            <constant name="CONST_XMD" value="0x02" literal="ConstXMD"/>
         </enum>
         <enum name="CDDXocBase">
-            <constant name="CONST10IN" value="0" literal="Const10in"/>
-            <constant name="CONST10CM" value="1" literal="Const10cm"/>
+            <constant name="CONST10IN" value="0x00" literal="Const10in"/>
+            <constant name="CONST10CM" value="0x01" literal="Const10cm"/>
         </enum>
         <enum name="CDDYocBase">
-            <constant name="CONST10IN" value="0" literal="Const10in"/>
-            <constant name="CONST10CM" value="1" literal="Const10cm"/>
+            <constant name="CONST10IN" value="0x00" literal="Const10in"/>
+            <constant name="CONST10CM" value="0x01" literal="Const10cm"/>
         </enum>
         <enum name="CFCCFIRGLen">
-            <constant name="CONST_CFIRG_LEN19" value="25" literal="ConstCFIRGLen19"/>
+            <constant name="CONST_CFIRG_LEN19" value="0x19" literal="ConstCFIRGLen19"/>
         </enum>
         <enum name="CFCRetired1">
-            <constant name="CONST_RETIRED1" value="1" literal="ConstRetired1"/>
+            <constant name="CONST_RETIRED1" value="0x01" literal="ConstRetired1"/>
         </enum>
         <enum name="CPCPrtFlags">
-            <constant name="INVALID" value="128" literal="Invalid"/>
-            <constant name="PRESENTATION" value="64" literal="Presentation"/>
-            <constant name="INCREMENT" value="32" literal="Increment"/>
+            <constant name="INVALID" value="0x80" literal="Invalid"/>
+            <constant name="PRESENTATION" value="0x40" literal="Presentation"/>
+            <constant name="INCREMENT" value="0x20" literal="Increment"/>
         </enum>
         <enum name="CPCCPIRGLen">
-            <constant name="CONST_SINGLE_BYTE" value="10" literal="ConstSingleByte"/>
-            <constant name="CONST_DOUBLE_BYTE" value="11" literal="ConstDoubleByte"/>
-            <constant name="CONST_SINGLE_BYTE_WITH_UNICODE_SCALAR" value="254"
+            <constant name="CONST_SINGLE_BYTE" value="0x0A" literal="ConstSingleByte"/>
+            <constant name="CONST_DOUBLE_BYTE" value="0x0B" literal="ConstDoubleByte"/>
+            <constant name="CONST_SINGLE_BYTE_WITH_UNICODE_SCALAR" value="0xFE"
                       literal="ConstSingleByteWithUnicodeScalar"/>
-            <constant name="CONST_DOUBLE_BYTE_WITH_UNICODE_SCALAR" value="255"
+            <constant name="CONST_DOUBLE_BYTE_WITH_UNICODE_SCALAR" value="0xFF"
                       literal="ConstDoubleByteWithUnicodeScalar"/>
         </enum>
         <enum name="CPCVSFlags">
-            <constant name="SORT_ORDER" value="128" literal="SortOrder"/>
-            <constant name="VARIABLE_SPACE" value="8" literal="VariableSpace"/>
+            <constant name="SORT_ORDER" value="0x80" literal="SortOrder"/>
+            <constant name="VARIABLE_SPACE" value="0x08" literal="VariableSpace"/>
         </enum>
         <enum name="CPDGCGIDLen">
-            <constant name="CONST_GCGID_LEN" value="8" literal="ConstGCGIDLen"/>
+            <constant name="CONST_GCGID_LEN" value="0x08" literal="ConstGCGIDLen"/>
         </enum>
         <enum name="CPDEncScheme">
-            <constant name="CONST_NO_ENCODING_SPECIFIED" value="0" literal="ConstNoEncodingSpecified"/>
-            <constant name="CONST_SINGLE_BYTE_NO_ENCODING_SPECIFIED" value="256"
+            <constant name="CONST_NO_ENCODING_SPECIFIED" value="0x00" literal="ConstNoEncodingSpecified"/>
+            <constant name="CONST_SINGLE_BYTE_NO_ENCODING_SPECIFIED" value="0x0100"
                       literal="ConstSingleByteNoEncodingSpecified"/>
-            <constant name="CONST_DOUBLE_BYTE_NO_ENCODING_SPECIFIED" value="512"
+            <constant name="CONST_DOUBLE_BYTE_NO_ENCODING_SPECIFIED" value="0x0200"
                       literal="ConstDoubleByteNoEncodingSpecified"/>
-            <constant name="CONST_SINGLE_BYTE_IBMPC" value="8448" literal="ConstSingleByteIBMPC"/>
-            <constant name="CONST_SINGLE_BYTE_EBCDIC" value="24832" literal="ConstSingleByteEBCDIC"/>
-            <constant name="CONST_DOUBLE_BYTE_EBCDIC" value="25088" literal="ConstDoubleByteEBCDIC"/>
-            <constant name="CONST_DOUBLE_BYTE_UCS" value="33280" literal="ConstDoubleByteUCS"/>
+            <constant name="CONST_SINGLE_BYTE_IBMPC" value="0x2100" literal="ConstSingleByteIBMPC"/>
+            <constant name="CONST_SINGLE_BYTE_EBCDIC" value="0x6100" literal="ConstSingleByteEBCDIC"/>
+            <constant name="CONST_DOUBLE_BYTE_EBCDIC" value="0x6200" literal="ConstDoubleByteEBCDIC"/>
+            <constant name="CONST_DOUBLE_BYTE_UCS" value="0x8200" literal="ConstDoubleByteUCS"/>
         </enum>
         <enum name="FNCRetired">
-            <constant name="CONST_RETIRED" value="1" literal="ConstRetired"/>
+            <constant name="CONST_RETIRED" value="0x01" literal="ConstRetired"/>
         </enum>
         <enum name="FNCPatTech">
-            <constant name="CONST_LASER_MATRIX_NBIT_WIDE" value="5" literal="ConstLaserMatrixNbitWide"/>
-            <constant name="CONST_CID_KEYEDFONT_TYPE0" value="30" literal="ConstCIDKeyedfontType0"/>
-            <constant name="CONST_PFB_TYPE1" value="31" literal="ConstPFBType1"/>
+            <constant name="CONST_LASER_MATRIX_NBIT_WIDE" value="0x05" literal="ConstLaserMatrixNbitWide"/>
+            <constant name="CONST_CID_KEYEDFONT_TYPE0" value="0x1E" literal="ConstCIDKeyedfontType0"/>
+            <constant name="CONST_PFB_TYPE1" value="0x1F" literal="ConstPFBType1"/>
         </enum>
         <enum name="FNCFntFlags">
-            <constant name="PRINTING_TYPE" value="128" literal="PrintingType"/>
-            <constant name="EXTENSION_TYPE" value="64" literal="ExtensionType"/>
-            <constant name="RETIRED" value="8" literal="Retired"/>
-            <constant name="UNIFORM_CHARACTER_BOX_FONT" value="2" literal="UniformCharacterBoxFont"/>
+            <constant name="PRINTING_TYPE" value="0x80" literal="PrintingType"/>
+            <constant name="EXTENSION_TYPE" value="0x40" literal="ExtensionType"/>
+            <constant name="RETIRED" value="0x08" literal="Retired"/>
+            <constant name="UNIFORM_CHARACTER_BOX_FONT" value="0x02" literal="UniformCharacterBoxFont"/>
         </enum>
         <enum name="FNCXUnitBase">
-            <constant name="CONST_FIXED_METRIC10INCHES" value="0" literal="ConstFixedMetric10inches"/>
-            <constant name="CONST_RELATIVE_METRICS" value="2" literal="ConstRelativeMetrics"/>
+            <constant name="CONST_FIXED_METRIC10INCHES" value="0x00" literal="ConstFixedMetric10inches"/>
+            <constant name="CONST_RELATIVE_METRICS" value="0x02" literal="ConstRelativeMetrics"/>
         </enum>
         <enum name="FNCYUnitBase">
-            <constant name="CONST_FIXED_METRIC10INCHES" value="0" literal="ConstFixedMetric10inches"/>
-            <constant name="CONST_RELATIVE_METRICS" value="2" literal="ConstRelativeMetrics"/>
+            <constant name="CONST_FIXED_METRIC10INCHES" value="0x00" literal="ConstFixedMetric10inches"/>
+            <constant name="CONST_RELATIVE_METRICS" value="0x02" literal="ConstRelativeMetrics"/>
         </enum>
         <enum name="FNCXftUnits">
-            <constant name="CONST240DPI" value="2400" literal="Const240dpi"/>
-            <constant name="CONST300DPI" value="3000" literal="Const300dpi"/>
-            <constant name="CONST1000UNITSPEREMRELATIVE" value="1000" literal="Const1000unitsperemrelative"/>
+            <constant name="CONST240DPI" value="0x0960" literal="Const240dpi"/>
+            <constant name="CONST300DPI" value="0x0BB8" literal="Const300dpi"/>
+            <constant name="CONST1000UNITSPEREMRELATIVE" value="0x03E8" literal="Const1000unitsperemrelative"/>
         </enum>
         <enum name="FNCYftUnits">
-            <constant name="CONST240DPI" value="2400" literal="Const240dpi"/>
-            <constant name="CONST300DPI" value="3000" literal="Const300dpi"/>
-            <constant name="CONST1000UNITSPEREMRELATIVE" value="1000" literal="Const1000unitsperemrelative"/>
+            <constant name="CONST240DPI" value="0x0960" literal="Const240dpi"/>
+            <constant name="CONST300DPI" value="0x0BB8" literal="Const300dpi"/>
+            <constant name="CONST1000UNITSPEREMRELATIVE" value="0x03E8" literal="Const1000unitsperemrelative"/>
         </enum>
         <enum name="FNCFNORGLen">
-            <constant name="CONST_FNO_SIZE" value="26" literal="ConstFNOSize"/>
+            <constant name="CONST_FNO_SIZE" value="0x1A" literal="ConstFNOSize"/>
         </enum>
         <enum name="FNCFNIRGLen">
-            <constant name="CONST_FNI_SIZE10" value="10" literal="ConstFNISize10"/>
-            <constant name="CONST_FNI_SIZE28" value="28" literal="ConstFNISize28"/>
+            <constant name="CONST_FNI_SIZE10" value="0x0A" literal="ConstFNISize10"/>
+            <constant name="CONST_FNI_SIZE28" value="0x1C" literal="ConstFNISize28"/>
         </enum>
         <enum name="FNCPatAlign">
-            <constant name="CONST1_BYTE_ALIGNMENT" value="0" literal="Const1ByteAlignment"/>
-            <constant name="CONST4_BYTE_ALIGNMENT" value="2" literal="Const4ByteAlignment"/>
-            <constant name="CONST8_BYTE_ALIGNMENT" value="3" literal="Const8ByteAlignment"/>
+            <constant name="CONST1_BYTE_ALIGNMENT" value="0x00" literal="Const1ByteAlignment"/>
+            <constant name="CONST4_BYTE_ALIGNMENT" value="0x02" literal="Const4ByteAlignment"/>
+            <constant name="CONST8_BYTE_ALIGNMENT" value="0x03" literal="Const8ByteAlignment"/>
         </enum>
         <enum name="FNCFNPRGLen">
-            <constant name="CONST_FNP_SIZE" value="22" literal="ConstFNPSize"/>
+            <constant name="CONST_FNP_SIZE" value="0x16" literal="ConstFNPSize"/>
         </enum>
         <enum name="FNCFNMRGLen">
-            <constant name="CONST_NO_RASTER_DATA" value="0" literal="ConstNoRasterData"/>
-            <constant name="CONST_WITH_RASTER_DATA" value="8" literal="ConstWithRasterData"/>
+            <constant name="CONST_NO_RASTER_DATA" value="0x00" literal="ConstNoRasterData"/>
+            <constant name="CONST_WITH_RASTER_DATA" value="0x08" literal="ConstWithRasterData"/>
         </enum>
         <enum name="FNCResXUBase">
-            <constant name="CONST_SHAPERESULTION10INCHES" value="0" literal="ConstShaperesultion10inches"/>
+            <constant name="CONST_SHAPERESULTION10INCHES" value="0x00" literal="ConstShaperesultion10inches"/>
         </enum>
         <enum name="FNCResYUBase">
-            <constant name="CONST_SHAPERESULTION10INCHES" value="0" literal="ConstShaperesultion10inches"/>
+            <constant name="CONST_SHAPERESULTION10INCHES" value="0x00" literal="ConstShaperesultion10inches"/>
         </enum>
         <enum name="FNCXfrUnits">
-            <constant name="CONST_NOSHAPERESOLUTIONPROVIDED" value="0" literal="ConstNoshaperesolutionprovided"/>
-            <constant name="CONST240DPI" value="2400" literal="Const240dpi"/>
-            <constant name="CONST300DPI" value="3000" literal="Const300dpi"/>
+            <constant name="CONST_NOSHAPERESOLUTIONPROVIDED" value="0x00" literal="ConstNoshaperesolutionprovided"/>
+            <constant name="CONST240DPI" value="0x0960" literal="Const240dpi"/>
+            <constant name="CONST300DPI" value="0x0BB8" literal="Const300dpi"/>
         </enum>
         <enum name="FNCYfrUnits">
-            <constant name="CONST_NOSHAPERESOLUTIONPROVIDED" value="0" literal="ConstNoshaperesolutionprovided"/>
-            <constant name="CONST240DPI" value="2400" literal="Const240dpi"/>
-            <constant name="CONST300DPI" value="3000" literal="Const300dpi"/>
+            <constant name="CONST_NOSHAPERESOLUTIONPROVIDED" value="0x00" literal="ConstNoshaperesolutionprovided"/>
+            <constant name="CONST240DPI" value="0x0960" literal="Const240dpi"/>
+            <constant name="CONST300DPI" value="0x0BB8" literal="Const300dpi"/>
         </enum>
         <enum name="FNCFNNRGLen">
-            <constant name="CONST_FNN_SIZE" value="12" literal="ConstFNNSize"/>
+            <constant name="CONST_FNN_SIZE" value="0x0C" literal="ConstFNNSize"/>
         </enum>
         <enum name="FNDFtWtClass">
-            <constant name="CONST_ULTRALIGHT" value="1" literal="ConstUltralight"/>
-            <constant name="CONST_EXTRALIGHT" value="2" literal="ConstExtralight"/>
-            <constant name="CONST_LIGHT" value="3" literal="ConstLight"/>
-            <constant name="CONST_SEMILIGHT" value="4" literal="ConstSemilight"/>
-            <constant name="CONST_MEDIUM_NORMAL" value="5" literal="ConstMediumNormal"/>
-            <constant name="CONST_SEMIBOLD" value="6" literal="ConstSemibold"/>
-            <constant name="CONST_BOLD" value="7" literal="ConstBold"/>
-            <constant name="CONST_EXTRABOLD" value="8" literal="ConstExtrabold"/>
-            <constant name="CONST_ULTRABOLD" value="9" literal="ConstUltrabold"/>
+            <constant name="CONST_ULTRALIGHT" value="0x01" literal="ConstUltralight"/>
+            <constant name="CONST_EXTRALIGHT" value="0x02" literal="ConstExtralight"/>
+            <constant name="CONST_LIGHT" value="0x03" literal="ConstLight"/>
+            <constant name="CONST_SEMILIGHT" value="0x04" literal="ConstSemilight"/>
+            <constant name="CONST_MEDIUM_NORMAL" value="0x05" literal="ConstMediumNormal"/>
+            <constant name="CONST_SEMIBOLD" value="0x06" literal="ConstSemibold"/>
+            <constant name="CONST_BOLD" value="0x07" literal="ConstBold"/>
+            <constant name="CONST_EXTRABOLD" value="0x08" literal="ConstExtrabold"/>
+            <constant name="CONST_ULTRABOLD" value="0x09" literal="ConstUltrabold"/>
         </enum>
         <enum name="FNDFtWdClass">
-            <constant name="CONST_ULTRACONDENSED" value="1" literal="ConstUltracondensed"/>
-            <constant name="CONST_EXTRACONDENSED" value="2" literal="ConstExtracondensed"/>
-            <constant name="CONST_CONDENSED" value="3" literal="ConstCondensed"/>
-            <constant name="CONST_SEMICONDENSED" value="4" literal="ConstSemicondensed"/>
-            <constant name="CONST_MEDIUM_NORMAL" value="5" literal="ConstMediumNormal"/>
-            <constant name="CONST_SEMIEXPANDED" value="6" literal="ConstSemiexpanded"/>
-            <constant name="CONST_EXPANDED" value="7" literal="ConstExpanded"/>
-            <constant name="CONST_EXTRAEXPANDED" value="8" literal="ConstExtraexpanded"/>
-            <constant name="CONST_ULTRAEXPANDED" value="9" literal="ConstUltraexpanded"/>
+            <constant name="CONST_ULTRACONDENSED" value="0x01" literal="ConstUltracondensed"/>
+            <constant name="CONST_EXTRACONDENSED" value="0x02" literal="ConstExtracondensed"/>
+            <constant name="CONST_CONDENSED" value="0x03" literal="ConstCondensed"/>
+            <constant name="CONST_SEMICONDENSED" value="0x04" literal="ConstSemicondensed"/>
+            <constant name="CONST_MEDIUM_NORMAL" value="0x05" literal="ConstMediumNormal"/>
+            <constant name="CONST_SEMIEXPANDED" value="0x06" literal="ConstSemiexpanded"/>
+            <constant name="CONST_EXPANDED" value="0x07" literal="ConstExpanded"/>
+            <constant name="CONST_EXTRAEXPANDED" value="0x08" literal="ConstExtraexpanded"/>
+            <constant name="CONST_ULTRAEXPANDED" value="0x09" literal="ConstUltraexpanded"/>
         </enum>
         <enum name="FNDFtDsFlags">
-            <constant name="ITALIC" value="32768" literal="Italic"/>
-            <constant name="UNDERSCORED" value="16384" literal="Underscored"/>
-            <constant name="SOLID" value="4096" literal="Solid"/>
-            <constant name="OVERSTRUCK" value="2048" literal="Overstruck"/>
+            <constant name="ITALIC" value="0x8000" literal="Italic"/>
+            <constant name="UNDERSCORED" value="0x4000" literal="Underscored"/>
+            <constant name="SOLID" value="0x1000" literal="Solid"/>
+            <constant name="OVERSTRUCK" value="0x0800" literal="Overstruck"/>
         </enum>
         <enum name="IDDUNITBASE">
-            <constant name="CONST10INCHES" value="0" literal="Const10inches"/>
-            <constant name="CONST10CENTIMETERS" value="1" literal="Const10centimeters"/>
+            <constant name="CONST10INCHES" value="0x00" literal="Const10inches"/>
+            <constant name="CONST10CENTIMETERS" value="0x01" literal="Const10centimeters"/>
         </enum>
         <enum name="IOBObjType">
-            <constant name="CONST_PAGE_SEGMENT" value="95" literal="ConstPageSegment"/>
-            <constant name="CONST_OTHEROBJECTDATA" value="146" literal="ConstOtherobjectdata"/>
-            <constant name="CONST_GRAPHICS_GOCA" value="187" literal="ConstGraphicsGOCA"/>
-            <constant name="CONST_BAR_CODE_BCOCA" value="235" literal="ConstBarCodeBCOCA"/>
-            <constant name="CONST_IMAGE_IOCA" value="251" literal="ConstImageIOCA"/>
+            <constant name="CONST_PAGE_SEGMENT" value="0x5F" literal="ConstPageSegment"/>
+            <constant name="CONST_OTHEROBJECTDATA" value="0x92" literal="ConstOtherobjectdata"/>
+            <constant name="CONST_GRAPHICS_GOCA" value="0xBB" literal="ConstGraphicsGOCA"/>
+            <constant name="CONST_BAR_CODE_BCOCA" value="0xEB" literal="ConstBarCodeBCOCA"/>
+            <constant name="CONST_IMAGE_IOCA" value="0xFB" literal="ConstImageIOCA"/>
         </enum>
         <enum name="IOBXoaOrent">
-            <constant name="CONST0DEGREES" value="0" literal="Const0degrees"/>
-            <constant name="CONST90DEGREES" value="11520" literal="Const90degrees"/>
-            <constant name="CONST180DEGREES" value="23040" literal="Const180degrees"/>
-            <constant name="CONST270DEGREES" value="34560" literal="Const270degrees"/>
+            <constant name="CONST0DEGREES" value="0x00" literal="Const0degrees"/>
+            <constant name="CONST90DEGREES" value="0x2D00" literal="Const90degrees"/>
+            <constant name="CONST180DEGREES" value="0x5A00" literal="Const180degrees"/>
+            <constant name="CONST270DEGREES" value="0x8700" literal="Const270degrees"/>
         </enum>
         <enum name="IOBYoaOrent">
-            <constant name="CONST0DEGREES" value="0" literal="Const0degrees"/>
-            <constant name="CONST90DEGREES" value="11520" literal="Const90degrees"/>
-            <constant name="CONST180DEGREES" value="23040" literal="Const180degrees"/>
-            <constant name="CONST270DEGREES" value="34560" literal="Const270degrees"/>
+            <constant name="CONST0DEGREES" value="0x00" literal="Const0degrees"/>
+            <constant name="CONST90DEGREES" value="0x2D00" literal="Const90degrees"/>
+            <constant name="CONST180DEGREES" value="0x5A00" literal="Const180degrees"/>
+            <constant name="CONST270DEGREES" value="0x8700" literal="Const270degrees"/>
         </enum>
         <enum name="IOBRefCSys">
-            <constant name="CONST_PAGEOROVERLAYCOORDINATESYSTEM" value="1"
+            <constant name="CONST_PAGEOROVERLAYCOORDINATESYSTEM" value="0x01"
                       literal="ConstPageoroverlaycoordinatesystem"/>
         </enum>
         <enum name="IPGIPgFlgs">
-            <constant name="FORMAT" value="128" literal="Format"/>
+            <constant name="FORMAT" value="0x80" literal="Format"/>
         </enum>
         <enum name="IPOOvlyOrent">
-            <constant name="CONST0DEGREES" value="0" literal="Const0degrees"/>
-            <constant name="CONST90DEGREES" value="11520" literal="Const90degrees"/>
-            <constant name="CONST180DEGREES" value="23040" literal="Const180degrees"/>
-            <constant name="CONST270DEGREES" value="34560" literal="Const270degrees"/>
+            <constant name="CONST0DEGREES" value="0x00" literal="Const0degrees"/>
+            <constant name="CONST90DEGREES" value="0x2D00" literal="Const90degrees"/>
+            <constant name="CONST180DEGREES" value="0x5A00" literal="Const180degrees"/>
+            <constant name="CONST270DEGREES" value="0x8700" literal="Const270degrees"/>
         </enum>
         <enum name="MDDXmBase">
-            <constant name="CONST10IN" value="0" literal="Const10in"/>
-            <constant name="CONST10CM" value="1" literal="Const10cm"/>
+            <constant name="CONST10IN" value="0x00" literal="Const10in"/>
+            <constant name="CONST10CM" value="0x01" literal="Const10cm"/>
         </enum>
         <enum name="MDDYmBase">
-            <constant name="CONST10IN" value="0" literal="Const10in"/>
-            <constant name="CONST10CM" value="1" literal="Const10cm"/>
+            <constant name="CONST10IN" value="0x00" literal="Const10in"/>
+            <constant name="CONST10CM" value="0x01" literal="Const10cm"/>
         </enum>
         <enum name="MDDMDDFlgs">
-            <constant name="CUT_SHEET_ORIENTATION" value="128" literal="CutSheetOrientation"/>
+            <constant name="CUT_SHEET_ORIENTATION" value="0x80" literal="CutSheetOrientation"/>
         </enum>
         <enum name="MFCMFCFlgs">
-            <constant name="ACTIVATE_MEDIUM_FINISH_CONTROL" value="128" literal="ActivateMediumFinishControl"/>
+            <constant name="ACTIVATE_MEDIUM_FINISH_CONTROL" value="0x80" literal="ActivateMediumFinishControl"/>
         </enum>
         <enum name="MFCMedColl">
-            <constant name="CONST_NOSHEETCOLLECTION" value="0" literal="ConstNosheetcollection"/>
-            <constant name="CONST_BEGINSHEETCOLLECTION" value="1" literal="ConstBeginsheetcollection"/>
-            <constant name="CONST_CONTINUESHEETCOLLECTION" value="2" literal="ConstContinuesheetcollection"/>
+            <constant name="CONST_NOSHEETCOLLECTION" value="0x00" literal="ConstNosheetcollection"/>
+            <constant name="CONST_BEGINSHEETCOLLECTION" value="0x01" literal="ConstBeginsheetcollection"/>
+            <constant name="CONST_CONTINUESHEETCOLLECTION" value="0x02" literal="ConstContinuesheetcollection"/>
         </enum>
         <enum name="MFCMFCScpe">
-            <constant name="CONST_PRINT_LEVEL" value="1" literal="ConstPrintLevel"/>
-            <constant name="CONST_DOCUMENT_LEVEL_ALL" value="2" literal="ConstDocumentLevelAll"/>
-            <constant name="CONST_DOCUMENT_LEVEL_SELECTED" value="3" literal="ConstDocumentLevelSelected"/>
-            <constant name="CONST_MEDIUM_LEVELEACH" value="4" literal="ConstMediumLeveleach"/>
-            <constant name="CONST_MEDIUM_LEVELCOLLECTION" value="5" literal="ConstMediumLevelcollection"/>
-            <constant name="CONST_RETIRED" value="6" literal="ConstRetired"/>
+            <constant name="CONST_PRINT_LEVEL" value="0x01" literal="ConstPrintLevel"/>
+            <constant name="CONST_DOCUMENT_LEVEL_ALL" value="0x02" literal="ConstDocumentLevelAll"/>
+            <constant name="CONST_DOCUMENT_LEVEL_SELECTED" value="0x03" literal="ConstDocumentLevelSelected"/>
+            <constant name="CONST_MEDIUM_LEVELEACH" value="0x04" literal="ConstMediumLeveleach"/>
+            <constant name="CONST_MEDIUM_LEVELCOLLECTION" value="0x05" literal="ConstMediumLevelcollection"/>
+            <constant name="CONST_RETIRED" value="0x06" literal="ConstRetired"/>
         </enum>
         <enum name="MMCPARAMETER1">
-            <constant name="CONST_RESERVED" value="255" literal="ConstReserved"/>
+            <constant name="CONST_RESERVED" value="0xFF" literal="ConstReserved"/>
         </enum>
         <enum name="MMORGLength">
-            <constant name="CONST_LENGTH12" value="12" literal="ConstLength12"/>
+            <constant name="CONST_LENGTH12" value="0x0C" literal="ConstLength12"/>
         </enum>
         <enum name="MPSRGLength">
-            <constant name="CONST_LENGTH12" value="12" literal="ConstLength12"/>
+            <constant name="CONST_LENGTH12" value="0x0C" literal="ConstLength12"/>
         </enum>
         <enum name="OBPRGLength">
-            <constant name="CONST_LENGTH23" value="23" literal="ConstLength23"/>
+            <constant name="CONST_LENGTH23" value="0x17" literal="ConstLength23"/>
         </enum>
         <enum name="OBPXoaOrent">
-            <constant name="CONST0DEGREES" value="0" literal="Const0degrees"/>
-            <constant name="CONST90DEGREES" value="11520" literal="Const90degrees"/>
-            <constant name="CONST180DEGREES" value="23040" literal="Const180degrees"/>
-            <constant name="CONST270DEGREES" value="34560" literal="Const270degrees"/>
+            <constant name="CONST0DEGREES" value="0x00" literal="Const0degrees"/>
+            <constant name="CONST90DEGREES" value="0x2D00" literal="Const90degrees"/>
+            <constant name="CONST180DEGREES" value="0x5A00" literal="Const180degrees"/>
+            <constant name="CONST270DEGREES" value="0x8700" literal="Const270degrees"/>
         </enum>
         <enum name="OBPYoaOrent">
-            <constant name="CONST0DEGREES" value="0" literal="Const0degrees"/>
-            <constant name="CONST90DEGREES" value="11520" literal="Const90degrees"/>
-            <constant name="CONST180DEGREES" value="23040" literal="Const180degrees"/>
-            <constant name="CONST270DEGREES" value="34560" literal="Const270degrees"/>
+            <constant name="CONST0DEGREES" value="0x00" literal="Const0degrees"/>
+            <constant name="CONST90DEGREES" value="0x2D00" literal="Const90degrees"/>
+            <constant name="CONST180DEGREES" value="0x5A00" literal="Const180degrees"/>
+            <constant name="CONST270DEGREES" value="0x8700" literal="Const270degrees"/>
         </enum>
         <enum name="OBPXocaOrent">
-            <constant name="CONST0DEGREES" value="0" literal="Const0degrees"/>
+            <constant name="CONST0DEGREES" value="0x00" literal="Const0degrees"/>
         </enum>
         <enum name="OBPYocaOrent">
-            <constant name="CONST90DEGREES" value="11520" literal="Const90degrees"/>
+            <constant name="CONST90DEGREES" value="0x2D00" literal="Const90degrees"/>
         </enum>
         <enum name="OBPRefCSys">
-            <constant name="CONST_PAGE_OR_OVERLAY_IPS_DEFINES_ORIGIN" value="0"
+            <constant name="CONST_PAGE_OR_OVERLAY_IPS_DEFINES_ORIGIN" value="0x00"
                       literal="ConstPageOrOverlayIPSDefinesOrigin"/>
-            <constant name="CONST_PAGE_OR_OVERLAY" value="1" literal="ConstPageOrOverlay"/>
-            <constant name="CONST_RETIRED" value="5" literal="ConstRetired"/>
+            <constant name="CONST_PAGE_OR_OVERLAY" value="0x01" literal="ConstPageOrOverlay"/>
+            <constant name="CONST_RETIRED" value="0x05" literal="ConstRetired"/>
         </enum>
         <enum name="PFCPFCFlgs">
-            <constant name="RESET" value="128" literal="Reset"/>
+            <constant name="RESET" value="0x80" literal="Reset"/>
         </enum>
         <enum name="PGDXpgBase">
-            <constant name="CONST10INCHES" value="0" literal="Const10inches"/>
-            <constant name="CONST10CENTIMETERS" value="1" literal="Const10centimeters"/>
+            <constant name="CONST10INCHES" value="0x00" literal="Const10inches"/>
+            <constant name="CONST10CENTIMETERS" value="0x01" literal="Const10centimeters"/>
         </enum>
         <enum name="PGDYpgBase">
-            <constant name="CONST10INCHES" value="0" literal="Const10inches"/>
-            <constant name="CONST10CENTIMETERS" value="1" literal="Const10centimeters"/>
+            <constant name="CONST10INCHES" value="0x00" literal="Const10inches"/>
+            <constant name="CONST10CENTIMETERS" value="0x01" literal="Const10centimeters"/>
         </enum>
         <enum name="PGPConstant">
-            <constant name="CONST_RESERVED" value="1" literal="ConstReserved"/>
+            <constant name="CONST_RESERVED" value="0x01" literal="ConstReserved"/>
         </enum>
         <enum name="PTDXPBASE">
-            <constant name="CONST_TENINCHES" value="0" literal="ConstTeninches"/>
+            <constant name="CONST_TENINCHES" value="0x00" literal="ConstTeninches"/>
         </enum>
         <enum name="PTDYPBASE">
-            <constant name="CONST_TENINCHES" value="0" literal="ConstTeninches"/>
+            <constant name="CONST_TENINCHES" value="0x00" literal="ConstTeninches"/>
         </enum>
         <enum name="PTD1XPBASE">
-            <constant name="CONST_TENINCHES" value="0" literal="ConstTeninches"/>
+            <constant name="CONST_TENINCHES" value="0x00" literal="ConstTeninches"/>
         </enum>
         <enum name="PTD1YPBASE">
-            <constant name="CONST_TENINCHES" value="0" literal="ConstTeninches"/>
+            <constant name="CONST_TENINCHES" value="0x00" literal="ConstTeninches"/>
         </enum>
         <enum name="OVSBYPSIDEN">
-            <constant name="BYPASS_RELATIVE_MOVE_INLINE" value="8" literal="BypassRelativeMoveInline"/>
-            <constant name="BYPASS_ABSOLUTE_MOVE_INLINE" value="4" literal="BypassAbsoluteMoveInline"/>
-            <constant name="BYPASSSPACECHARACTERS" value="2" literal="Bypassspacecharacters"/>
-            <constant name="NO_BYPASSIN_EFFECT" value="1" literal="NoBypassinEffect"/>
+            <constant name="BYPASS_RELATIVE_MOVE_INLINE" value="0x08" literal="BypassRelativeMoveInline"/>
+            <constant name="BYPASS_ABSOLUTE_MOVE_INLINE" value="0x04" literal="BypassAbsoluteMoveInline"/>
+            <constant name="BYPASSSPACECHARACTERS" value="0x02" literal="Bypassspacecharacters"/>
+            <constant name="NO_BYPASSIN_EFFECT" value="0x01" literal="NoBypassinEffect"/>
         </enum>
         <enum name="SECCOLSPCE">
-            <constant name="CONST_RGB" value="1" literal="ConstRGB"/>
-            <constant name="CONST_CMYK" value="4" literal="ConstCMYK"/>
-            <constant name="CONST_HIGHLIGHT" value="6" literal="ConstHighlight"/>
-            <constant name="CONST_CIELAB" value="8" literal="ConstCIELAB"/>
-            <constant name="CONST_OCA" value="64" literal="ConstOCA"/>
+            <constant name="CONST_RGB" value="0x01" literal="ConstRGB"/>
+            <constant name="CONST_CMYK" value="0x04" literal="ConstCMYK"/>
+            <constant name="CONST_HIGHLIGHT" value="0x06" literal="ConstHighlight"/>
+            <constant name="CONST_CIELAB" value="0x08" literal="ConstCIELAB"/>
+            <constant name="CONST_OCA" value="0x40" literal="ConstOCA"/>
         </enum>
         <enum name="SIADIRCTION">
-            <constant name="CONST_POSITIVE_IDIRECTION" value="0" literal="ConstPositiveIdirection"/>
-            <constant name="CONST_NEGATIVE_IDIRECTION" value="1" literal="ConstNegativeIdirection"/>
+            <constant name="CONST_POSITIVE_IDIRECTION" value="0x00" literal="ConstPositiveIdirection"/>
+            <constant name="CONST_NEGATIVE_IDIRECTION" value="0x01" literal="ConstNegativeIdirection"/>
         </enum>
         <enum name="STCFRGCOLOR">
-            <constant name="CONST_DEVICEDEFAULT" value="0" literal="ConstDevicedefault"/>
-            <constant name="CONST_DEVICEDEFAULT2" value="65280" literal="ConstDevicedefault2"/>
-            <constant name="CONST_BLUE" value="1" literal="ConstBlue"/>
-            <constant name="CONST_BLUE2" value="65281" literal="ConstBlue2"/>
-            <constant name="CONST_RED" value="2" literal="ConstRed"/>
-            <constant name="CONST_RED2" value="65282" literal="ConstRed2"/>
-            <constant name="CONST_PINK_MAGENTA" value="3" literal="ConstPinkMagenta"/>
-            <constant name="CONST_PINK_MAGENTA2" value="65283" literal="ConstPinkMagenta2"/>
-            <constant name="CONST_GREEN" value="4" literal="ConstGreen"/>
-            <constant name="CONST_GREEN2" value="65284" literal="ConstGreen2"/>
-            <constant name="CONST_TURQUOISE_CYAN" value="5" literal="ConstTurquoiseCyan"/>
-            <constant name="CONST_TURQUOISE_CYAN2" value="65285" literal="ConstTurquoiseCyan2"/>
-            <constant name="CONST_YELLOW" value="6" literal="ConstYellow"/>
-            <constant name="CONST_YELLOW2" value="65286" literal="ConstYellow2"/>
-            <constant name="CONST_BLACK" value="8" literal="ConstBlack"/>
-            <constant name="CONST_BROWN" value="16" literal="ConstBrown"/>
-            <constant name="CONST_DEVICEDEFAULT3" value="65287" literal="ConstDevicedefault3"/>
-            <constant name="CONST_RESET_COLOR" value="65288" literal="ConstResetColor"/>
-            <constant name="CONST_DEFAULT_INDICATOR" value="65535" literal="ConstDefaultIndicator"/>
+            <constant name="CONST_DEVICEDEFAULT" value="0x00" literal="ConstDevicedefault"/>
+            <constant name="CONST_DEVICEDEFAULT2" value="0xFF00" literal="ConstDevicedefault2"/>
+            <constant name="CONST_BLUE" value="0x01" literal="ConstBlue"/>
+            <constant name="CONST_BLUE2" value="0xFF01" literal="ConstBlue2"/>
+            <constant name="CONST_RED" value="0x02" literal="ConstRed"/>
+            <constant name="CONST_RED2" value="0xFF02" literal="ConstRed2"/>
+            <constant name="CONST_PINK_MAGENTA" value="0x03" literal="ConstPinkMagenta"/>
+            <constant name="CONST_PINK_MAGENTA2" value="0xFF03" literal="ConstPinkMagenta2"/>
+            <constant name="CONST_GREEN" value="0x04" literal="ConstGreen"/>
+            <constant name="CONST_GREEN2" value="0xFF04" literal="ConstGreen2"/>
+            <constant name="CONST_TURQUOISE_CYAN" value="0x05" literal="ConstTurquoiseCyan"/>
+            <constant name="CONST_TURQUOISE_CYAN2" value="0xFF05" literal="ConstTurquoiseCyan2"/>
+            <constant name="CONST_YELLOW" value="0x06" literal="ConstYellow"/>
+            <constant name="CONST_YELLOW2" value="0xFF06" literal="ConstYellow2"/>
+            <constant name="CONST_BLACK" value="0x08" literal="ConstBlack"/>
+            <constant name="CONST_BROWN" value="0x10" literal="ConstBrown"/>
+            <constant name="CONST_DEVICEDEFAULT3" value="0xFF07" literal="ConstDevicedefault3"/>
+            <constant name="CONST_RESET_COLOR" value="0xFF08" literal="ConstResetColor"/>
+            <constant name="CONST_DEFAULT_INDICATOR" value="0xFFFF" literal="ConstDefaultIndicator"/>
         </enum>
         <enum name="STCPRECSION">
-            <constant name="CONST_MUSTSUPPORT" value="0" literal="ConstMustsupport"/>
-            <constant name="CONST_MAYUSEDEFAULT" value="1" literal="ConstMayusedefault"/>
+            <constant name="CONST_MUSTSUPPORT" value="0x00" literal="ConstMustsupport"/>
+            <constant name="CONST_MAYUSEDEFAULT" value="0x01" literal="ConstMayusedefault"/>
         </enum>
         <enum name="STOIORNTION">
-            <constant name="CONST0DEGREES" value="0" literal="Const0degrees"/>
-            <constant name="CONST90DEGREES" value="11520" literal="Const90degrees"/>
-            <constant name="CONST180DEGREES" value="23040" literal="Const180degrees"/>
-            <constant name="CONST270DEGREES" value="34560" literal="Const270degrees"/>
+            <constant name="CONST0DEGREES" value="0x00" literal="Const0degrees"/>
+            <constant name="CONST90DEGREES" value="0x2D00" literal="Const90degrees"/>
+            <constant name="CONST180DEGREES" value="0x5A00" literal="Const180degrees"/>
+            <constant name="CONST270DEGREES" value="0x8700" literal="Const270degrees"/>
         </enum>
         <enum name="STOBORNTION">
-            <constant name="CONST0DEGREES" value="0" literal="Const0degrees"/>
-            <constant name="CONST90DEGREES" value="11520" literal="Const90degrees"/>
-            <constant name="CONST180DEGREES" value="23040" literal="Const180degrees"/>
-            <constant name="CONST270DEGREES" value="34560" literal="Const270degrees"/>
+            <constant name="CONST0DEGREES" value="0x00" literal="Const0degrees"/>
+            <constant name="CONST90DEGREES" value="0x2D00" literal="Const90degrees"/>
+            <constant name="CONST180DEGREES" value="0x5A00" literal="Const180degrees"/>
+            <constant name="CONST270DEGREES" value="0x8700" literal="Const270degrees"/>
         </enum>
         <enum name="TBMDIRCTION">
-            <constant name="CONST_DONOTCHANGETHEBASELINE" value="0" literal="ConstDonotchangethebaseline"/>
-            <constant name="CONST_RETURNTOTHEESTABLISHEDBASELINE" value="1"
+            <constant name="CONST_DONOTCHANGETHEBASELINE" value="0x00" literal="ConstDonotchangethebaseline"/>
+            <constant name="CONST_RETURNTOTHEESTABLISHEDBASELINE" value="0x01"
                       literal="ConstReturntotheestablishedbaseline"/>
-            <constant name="CONST_AWAYFROMTHE_IAXIS" value="2" literal="ConstAwayfromtheIaxis"/>
-            <constant name="CONST_TOWARDTHE_IAXIS" value="3" literal="ConstTowardtheIaxis"/>
+            <constant name="CONST_AWAYFROMTHE_IAXIS" value="0x02" literal="ConstAwayfromtheIaxis"/>
+            <constant name="CONST_TOWARDTHE_IAXIS" value="0x03" literal="ConstTowardtheIaxis"/>
         </enum>
         <enum name="TBMPRECSION">
-            <constant name="CONST_EXACT" value="0" literal="ConstExact"/>
-            <constant name="CONST_MAYBESIMULATED" value="1" literal="ConstMaybesimulated"/>
+            <constant name="CONST_EXACT" value="0x00" literal="ConstExact"/>
+            <constant name="CONST_MAYBESIMULATED" value="0x01" literal="ConstMaybesimulated"/>
         </enum>
         <enum name="USCBYPSIDEN">
-            <constant name="BYPASS_RELATIVE_MOVE_INLINE" value="8" literal="BypassRelativeMoveInline"/>
-            <constant name="BYPASS_ABSOLUTE_MOVE_INLINE" value="4" literal="BypassAbsoluteMoveInline"/>
-            <constant name="BYPASSSPACECHARACTERS" value="2" literal="Bypassspacecharacters"/>
-            <constant name="NO_BYPASSIN_EFFECT" value="1" literal="NoBypassinEffect"/>
+            <constant name="BYPASS_RELATIVE_MOVE_INLINE" value="0x08" literal="BypassRelativeMoveInline"/>
+            <constant name="BYPASS_ABSOLUTE_MOVE_INLINE" value="0x04" literal="BypassAbsoluteMoveInline"/>
+            <constant name="BYPASSSPACECHARACTERS" value="0x02" literal="Bypassspacecharacters"/>
+            <constant name="NO_BYPASSIN_EFFECT" value="0x01" literal="NoBypassinEffect"/>
         </enum>
         <enum name="CRCResourceManagementFmtQual">
-            <constant name="CONST_OBJECT_CYCLIC_REDUNDANCY_CHECK" value="1" literal="ConstObjectCyclicRedundancyCheck"/>
+            <constant name="CONST_OBJECT_CYCLIC_REDUNDANCY_CHECK" value="0x01" literal="ConstObjectCyclicRedundancyCheck"/>
         </enum>
         <enum name="ColorSpecificationColSpce">
-            <constant name="CONST_RGB" value="1" literal="ConstRGB"/>
-            <constant name="CONST_CMYK" value="4" literal="ConstCMYK"/>
-            <constant name="CONST_HIGHLIGHT" value="6" literal="ConstHighlight"/>
-            <constant name="CONST_CIELAB" value="8" literal="ConstCIELAB"/>
-            <constant name="CONST_OCA" value="64" literal="ConstOCA"/>
+            <constant name="CONST_RGB" value="0x01" literal="ConstRGB"/>
+            <constant name="CONST_CMYK" value="0x04" literal="ConstCMYK"/>
+            <constant name="CONST_HIGHLIGHT" value="0x06" literal="ConstHighlight"/>
+            <constant name="CONST_CIELAB" value="0x08" literal="ConstCIELAB"/>
+            <constant name="CONST_OCA" value="0x40" literal="ConstOCA"/>
         </enum>
         <enum name="DataObjectFontDescriptorFontTech">
-            <constant name="CONST_TRUE_TYPE" value="32" literal="ConstTrueType"/>
+            <constant name="CONST_TRUE_TYPE" value="0x20" literal="ConstTrueType"/>
         </enum>
         <enum name="DataObjectFontDescriptorCharRot">
-            <constant name="CONST0" value="0" literal="Const0"/>
-            <constant name="CONST90" value="11520" literal="Const90"/>
-            <constant name="CONST180" value="23040" literal="Const180"/>
-            <constant name="CONST270" value="34560" literal="Const270"/>
+            <constant name="CONST0" value="0x00" literal="Const0"/>
+            <constant name="CONST90" value="0x2D00" literal="Const90"/>
+            <constant name="CONST180" value="0x5A00" literal="Const180"/>
+            <constant name="CONST270" value="0x8700" literal="Const270"/>
         </enum>
         <enum name="DataObjectFontDescriptorEncEnv">
-            <constant name="CONST_MICROSOFT" value="3" literal="ConstMicrosoft"/>
+            <constant name="CONST_MICROSOFT" value="0x03" literal="ConstMicrosoft"/>
         </enum>
         <enum name="DataObjectFontDescriptorEncID">
-            <constant name="CONST_UNICODE" value="1" literal="ConstUnicode"/>
+            <constant name="CONST_UNICODE" value="0x01" literal="ConstUnicode"/>
         </enum>
         <enum name="EncodingSchemeIDESidCP">
-            <constant name="CONST_NOT_SPECIFIED" value="0" literal="ConstNotSpecified"/>
-            <constant name="CONSTDEFAULT_SBC_SENCODING" value="256" literal="ConstdefaultSBCSencoding"/>
-            <constant name="CONSTDEFAULT_DBC_SENCODING" value="512" literal="ConstdefaultDBCSencoding"/>
-            <constant name="CONST_PC_DATA_SBCSASCI_IBASED" value="8448" literal="ConstPCDataSBCSASCIIbased"/>
-            <constant name="CONST_PC_DISPLAY_SBCSASCI_IBASED" value="12544" literal="ConstPCDisplaySBCSASCIIbased"/>
-            <constant name="CONST_EBCDIC_PRESENTATION_SBCS" value="24832" literal="ConstEBCDICPresentationSBCS"/>
-            <constant name="CONST_EBCDIC_PRESENTATION_DBCS" value="25088" literal="ConstEBCDICPresentationDBCS"/>
-            <constant name="CONST_UTF16" value="29184" literal="ConstUTF16"/>
-            <constant name="CONST_UNICODEBIGENDIAN" value="33280" literal="ConstUnicodebigendian"/>
+            <constant name="CONST_NOT_SPECIFIED" value="0x00" literal="ConstNotSpecified"/>
+            <constant name="CONSTDEFAULT_SBC_SENCODING" value="0x0100" literal="ConstdefaultSBCSencoding"/>
+            <constant name="CONSTDEFAULT_DBC_SENCODING" value="0x0200" literal="ConstdefaultDBCSencoding"/>
+            <constant name="CONST_PC_DATA_SBCSASCI_IBASED" value="0x2100" literal="ConstPCDataSBCSASCIIbased"/>
+            <constant name="CONST_PC_DISPLAY_SBCSASCI_IBASED" value="0x3100" literal="ConstPCDisplaySBCSASCIIbased"/>
+            <constant name="CONST_EBCDIC_PRESENTATION_SBCS" value="0x6100" literal="ConstEBCDICPresentationSBCS"/>
+            <constant name="CONST_EBCDIC_PRESENTATION_DBCS" value="0x6200" literal="ConstEBCDICPresentationDBCS"/>
+            <constant name="CONST_UTF16" value="0x7200" literal="ConstUTF16"/>
+            <constant name="CONST_UNICODEBIGENDIAN" value="0x8200" literal="ConstUnicodebigendian"/>
         </enum>
         <enum name="EncodingSchemeIDESidUD">
-            <constant name="CONST_UTF16BE" value="29184" literal="ConstUTF16BE"/>
-            <constant name="CONST_UTF8" value="30727" literal="ConstUTF8"/>
+            <constant name="CONST_UTF16BE" value="0x7200" literal="ConstUTF16BE"/>
+            <constant name="CONST_UTF8" value="0x7807" literal="ConstUTF8"/>
         </enum>
         <enum name="FontResolutionMetTech">
-            <constant name="CONST_FIXEDMETRIC" value="1" literal="ConstFixedmetric"/>
-            <constant name="CONST_RELATIVEMETRIC" value="2" literal="ConstRelativemetric"/>
+            <constant name="CONST_FIXEDMETRIC" value="0x01" literal="ConstFixedmetric"/>
+            <constant name="CONST_RELATIVEMETRIC" value="0x02" literal="ConstRelativemetric"/>
         </enum>
         <enum name="FontResolutionRPuBase">
-            <constant name="CONST10INCHES" value="0" literal="Const10inches"/>
+            <constant name="CONST10INCHES" value="0x00" literal="Const10inches"/>
         </enum>
         <enum name="FontResolutionRPUnits">
-            <constant name="CONST240DPI" value="2400" literal="Const240dpi"/>
-            <constant name="CONST300DPI" value="3000" literal="Const300dpi"/>
+            <constant name="CONST240DPI" value="0x0960" literal="Const240dpi"/>
+            <constant name="CONST300DPI" value="0x0BB8" literal="Const300dpi"/>
         </enum>
         <enum name="FullyQualifiedNameFQNType">
-            <constant name="CONST_REPLACE_FIRST_GID_NAME" value="1" literal="ConstReplaceFirstGIDName"/>
-            <constant name="CONST_FONT_FAMILY_NAME" value="7" literal="ConstFontFamilyName"/>
-            <constant name="CONST_FONT_TYPEFACE_NAME" value="8" literal="ConstFontTypefaceName"/>
-            <constant name="CONST_MODCA_RESOURCE_HIERARCHY_REFERENCE" value="9"
+            <constant name="CONST_REPLACE_FIRST_GID_NAME" value="0x01" literal="ConstReplaceFirstGIDName"/>
+            <constant name="CONST_FONT_FAMILY_NAME" value="0x07" literal="ConstFontFamilyName"/>
+            <constant name="CONST_FONT_TYPEFACE_NAME" value="0x08" literal="ConstFontTypefaceName"/>
+            <constant name="CONST_MODCA_RESOURCE_HIERARCHY_REFERENCE" value="0x09"
                       literal="ConstMODCAResourceHierarchyReference"/>
-            <constant name="CONST_BEGIN_RESOURCE_GROUP_REFERENCE" value="10"
+            <constant name="CONST_BEGIN_RESOURCE_GROUP_REFERENCE" value="0x0A"
                       literal="ConstBeginResourceGroupReference"/>
-            <constant name="CONST_ATTRIBUTE_GID" value="11" literal="ConstAttributeGID"/>
-            <constant name="CONST_PROCESS_ELEMENT_GID" value="12" literal="ConstProcessElementGID"/>
-            <constant name="CONST_BEGIN_PAGE_GROUP_REFERENCE" value="13" literal="ConstBeginPageGroupReference"/>
-            <constant name="CONST_MEDIA_TYPE_REFERENCE" value="17" literal="ConstMediaTypeReference"/>
-            <constant name="CONST_MEDIA_DESTINATION_REFERENCE" value="18" literal="ConstMediaDestinationReference"/>
-            <constant name="CONST_COLOR_MANAGEMENT_RESOURCE_CMR_REFERENCE" value="65"
+            <constant name="CONST_ATTRIBUTE_GID" value="0x0B" literal="ConstAttributeGID"/>
+            <constant name="CONST_PROCESS_ELEMENT_GID" value="0x0C" literal="ConstProcessElementGID"/>
+            <constant name="CONST_BEGIN_PAGE_GROUP_REFERENCE" value="0x0D" literal="ConstBeginPageGroupReference"/>
+            <constant name="CONST_MEDIA_TYPE_REFERENCE" value="0x11" literal="ConstMediaTypeReference"/>
+            <constant name="CONST_MEDIA_DESTINATION_REFERENCE" value="0x12" literal="ConstMediaDestinationReference"/>
+            <constant name="CONST_COLOR_MANAGEMENT_RESOURCE_CMR_REFERENCE" value="0x41"
                       literal="ConstColorManagementResourceCMRReference"/>
-            <constant name="CONST_DATAOBJECT_FONT_BASE_FONT_IDENTIFIER" value="110"
+            <constant name="CONST_DATAOBJECT_FONT_BASE_FONT_IDENTIFIER" value="0x6E"
                       literal="ConstDataobjectFontBaseFontIdentifier"/>
-            <constant name="CONST_DATAOBJECT_FONT_LINKED_FONT_IDENTIFIER" value="126"
+            <constant name="CONST_DATAOBJECT_FONT_LINKED_FONT_IDENTIFIER" value="0x7E"
                       literal="ConstDataobjectFontLinkedFontIdentifier"/>
-            <constant name="CONST_BEGIN_DOCUMENT_REFERENCE" value="131" literal="ConstBeginDocumentReference"/>
-            <constant name="CONST_RESOURCE_OBJECT_REFERENCE" value="132" literal="ConstResourceObjectReference"/>
-            <constant name="CONST_CODE_PAGE_NAME_REFERENCE" value="133" literal="ConstCodePageNameReference"/>
-            <constant name="CONST_FONT_CHARACTER_SET_NAME_REFERENCE" value="134"
+            <constant name="CONST_BEGIN_DOCUMENT_REFERENCE" value="0x83" literal="ConstBeginDocumentReference"/>
+            <constant name="CONST_RESOURCE_OBJECT_REFERENCE" value="0x84" literal="ConstResourceObjectReference"/>
+            <constant name="CONST_CODE_PAGE_NAME_REFERENCE" value="0x85" literal="ConstCodePageNameReference"/>
+            <constant name="CONST_FONT_CHARACTER_SET_NAME_REFERENCE" value="0x86"
                       literal="ConstFontCharacterSetNameReference"/>
-            <constant name="CONST_BEGIN_PAGE_REFERENCE" value="135" literal="ConstBeginPageReference"/>
-            <constant name="CONST_BEGIN_MEDIUM_MAP_REFERENCE" value="141" literal="ConstBeginMediumMapReference"/>
-            <constant name="CONST_CODED_FONT_NAME_REFERENCE" value="142" literal="ConstCodedFontNameReference"/>
-            <constant name="CONST_BEGIN_DOCUMENT_INDEX_REFERENCE" value="152"
+            <constant name="CONST_BEGIN_PAGE_REFERENCE" value="0x87" literal="ConstBeginPageReference"/>
+            <constant name="CONST_BEGIN_MEDIUM_MAP_REFERENCE" value="0x8D" literal="ConstBeginMediumMapReference"/>
+            <constant name="CONST_CODED_FONT_NAME_REFERENCE" value="0x8E" literal="ConstCodedFontNameReference"/>
+            <constant name="CONST_BEGIN_DOCUMENT_INDEX_REFERENCE" value="0x98"
                       literal="ConstBeginDocumentIndexReference"/>
-            <constant name="CONST_BEGIN_OVERLAY_REFERENCE" value="176" literal="ConstBeginOverlayReference"/>
-            <constant name="CONST_DATA_OBJECT_INTERNAL_RESOURCE_REFERENCE" value="190"
+            <constant name="CONST_BEGIN_OVERLAY_REFERENCE" value="0xB0" literal="ConstBeginOverlayReference"/>
+            <constant name="CONST_DATA_OBJECT_INTERNAL_RESOURCE_REFERENCE" value="0xBE"
                       literal="ConstDataObjectInternalResourceReference"/>
-            <constant name="CONST_INDEX_ELEMENT_GID" value="202" literal="ConstIndexElementGID"/>
-            <constant name="CONST_OTHER_OBJECT_DATA_REFERENCE" value="206" literal="ConstOtherObjectDataReference"/>
-            <constant name="CONST_DATA_OBJECT_EXTERNAL_RESOURCE_REFERENCE" value="222"
+            <constant name="CONST_INDEX_ELEMENT_GID" value="0xCA" literal="ConstIndexElementGID"/>
+            <constant name="CONST_OTHER_OBJECT_DATA_REFERENCE" value="0xCE" literal="ConstOtherObjectDataReference"/>
+            <constant name="CONST_DATA_OBJECT_EXTERNAL_RESOURCE_REFERENCE" value="0xDE"
                       literal="ConstDataObjectExternalResourceReference"/>
         </enum>
         <enum name="FullyQualifiedNameFQNFormat">
-            <constant name="CONST_CHARACTERSTRING" value="0" literal="ConstCharacterstring"/>
-            <constant name="CONST_OID" value="16" literal="ConstOID"/>
-            <constant name="CONST_URL" value="32" literal="ConstURL"/>
+            <constant name="CONST_CHARACTERSTRING" value="0x00" literal="ConstCharacterstring"/>
+            <constant name="CONST_OID" value="0x10" literal="ConstOID"/>
+            <constant name="CONST_URL" value="0x20" literal="ConstURL"/>
         </enum>
         <enum name="LocalDateAndTimeStampStampType">
-            <constant name="CONST_CREATION" value="0" literal="ConstCreation"/>
-            <constant name="CONST_RETIRED" value="1" literal="ConstRetired"/>
-            <constant name="CONST_REVISION" value="3" literal="ConstRevision"/>
+            <constant name="CONST_CREATION" value="0x00" literal="ConstCreation"/>
+            <constant name="CONST_RETIRED" value="0x01" literal="ConstRetired"/>
+            <constant name="CONST_REVISION" value="0x03" literal="ConstRevision"/>
         </enum>
         <enum name="MappingOptionMapValue">
-            <constant name="CONST_POSITION" value="0" literal="ConstPosition"/>
-            <constant name="CONST_POSITIONANDTRIM" value="16" literal="ConstPositionandtrim"/>
-            <constant name="CONST_SCALETOFIT" value="32" literal="ConstScaletofit"/>
-            <constant name="CONST_CENTERANDTRIM" value="48" literal="ConstCenterandtrim"/>
-            <constant name="CONST_IMAGEPOINTTOPEL" value="65" literal="ConstImagepointtopel"/>
-            <constant name="CONST_IMAGEPOINTTOPELWITHDOUBLEDOT" value="66" literal="ConstImagepointtopelwithdoubledot"/>
-            <constant name="CONST_REPLICATEANDTRIM" value="80" literal="ConstReplicateandtrim"/>
-            <constant name="CONST_SCALETOFILL" value="96" literal="ConstScaletofill"/>
+            <constant name="CONST_POSITION" value="0x00" literal="ConstPosition"/>
+            <constant name="CONST_POSITIONANDTRIM" value="0x10" literal="ConstPositionandtrim"/>
+            <constant name="CONST_SCALETOFIT" value="0x20" literal="ConstScaletofit"/>
+            <constant name="CONST_CENTERANDTRIM" value="0x30" literal="ConstCenterandtrim"/>
+            <constant name="CONST_IMAGEPOINTTOPEL" value="0x41" literal="ConstImagepointtopel"/>
+            <constant name="CONST_IMAGEPOINTTOPELWITHDOUBLEDOT" value="0x42" literal="ConstImagepointtopelwithdoubledot"/>
+            <constant name="CONST_REPLICATEANDTRIM" value="0x50" literal="ConstReplicateandtrim"/>
+            <constant name="CONST_SCALETOFILL" value="0x60" literal="ConstScaletofill"/>
         </enum>
         <enum name="MediaEjectControlReserved">
-            <constant name="CONST_ZERO" value="0" literal="ConstZero"/>
+            <constant name="CONST_ZERO" value="0x00" literal="ConstZero"/>
         </enum>
         <enum name="MediaEjectControlEjCtrl">
-            <constant name="CONST_EJECT" value="1" literal="ConstEject"/>
-            <constant name="CONST_CONDITIONALEJECTTONEXTPARTITION" value="2"
+            <constant name="CONST_EJECT" value="0x01" literal="ConstEject"/>
+            <constant name="CONST_CONDITIONALEJECTTONEXTPARTITION" value="0x02"
                       literal="ConstConditionalejecttonextpartition"/>
-            <constant name="CONST_CONDITIONALEJECTTONEXTFRONTSIDEPARTITION" value="3"
+            <constant name="CONST_CONDITIONALEJECTTONEXTFRONTSIDEPARTITION" value="0x03"
                       literal="ConstConditionalejecttonextfrontsidepartition"/>
-            <constant name="CONST_CONDITIONALEJECTTONEXTBACKSIDEPARTITION" value="4"
+            <constant name="CONST_CONDITIONALEJECTTONEXTBACKSIDEPARTITION" value="0x04"
                       literal="ConstConditionalejecttonextbacksidepartition"/>
         </enum>
         <enum name="MediumOrientationMedOrient">
-            <constant name="CONST_PORTRAIT" value="0" literal="ConstPortrait"/>
-            <constant name="CONST_LANDSCAPE" value="1" literal="ConstLandscape"/>
-            <constant name="CONST_REVERSE_PORTRAIT" value="2" literal="ConstReversePortrait"/>
-            <constant name="CONST_REVERSE_LANDSCAPE" value="3" literal="ConstReverseLandscape"/>
-            <constant name="CONST_PORTRAIT90" value="4" literal="ConstPortrait90"/>
-            <constant name="CONST_LANDSCAPE90" value="5" literal="ConstLandscape90"/>
+            <constant name="CONST_PORTRAIT" value="0x00" literal="ConstPortrait"/>
+            <constant name="CONST_LANDSCAPE" value="0x01" literal="ConstLandscape"/>
+            <constant name="CONST_REVERSE_PORTRAIT" value="0x02" literal="ConstReversePortrait"/>
+            <constant name="CONST_REVERSE_LANDSCAPE" value="0x03" literal="ConstReverseLandscape"/>
+            <constant name="CONST_PORTRAIT90" value="0x04" literal="ConstPortrait90"/>
+            <constant name="CONST_LANDSCAPE90" value="0x05" literal="ConstLandscape90"/>
         </enum>
         <enum name="MeasurementUnitsXoaBase">
-            <constant name="CONST10INCHES" value="0" literal="Const10inches"/>
-            <constant name="CONST10CENTIMETERS" value="1" literal="Const10centimeters"/>
+            <constant name="CONST10INCHES" value="0x00" literal="Const10inches"/>
+            <constant name="CONST10CENTIMETERS" value="0x01" literal="Const10centimeters"/>
         </enum>
         <enum name="MeasurementUnitsYoaBase">
-            <constant name="CONST10INCHES" value="0" literal="Const10inches"/>
-            <constant name="CONST10CENTIMETERS" value="1" literal="Const10centimeters"/>
+            <constant name="CONST10INCHES" value="0x00" literal="Const10inches"/>
+            <constant name="CONST10CENTIMETERS" value="0x01" literal="Const10centimeters"/>
         </enum>
         <enum name="MODCAInterchangeSetIStype">
-            <constant name="CONST_PRESENTATION" value="1" literal="ConstPresentation"/>
+            <constant name="CONST_PRESENTATION" value="0x01" literal="ConstPresentation"/>
         </enum>
         <enum name="MODCAInterchangeSetISid">
-            <constant name="CONST_IS1" value="2304" literal="ConstIS1"/>
-            <constant name="CONST_RETIRED" value="3072" literal="ConstRetired"/>
-            <constant name="CONST_IS3" value="3328" literal="ConstIS3"/>
+            <constant name="CONST_IS1" value="0x0900" literal="ConstIS1"/>
+            <constant name="CONST_RETIRED" value="0x0C00" literal="ConstRetired"/>
+            <constant name="CONST_IS3" value="0x0D00" literal="ConstIS3"/>
         </enum>
         <enum name="ObjectAreaSizeSizeType">
-            <constant name="CONST_OBJECT_AREA_SIZE" value="2" literal="ConstObjectAreaSize"/>
+            <constant name="CONST_OBJECT_AREA_SIZE" value="0x02" literal="ConstObjectAreaSize"/>
         </enum>
         <enum name="ObjectClassificationObjClass">
-            <constant name="CONST_TIMEINVARIANT" value="1" literal="ConstTimeinvariant"/>
-            <constant name="CONST_TIMEVARIANT" value="16" literal="ConstTimevariant"/>
-            <constant name="CONST_EXECUTABLEPROGRAM" value="32" literal="ConstExecutableprogram"/>
-            <constant name="CONST_SETUPFILE" value="48" literal="ConstSetupfile"/>
-            <constant name="CONST_SECONDARY_RESOURCEEG_COLOR_PROFILE" value="64"
+            <constant name="CONST_TIMEINVARIANT" value="0x01" literal="ConstTimeinvariant"/>
+            <constant name="CONST_TIMEVARIANT" value="0x10" literal="ConstTimevariant"/>
+            <constant name="CONST_EXECUTABLEPROGRAM" value="0x20" literal="ConstExecutableprogram"/>
+            <constant name="CONST_SETUPFILE" value="0x30" literal="ConstSetupfile"/>
+            <constant name="CONST_SECONDARY_RESOURCEEG_COLOR_PROFILE" value="0x40"
                       literal="ConstSecondaryResourceegColorProfile"/>
-            <constant name="CONST_DATAOBJECTFONT" value="65" literal="ConstDataobjectfont"/>
+            <constant name="CONST_DATAOBJECTFONT" value="0x41" literal="ConstDataobjectfont"/>
         </enum>
         <enum name="ObjectClassificationStrucFlgs">
-            <constant name="OBJECT_CONTAINER" value="32768" literal="ObjectContainer"/>
-            <constant name="OBJECT_CONTAINER2" value="16384" literal="ObjectContainer2"/>
-            <constant name="OBJECT_ENVIRONMENT_GROUP" value="8192" literal="ObjectEnvironmentGroup"/>
-            <constant name="OBJECT_ENVIRONMENT_GROUP2" value="4096" literal="ObjectEnvironmentGroup2"/>
-            <constant name="OBJECT_CONTAINER_DATA" value="2048" literal="ObjectContainerData"/>
-            <constant name="OBJECT_CONTAINER_DATA2" value="1024" literal="ObjectContainerData2"/>
+            <constant name="OBJECT_CONTAINER" value="0x8000" literal="ObjectContainer"/>
+            <constant name="OBJECT_CONTAINER2" value="0x4000" literal="ObjectContainer2"/>
+            <constant name="OBJECT_ENVIRONMENT_GROUP" value="0x2000" literal="ObjectEnvironmentGroup"/>
+            <constant name="OBJECT_ENVIRONMENT_GROUP2" value="0x1000" literal="ObjectEnvironmentGroup2"/>
+            <constant name="OBJECT_CONTAINER_DATA" value="0x0800" literal="ObjectContainerData"/>
+            <constant name="OBJECT_CONTAINER_DATA2" value="0x0400" literal="ObjectContainerData2"/>
         </enum>
         <enum name="ObjectFunctionSetSpecificationObjType">
-            <constant name="CONST_PRESENTATION_TEXT" value="2" literal="ConstPresentationText"/>
-            <constant name="CONST_GRAPHICS" value="3" literal="ConstGraphics"/>
-            <constant name="CONST_BAR_CODE" value="5" literal="ConstBarCode"/>
-            <constant name="CONST_IMAGE" value="6" literal="ConstImage"/>
+            <constant name="CONST_PRESENTATION_TEXT" value="0x02" literal="ConstPresentationText"/>
+            <constant name="CONST_GRAPHICS" value="0x03" literal="ConstGraphics"/>
+            <constant name="CONST_BAR_CODE" value="0x05" literal="ConstBarCode"/>
+            <constant name="CONST_IMAGE" value="0x06" literal="ConstImage"/>
         </enum>
         <enum name="ObjectFunctionSetSpecificationArchVrsn">
-            <constant name="CONST_VERSION0" value="0" literal="ConstVersion0"/>
+            <constant name="CONST_VERSION0" value="0x00" literal="ConstVersion0"/>
         </enum>
         <enum name="ObjectFunctionSetSpecificationDCAFnSet">
-            <constant name="CONST_FUNCTION_SET8000" value="32768" literal="ConstFunctionSet8000"/>
+            <constant name="CONST_FUNCTION_SET8000" value="0x8000" literal="ConstFunctionSet8000"/>
         </enum>
         <enum name="ObjectFunctionSetSpecificationOCAFnSet">
-            <constant name="CONST_PT1BCD1" value="0" literal="ConstPT1BCD1"/>
-            <constant name="CONST_GRS2PT2" value="16384" literal="ConstGRS2PT2"/>
-            <constant name="CONST_FS10" value="32768" literal="ConstFS10"/>
+            <constant name="CONST_PT1BCD1" value="0x00" literal="ConstPT1BCD1"/>
+            <constant name="CONST_GRS2PT2" value="0x4000" literal="ConstGRS2PT2"/>
+            <constant name="CONST_FS10" value="0x8000" literal="ConstFS10"/>
         </enum>
         <enum name="ObjectOffsetObjTpe">
-            <constant name="CONST_DOCUMENT" value="168" literal="ConstDocument"/>
-            <constant name="CONST_PAGEORPAGINATEDOBJECT" value="175" literal="ConstPageorpaginatedobject"/>
+            <constant name="CONST_DOCUMENT" value="0xA8" literal="ConstDocument"/>
+            <constant name="CONST_PAGEORPAGINATEDOBJECT" value="0xAF" literal="ConstPageorpaginatedobject"/>
         </enum>
         <enum name="ResourceObjectTypeObjType">
-            <constant name="CONST_GOCA" value="3" literal="ConstGOCA"/>
-            <constant name="CONST_BCOCA" value="5" literal="ConstBCOCA"/>
-            <constant name="CONST_IOCA" value="6" literal="ConstIOCA"/>
-            <constant name="CONST_FONT_CHARACTER_SET" value="64" literal="ConstFontCharacterSet"/>
-            <constant name="CONST_CODE_PAGE" value="65" literal="ConstCodePage"/>
-            <constant name="CONST_CODED_FONT" value="66" literal="ConstCodedFont"/>
-            <constant name="CONST_OBJECT_CONTAINER" value="146" literal="ConstObjectContainer"/>
-            <constant name="CONST_DOCUMENT" value="168" literal="ConstDocument"/>
-            <constant name="CONST_PAGE_SEGMENT" value="251" literal="ConstPageSegment"/>
-            <constant name="CONST_OVERLAY" value="252" literal="ConstOverlay"/>
-            <constant name="CONST_PAGEDEF" value="253" literal="ConstPagedef"/>
-            <constant name="CONST_FORM_MAP" value="254" literal="ConstFormMap"/>
+            <constant name="CONST_GOCA" value="0x03" literal="ConstGOCA"/>
+            <constant name="CONST_BCOCA" value="0x05" literal="ConstBCOCA"/>
+            <constant name="CONST_IOCA" value="0x06" literal="ConstIOCA"/>
+            <constant name="CONST_FONT_CHARACTER_SET" value="0x40" literal="ConstFontCharacterSet"/>
+            <constant name="CONST_CODE_PAGE" value="0x41" literal="ConstCodePage"/>
+            <constant name="CONST_CODED_FONT" value="0x42" literal="ConstCodedFont"/>
+            <constant name="CONST_OBJECT_CONTAINER" value="0x92" literal="ConstObjectContainer"/>
+            <constant name="CONST_DOCUMENT" value="0xA8" literal="ConstDocument"/>
+            <constant name="CONST_PAGE_SEGMENT" value="0xFB" literal="ConstPageSegment"/>
+            <constant name="CONST_OVERLAY" value="0xFC" literal="ConstOverlay"/>
+            <constant name="CONST_PAGEDEF" value="0xFD" literal="ConstPagedef"/>
+            <constant name="CONST_FORM_MAP" value="0xFE" literal="ConstFormMap"/>
         </enum>
         <enum name="PresentationControlPRSFlg">
-            <constant name="OBJECTVIEWCONTROL" value="128" literal="Objectviewcontrol"/>
-            <constant name="OBJECTINDEXINGCONTROL" value="64" literal="Objectindexingcontrol"/>
+            <constant name="OBJECTVIEWCONTROL" value="0x80" literal="Objectviewcontrol"/>
+            <constant name="OBJECTINDEXINGCONTROL" value="0x40" literal="Objectindexingcontrol"/>
         </enum>
         <enum name="ResourceLocalIdentifierResType">
-            <constant name="CONST_USAGE_DEPENDENT" value="0" literal="ConstUsageDependent"/>
-            <constant name="CONST_PAGE_OVERLAY" value="2" literal="ConstPageOverlay"/>
-            <constant name="CONST_CODED_FONT" value="5" literal="ConstCodedFont"/>
+            <constant name="CONST_USAGE_DEPENDENT" value="0x00" literal="ConstUsageDependent"/>
+            <constant name="CONST_PAGE_OVERLAY" value="0x02" literal="ConstPageOverlay"/>
+            <constant name="CONST_CODED_FONT" value="0x05" literal="ConstCodedFont"/>
         </enum>
         <enum name="TextOrientationIAxis">
-            <constant name="CONST0DEGREES" value="0" literal="Const0degrees"/>
-            <constant name="CONST90DEGREES" value="11520" literal="Const90degrees"/>
-            <constant name="CONST180DEGREES" value="23040" literal="Const180degrees"/>
-            <constant name="CONST270DEGREES" value="34560" literal="Const270degrees"/>
+            <constant name="CONST0DEGREES" value="0x00" literal="Const0degrees"/>
+            <constant name="CONST90DEGREES" value="0x2D00" literal="Const90degrees"/>
+            <constant name="CONST180DEGREES" value="0x5A00" literal="Const180degrees"/>
+            <constant name="CONST270DEGREES" value="0x8700" literal="Const270degrees"/>
         </enum>
         <enum name="TextOrientationBAxis">
-            <constant name="CONST0DEGREES" value="0" literal="Const0degrees"/>
-            <constant name="CONST90DEGREES" value="11520" literal="Const90degrees"/>
-            <constant name="CONST180DEGREES" value="23040" literal="Const180degrees"/>
-            <constant name="CONST270DEGREES" value="34560" literal="Const270degrees"/>
+            <constant name="CONST0DEGREES" value="0x00" literal="Const0degrees"/>
+            <constant name="CONST90DEGREES" value="0x2D00" literal="Const90degrees"/>
+            <constant name="CONST180DEGREES" value="0x5A00" literal="Const180degrees"/>
+            <constant name="CONST270DEGREES" value="0x8700" literal="Const270degrees"/>
         </enum>
         <enum name="FontDescriptorSpecificationFtWtClass">
-            <constant name="CONST_NOTSPECIFIED" value="0" literal="ConstNotspecified"/>
-            <constant name="CONST_ULTRALIGHT" value="1" literal="ConstUltralight"/>
-            <constant name="CONST_EXTRALIGHT" value="2" literal="ConstExtralight"/>
-            <constant name="CONST_LIGHT" value="3" literal="ConstLight"/>
-            <constant name="CONST_SEMILIGHT" value="4" literal="ConstSemilight"/>
-            <constant name="CONST_MEDIUM_NORMAL" value="5" literal="ConstMediumNormal"/>
-            <constant name="CONST_SEMIBOLD" value="6" literal="ConstSemibold"/>
-            <constant name="CONST_BOLD" value="7" literal="ConstBold"/>
-            <constant name="CONST_EXTRABOLD" value="8" literal="ConstExtrabold"/>
-            <constant name="CONST_ULTRABOLD" value="9" literal="ConstUltrabold"/>
+            <constant name="CONST_NOTSPECIFIED" value="0x00" literal="ConstNotspecified"/>
+            <constant name="CONST_ULTRALIGHT" value="0x01" literal="ConstUltralight"/>
+            <constant name="CONST_EXTRALIGHT" value="0x02" literal="ConstExtralight"/>
+            <constant name="CONST_LIGHT" value="0x03" literal="ConstLight"/>
+            <constant name="CONST_SEMILIGHT" value="0x04" literal="ConstSemilight"/>
+            <constant name="CONST_MEDIUM_NORMAL" value="0x05" literal="ConstMediumNormal"/>
+            <constant name="CONST_SEMIBOLD" value="0x06" literal="ConstSemibold"/>
+            <constant name="CONST_BOLD" value="0x07" literal="ConstBold"/>
+            <constant name="CONST_EXTRABOLD" value="0x08" literal="ConstExtrabold"/>
+            <constant name="CONST_ULTRABOLD" value="0x09" literal="ConstUltrabold"/>
         </enum>
         <enum name="FontDescriptorSpecificationFtWdClass">
-            <constant name="CONST_NOTSPECIFIED" value="0" literal="ConstNotspecified"/>
-            <constant name="CONST_ULTRACONDENSED" value="1" literal="ConstUltracondensed"/>
-            <constant name="CONST_EXTRACONDENSED" value="2" literal="ConstExtracondensed"/>
-            <constant name="CONST_CONDENSED" value="3" literal="ConstCondensed"/>
-            <constant name="CONST_SEMICONDENSED" value="4" literal="ConstSemicondensed"/>
-            <constant name="CONST_MEDIUM_NORMAL" value="5" literal="ConstMediumNormal"/>
-            <constant name="CONST_SEMIEXPANDED" value="6" literal="ConstSemiexpanded"/>
-            <constant name="CONST_EXPANDED" value="7" literal="ConstExpanded"/>
-            <constant name="CONST_EXTRAEXPANDED" value="8" literal="ConstExtraexpanded"/>
-            <constant name="CONST_ULTRAEXPANDED" value="9" literal="ConstUltraexpanded"/>
+            <constant name="CONST_NOTSPECIFIED" value="0x00" literal="ConstNotspecified"/>
+            <constant name="CONST_ULTRACONDENSED" value="0x01" literal="ConstUltracondensed"/>
+            <constant name="CONST_EXTRACONDENSED" value="0x02" literal="ConstExtracondensed"/>
+            <constant name="CONST_CONDENSED" value="0x03" literal="ConstCondensed"/>
+            <constant name="CONST_SEMICONDENSED" value="0x04" literal="ConstSemicondensed"/>
+            <constant name="CONST_MEDIUM_NORMAL" value="0x05" literal="ConstMediumNormal"/>
+            <constant name="CONST_SEMIEXPANDED" value="0x06" literal="ConstSemiexpanded"/>
+            <constant name="CONST_EXPANDED" value="0x07" literal="ConstExpanded"/>
+            <constant name="CONST_EXTRAEXPANDED" value="0x08" literal="ConstExtraexpanded"/>
+            <constant name="CONST_ULTRAEXPANDED" value="0x09" literal="ConstUltraexpanded"/>
         </enum>
         <enum name="FontDescriptorSpecificationFtDsFlags">
-            <constant name="ITALIC" value="128" literal="Italic"/>
-            <constant name="UNDERSCORED" value="64" literal="Underscored"/>
-            <constant name="SOLID" value="16" literal="Solid"/>
-            <constant name="OVERSTRUCK" value="8" literal="Overstruck"/>
-            <constant name="PROPORTIONALLYSPACED" value="4" literal="Proportionallyspaced"/>
-            <constant name="PAIRWISEKERNED" value="2" literal="Pairwisekerned"/>
-            <constant name="PARAMETERISSPECIFIED" value="1" literal="Parameterisspecified"/>
+            <constant name="ITALIC" value="0x80" literal="Italic"/>
+            <constant name="UNDERSCORED" value="0x40" literal="Underscored"/>
+            <constant name="SOLID" value="0x10" literal="Solid"/>
+            <constant name="OVERSTRUCK" value="0x08" literal="Overstruck"/>
+            <constant name="PROPORTIONALLYSPACED" value="0x04" literal="Proportionallyspaced"/>
+            <constant name="PAIRWISEKERNED" value="0x02" literal="Pairwisekerned"/>
+            <constant name="PARAMETERISSPECIFIED" value="0x01" literal="Parameterisspecified"/>
         </enum>
         <enum name="FontDescriptorSpecificationFtUsFlags">
-            <constant name="OUTLINE_FONT" value="64" literal="OutlineFont"/>
-            <constant name="TRANSFORMABLE" value="32" literal="Transformable"/>
+            <constant name="OUTLINE_FONT" value="0x40" literal="OutlineFont"/>
+            <constant name="TRANSFORMABLE" value="0x20" literal="Transformable"/>
         </enum>
         <enum name="ImageEncodingCOMPRID">
-            <constant name="CONST_IBMMMR" value="1" literal="ConstIBMMMR"/>
-            <constant name="CONST_NO_COMPRESSION" value="3" literal="ConstNoCompression"/>
-            <constant name="CONST_RL4" value="6" literal="ConstRL4"/>
-            <constant name="CONST_ABIC" value="8" literal="ConstABIC"/>
-            <constant name="CONST_CONCATENATED_ABIC" value="10" literal="ConstConcatenatedABIC"/>
-            <constant name="CONST_OS2_COMPRESSION" value="11" literal="ConstOS2Compression"/>
-            <constant name="CONST_TIFFLZW" value="13" literal="ConstTIFFLZW"/>
-            <constant name="CONST_SOLID_FILL_RECTANGLE" value="32" literal="ConstSolidFillRectangle"/>
-            <constant name="CONST_G3MH" value="128" literal="ConstG3MH"/>
-            <constant name="CONST_G3MR" value="129" literal="ConstG3MR"/>
-            <constant name="CONST_G4MMR" value="130" literal="ConstG4MMR"/>
-            <constant name="CONST_JPEG" value="131" literal="ConstJPEG"/>
+            <constant name="CONST_IBMMMR" value="0x01" literal="ConstIBMMMR"/>
+            <constant name="CONST_NO_COMPRESSION" value="0x03" literal="ConstNoCompression"/>
+            <constant name="CONST_RL4" value="0x06" literal="ConstRL4"/>
+            <constant name="CONST_ABIC" value="0x08" literal="ConstABIC"/>
+            <constant name="CONST_CONCATENATED_ABIC" value="0x0A" literal="ConstConcatenatedABIC"/>
+            <constant name="CONST_OS2_COMPRESSION" value="0x0B" literal="ConstOS2Compression"/>
+            <constant name="CONST_TIFFLZW" value="0x0D" literal="ConstTIFFLZW"/>
+            <constant name="CONST_SOLID_FILL_RECTANGLE" value="0x20" literal="ConstSolidFillRectangle"/>
+            <constant name="CONST_G3MH" value="0x80" literal="ConstG3MH"/>
+            <constant name="CONST_G3MR" value="0x81" literal="ConstG3MR"/>
+            <constant name="CONST_G4MMR" value="0x82" literal="ConstG4MMR"/>
+            <constant name="CONST_JPEG" value="0x83" literal="ConstJPEG"/>
         </enum>
         <enum name="ImageEncodingRECID">
-            <constant name="CONST_RIDIC" value="1" literal="ConstRIDIC"/>
-            <constant name="CONST_BOTTOMTOTOP" value="3" literal="ConstBottomtotop"/>
-            <constant name="CONST_UNPADDED_RIDIC" value="4" literal="ConstUnpaddedRIDIC"/>
-            <constant name="CONST_EXTERNAL" value="254" literal="ConstExternal"/>
+            <constant name="CONST_RIDIC" value="0x01" literal="ConstRIDIC"/>
+            <constant name="CONST_BOTTOMTOTOP" value="0x03" literal="ConstBottomtotop"/>
+            <constant name="CONST_UNPADDED_RIDIC" value="0x04" literal="ConstUnpaddedRIDIC"/>
+            <constant name="CONST_EXTERNAL" value="0xFE" literal="ConstExternal"/>
         </enum>
         <enum name="ImageEncodingBITORDR">
-            <constant name="CONST_LEFTTORIGHT" value="0" literal="ConstLefttoright"/>
-            <constant name="CONST_RIGHTTOLEFT" value="1" literal="ConstRighttoleft"/>
+            <constant name="CONST_LEFTTORIGHT" value="0x00" literal="ConstLefttoright"/>
+            <constant name="CONST_RIGHTTOLEFT" value="0x01" literal="ConstRighttoleft"/>
         </enum>
         <enum name="IDEStructureFLAGS">
-            <constant name="SUBTRACTIVE" value="128" literal="Subtractive"/>
-            <constant name="GRAY_CODING" value="64" literal="GrayCoding"/>
+            <constant name="SUBTRACTIVE" value="0x80" literal="Subtractive"/>
+            <constant name="GRAY_CODING" value="0x40" literal="GrayCoding"/>
         </enum>
         <enum name="ExternalAlgorithmALGTYPE">
-            <constant name="CONST_RECORDINGALGORITHM" value="0" literal="ConstRecordingalgorithm"/>
-            <constant name="CONST_COMPRESSIONALGORITHM" value="16" literal="ConstCompressionalgorithm"/>
+            <constant name="CONST_RECORDINGALGORITHM" value="0x00" literal="ConstRecordingalgorithm"/>
+            <constant name="CONST_COMPRESSIONALGORITHM" value="0x10" literal="ConstCompressionalgorithm"/>
         </enum>
         <enum name="TileSetColorCSPACE">
-            <constant name="CONST_CMYK" value="4" literal="ConstCMYK"/>
-            <constant name="CONST_CIE_LAB" value="8" literal="ConstCIELab"/>
+            <constant name="CONST_CMYK" value="0x04" literal="ConstCMYK"/>
+            <constant name="CONST_CIE_LAB" value="0x08" literal="ConstCIELab"/>
         </enum>
         <enum name="PPORGObjType">
-            <constant name="CONST_OTHER_OBJECT_DATA" value="146" literal="ConstOtherObjectData"/>
-            <constant name="CONST_OVERLAY" value="223" literal="ConstOverlay"/>
-            <constant name="CONST_IOCA_IMAGE" value="251" literal="ConstIOCAImage"/>
+            <constant name="CONST_OTHER_OBJECT_DATA" value="0x92" literal="ConstOtherObjectData"/>
+            <constant name="CONST_OVERLAY" value="0xDF" literal="ConstOverlay"/>
+            <constant name="CONST_IOCA_IMAGE" value="0xFB" literal="ConstIOCAImage"/>
         </enum>
         <enum name="PPORGProcFlgs">
-            <constant name="DEGREE0" value="128" literal="Degree0"/>
-            <constant name="DEGREE90" value="64" literal="Degree90"/>
-            <constant name="DEGREE180" value="32" literal="Degree180"/>
-            <constant name="DEGREE270" value="16" literal="Degree270"/>
-            <constant name="PREPROCESS_ALL" value="8" literal="PreprocessAll"/>
+            <constant name="DEGREE0" value="0x80" literal="Degree0"/>
+            <constant name="DEGREE90" value="0x40" literal="Degree90"/>
+            <constant name="DEGREE180" value="0x20" literal="Degree180"/>
+            <constant name="DEGREE270" value="0x10" literal="Degree270"/>
+            <constant name="PREPROCESS_ALL" value="0x08" literal="PreprocessAll"/>
         </enum>
         <enum name="PGPRGRGLength">
-            <constant name="CONST_LENGTH10" value="10" literal="ConstLength10"/>
-            <constant name="CONST_LENGTH12" value="12" literal="ConstLength12"/>
+            <constant name="CONST_LENGTH10" value="0x0A" literal="ConstLength10"/>
+            <constant name="CONST_LENGTH12" value="0x0C" literal="ConstLength12"/>
         </enum>
         <enum name="PGPRGPGorient">
-            <constant name="CONST0DEGREES" value="0" literal="Const0degrees"/>
-            <constant name="CONST90DEGREES" value="11520" literal="Const90degrees"/>
-            <constant name="CONST180DEGREES" value="23040" literal="Const180degrees"/>
-            <constant name="CONST270DEGREES" value="34560" literal="Const270degrees"/>
+            <constant name="CONST0DEGREES" value="0x00" literal="Const0degrees"/>
+            <constant name="CONST90DEGREES" value="0x2D00" literal="Const90degrees"/>
+            <constant name="CONST180DEGREES" value="0x5A00" literal="Const180degrees"/>
+            <constant name="CONST270DEGREES" value="0x8700" literal="Const270degrees"/>
         </enum>
         <enum name="PGPRGSHside">
-            <constant name="CONST_FRONT_SIDE" value="0" literal="ConstFrontSide"/>
-            <constant name="CONST_BACK_SIDE" value="1" literal="ConstBackSide"/>
-            <constant name="CONST_PARTITION1_FRONT" value="16" literal="ConstPartition1Front"/>
-            <constant name="CONST_PARTITION1_BACK" value="17" literal="ConstPartition1Back"/>
-            <constant name="CONST_PARTITION2_FRONT" value="32" literal="ConstPartition2Front"/>
-            <constant name="CONST_PARTITION2_BACK" value="33" literal="ConstPartition2Back"/>
-            <constant name="CONST_PARTITION3_FRONT" value="48" literal="ConstPartition3Front"/>
-            <constant name="CONST_PARTITION3_BACK" value="49" literal="ConstPartition3Back"/>
-            <constant name="CONST_PARTITION4_FRONT" value="64" literal="ConstPartition4Front"/>
-            <constant name="CONST_PARTITION4_BACK" value="65" literal="ConstPartition4Back"/>
+            <constant name="CONST_FRONT_SIDE" value="0x00" literal="ConstFrontSide"/>
+            <constant name="CONST_BACK_SIDE" value="0x01" literal="ConstBackSide"/>
+            <constant name="CONST_PARTITION1_FRONT" value="0x10" literal="ConstPartition1Front"/>
+            <constant name="CONST_PARTITION1_BACK" value="0x11" literal="ConstPartition1Back"/>
+            <constant name="CONST_PARTITION2_FRONT" value="0x20" literal="ConstPartition2Front"/>
+            <constant name="CONST_PARTITION2_BACK" value="0x21" literal="ConstPartition2Back"/>
+            <constant name="CONST_PARTITION3_FRONT" value="0x30" literal="ConstPartition3Front"/>
+            <constant name="CONST_PARTITION3_BACK" value="0x31" literal="ConstPartition3Back"/>
+            <constant name="CONST_PARTITION4_FRONT" value="0x40" literal="ConstPartition4Front"/>
+            <constant name="CONST_PARTITION4_BACK" value="0x41" literal="ConstPartition4Back"/>
         </enum>
         <enum name="PGPRGPgFlgs">
-            <constant name="VARIABLE_PAGE_DATA" value="128" literal="VariablePageData"/>
-            <constant name="PMC_OVERLAYS" value="64" literal="PMCOverlays"/>
-            <constant name="PMC_OVERLAY_POSITION" value="32" literal="PMCOverlayPosition"/>
-            <constant name="PAGE_VIEW_CONTROL" value="16" literal="PageViewControl"/>
+            <constant name="VARIABLE_PAGE_DATA" value="0x80" literal="VariablePageData"/>
+            <constant name="PMC_OVERLAYS" value="0x40" literal="PMCOverlays"/>
+            <constant name="PMC_OVERLAY_POSITION" value="0x20" literal="PMCOverlayPosition"/>
+            <constant name="PAGE_VIEW_CONTROL" value="0x10" literal="PageViewControl"/>
         </enum>
         <enum name="MMCRGkey">
-            <constant name="CONST_HORIZONTALPRINTADJUSTMENT" value="14" literal="ConstHorizontalprintadjustment"/>
-            <constant name="CONST_MEDIASELECTORHIGH" value="144" literal="ConstMediaselectorhigh"/>
-            <constant name="CONST_MEDIASELECTORLOW" value="145" literal="ConstMediaselectorlow"/>
-            <constant name="CONST_FIXEDMEDIUMINFORMATION" value="160" literal="ConstFixedmediuminformation"/>
-            <constant name="CONST_FIXEDPERFORATIONCUT" value="161" literal="ConstFixedperforationcut"/>
-            <constant name="CONST_FIXEDSEPARATIONCUT" value="162" literal="ConstFixedseparationcut"/>
-            <constant name="CONST_PRESENTATIONSUBSYSTEMSETUP_IDHIGHORDERBYTE" value="180"
+            <constant name="CONST_HORIZONTALPRINTADJUSTMENT" value="0x0E" literal="ConstHorizontalprintadjustment"/>
+            <constant name="CONST_MEDIASELECTORHIGH" value="0x90" literal="ConstMediaselectorhigh"/>
+            <constant name="CONST_MEDIASELECTORLOW" value="0x91" literal="ConstMediaselectorlow"/>
+            <constant name="CONST_FIXEDMEDIUMINFORMATION" value="0xA0" literal="ConstFixedmediuminformation"/>
+            <constant name="CONST_FIXEDPERFORATIONCUT" value="0xA1" literal="ConstFixedperforationcut"/>
+            <constant name="CONST_FIXEDSEPARATIONCUT" value="0xA2" literal="ConstFixedseparationcut"/>
+            <constant name="CONST_PRESENTATIONSUBSYSTEMSETUP_IDHIGHORDERBYTE" value="0xB4"
                       literal="ConstPresentationsubsystemsetupIDhighorderbyte"/>
-            <constant name="CONST_PRESENTATIONSUBSYSTEMSETUP_IDLOWORDERBYTE" value="181"
+            <constant name="CONST_PRESENTATIONSUBSYSTEMSETUP_IDLOWORDERBYTE" value="0xB5"
                       literal="ConstPresentationsubsystemsetupIDloworderbyte"/>
-            <constant name="CONST_OFFSETSTACKEDGEMARKCHANGE" value="209" literal="ConstOffsetstackedgemarkchange"/>
-            <constant name="CONST_MEDIASOURCESELECTIONFORMAT" value="224" literal="ConstMediasourceselectionformat"/>
-            <constant name="CONST_MEDIASOURCESELECTOR" value="225" literal="ConstMediasourceselector"/>
-            <constant name="CONST_MEDIATYPELOCAL_IDHIGHORDERBYTE" value="232"
+            <constant name="CONST_OFFSETSTACKEDGEMARKCHANGE" value="0xD1" literal="ConstOffsetstackedgemarkchange"/>
+            <constant name="CONST_MEDIASOURCESELECTIONFORMAT" value="0xE0" literal="ConstMediasourceselectionformat"/>
+            <constant name="CONST_MEDIASOURCESELECTOR" value="0xE1" literal="ConstMediasourceselector"/>
+            <constant name="CONST_MEDIATYPELOCAL_IDHIGHORDERBYTE" value="0xE8"
                       literal="ConstMediatypelocalIDhighorderbyte"/>
-            <constant name="CONST_MEDIATYPELOCAL_IDLOWORDERBYTE" value="233"
+            <constant name="CONST_MEDIATYPELOCAL_IDLOWORDERBYTE" value="0xE9"
                       literal="ConstMediatypelocalIDloworderbyte"/>
-            <constant name="CONST_FORMSFLASH" value="241" literal="ConstFormsflash"/>
-            <constant name="CONST_MEDIUMOVERLAYLOCALIDENTIFIER" value="242"
+            <constant name="CONST_FORMSFLASH" value="0xF1" literal="ConstFormsflash"/>
+            <constant name="CONST_MEDIUMOVERLAYLOCALIDENTIFIER" value="0xF2"
                       literal="ConstMediumoverlaylocalidentifier"/>
-            <constant name="CONST_TEXTSUPPRESIONLOCALIDENTIFIER" value="243"
+            <constant name="CONST_TEXTSUPPRESIONLOCALIDENTIFIER" value="0xF3"
                       literal="ConstTextsuppresionlocalidentifier"/>
-            <constant name="CONST_DUPLEXCONTROL" value="244" literal="ConstDuplexcontrol"/>
-            <constant name="CONST_PRINTQUALITYCONTROL" value="248" literal="ConstPrintqualitycontrol"/>
-            <constant name="CONST_CONSTANTFORMSCONTROL" value="249" literal="ConstConstantformscontrol"/>
-            <constant name="CONST_NUPFORMATCONTROL" value="252" literal="ConstNUpformatcontrol"/>
+            <constant name="CONST_DUPLEXCONTROL" value="0xF4" literal="ConstDuplexcontrol"/>
+            <constant name="CONST_PRINTQUALITYCONTROL" value="0xF8" literal="ConstPrintqualitycontrol"/>
+            <constant name="CONST_CONSTANTFORMSCONTROL" value="0xF9" literal="ConstConstantformscontrol"/>
+            <constant name="CONST_NUPFORMATCONTROL" value="0xFC" literal="ConstNUpformatcontrol"/>
         </enum>
         <enum name="ExternalAlgorithmRGPADBDRY">
-            <constant name="CONST32BITBOUNDARY" value="3" literal="Const32bitboundary"/>
+            <constant name="CONST32BITBOUNDARY" value="0x03" literal="Const32bitboundary"/>
         </enum>
         <enum name="ExternalAlgorithmRGPADALMT">
-            <constant name="CONST_DATALEFTALIGNED" value="0" literal="ConstDataleftaligned"/>
+            <constant name="CONST_DATALEFTALIGNED" value="0x00" literal="ConstDataleftaligned"/>
         </enum>
         <enum name="BeginSegmentCommandLENGTH">
-            <constant name="CONST_LENGTH0_C" value="12" literal="ConstLength0C"/>
+            <constant name="CONST_LENGTH0_C" value="0x0C" literal="ConstLength0C"/>
         </enum>
         <enum name="BeginSegmentCommandFLAG2">
-            <constant name="CHAINED" value="128" literal="Chained"/>
-            <constant name="PROLOG" value="16" literal="Prolog"/>
-            <constant name="NEW_SEGMENT1" value="4" literal="NewSegment1"/>
-            <constant name="NEW_SEGMENT2" value="2" literal="NewSegment2"/>
+            <constant name="CHAINED" value="0x80" literal="Chained"/>
+            <constant name="PROLOG" value="0x10" literal="Prolog"/>
+            <constant name="NEW_SEGMENT1" value="0x04" literal="NewSegment1"/>
+            <constant name="NEW_SEGMENT2" value="0x02" literal="NewSegment2"/>
         </enum>
         <enum name="GBARFLAGS">
-            <constant name="RES1" value="128"/>
-            <constant name="BOUNDARY" value="64"/>
-            <constant name="INSIDE" value="32"/>
+            <constant name="RES1" value="0x80"/>
+            <constant name="BOUNDARY" value="0x40"/>
+            <constant name="INSIDE" value="0x20"/>
         </enum>
         <enum name="GBIMGFORMAT">
-            <constant name="CONST1TO1" value="0" literal="Const1to1"/>
+            <constant name="CONST1TO1" value="0x00" literal="Const1to1"/>
         </enum>
         <enum name="GBIMGRES">
-            <constant name="CONST_RES" value="0" literal="ConstRES"/>
+            <constant name="CONST_RES" value="0x00" literal="ConstRES"/>
         </enum>
         <enum name="GCBIMGFORMAT">
-            <constant name="CONST1TO1" value="0" literal="Const1to1"/>
+            <constant name="CONST1TO1" value="0x00" literal="Const1to1"/>
         </enum>
         <enum name="GCBIMGRES">
-            <constant name="CONST_RES" value="0" literal="ConstRES"/>
+            <constant name="CONST_RES" value="0x00" literal="ConstRES"/>
         </enum>
         <enum name="GBOXRES">
-            <constant name="CONST_RES" value="8192" literal="ConstRES"/>
+            <constant name="CONST_RES" value="0x2000" literal="ConstRES"/>
         </enum>
         <enum name="GCBOXRES">
-            <constant name="CONST_RES" value="8192" literal="ConstRES"/>
+            <constant name="CONST_RES" value="0x2000" literal="ConstRES"/>
         </enum>
         <enum name="GEPROLRES">
-            <constant name="CONST_RES" value="0" literal="ConstRES"/>
+            <constant name="CONST_RES" value="0x00" literal="ConstRES"/>
         </enum>
         <enum name="GSBMXMODE">
-            <constant name="CONST_DEFAULT" value="0" literal="ConstDefault"/>
-            <constant name="CONST_LEAVE_ALONE" value="5" literal="ConstLeaveAlone"/>
+            <constant name="CONST_DEFAULT" value="0x00" literal="ConstDefault"/>
+            <constant name="CONST_LEAVE_ALONE" value="0x05" literal="ConstLeaveAlone"/>
         </enum>
         <enum name="GSCDDIRECTION">
-            <constant name="CONST_DEFAULT" value="0" literal="ConstDefault"/>
-            <constant name="CONST_LEFT2_RIGHT" value="1" literal="ConstLeft2Right"/>
-            <constant name="CONST_TOP2_BOTTOM" value="2" literal="ConstTop2Bottom"/>
-            <constant name="CONST_RIGHT2_LEFT" value="3" literal="ConstRight2Left"/>
-            <constant name="CONST_BOTTOM2_TOP" value="4" literal="ConstBottom2Top"/>
+            <constant name="CONST_DEFAULT" value="0x00" literal="ConstDefault"/>
+            <constant name="CONST_LEFT2_RIGHT" value="0x01" literal="ConstLeft2Right"/>
+            <constant name="CONST_TOP2_BOTTOM" value="0x02" literal="ConstTop2Bottom"/>
+            <constant name="CONST_RIGHT2_LEFT" value="0x03" literal="ConstRight2Left"/>
+            <constant name="CONST_BOTTOM2_TOP" value="0x04" literal="ConstBottom2Top"/>
         </enum>
         <enum name="GSCRPREC">
-            <constant name="CONST_DEFAULT" value="0" literal="ConstDefault"/>
-            <constant name="CONST_STRING" value="1" literal="ConstString"/>
-            <constant name="CONST_CHARACTER" value="2" literal="ConstCharacter"/>
-            <constant name="CONST_STROKE" value="3" literal="ConstStroke"/>
+            <constant name="CONST_DEFAULT" value="0x00" literal="ConstDefault"/>
+            <constant name="CONST_STRING" value="0x01" literal="ConstString"/>
+            <constant name="CONST_CHARACTER" value="0x02" literal="ConstCharacter"/>
+            <constant name="CONST_STROKE" value="0x03" literal="ConstStroke"/>
         </enum>
         <enum name="GSCOLCOL">
-            <constant name="CONST_DRAWING_DEFAULT" value="0" literal="ConstDrawingDefault"/>
-            <constant name="CONST_BLUE" value="1" literal="ConstBlue"/>
-            <constant name="CONST_RED" value="2" literal="ConstRed"/>
-            <constant name="CONST_MAGENTA" value="3" literal="ConstMagenta"/>
-            <constant name="CONST_GREEN" value="4" literal="ConstGreen"/>
-            <constant name="CONST_CYAN" value="5" literal="ConstCyan"/>
-            <constant name="CONST_YELLOW" value="6" literal="ConstYellow"/>
-            <constant name="CONST_DEVICE_DEFAULT" value="7" literal="ConstDeviceDefault"/>
-            <constant name="CONST_MEDIUM" value="8" literal="ConstMedium"/>
+            <constant name="CONST_DRAWING_DEFAULT" value="0x00" literal="ConstDrawingDefault"/>
+            <constant name="CONST_BLUE" value="0x01" literal="ConstBlue"/>
+            <constant name="CONST_RED" value="0x02" literal="ConstRed"/>
+            <constant name="CONST_MAGENTA" value="0x03" literal="ConstMagenta"/>
+            <constant name="CONST_GREEN" value="0x04" literal="ConstGreen"/>
+            <constant name="CONST_CYAN" value="0x05" literal="ConstCyan"/>
+            <constant name="CONST_YELLOW" value="0x06" literal="ConstYellow"/>
+            <constant name="CONST_DEVICE_DEFAULT" value="0x07" literal="ConstDeviceDefault"/>
+            <constant name="CONST_MEDIUM" value="0x08" literal="ConstMedium"/>
         </enum>
         <enum name="GSLTLINETYPE">
-            <constant name="CONST_DRAWING_DEFAULT" value="0" literal="ConstDrawingDefault"/>
-            <constant name="CONST_DOTTED" value="1" literal="ConstDotted"/>
-            <constant name="CONST_SHORT_DASHED" value="2" literal="ConstShortDashed"/>
-            <constant name="CONST_DASH_DOTTED" value="3" literal="ConstDashDotted"/>
-            <constant name="CONST_DOUBLE_DOTTED" value="4" literal="ConstDoubleDotted"/>
-            <constant name="CONST_LONG_DASHED" value="5" literal="ConstLongDashed"/>
-            <constant name="CONST_DASH_DOUBLE_DOT" value="6" literal="ConstDashDoubleDot"/>
-            <constant name="CONST_SOLID" value="7" literal="ConstSolid"/>
-            <constant name="CONST_INVISIBLE" value="8" literal="ConstInvisible"/>
+            <constant name="CONST_DRAWING_DEFAULT" value="0x00" literal="ConstDrawingDefault"/>
+            <constant name="CONST_DOTTED" value="0x01" literal="ConstDotted"/>
+            <constant name="CONST_SHORT_DASHED" value="0x02" literal="ConstShortDashed"/>
+            <constant name="CONST_DASH_DOTTED" value="0x03" literal="ConstDashDotted"/>
+            <constant name="CONST_DOUBLE_DOTTED" value="0x04" literal="ConstDoubleDotted"/>
+            <constant name="CONST_LONG_DASHED" value="0x05" literal="ConstLongDashed"/>
+            <constant name="CONST_DASH_DOUBLE_DOT" value="0x06" literal="ConstDashDoubleDot"/>
+            <constant name="CONST_SOLID" value="0x07" literal="ConstSolid"/>
+            <constant name="CONST_INVISIBLE" value="0x08" literal="ConstInvisible"/>
         </enum>
         <enum name="GSMPPREC">
-            <constant name="CONST_DEFAULT" value="0" literal="ConstDefault"/>
-            <constant name="CONST_STRING" value="1" literal="ConstString"/>
-            <constant name="CONST_CHARACTER" value="2" literal="ConstCharacter"/>
-            <constant name="CONST_STROKE" value="3" literal="ConstStroke"/>
+            <constant name="CONST_DEFAULT" value="0x00" literal="ConstDefault"/>
+            <constant name="CONST_STRING" value="0x01" literal="ConstString"/>
+            <constant name="CONST_CHARACTER" value="0x02" literal="ConstCharacter"/>
+            <constant name="CONST_STROKE" value="0x03" literal="ConstStroke"/>
         </enum>
         <enum name="GSMTMCPT">
-            <constant name="CONST_DRAWING_DEFAULT" value="0" literal="ConstDrawingDefault"/>
-            <constant name="CONST_CROSS" value="1" literal="ConstCross"/>
-            <constant name="CONST_PLUS" value="2" literal="ConstPlus"/>
-            <constant name="CONST_DIAMOND" value="3" literal="ConstDiamond"/>
-            <constant name="CONST_SQUARE" value="4" literal="ConstSquare"/>
-            <constant name="CONST6_POINT_STAR" value="5" literal="Const6PointStar"/>
-            <constant name="CONST8_POINT_STAR" value="6" literal="Const8PointStar"/>
-            <constant name="CONST_FILLED_DIAMOND" value="7" literal="ConstFilledDiamond"/>
-            <constant name="CONST_FILLED_SQUARE" value="8" literal="ConstFilledSquare"/>
-            <constant name="CONST_DOT" value="9" literal="ConstDot"/>
-            <constant name="CONST_SMALL_CIRCLE" value="10" literal="ConstSmallCircle"/>
-            <constant name="CONST_BLANK" value="64" literal="ConstBlank"/>
+            <constant name="CONST_DRAWING_DEFAULT" value="0x00" literal="ConstDrawingDefault"/>
+            <constant name="CONST_CROSS" value="0x01" literal="ConstCross"/>
+            <constant name="CONST_PLUS" value="0x02" literal="ConstPlus"/>
+            <constant name="CONST_DIAMOND" value="0x03" literal="ConstDiamond"/>
+            <constant name="CONST_SQUARE" value="0x04" literal="ConstSquare"/>
+            <constant name="CONST6_POINT_STAR" value="0x05" literal="Const6PointStar"/>
+            <constant name="CONST8_POINT_STAR" value="0x06" literal="Const8PointStar"/>
+            <constant name="CONST_FILLED_DIAMOND" value="0x07" literal="ConstFilledDiamond"/>
+            <constant name="CONST_FILLED_SQUARE" value="0x08" literal="ConstFilledSquare"/>
+            <constant name="CONST_DOT" value="0x09" literal="ConstDot"/>
+            <constant name="CONST_SMALL_CIRCLE" value="0x0A" literal="ConstSmallCircle"/>
+            <constant name="CONST_BLANK" value="0x40" literal="ConstBlank"/>
         </enum>
         <enum name="GSMXMODE">
-            <constant name="CONST_DRAWING_DEFAULT" value="0" literal="ConstDrawingDefault"/>
-            <constant name="CONST_OVERPAINT" value="2" literal="ConstOverpaint"/>
+            <constant name="CONST_DRAWING_DEFAULT" value="0x00" literal="ConstDrawingDefault"/>
+            <constant name="CONST_OVERPAINT" value="0x02" literal="ConstOverpaint"/>
         </enum>
         <enum name="GSPSLCID">
-            <constant name="CONST_DEFAULT" value="0" literal="ConstDefault"/>
+            <constant name="CONST_DEFAULT" value="0x00" literal="ConstDefault"/>
         </enum>
         <enum name="GSPTPATT">
-            <constant name="CONST_DRAWING_DEFAULT" value="0" literal="ConstDrawingDefault"/>
-            <constant name="CONST_DOTTED1" value="1" literal="ConstDotted1"/>
-            <constant name="CONST_DOTTED2" value="2" literal="ConstDotted2"/>
-            <constant name="CONST_DOTTED3" value="3" literal="ConstDotted3"/>
-            <constant name="CONST_DOTTED4" value="4" literal="ConstDotted4"/>
-            <constant name="CONST_DOTTED5" value="5" literal="ConstDotted5"/>
-            <constant name="CONST_DOTTED6" value="6" literal="ConstDotted6"/>
-            <constant name="CONST_DOTTED7" value="7" literal="ConstDotted7"/>
-            <constant name="CONST_DOTTED8" value="8" literal="ConstDotted8"/>
-            <constant name="CONST_VERTICAL_LINES" value="9" literal="ConstVerticalLines"/>
-            <constant name="CONST_HORIZONTAL_LINES" value="10" literal="ConstHorizontalLines"/>
-            <constant name="CONST_DIAGONAL_LINES1" value="11" literal="ConstDiagonalLines1"/>
-            <constant name="CONST_DIAGONAL_LINES2" value="12" literal="ConstDiagonalLines2"/>
-            <constant name="CONST_DIAGONAL_LINES3" value="13" literal="ConstDiagonalLines3"/>
-            <constant name="CONST_DIAGONAL_LINES4" value="14" literal="ConstDiagonalLines4"/>
-            <constant name="CONST_NO_FILL" value="15" literal="ConstNoFill"/>
-            <constant name="CONST_SOLID_FILL" value="16" literal="ConstSolidFill"/>
-            <constant name="CONST_BLANK" value="64" literal="ConstBlank"/>
+            <constant name="CONST_DRAWING_DEFAULT" value="0x00" literal="ConstDrawingDefault"/>
+            <constant name="CONST_DOTTED1" value="0x01" literal="ConstDotted1"/>
+            <constant name="CONST_DOTTED2" value="0x02" literal="ConstDotted2"/>
+            <constant name="CONST_DOTTED3" value="0x03" literal="ConstDotted3"/>
+            <constant name="CONST_DOTTED4" value="0x04" literal="ConstDotted4"/>
+            <constant name="CONST_DOTTED5" value="0x05" literal="ConstDotted5"/>
+            <constant name="CONST_DOTTED6" value="0x06" literal="ConstDotted6"/>
+            <constant name="CONST_DOTTED7" value="0x07" literal="ConstDotted7"/>
+            <constant name="CONST_DOTTED8" value="0x08" literal="ConstDotted8"/>
+            <constant name="CONST_VERTICAL_LINES" value="0x09" literal="ConstVerticalLines"/>
+            <constant name="CONST_HORIZONTAL_LINES" value="0x0A" literal="ConstHorizontalLines"/>
+            <constant name="CONST_DIAGONAL_LINES1" value="0x0B" literal="ConstDiagonalLines1"/>
+            <constant name="CONST_DIAGONAL_LINES2" value="0x0C" literal="ConstDiagonalLines2"/>
+            <constant name="CONST_DIAGONAL_LINES3" value="0x0D" literal="ConstDiagonalLines3"/>
+            <constant name="CONST_DIAGONAL_LINES4" value="0x0E" literal="ConstDiagonalLines4"/>
+            <constant name="CONST_NO_FILL" value="0x0F" literal="ConstNoFill"/>
+            <constant name="CONST_SOLID_FILL" value="0x10" literal="ConstSolidFill"/>
+            <constant name="CONST_BLANK" value="0x40" literal="ConstBlank"/>
         </enum>
         <enum name="GSPCOLCOLSPCE">
-            <constant name="CONST_RGB" value="1" literal="ConstRGB"/>
-            <constant name="CONST_CMYK" value="4" literal="ConstCMYK"/>
-            <constant name="CONST_HIGHLIGHT" value="6" literal="ConstHighlight"/>
-            <constant name="CONST_CIELAB" value="8" literal="ConstCIELAB"/>
-            <constant name="CONST_OCA" value="64" literal="ConstOCA"/>
+            <constant name="CONST_RGB" value="0x01" literal="ConstRGB"/>
+            <constant name="CONST_CMYK" value="0x04" literal="ConstCMYK"/>
+            <constant name="CONST_HIGHLIGHT" value="0x06" literal="ConstHighlight"/>
+            <constant name="CONST_CIELAB" value="0x08" literal="ConstCIELAB"/>
+            <constant name="CONST_OCA" value="0x40" literal="ConstOCA"/>
         </enum>
         <enum name="GSLELINEEND">
-            <constant name="CONST_DEFAULT" value="0" literal="ConstDefault"/>
-            <constant name="CONST_FLAT" value="1" literal="ConstFlat"/>
-            <constant name="CONST_SQUARE" value="2" literal="ConstSquare"/>
-            <constant name="CONST_ROUND" value="3" literal="ConstRound"/>
+            <constant name="CONST_DEFAULT" value="0x00" literal="ConstDefault"/>
+            <constant name="CONST_FLAT" value="0x01" literal="ConstFlat"/>
+            <constant name="CONST_SQUARE" value="0x02" literal="ConstSquare"/>
+            <constant name="CONST_ROUND" value="0x03" literal="ConstRound"/>
         </enum>
         <enum name="GSLJLINEJOIN">
-            <constant name="CONST_DEFAULT" value="0" literal="ConstDefault"/>
-            <constant name="CONST_BEVEL" value="1" literal="ConstBevel"/>
-            <constant name="CONST_ROUND" value="2" literal="ConstRound"/>
-            <constant name="CONST_MITER" value="3" literal="ConstMiter"/>
+            <constant name="CONST_DEFAULT" value="0x00" literal="ConstDefault"/>
+            <constant name="CONST_BEVEL" value="0x01" literal="ConstBevel"/>
+            <constant name="CONST_ROUND" value="0x02" literal="ConstRound"/>
+            <constant name="CONST_MITER" value="0x03" literal="ConstMiter"/>
         </enum>
         <enum name="WindowSpecificationFLAGS">
-            <constant name="PPS" value="128"/>
-            <constant name="ABS" value="64"/>
-            <constant name="IMGRES" value="16"/>
-            <constant name="IMGNS" value="8"/>
+            <constant name="PPS" value="0x80"/>
+            <constant name="ABS" value="0x40"/>
+            <constant name="IMGRES" value="0x10"/>
+            <constant name="IMGNS" value="0x08"/>
         </enum>
         <enum name="WindowSpecificationRES3">
-            <constant name="CONST_RES3" value="0" literal="ConstRES3"/>
+            <constant name="CONST_RES3" value="0x00" literal="ConstRES3"/>
         </enum>
         <enum name="WindowSpecificationCFORMAT">
-            <constant name="CONST16_BIT" value="0" literal="Const16Bit"/>
+            <constant name="CONST16_BIT" value="0x00" literal="Const16Bit"/>
         </enum>
         <enum name="WindowSpecificationUBASE">
-            <constant name="CONST10_CENTIMETER" value="1" literal="Const10Centimeter"/>
-            <constant name="CONST10_INCH" value="0" literal="Const10Inch"/>
+            <constant name="CONST10_CENTIMETER" value="0x01" literal="Const10Centimeter"/>
+            <constant name="CONST10_INCH" value="0x00" literal="Const10Inch"/>
         </enum>
         <enum name="TonerSaverTSvCtrl">
-            <constant name="CONST_DEACTIVATE" value="0" literal="ConstDeactivate"/>
-            <constant name="CONST_ACTIVATE" value="1" literal="ConstActivate"/>
-            <constant name="CONST_DEFAULT" value="255" literal="ConstDefault"/>
+            <constant name="CONST_DEACTIVATE" value="0x00" literal="ConstDeactivate"/>
+            <constant name="CONST_ACTIVATE" value="0x01" literal="ConstActivate"/>
+            <constant name="CONST_DEFAULT" value="0xFF" literal="ConstDefault"/>
         </enum>
         <enum name="ColorFidelityStpCoEx">
-            <constant name="CONST_STOP" value="1" literal="ConstStop"/>
-            <constant name="CONST_DO_NOT_STOP" value="2" literal="ConstDoNotStop"/>
+            <constant name="CONST_STOP" value="0x01" literal="ConstStop"/>
+            <constant name="CONST_DO_NOT_STOP" value="0x02" literal="ConstDoNotStop"/>
         </enum>
         <enum name="ColorFidelityRepCoEx">
-            <constant name="CONST_REPORT" value="1" literal="ConstReport"/>
-            <constant name="CONST_DO_NOT_REPORT" value="2" literal="ConstDoNotReport"/>
+            <constant name="CONST_REPORT" value="0x01" literal="ConstReport"/>
+            <constant name="CONST_DO_NOT_REPORT" value="0x02" literal="ConstDoNotReport"/>
         </enum>
         <enum name="ColorFidelityColSub">
-            <constant name="CONST_ANY_SUBSTITION" value="1" literal="ConstAnySubstition"/>
+            <constant name="CONST_ANY_SUBSTITION" value="0x01" literal="ConstAnySubstition"/>
         </enum>
         <enum name="FontFidelityStpFntEx">
-            <constant name="CONST_STOP" value="1" literal="ConstStop"/>
-            <constant name="CONST_DO_NOT_STOP" value="2" literal="ConstDoNotStop"/>
+            <constant name="CONST_STOP" value="0x01" literal="ConstStop"/>
+            <constant name="CONST_DO_NOT_STOP" value="0x02" literal="ConstDoNotStop"/>
         </enum>
         <enum name="TextFidelityStpTxtEx">
-            <constant name="CONST_STOP" value="1" literal="ConstStop"/>
-            <constant name="CONST_DO_NOT_STOP" value="2" literal="ConstDoNotStop"/>
+            <constant name="CONST_STOP" value="0x01" literal="ConstStop"/>
+            <constant name="CONST_DO_NOT_STOP" value="0x02" literal="ConstDoNotStop"/>
         </enum>
         <enum name="TextFidelityRepTxtEx">
-            <constant name="CONST_REPORT" value="1" literal="ConstReport"/>
-            <constant name="CONST_DO_NOT_REPORT" value="2" literal="ConstDoNotReport"/>
+            <constant name="CONST_REPORT" value="0x01" literal="ConstReport"/>
+            <constant name="CONST_DO_NOT_REPORT" value="0x02" literal="ConstDoNotReport"/>
         </enum>
         <enum name="MediaFidelityStpMedEx">
-            <constant name="CONST_TERMINATE_AND_HOLD" value="1" literal="ConstTerminateAndHold"/>
-            <constant name="CONST_CONTINUE" value="2" literal="ConstContinue"/>
+            <constant name="CONST_TERMINATE_AND_HOLD" value="0x01" literal="ConstTerminateAndHold"/>
+            <constant name="CONST_CONTINUE" value="0x02" literal="ConstContinue"/>
         </enum>
         <enum name="FinishingFidelityStpFinEx">
-            <constant name="CONST_STOP" value="1" literal="ConstStop"/>
-            <constant name="CONST_DO_NOT_STOP" value="2" literal="ConstDoNotStop"/>
+            <constant name="CONST_STOP" value="0x01" literal="ConstStop"/>
+            <constant name="CONST_DO_NOT_STOP" value="0x02" literal="ConstDoNotStop"/>
         </enum>
         <enum name="FinishingFidelityRepFinEx">
-            <constant name="CONST_REPORT" value="1" literal="ConstReport"/>
-            <constant name="CONST_DO_NOT_REPORT" value="2" literal="ConstDoNotReport"/>
+            <constant name="CONST_REPORT" value="0x01" literal="ConstReport"/>
+            <constant name="CONST_DO_NOT_REPORT" value="0x02" literal="ConstDoNotReport"/>
         </enum>
         <enum name="CMRFidelityStpCMREx">
-            <constant name="CONST_STOP" value="1" literal="ConstStop"/>
-            <constant name="CONST_DO_NOT_STOP" value="2" literal="ConstDoNotStop"/>
+            <constant name="CONST_STOP" value="0x01" literal="ConstStop"/>
+            <constant name="CONST_DO_NOT_STOP" value="0x02" literal="ConstDoNotStop"/>
         </enum>
         <enum name="CMRFidelityRepCMREx">
-            <constant name="CONST_REPORT" value="1" literal="ConstReport"/>
-            <constant name="CONST_DO_NOT_REPORT" value="2" literal="ConstDoNotReport"/>
+            <constant name="CONST_REPORT" value="0x01" literal="ConstReport"/>
+            <constant name="CONST_DO_NOT_REPORT" value="0x02" literal="ConstDoNotReport"/>
         </enum>
         <enum name="ObjectCountSubObj">
-            <constant name="CONST_PAGE" value="175" literal="ConstPage"/>
+            <constant name="CONST_PAGE" value="0xAF" literal="ConstPage"/>
         </enum>
         <enum name="ObjectOriginIdentifierSystem">
-            <constant name="CONST_MVS" value="1" literal="ConstMVS"/>
-            <constant name="CONST_VM" value="2" literal="ConstVM"/>
-            <constant name="CONST_PCDOS" value="3" literal="ConstPCDOS"/>
-            <constant name="CONST_VSE" value="4" literal="ConstVSE"/>
+            <constant name="CONST_MVS" value="0x01" literal="ConstMVS"/>
+            <constant name="CONST_VM" value="0x02" literal="ConstVM"/>
+            <constant name="CONST_PCDOS" value="0x03" literal="ConstPCDOS"/>
+            <constant name="CONST_VSE" value="0x04" literal="ConstVSE"/>
         </enum>
         <enum name="LineDataObjectPositionMigrationTempOrient">
-            <constant name="CONST0DEGREE" value="0" literal="Const0degree"/>
-            <constant name="CONST270DEGREE" value="1" literal="Const270degree"/>
-            <constant name="CONST180DEGREE" value="2" literal="Const180degree"/>
-            <constant name="CONST90DEGREE" value="3" literal="Const90degree"/>
+            <constant name="CONST0DEGREE" value="0x00" literal="Const0degree"/>
+            <constant name="CONST270DEGREE" value="0x01" literal="Const270degree"/>
+            <constant name="CONST180DEGREE" value="0x02" literal="Const180degree"/>
+            <constant name="CONST90DEGREE" value="0x03" literal="Const90degree"/>
         </enum>
         <enum name="ColorManagementResourceDescriptorProcMode">
-            <constant name="CONST_AUDIT_CMR" value="1" literal="ConstAuditCMR"/>
-            <constant name="CONST_INSTRUCTION_CMR" value="2" literal="ConstInstructionCMR"/>
-            <constant name="CONST_LINK_CMR" value="3" literal="ConstLinkCMR"/>
+            <constant name="CONST_AUDIT_CMR" value="0x01" literal="ConstAuditCMR"/>
+            <constant name="CONST_INSTRUCTION_CMR" value="0x02" literal="ConstInstructionCMR"/>
+            <constant name="CONST_LINK_CMR" value="0x03" literal="ConstLinkCMR"/>
         </enum>
         <enum name="ColorManagementResourceDescriptorCMRScpe">
-            <constant name="CONST_DATA_OBJECT" value="1" literal="ConstDataObject"/>
-            <constant name="CONST_PAGE_OR_OVERLAY" value="2" literal="ConstPageOrOverlay"/>
-            <constant name="CONST_DOCUMENT" value="3" literal="ConstDocument"/>
-            <constant name="CONST_PRINT_FILE" value="4" literal="ConstPrintFile"/>
-            <constant name="CONST_PAGE_GROUP" value="5" literal="ConstPageGroup"/>
+            <constant name="CONST_DATA_OBJECT" value="0x01" literal="ConstDataObject"/>
+            <constant name="CONST_PAGE_OR_OVERLAY" value="0x02" literal="ConstPageOrOverlay"/>
+            <constant name="CONST_DOCUMENT" value="0x03" literal="ConstDocument"/>
+            <constant name="CONST_PRINT_FILE" value="0x04" literal="ConstPrintFile"/>
+            <constant name="CONST_PAGE_GROUP" value="0x05" literal="ConstPageGroup"/>
         </enum>
         <enum name="ImageResolutionXBase">
-            <constant name="CONST10IN" value="0" literal="Const10in"/>
-            <constant name="CONST10CM" value="1" literal="Const10cm"/>
+            <constant name="CONST10IN" value="0x00" literal="Const10in"/>
+            <constant name="CONST10CM" value="0x01" literal="Const10cm"/>
         </enum>
         <enum name="ImageResolutionYBase">
-            <constant name="CONST10IN" value="0" literal="Const10in"/>
-            <constant name="CONST10CM" value="1" literal="Const10cm"/>
+            <constant name="CONST10IN" value="0x00" literal="Const10in"/>
+            <constant name="CONST10CM" value="0x01" literal="Const10cm"/>
         </enum>
         <enum name="ObjectContainerPresentationSpaceSizePDFSize">
-            <constant name="CONST_MEDIA_BOX" value="1" literal="ConstMediaBox"/>
-            <constant name="CONST_CROP_BOX" value="2" literal="ConstCropBox"/>
-            <constant name="CONST_BLEED_BOX" value="3" literal="ConstBleedBox"/>
-            <constant name="CONST_TRIM_BOX" value="4" literal="ConstTrimBox"/>
-            <constant name="CONST_ART_BOX" value="5" literal="ConstArtBox"/>
+            <constant name="CONST_MEDIA_BOX" value="0x01" literal="ConstMediaBox"/>
+            <constant name="CONST_CROP_BOX" value="0x02" literal="ConstCropBox"/>
+            <constant name="CONST_BLEED_BOX" value="0x03" literal="ConstBleedBox"/>
+            <constant name="CONST_TRIM_BOX" value="0x04" literal="ConstTrimBox"/>
+            <constant name="CONST_ART_BOX" value="0x05" literal="ConstArtBox"/>
         </enum>
         <enum name="ExtendedResourceLocalIdentifierResType">
-            <constant name="CONST_RETIRED" value="48" literal="ConstRetired"/>
-            <constant name="CONST_MEDIA_TYPE_RESOURCE" value="64" literal="ConstMediaTypeResource"/>
-            <constant name="CONST_MEDIA_DESTINATION_RESOURCE" value="66" literal="ConstMediaDestinationResource"/>
+            <constant name="CONST_RETIRED" value="0x30" literal="ConstRetired"/>
+            <constant name="CONST_MEDIA_TYPE_RESOURCE" value="0x40" literal="ConstMediaTypeResource"/>
+            <constant name="CONST_MEDIA_DESTINATION_RESOURCE" value="0x42" literal="ConstMediaDestinationResource"/>
         </enum>
         <enum name="MetricAdjustmentUnitBase">
-            <constant name="CONST10IN" value="0" literal="Const10in"/>
+            <constant name="CONST10IN" value="0x00" literal="Const10in"/>
         </enum>
         <enum name="RenderingIntentReserved">
-            <constant name="CONST_ZERO" value="0" literal="ConstZero"/>
+            <constant name="CONST_ZERO" value="0x00" literal="ConstZero"/>
         </enum>
         <enum name="RenderingIntentIOCARI">
-            <constant name="CONST_PERCEPTUAL" value="0" literal="ConstPerceptual"/>
-            <constant name="CONST_MEDIA_RELATIVE_COLORIMETRIC" value="1" literal="ConstMediaRelativeColorimetric"/>
-            <constant name="CONST_SATURATION" value="2" literal="ConstSaturation"/>
-            <constant name="CONST_ICC_ABSOLUTE_COLORIMETRC" value="3" literal="ConstICCAbsoluteColorimetrc"/>
-            <constant name="CONST_NOT_SPECIFIED" value="255" literal="ConstNotSpecified"/>
+            <constant name="CONST_PERCEPTUAL" value="0x00" literal="ConstPerceptual"/>
+            <constant name="CONST_MEDIA_RELATIVE_COLORIMETRIC" value="0x01" literal="ConstMediaRelativeColorimetric"/>
+            <constant name="CONST_SATURATION" value="0x02" literal="ConstSaturation"/>
+            <constant name="CONST_ICC_ABSOLUTE_COLORIMETRC" value="0x03" literal="ConstICCAbsoluteColorimetrc"/>
+            <constant name="CONST_NOT_SPECIFIED" value="0xFF" literal="ConstNotSpecified"/>
         </enum>
         <enum name="RenderingIntentOCRI">
-            <constant name="CONST_PERCEPTUAL" value="0" literal="ConstPerceptual"/>
-            <constant name="CONST_MEDIA_RELATIVE_COLORIMETRIC" value="1" literal="ConstMediaRelativeColorimetric"/>
-            <constant name="CONST_SATURATION" value="2" literal="ConstSaturation"/>
-            <constant name="CONST_ICC_ABSOLUTE_COLORIMETRC" value="3" literal="ConstICCAbsoluteColorimetrc"/>
-            <constant name="CONST_NOT_SPECIFIED" value="255" literal="ConstNotSpecified"/>
+            <constant name="CONST_PERCEPTUAL" value="0x00" literal="ConstPerceptual"/>
+            <constant name="CONST_MEDIA_RELATIVE_COLORIMETRIC" value="0x01" literal="ConstMediaRelativeColorimetric"/>
+            <constant name="CONST_SATURATION" value="0x02" literal="ConstSaturation"/>
+            <constant name="CONST_ICC_ABSOLUTE_COLORIMETRC" value="0x03" literal="ConstICCAbsoluteColorimetrc"/>
+            <constant name="CONST_NOT_SPECIFIED" value="0xFF" literal="ConstNotSpecified"/>
         </enum>
         <enum name="RenderingIntentPTOCRI">
-            <constant name="CONST_PERCEPTUAL" value="0" literal="ConstPerceptual"/>
-            <constant name="CONST_MEDIA_RELATIVE_COLORIMETRIC" value="1" literal="ConstMediaRelativeColorimetric"/>
-            <constant name="CONST_SATURATION" value="2" literal="ConstSaturation"/>
-            <constant name="CONST_ICC_ABSOLUTE_COLORIMETRC" value="3" literal="ConstICCAbsoluteColorimetrc"/>
-            <constant name="CONST_NOT_SPECIFIED" value="255" literal="ConstNotSpecified"/>
+            <constant name="CONST_PERCEPTUAL" value="0x00" literal="ConstPerceptual"/>
+            <constant name="CONST_MEDIA_RELATIVE_COLORIMETRIC" value="0x01" literal="ConstMediaRelativeColorimetric"/>
+            <constant name="CONST_SATURATION" value="0x02" literal="ConstSaturation"/>
+            <constant name="CONST_ICC_ABSOLUTE_COLORIMETRC" value="0x03" literal="ConstICCAbsoluteColorimetrc"/>
+            <constant name="CONST_NOT_SPECIFIED" value="0xFF" literal="ConstNotSpecified"/>
         </enum>
         <enum name="RenderingIntentGOCARI">
-            <constant name="CONST_PERCEPTUAL" value="0" literal="ConstPerceptual"/>
-            <constant name="CONST_MEDIA_RELATIVE_COLORIMETRIC" value="1" literal="ConstMediaRelativeColorimetric"/>
-            <constant name="CONST_SATURATION" value="2" literal="ConstSaturation"/>
-            <constant name="CONST_ICC_ABSOLUTE_COLORIMETRC" value="3" literal="ConstICCAbsoluteColorimetrc"/>
-            <constant name="CONST_NOT_SPECIFIED" value="255" literal="ConstNotSpecified"/>
+            <constant name="CONST_PERCEPTUAL" value="0x00" literal="ConstPerceptual"/>
+            <constant name="CONST_MEDIA_RELATIVE_COLORIMETRIC" value="0x01" literal="ConstMediaRelativeColorimetric"/>
+            <constant name="CONST_SATURATION" value="0x02" literal="ConstSaturation"/>
+            <constant name="CONST_ICC_ABSOLUTE_COLORIMETRC" value="0x03" literal="ConstICCAbsoluteColorimetrc"/>
+            <constant name="CONST_NOT_SPECIFIED" value="0xFF" literal="ConstNotSpecified"/>
         </enum>
         <enum name="RenderingIntentReserved2">
-            <constant name="CONST_ZERO" value="0" literal="ConstZero"/>
+            <constant name="CONST_ZERO" value="0x00" literal="ConstZero"/>
         </enum>
         <enum name="FinishingOperationFOpType">
-            <constant name="CONST_CORNER_STAPLE" value="1" literal="ConstCornerStaple"/>
-            <constant name="CONST_SADDLE_STITCH_OUT" value="2" literal="ConstSaddleStitchOut"/>
-            <constant name="CONST_EDGE_STITCH" value="3" literal="ConstEdgeStitch"/>
-            <constant name="CONST_FOLD_IN" value="4" literal="ConstFoldIn"/>
-            <constant name="CONST_SEPARATION_CUT" value="5" literal="ConstSeparationCut"/>
-            <constant name="CONST_PERFORATION_CUT" value="6" literal="ConstPerforationCut"/>
-            <constant name="CONST_ZFOLD" value="7" literal="ConstZFold"/>
-            <constant name="CONST_CENTER_FOLD_IN" value="8" literal="ConstCenterFoldIn"/>
-            <constant name="CONST_TRIM_AFTER_CENTER_FOLD_OR_SADDLE_STITCH" value="9"
+            <constant name="CONST_CORNER_STAPLE" value="0x01" literal="ConstCornerStaple"/>
+            <constant name="CONST_SADDLE_STITCH_OUT" value="0x02" literal="ConstSaddleStitchOut"/>
+            <constant name="CONST_EDGE_STITCH" value="0x03" literal="ConstEdgeStitch"/>
+            <constant name="CONST_FOLD_IN" value="0x04" literal="ConstFoldIn"/>
+            <constant name="CONST_SEPARATION_CUT" value="0x05" literal="ConstSeparationCut"/>
+            <constant name="CONST_PERFORATION_CUT" value="0x06" literal="ConstPerforationCut"/>
+            <constant name="CONST_ZFOLD" value="0x07" literal="ConstZFold"/>
+            <constant name="CONST_CENTER_FOLD_IN" value="0x08" literal="ConstCenterFoldIn"/>
+            <constant name="CONST_TRIM_AFTER_CENTER_FOLD_OR_SADDLE_STITCH" value="0x09"
                       literal="ConstTrimAfterCenterFoldOrSaddleStitch"/>
-            <constant name="CONST_PUNCH" value="10" literal="ConstPunch"/>
-            <constant name="CONST_PERFECT_BIND" value="12" literal="ConstPerfectBind"/>
-            <constant name="CONST_RING_BIND" value="13" literal="ConstRingBind"/>
-            <constant name="CONST_SADDLE_STITCH_IN" value="18" literal="ConstSaddleStitchIn"/>
+            <constant name="CONST_PUNCH" value="0x0A" literal="ConstPunch"/>
+            <constant name="CONST_PERFECT_BIND" value="0x0C" literal="ConstPerfectBind"/>
+            <constant name="CONST_RING_BIND" value="0x0D" literal="ConstRingBind"/>
+            <constant name="CONST_SADDLE_STITCH_IN" value="0x12" literal="ConstSaddleStitchIn"/>
         </enum>
         <enum name="FinishingOperationRefEdge">
-            <constant name="CONST_BOTTOM_RIGHT_CORNER_BOTTOM_EDGE" value="0"
+            <constant name="CONST_BOTTOM_RIGHT_CORNER_BOTTOM_EDGE" value="0x00"
                       literal="ConstBottomRightCornerBottomEdge"/>
-            <constant name="CONST_TOP_RIGHT_CORNER_RIGHT_EDGE" value="1" literal="ConstTopRightCornerRightEdge"/>
-            <constant name="CONST_TOP_LEFT_CORNER_TOP_EDGE" value="2" literal="ConstTopLeftCornerTopEdge"/>
-            <constant name="CONST_BOTTOM_LEFT_CORNER_LEFT_EDGE" value="3" literal="ConstBottomLeftCornerLeftEdge"/>
-            <constant name="CONST_DEVICE_DEFAULT" value="255" literal="ConstDeviceDefault"/>
+            <constant name="CONST_TOP_RIGHT_CORNER_RIGHT_EDGE" value="0x01" literal="ConstTopRightCornerRightEdge"/>
+            <constant name="CONST_TOP_LEFT_CORNER_TOP_EDGE" value="0x02" literal="ConstTopLeftCornerTopEdge"/>
+            <constant name="CONST_BOTTOM_LEFT_CORNER_LEFT_EDGE" value="0x03" literal="ConstBottomLeftCornerLeftEdge"/>
+            <constant name="CONST_DEVICE_DEFAULT" value="0xFF" literal="ConstDeviceDefault"/>
         </enum>
         <enum name="DeviceAppearanceDevApp">
-            <constant name="CONST_DEVICE_DEFAULT" value="0" literal="ConstDeviceDefault"/>
-            <constant name="CONST_DEVICE_DEFAULT_MONOCHROME" value="1" literal="ConstDeviceDefaultMonochrome"/>
+            <constant name="CONST_DEVICE_DEFAULT" value="0x00" literal="ConstDeviceDefault"/>
+            <constant name="CONST_DEVICE_DEFAULT_MONOCHROME" value="0x01" literal="ConstDeviceDefaultMonochrome"/>
         </enum>
         <enum name="ResourceObjectIncludeObjType">
-            <constant name="CONST_OVERLAY" value="223" literal="ConstOverlay"/>
-            <constant name="CONST_RETIRED" value="95" literal="ConstRetired"/>
+            <constant name="CONST_OVERLAY" value="0xDF" literal="ConstOverlay"/>
+            <constant name="CONST_RETIRED" value="0x5F" literal="ConstRetired"/>
         </enum>
         <enum name="ResourceObjectIncludeObOrent">
-            <constant name="CONST0DEGREES" value="0" literal="Const0degrees"/>
-            <constant name="CONST90DEGREES" value="11520" literal="Const90degrees"/>
-            <constant name="CONST180DEGREES" value="23040" literal="Const180degrees"/>
-            <constant name="CONST270DEGREES" value="34560" literal="Const270degrees"/>
+            <constant name="CONST0DEGREES" value="0x00" literal="Const0degrees"/>
+            <constant name="CONST90DEGREES" value="0x2D00" literal="Const90degrees"/>
+            <constant name="CONST180DEGREES" value="0x5A00" literal="Const180degrees"/>
+            <constant name="CONST270DEGREES" value="0x8700" literal="Const270degrees"/>
         </enum>
         <enum name="PageOverlayConditionalProcessingPgOvType">
-            <constant name="CONST_NORMAL" value="0" literal="ConstNormal"/>
-            <constant name="CONST_ANNOTATION" value="1" literal="ConstAnnotation"/>
-            <constant name="CONST_REDACTION" value="2" literal="ConstRedaction"/>
-            <constant name="CONST_HIGHLIGHT" value="3" literal="ConstHighlight"/>
+            <constant name="CONST_NORMAL" value="0x00" literal="ConstNormal"/>
+            <constant name="CONST_ANNOTATION" value="0x01" literal="ConstAnnotation"/>
+            <constant name="CONST_REDACTION" value="0x02" literal="ConstRedaction"/>
+            <constant name="CONST_HIGHLIGHT" value="0x03" literal="ConstHighlight"/>
         </enum>
         <enum name="ResourceUsageAttributeFrequency">
-            <constant name="CONST_LOW" value="0" literal="ConstLow"/>
-            <constant name="CONST_HIGH" value="255" literal="ConstHigh"/>
+            <constant name="CONST_LOW" value="0x00" literal="ConstLow"/>
+            <constant name="CONST_HIGH" value="0xFF" literal="ConstHigh"/>
         </enum>
         <class name="BAG" extends="SF">
             <value name="AEGName" type="String" required="false" length="fixed"/>
@@ -2702,135 +2702,135 @@
             <value name="Frequency" type="Integer" required="true" length="fixed"/>
         </class>
         <enum name="SFName">
-            <constant name="BAG" value="13871305"/>
-            <constant name="BBC" value="13871339"/>
-            <constant name="BCA" value="13871223"/>
-            <constant name="BCF" value="13871242"/>
-            <constant name="BCP" value="13871239"/>
-            <constant name="BDA" value="13889259"/>
-            <constant name="BDD" value="13870827"/>
-            <constant name="BDG" value="13871300"/>
-            <constant name="BDI" value="13871271"/>
-            <constant name="BDM" value="13871306"/>
-            <constant name="BDT" value="13871272"/>
-            <constant name="BDX" value="13871331"/>
-            <constant name="BFG" value="13871301"/>
-            <constant name="BFM" value="13871309"/>
-            <constant name="BFN" value="13871241"/>
-            <constant name="BGR" value="13871291"/>
-            <constant name="BII" value="13871227"/>
-            <constant name="BIM" value="13871355"/>
-            <constant name="BMM" value="13871308"/>
-            <constant name="BMO" value="13871327"/>
-            <constant name="BNG" value="13871277"/>
-            <constant name="BOC" value="13871250"/>
-            <constant name="BOG" value="13871303"/>
-            <constant name="BPF" value="13871269"/>
-            <constant name="BPG" value="13871279"/>
-            <constant name="BPM" value="13871307"/>
-            <constant name="BPS" value="13871199"/>
-            <constant name="BPT" value="13871259"/>
-            <constant name="BRG" value="13871302"/>
-            <constant name="BRS" value="13871310"/>
-            <constant name="BSG" value="13871321"/>
-            <constant name="CAT" value="13873271"/>
-            <constant name="CDD" value="13870738"/>
-            <constant name="CFC" value="13870986"/>
-            <constant name="CFI" value="13864074"/>
-            <constant name="CPC" value="13870983"/>
-            <constant name="CPD" value="13870727"/>
-            <constant name="CPI" value="13864071"/>
-            <constant name="CTC" value="13871003"/>
-            <constant name="DXD" value="13870819"/>
-            <constant name="EAG" value="13871561"/>
-            <constant name="EBC" value="13871595"/>
-            <constant name="ECA" value="13871479"/>
-            <constant name="ECF" value="13871498"/>
-            <constant name="ECP" value="13871495"/>
-            <constant name="EDG" value="13871556"/>
-            <constant name="EDI" value="13871527"/>
-            <constant name="EDM" value="13871562"/>
-            <constant name="EDT" value="13871528"/>
-            <constant name="EDX" value="13871587"/>
-            <constant name="EFG" value="13871557"/>
-            <constant name="EFM" value="13871565"/>
-            <constant name="EFN" value="13871497"/>
-            <constant name="EGR" value="13871547"/>
-            <constant name="EII" value="13871483"/>
-            <constant name="EIM" value="13871611"/>
-            <constant name="EMM" value="13871564"/>
-            <constant name="EMO" value="13871583"/>
-            <constant name="ENG" value="13871533"/>
-            <constant name="EOC" value="13871506"/>
-            <constant name="EOG" value="13871559"/>
-            <constant name="EPF" value="13871525"/>
-            <constant name="EPG" value="13871535"/>
-            <constant name="EPM" value="13871563"/>
-            <constant name="EPS" value="13871455"/>
-            <constant name="EPT" value="13871515"/>
-            <constant name="ERG" value="13871558"/>
-            <constant name="ERS" value="13871566"/>
-            <constant name="ESG" value="13871577"/>
-            <constant name="FNC" value="13870985"/>
-            <constant name="FND" value="13870729"/>
-            <constant name="FNG" value="13889161"/>
-            <constant name="FNI" value="13864073"/>
-            <constant name="FNN" value="13872009"/>
-            <constant name="FNM" value="13869705"/>
-            <constant name="FNO" value="13872777"/>
-            <constant name="FNP" value="13872265"/>
-            <constant name="GAD" value="13889211"/>
-            <constant name="GDD" value="13870779"/>
-            <constant name="ICP" value="13872251"/>
-            <constant name="IDD" value="13870843"/>
-            <constant name="IEL" value="13873831"/>
-            <constant name="IID" value="13870715"/>
-            <constant name="IMM" value="13872076"/>
-            <constant name="IOB" value="13873091"/>
-            <constant name="IOC" value="13870971"/>
-            <constant name="IPD" value="13889275"/>
-            <constant name="IPG" value="13873071"/>
-            <constant name="IPO" value="13873112"/>
-            <constant name="IPS" value="13872991"/>
-            <constant name="IRD" value="13889147"/>
-            <constant name="LLE" value="13874320"/>
-            <constant name="LNC" value="13871847"/>
-            <constant name="LND" value="13870823"/>
-            <constant name="MBC" value="13872107"/>
-            <constant name="MCA" value="13871991"/>
-            <constant name="MCC" value="13869704"/>
-            <constant name="MCD" value="13872018"/>
-            <constant name="MCF" value="13872010"/>
-            <constant name="MCF1" value="13873546"/>
-            <constant name="MDD" value="13870728"/>
-            <constant name="MDR" value="13872067"/>
-            <constant name="MFC" value="13869192"/>
-            <constant name="MGO" value="13872059"/>
-            <constant name="MIO" value="13872123"/>
-            <constant name="MMC" value="13870984"/>
-            <constant name="MMD" value="13872077"/>
-            <constant name="MMO" value="13873631"/>
-            <constant name="MMT" value="13872008"/>
-            <constant name="MPG" value="13872047"/>
-            <constant name="MPO" value="13872088"/>
-            <constant name="MPS" value="13873503"/>
-            <constant name="MSU" value="13872106"/>
-            <constant name="NOP" value="13889262"/>
-            <constant name="OBD" value="13870699"/>
-            <constant name="OBP" value="13872235"/>
-            <constant name="OCD" value="13889170"/>
-            <constant name="PEC" value="13871016"/>
-            <constant name="PFC" value="13873800"/>
-            <constant name="PGD" value="13870767"/>
-            <constant name="PGP" value="13873583"/>
-            <constant name="PGP1" value="13872303"/>
-            <constant name="PMC" value="13871023"/>
-            <constant name="PPO" value="13872579"/>
-            <constant name="PTD" value="13873563"/>
-            <constant name="PTD1" value="13870747"/>
-            <constant name="PTX" value="13889179"/>
-            <constant name="TLE" value="13869200"/>
-            <constant name="FGD" value="13870789"/>
+            <constant name="BAG" value="0xD3A8C9"/>
+            <constant name="BBC" value="0xD3A8EB"/>
+            <constant name="BCA" value="0xD3A877"/>
+            <constant name="BCF" value="0xD3A88A"/>
+            <constant name="BCP" value="0xD3A887"/>
+            <constant name="BDA" value="0xD3EEEB"/>
+            <constant name="BDD" value="0xD3A6EB"/>
+            <constant name="BDG" value="0xD3A8C4"/>
+            <constant name="BDI" value="0xD3A8A7"/>
+            <constant name="BDM" value="0xD3A8CA"/>
+            <constant name="BDT" value="0xD3A8A8"/>
+            <constant name="BDX" value="0xD3A8E3"/>
+            <constant name="BFG" value="0xD3A8C5"/>
+            <constant name="BFM" value="0xD3A8CD"/>
+            <constant name="BFN" value="0xD3A889"/>
+            <constant name="BGR" value="0xD3A8BB"/>
+            <constant name="BII" value="0xD3A87B"/>
+            <constant name="BIM" value="0xD3A8FB"/>
+            <constant name="BMM" value="0xD3A8CC"/>
+            <constant name="BMO" value="0xD3A8DF"/>
+            <constant name="BNG" value="0xD3A8AD"/>
+            <constant name="BOC" value="0xD3A892"/>
+            <constant name="BOG" value="0xD3A8C7"/>
+            <constant name="BPF" value="0xD3A8A5"/>
+            <constant name="BPG" value="0xD3A8AF"/>
+            <constant name="BPM" value="0xD3A8CB"/>
+            <constant name="BPS" value="0xD3A85F"/>
+            <constant name="BPT" value="0xD3A89B"/>
+            <constant name="BRG" value="0xD3A8C6"/>
+            <constant name="BRS" value="0xD3A8CE"/>
+            <constant name="BSG" value="0xD3A8D9"/>
+            <constant name="CAT" value="0xD3B077"/>
+            <constant name="CDD" value="0xD3A692"/>
+            <constant name="CFC" value="0xD3A78A"/>
+            <constant name="CFI" value="0xD38C8A"/>
+            <constant name="CPC" value="0xD3A787"/>
+            <constant name="CPD" value="0xD3A687"/>
+            <constant name="CPI" value="0xD38C87"/>
+            <constant name="CTC" value="0xD3A79B"/>
+            <constant name="DXD" value="0xD3A6E3"/>
+            <constant name="EAG" value="0xD3A9C9"/>
+            <constant name="EBC" value="0xD3A9EB"/>
+            <constant name="ECA" value="0xD3A977"/>
+            <constant name="ECF" value="0xD3A98A"/>
+            <constant name="ECP" value="0xD3A987"/>
+            <constant name="EDG" value="0xD3A9C4"/>
+            <constant name="EDI" value="0xD3A9A7"/>
+            <constant name="EDM" value="0xD3A9CA"/>
+            <constant name="EDT" value="0xD3A9A8"/>
+            <constant name="EDX" value="0xD3A9E3"/>
+            <constant name="EFG" value="0xD3A9C5"/>
+            <constant name="EFM" value="0xD3A9CD"/>
+            <constant name="EFN" value="0xD3A989"/>
+            <constant name="EGR" value="0xD3A9BB"/>
+            <constant name="EII" value="0xD3A97B"/>
+            <constant name="EIM" value="0xD3A9FB"/>
+            <constant name="EMM" value="0xD3A9CC"/>
+            <constant name="EMO" value="0xD3A9DF"/>
+            <constant name="ENG" value="0xD3A9AD"/>
+            <constant name="EOC" value="0xD3A992"/>
+            <constant name="EOG" value="0xD3A9C7"/>
+            <constant name="EPF" value="0xD3A9A5"/>
+            <constant name="EPG" value="0xD3A9AF"/>
+            <constant name="EPM" value="0xD3A9CB"/>
+            <constant name="EPS" value="0xD3A95F"/>
+            <constant name="EPT" value="0xD3A99B"/>
+            <constant name="ERG" value="0xD3A9C6"/>
+            <constant name="ERS" value="0xD3A9CE"/>
+            <constant name="ESG" value="0xD3A9D9"/>
+            <constant name="FNC" value="0xD3A789"/>
+            <constant name="FND" value="0xD3A689"/>
+            <constant name="FNG" value="0xD3EE89"/>
+            <constant name="FNI" value="0xD38C89"/>
+            <constant name="FNN" value="0xD3AB89"/>
+            <constant name="FNM" value="0xD3A289"/>
+            <constant name="FNO" value="0xD3AE89"/>
+            <constant name="FNP" value="0xD3AC89"/>
+            <constant name="GAD" value="0xD3EEBB"/>
+            <constant name="GDD" value="0xD3A6BB"/>
+            <constant name="ICP" value="0xD3AC7B"/>
+            <constant name="IDD" value="0xD3A6FB"/>
+            <constant name="IEL" value="0xD3B2A7"/>
+            <constant name="IID" value="0xD3A67B"/>
+            <constant name="IMM" value="0xD3ABCC"/>
+            <constant name="IOB" value="0xD3AFC3"/>
+            <constant name="IOC" value="0xD3A77B"/>
+            <constant name="IPD" value="0xD3EEFB"/>
+            <constant name="IPG" value="0xD3AFAF"/>
+            <constant name="IPO" value="0xD3AFD8"/>
+            <constant name="IPS" value="0xD3AF5F"/>
+            <constant name="IRD" value="0xD3EE7B"/>
+            <constant name="LLE" value="0xD3B490"/>
+            <constant name="LNC" value="0xD3AAE7"/>
+            <constant name="LND" value="0xD3A6E7"/>
+            <constant name="MBC" value="0xD3ABEB"/>
+            <constant name="MCA" value="0xD3AB77"/>
+            <constant name="MCC" value="0xD3A288"/>
+            <constant name="MCD" value="0xD3AB92"/>
+            <constant name="MCF" value="0xD3AB8A"/>
+            <constant name="MCF1" value="0xD3B18A"/>
+            <constant name="MDD" value="0xD3A688"/>
+            <constant name="MDR" value="0xD3ABC3"/>
+            <constant name="MFC" value="0xD3A088"/>
+            <constant name="MGO" value="0xD3ABBB"/>
+            <constant name="MIO" value="0xD3ABFB"/>
+            <constant name="MMC" value="0xD3A788"/>
+            <constant name="MMD" value="0xD3ABCD"/>
+            <constant name="MMO" value="0xD3B1DF"/>
+            <constant name="MMT" value="0xD3AB88"/>
+            <constant name="MPG" value="0xD3ABAF"/>
+            <constant name="MPO" value="0xD3ABD8"/>
+            <constant name="MPS" value="0xD3B15F"/>
+            <constant name="MSU" value="0xD3ABEA"/>
+            <constant name="NOP" value="0xD3EEEE"/>
+            <constant name="OBD" value="0xD3A66B"/>
+            <constant name="OBP" value="0xD3AC6B"/>
+            <constant name="OCD" value="0xD3EE92"/>
+            <constant name="PEC" value="0xD3A7A8"/>
+            <constant name="PFC" value="0xD3B288"/>
+            <constant name="PGD" value="0xD3A6AF"/>
+            <constant name="PGP" value="0xD3B1AF"/>
+            <constant name="PGP1" value="0xD3ACAF"/>
+            <constant name="PMC" value="0xD3A7AF"/>
+            <constant name="PPO" value="0xD3ADC3"/>
+            <constant name="PTD" value="0xD3B19B"/>
+            <constant name="PTD1" value="0xD3A69B"/>
+            <constant name="PTX" value="0xD3EE9B"/>
+            <constant name="TLE" value="0xD3A090"/>
+            <constant name="FGD" value="0xD3A6C5"/>
         </enum>
     </package>
 </model>
