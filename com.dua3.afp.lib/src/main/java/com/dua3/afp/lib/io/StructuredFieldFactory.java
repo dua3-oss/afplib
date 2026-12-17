@@ -17,7 +17,7 @@ import java.util.Arrays;
 import java.util.Deque;
 import java.util.List;
 
-class StructuredFieldFactory extends AbstractStructuredFieldFactory {
+final class StructuredFieldFactory {
     private static final Logger LOG = LogManager.getLogger(StructuredFieldFactory.class);
 
     private static final int FNO_GROUP_LENGTH = FNCFNORGLen.CONST_FNO_SIZE_VALUE;
@@ -3854,7 +3854,95 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
         return obj;
     }
 
-    @Nullable Triplet cs(byte[] buffer, int pos, int stop, int id) {
+    private enum State {
+        READ_PREFIX_AND_CLASS, READ_LENGTH, READ_TYPE, READ_CHAINED, READ_UNCHAINED, TERMINATE
+    }
+
+    private static boolean isChained(int functionType) {
+        return (functionType & 0x01) == 1;
+    }
+
+    private static int unchain(int functionType) {
+        return functionType & 0xfe;
+    }
+
+    private void cs(List<Triplet> triplets, byte[] buffer, int start, int bufstop) {
+        int number = 0;
+        int len = 0;
+        State state = State.READ_PREFIX_AND_CLASS;
+
+        while (state != State.TERMINATE && start <= bufstop) {
+            int functionType;
+            switch (state) {
+                case READ_UNCHAINED:
+                    state = State.READ_PREFIX_AND_CLASS;
+                    break;
+                case READ_PREFIX_AND_CLASS:
+                    if (Data.toUnsignedByte(buffer[start]) != 0x2B
+                            || Data.toUnsignedByte(buffer[start + 1]) != 0xD3) {
+
+                        //rest are code points
+
+                        Triplet m = cs(buffer, start, bufstop, 0xda);
+                        number++;
+                        if (m == null) {
+                            LOG.warn("failed CS construction.");
+                        } else {
+                            m.setTripletId(0xda);
+                            m.setTripletNumber(number);
+                            m.setTripletLength(len + 1);
+                            m.setFileOffset(start);
+                            triplets.add(m);
+                        }
+                        start += buffer.length;
+
+                        state = State.TERMINATE;
+                        break;
+                    }
+                    state = State.READ_LENGTH;
+                    start += 2;
+                    break;
+                case READ_CHAINED:
+                    state = State.READ_LENGTH;
+                    break;
+                case READ_LENGTH:
+                    len = Data.toUnsignedByte(buffer[start]);
+                    state = State.READ_TYPE;
+                    len--; // don't include length byte in length because we
+                    // increment offset (so it doesn't point to length)
+                    start++;
+                    break;
+                case READ_TYPE:
+                    functionType = Data.toUnsignedByte(buffer[start]);
+                    if (isChained(functionType)) {
+                        state = State.READ_CHAINED;
+                        functionType = unchain(functionType);
+                    } else {
+                        state = State.READ_UNCHAINED;
+                    }
+                    Triplet m = cs(buffer, start, start + len - 1, functionType);
+                    if (m == null) {
+                        LOG.warn("failed CS construction.");
+                    } else {
+                        m.setTripletId(functionType);
+                        m.setTripletNumber(number);
+                        m.setTripletLength(len + 1);
+                        m.setFileOffset(start);
+                        triplets.add(m);
+                    }
+                    number++;
+                    start += len;
+                    if (start == buffer.length) {
+                        state = State.TERMINATE;
+                    }
+                    break;
+                case TERMINATE:
+                    break;
+            }
+        }
+    }
+
+    private @Nullable Triplet cs(byte[] buffer, int pos, int stop, int id) {
         switch (id) {
             case 210 -> {
                 AMB obj = new AMB();
