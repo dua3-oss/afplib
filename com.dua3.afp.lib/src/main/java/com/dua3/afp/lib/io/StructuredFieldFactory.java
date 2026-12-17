@@ -6,7 +6,6 @@ import org.jspecify.annotations.Nullable;
 import com.dua3.afp.lib.CodepageHelper;
 import com.dua3.afp.lib.Data;
 import com.dua3.afp.lib.afplib.*;
-import com.dua3.afp.lib.base.BaseFactory;
 import com.dua3.afp.lib.base.SF;
 import com.dua3.afp.lib.base.Triplet;
 import com.dua3.afp.lib.base.UNKNSF;
@@ -1601,7 +1600,7 @@ class StructuredFieldFactory extends AbstractStructuredFieldFactory {
                 sf = obj;
             }
             case null -> {
-                sf = BaseFactory.INSTANCE.createUNKNSF();
+                sf = new UNKNSF();
                 byte[] data = new byte[stop - pos + 1 + 2];
                 System.arraycopy(buffer, pos, data, 0, stop - pos + 1 + 2);
                 sf.setRawData(data);

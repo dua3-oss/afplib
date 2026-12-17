@@ -54,13 +54,6 @@ public final class ModelGenerator {
                 };
                 Files.writeString(directory.resolve(name + ".java"), source);
             }
-            if (packageName.endsWith(".base")) {
-                List<String> concreteClasses = elements(pkg)
-                        .filter(type -> type.getTagName().equals("class") && !isAbstract(type))
-                        .map(type -> type.getAttribute("name"))
-                        .toList();
-                Files.writeString(directory.resolve("BaseFactory.java"), baseFactory(packageName, concreteClasses));
-            }
         }
     }
 
@@ -315,26 +308,6 @@ public final class ModelGenerator {
                     }
                 }
                 """).toString();
-    }
-
-    private static String baseFactory(String packageName, List<String> classes) {
-        var source = header(packageName).append("""
-                
-                public final class BaseFactory {
-                    public static final BaseFactory INSTANCE = new BaseFactory();
-                
-                    private BaseFactory() {
-                    }
-                """);
-        for (String type : classes) {
-            source.append("""
-                    
-                        public %1$s create%1$s() {
-                            return new %1$s();
-                        }
-                    """.formatted(type));
-        }
-        return source.append("}\n").toString();
     }
 
     private static Field field(Element element) {
