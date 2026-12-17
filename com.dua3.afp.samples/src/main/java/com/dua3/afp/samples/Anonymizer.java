@@ -12,6 +12,7 @@ import com.dua3.afp.lib.afplib.PTX;
 import com.dua3.afp.lib.afplib.SFName;
 import com.dua3.afp.lib.afplib.TRN;
 import com.dua3.afp.lib.base.Triplet;
+import com.dua3.afp.lib.base.UNKNSF;
 import com.dua3.afp.lib.io.AfpFilter;
 import com.dua3.afp.lib.io.AfpInputStream;
 import com.dua3.afp.lib.io.AfpOutputStream;
@@ -75,8 +76,9 @@ public final class Anonymizer {
                      new BufferedOutputStream(new FileOutputStream(args[1])))) {
 
             AfpFilter.filter(in, out, (Filter) sf -> {
-                switch (sf.getId()) {
-                    case SFName.PTX_VALUE:
+                if (sf instanceof UNKNSF) return Filter.STATE.UNTOUCHED;
+                switch (SFName.valueOf(sf.getId())) {
+                    case PTX:
                         PTX ptx = (PTX) sf;
                         for (Triplet t : ptx.getCS()) {
                             if (t instanceof TRN) {

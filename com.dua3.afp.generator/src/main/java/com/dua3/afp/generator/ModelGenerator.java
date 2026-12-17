@@ -211,6 +211,9 @@ public final class ModelGenerator {
     private static String modelEnum(String packageName, Element type) {
         String name = type.getAttribute("name");
         List<Element> constants = elements(type).toList();
+        if (name.equals("SFName")) {
+            return sfNameEnum(packageName, constants);
+        }
         var source = header(packageName).append("import java.util.List;\nimport org.jspecify.annotations.Nullable;\n\n")
                 .append("public enum ").append(name).append(" {\n");
         for (Element constant : constants) {
@@ -280,6 +283,40 @@ public final class ModelGenerator {
                 }
                 """.formatted(name));
         return source.toString();
+    }
+
+    private static String sfNameEnum(String packageName, List<Element> constants) {
+        var source = header(packageName).append("\npublic enum SFName {\n");
+        for (Element constant : constants) {
+            source.append("    %s(%s)%s\n".formatted(constant.getAttribute("name"), constant.getAttribute("value"),
+                    constant == constants.getLast() ? ";" : ","));
+        }
+        source.append("""
+
+                    private final int value;
+
+                    SFName(int value) {
+                        this.value = value;
+                    }
+
+                    public int getValue() {
+                        return value;
+                    }
+
+                    public static SFName valueOf(int value) {
+                        return switch (value) {
+                """);
+        for (Element constant : constants) {
+            source.append("            case %s -> %s;\n"
+                    .formatted(constant.getAttribute("value"), constant.getAttribute("name")));
+        }
+        return source.append("""
+                            default -> throw new IllegalArgumentException("Unknown structured field ID: 0x"
+                                    + Integer.toHexString(value));
+                        };
+                    }
+                }
+                """).toString();
     }
 
     private static String factory(String packageName, String name, List<String> classes) {

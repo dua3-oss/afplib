@@ -11,6 +11,7 @@ import java.util.List;
 
 import com.dua3.afp.lib.afplib.SFName;
 import com.dua3.afp.lib.base.SF;
+import com.dua3.afp.lib.base.UNKNSF;
 import com.dua3.afp.lib.io.AfpInputStream;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -59,14 +60,15 @@ public final class CountPagesAndResources {
                 SF sf;
                 while ((sf = in.readStructuredField()) != null) {
                     LOG.trace("{}", sf);
+                    if (sf instanceof UNKNSF) continue;
 
-                    switch (sf.getId()) {
-                        case SFName.BPG_VALUE:
+                    switch (SFName.valueOf(sf.getId())) {
+                        case BPG:
                             pages++;
                             if (progress && pages % 1000 == 0)
                                 System.out.printf("\r%06d %04d %s", pages, resources, s);
                             break;
-                        case SFName.BRS_VALUE:
+                        case BRS:
                             resources++;
                             if (progress && resources % 1000 == 0)
                                 System.out.printf("\r%06d %04d %s", pages, resources, s);

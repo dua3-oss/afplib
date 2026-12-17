@@ -67,6 +67,7 @@ import com.dua3.afp.lib.afplib.ResourceObjectTypeObjType;
 import com.dua3.afp.lib.afplib.SFName;
 import com.dua3.afp.lib.base.SF;
 import com.dua3.afp.lib.base.Triplet;
+import com.dua3.afp.lib.base.UNKNSF;
 import com.dua3.afp.lib.io.AfpFilter;
 import com.dua3.afp.lib.io.AfpInputStream;
 import com.dua3.afp.lib.io.AfpOutputStream;
@@ -543,19 +544,20 @@ public class AfpCombine {
 
                 AfpFilter.filter(in, out, (Filter) sf -> {
                     LOG.trace("{}", sf);
-                    return switch (sf.getId()) {
-                        case SFName.IMM_VALUE -> rename(file, (IMM) sf);
-                        case SFName.IOB_VALUE -> rename(file, (IOB) sf);
-                        case SFName.IPG_VALUE -> rename(file, (IPG) sf);
-                        case SFName.IPO_VALUE -> rename(file, (IPO) sf);
-                        case SFName.IPS_VALUE -> rename(file, (IPS) sf);
-                        case SFName.MCF_VALUE -> rename(file, (MCF) sf);
-                        case SFName.MCF1_VALUE -> rename(file, (MCF1) sf);
-                        case SFName.MDR_VALUE -> rename(file, (MDR) sf);
-                        case SFName.MMO_VALUE -> rename(file, (MMO) sf);
-                        case SFName.MPG_VALUE -> rename(file, (MPG) sf);
-                        case SFName.MPO_VALUE -> rename(file, (MPO) sf);
-                        case SFName.MPS_VALUE -> rename(file, (MPS) sf);
+                    if (sf instanceof UNKNSF) return STATE.UNTOUCHED;
+                    return switch (SFName.valueOf(sf.getId())) {
+                        case IMM -> rename(file, (IMM) sf);
+                        case IOB -> rename(file, (IOB) sf);
+                        case IPG -> rename(file, (IPG) sf);
+                        case IPO -> rename(file, (IPO) sf);
+                        case IPS -> rename(file, (IPS) sf);
+                        case MCF -> rename(file, (MCF) sf);
+                        case MCF1 -> rename(file, (MCF1) sf);
+                        case MDR -> rename(file, (MDR) sf);
+                        case MMO -> rename(file, (MMO) sf);
+                        case MPG -> rename(file, (MPG) sf);
+                        case MPO -> rename(file, (MPO) sf);
+                        case MPS -> rename(file, (MPS) sf);
                         default -> STATE.UNTOUCHED;
                     };
                 });
