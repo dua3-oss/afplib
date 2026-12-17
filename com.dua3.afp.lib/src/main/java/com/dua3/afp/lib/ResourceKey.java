@@ -1,6 +1,7 @@
 package com.dua3.afp.lib;
 
 import java.util.List;
+import java.util.Locale;
 
 import com.dua3.afp.lib.afplib.BRS;
 import com.dua3.afp.lib.afplib.FullyQualifiedName;
@@ -21,20 +22,24 @@ import org.jspecify.annotations.Nullable;
  * @author Yan Hackl-Feldbusch <yan@hcsystems.de>
  *
  */
-public class ResourceKey {
-    int type;
-    @Nullable String name;
-    @Nullable String objId;
+public final class ResourceKey {
+    final int type;
+    final @Nullable String name;
+    final @Nullable String objId;
 
     public ResourceKey(int type, @Nullable String name) {
-        init(type, name, null);
+        this.type = type;
+        this.name = name;
+        this.objId = null;
     }
 
     public ResourceKey(int type, @Nullable String name, byte[] objId) {
         StringBuilder id = new StringBuilder();
         for (byte o : objId)
             id.append(String.format("%02x", o));
-        init(type, name, id.toString());
+        this.type = type;
+        this.name = name;
+        this.objId = id.toString();
     }
 
     public ResourceKey(ResourceObjectTypeObjType type, @Nullable String objName) {
@@ -42,23 +47,15 @@ public class ResourceKey {
     }
 
     public ResourceKey(int type, @Nullable String name, @Nullable String objId) {
-        init(type, name, objId == null ? null : objId.toLowerCase());
+        String objId1 = objId == null ? null : objId.toLowerCase(Locale.ROOT);
+        this.type = type;
+        this.name = name;
+        this.objId = objId1;
     }
 
     public ResourceKey(ResourceObjectTypeObjType type, @Nullable String objName,
                        byte[] regObjId) {
         this(type.getValue(), objName, regObjId);
-    }
-
-    public ResourceKey(ResourceObjectTypeObjType type, @Nullable String objName,
-                       @Nullable String regObjId) {
-        this(type.getValue(), objName, regObjId);
-    }
-
-    private void init(int type, @Nullable String name, @Nullable String objId) {
-        this.type = type;
-        this.name = name;
-        this.objId = objId;
     }
 
     public int getType() {
@@ -71,52 +68,6 @@ public class ResourceKey {
 
     public @Nullable String getObjId() {
         return objId;
-    }
-
-    public boolean matches(@Nullable BRS brs) {
-        if (brs == null) return false;
-
-        int brsType = -1;
-        String rsName = brs.getRSName();
-        ObjectClassification clazz = null;
-
-        for (Object m : brs.getTriplets()) {
-            if (m instanceof ResourceObjectType rot) {
-                brsType = rot.getObjType();
-            }
-            if (m instanceof FullyQualifiedName fqn
-                    && fqn.getFQNType() == FullyQualifiedNameFQNType.CONST_REPLACE_FIRST_GID_NAME_VALUE) {
-                rsName = fqn.getFQName();
-            }
-            if (m instanceof ObjectClassification oc) {
-                clazz = oc;
-            }
-        }
-
-        if (type != brsType) {
-            return false;
-        }
-
-        if (name == null) {
-            if (rsName != null) {
-                return false;
-            }
-        } else if (!name.equals(rsName)) {
-            return false;
-        }
-
-        if (objId == null) {
-            return clazz == null;
-        } else {
-            if (clazz == null) return false;
-            StringBuilder rsObjId = null;
-            rsObjId = new StringBuilder();
-            for (byte o : clazz.getRegObjId()) {
-                rsObjId.append(String.format("%02x", o));
-            }
-
-            return objId.contentEquals(rsObjId);
-        }
     }
 
     @Override

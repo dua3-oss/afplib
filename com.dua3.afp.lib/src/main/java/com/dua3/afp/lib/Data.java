@@ -109,55 +109,8 @@ public final class Data {
         return value;
     }
 
-    public static int lookup(char c) {
-        for (int i = 0; i < HEX_LOOKUP.length; i++) {
-            if (c == HEX_LOOKUP[i]) {
-                return i;
-            }
-        }
-
-        throw new IllegalArgumentException("Invalid hex character (" + c + ")");
-    }
-
-    public static byte[] fromHex(String value) {
-        int length = value.length();
-        if (length % 2 != 0) {
-            throw new IllegalArgumentException("Invalid hex string length (" + value + ")");
-        }
-
-        byte[] bytes = new byte[length / 2];
-
-        for (int i = 0; i < bytes.length; i++) {
-            int hiNibble = lookup(value.charAt(i * 2));
-            int lowNibble = lookup(value.charAt((i * 2) + 1));
-            bytes[i] = (byte) ((hiNibble << 4) | lowNibble);
-        }
-
-        return bytes;
-    }
-
-    public static String toHex(byte signedByte) {
-        int unsignedByte = toUnsignedByte(signedByte);
-        return "" + HEX_LOOKUP[unsignedByte >> 4] + HEX_LOOKUP[unsignedByte & 0xf];
-    }
-
-    public static String toHex(byte[] buffer) {
-        return formatHex(buffer, 0, buffer.length, -1, 0, "", "", "", false);
-    }
-
     public static String toHex(byte[] buffer, int start, int length) {
         return formatHex(buffer, start, length, -1, 0, "", "", "", false);
-    }
-
-    public static String formatHex(byte[] buffer, int indentAmount) {
-        return formatHex(buffer, 0, buffer.length, 16, indentAmount, " ", " ",
-                "\n", true);
-    }
-
-    public static Object formatHex(byte[] buffer, int offset, int length,
-                                   int indentAmount) {
-        return formatHex(buffer, offset, length, 16, indentAmount, " ", " ",
-                "\n", true);
     }
 
     public static String formatHex(byte[] buffer, int offset, int length,
@@ -243,58 +196,8 @@ public final class Data {
         return hexBuilder.toString();
     }
 
-    public static String copy(String value, int copies) {
-        return value.repeat(Math.max(0, copies));
-    }
-
     public static String get(byte[] buffer, int start, int length,
                              Charset charset) {
         return new String(buffer, start, length, charset);
     }
-
-    private enum UrlDecoderState {
-        INITIAL, FIRST_HEX, SECOND_HEX,
-    }
-
-    // Like java.net.URLDecoder except no conversion of "+" to space
-
-    public static String decode(String urlString) {
-        StringBuilder s = new StringBuilder();
-        UrlDecoderState state = UrlDecoderState.INITIAL;
-        int hiNibble = 0;
-        int lowNibble = 0;
-        int length = urlString.length();
-        for (int i = 0; i < length; i++) {
-            char c = urlString.charAt(i);
-            switch (state) {
-                case INITIAL:
-                    if (c == '%') {
-                        state = UrlDecoderState.FIRST_HEX;
-                    } else {
-                        s.append(c);
-                    }
-                    break;
-                case FIRST_HEX:
-                    hiNibble = lookup(c);
-                    state = UrlDecoderState.SECOND_HEX;
-                    break;
-                case SECOND_HEX:
-                    lowNibble = lookup(c);
-                    byte b = (byte) ((hiNibble << 4) | lowNibble);
-                    s.append((char) b);
-                    state = UrlDecoderState.INITIAL;
-                    break;
-            }
-        }
-        return s.toString();
-    }
-
-    public static byte[] concat(byte[] A, byte[] B) {
-        byte[] C = new byte[A.length + B.length];
-        System.arraycopy(A, 0, C, 0, A.length);
-        System.arraycopy(B, 0, C, A.length, B.length);
-
-        return C;
-    }
-
 }
