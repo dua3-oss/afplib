@@ -2,6 +2,7 @@ package com.dua3.afp.lib;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 
 import com.dua3.afp.lib.afplib.BRS;
 import com.dua3.afp.lib.afplib.FullyQualifiedName;
@@ -26,36 +27,30 @@ public final class ResourceKey {
     final int type;
     final @Nullable String name;
     final @Nullable String objId;
+    final int hash;
 
     public ResourceKey(int type, @Nullable String name) {
-        this.type = type;
-        this.name = name;
-        this.objId = null;
+        this(type, name, (String) null);
     }
 
     public ResourceKey(int type, @Nullable String name, byte[] objId) {
-        StringBuilder id = new StringBuilder();
-        for (byte o : objId)
-            id.append(String.format("%02x", o));
-        this.type = type;
-        this.name = name;
-        this.objId = id.toString();
+        this(type, name, Data.toHex(objId, 0, objId.length));
     }
 
     public ResourceKey(ResourceObjectTypeObjType type, @Nullable String objName) {
         this(type.getValue(), objName);
     }
 
-    public ResourceKey(int type, @Nullable String name, @Nullable String objId) {
-        String objId1 = objId == null ? null : objId.toLowerCase(Locale.ROOT);
-        this.type = type;
-        this.name = name;
-        this.objId = objId1;
-    }
-
     public ResourceKey(ResourceObjectTypeObjType type, @Nullable String objName,
                        byte[] regObjId) {
         this(type.getValue(), objName, regObjId);
+    }
+
+    public ResourceKey(int type, @Nullable String name, @Nullable String objId) {
+        this.type = type;
+        this.name = name;
+        this.objId = objId == null ? null : objId.toLowerCase(Locale.ROOT);
+        this.hash = Objects.hash(this.type, this.name, this.objId);
     }
 
     public int getType() {
@@ -72,40 +67,24 @@ public final class ResourceKey {
 
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((name == null) ? 0 : name.hashCode());
-        result = prime * result + ((objId == null) ? 0 : objId.hashCode());
-        result = prime * result + type;
-        return result;
+        return hash;
     }
 
     @Override
     public boolean equals(@Nullable Object obj) {
-        if (this == obj)
-            return true;
-        if (obj == null)
+        if (!(obj instanceof ResourceKey other)) {
             return false;
-        if (getClass() != obj.getClass())
-            return false;
-        ResourceKey other = (ResourceKey) obj;
-        if (name == null) {
-            if (other.name != null)
-                return false;
-        } else if (!name.equals(other.name))
-            return false;
-        if (objId == null) {
-            if (other.objId != null)
-                return false;
-        } else if (!objId.equals(other.objId))
-            return false;
-        return type == other.type;
+        }
+
+        return hash == other.hash
+                && type == other.type
+                && Objects.equals(name, other.name)
+                && Objects.equals(objId, other.objId);
     }
 
     @Override
     public String toString() {
-        return "ResourceKey [type=" + type + ", name=" + name + ", objId="
-                + objId + "]";
+        return "ResourceKey [type=" + type + ", name=" + name + ", objId=" + objId + "]";
     }
 
     public static @Nullable ResourceKey toResourceKey(@Nullable BRS brs) {
